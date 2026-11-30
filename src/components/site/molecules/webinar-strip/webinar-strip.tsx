@@ -10,8 +10,14 @@ export function WebinarStrip() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setVisible(Date.now() < WEBINAR_END));
-    return () => window.cancelAnimationFrame(frame);
+    const remaining = WEBINAR_END - Date.now();
+    if (remaining <= 0) {
+      const frame = window.requestAnimationFrame(() => setVisible(false));
+      return () => window.cancelAnimationFrame(frame);
+    }
+    // 페이지를 열어 둔 채 종료 시각이 지나도 숨긴다. setTimeout 최대 지연(약 24.8일)을 넘지 않게 자른다.
+    const timer = window.setTimeout(() => setVisible(false), Math.min(remaining, 2_147_483_647));
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!visible) return null;
