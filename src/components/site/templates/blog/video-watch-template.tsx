@@ -48,7 +48,7 @@ export async function VideoWatchPageTemplate({ params }: VideoWatchParams) {
   if (!video) notFound();
 
   return (
-    <BlogPageShell mainClassName="blog-detail-main" pageClassName="video-watch-page">
+    <BlogPageShell mainClassName="blog-detail-main" pageClassName="video-watch-page" showWebinarStrip>
       <JsonLd data={video} />
       <JsonLd
         data={breadcrumbJsonLd([

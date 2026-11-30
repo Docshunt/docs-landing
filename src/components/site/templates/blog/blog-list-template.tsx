@@ -85,7 +85,7 @@ export async function BlogListPageTemplate({ searchParams }: BlogListPageProps) 
   const { title, description } = blogListSeo(page, category ?? undefined);
 
   return (
-    <BlogPageShell mainClassName="blog-main">
+    <BlogPageShell mainClassName="blog-main" showWebinarStrip>
       <JsonLd data={blogListJsonLd(posts, page, blogListPath(page, category ?? undefined), title, description)} />
       <BlogListClient category={category} page={page} posts={posts} totalPages={totalPages} totalPosts={feedPosts.length} />
     </BlogPageShell>

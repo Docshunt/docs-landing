@@ -1,0 +1,91 @@
+/* 고정 헤더 위에 띠배너를 얹고, 헤더를 띠배너 높이만큼 내린다. */
+:global(.landing-page):has(.strip) :global(.site-header),
+:global(.blog-page):has(.strip) :global(.site-header) {
+  top: 40px;
+}
+
+/* 블로그 화면은 본문이 헤더 아래에서 시작하므로 띠배너 높이만큼 더 내린다. */
+:global(.blog-page):has(.strip) {
+  padding-top: 40px;
+}
+
+.strip {
+  position: fixed;
+  z-index: 51;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 40px;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  background: #111318;
+}
+
+.link {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 16px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.tag {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #2876ec;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.copy {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.date {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.title {
+  overflow: hidden;
+  color: rgb(255 255 255 / 78%);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cta {
+  flex-shrink: 0;
+  color: #7fb2ff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.link:hover .cta {
+  color: #a9cbff;
+}
+
+@media (max-width: 767px) {
+  .link {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .copy,
+  .cta {
+    font-size: 13px;
+  }
+}

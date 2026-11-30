@@ -1,4 +1,5 @@
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
+import { WEBINAR_POST_SLUG } from "@/components/site/molecules/webinar-strip/webinar-strip-config";
 import { BlogViewCount } from "@/components/site/molecules/blog/blog-view-count";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -80,7 +81,7 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
   const topicHubs = BLOG_TOPIC_GROUPS.filter(({ hub }) => hub.slug !== post.slug);
 
   return (
-    <BlogPageShell mainClassName="blog-detail-main" pageClassName="blog-detail-page">
+    <BlogPageShell mainClassName="blog-detail-main" pageClassName="blog-detail-page" showWebinarStrip={post.slug !== WEBINAR_POST_SLUG}>
       <JsonLd data={articleJsonLd(post)} />
       <JsonLd
         data={breadcrumbJsonLd([
