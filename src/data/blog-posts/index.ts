@@ -118,6 +118,7 @@ import { post117 } from "./00117-창업기업확인서-발급-중소기업확인
 import { post118 } from "./00118-간이과세자-기준-1억-400만-원-아래여도-일반과세자가-나은-창업자";
 import { post119 } from "./00119-소상공인-기준-직원이-5명이어도-해당될-수-있는-이유";
 import { post120 } from "./00120-부가세-신고기간-올해-창업한-사업자의-첫-신고는-1월일까-7월일까";
+import { post121 } from "./00121-두루누리-지원대상-1년-안에-4대보험-직장을-다닌-직원은-빠집니다";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -128,6 +129,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "durunuri-eligibility": { category: "support-programs" },
   "vat-filing-period": { category: "support-programs" },
   "small-business-owner-criteria": { category: "support-programs" },
   "simplified-taxpayer-criteria": { category: "support-programs" },
@@ -287,6 +289,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post121,
   post120,
   post119,
   post118,
