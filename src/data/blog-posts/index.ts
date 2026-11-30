@@ -112,6 +112,14 @@ import { post111 } from "./00111-정부지원사업-자부담-지원금-1억-원
 import { post112 } from "./00112-국세-지방세-완납증명서-발급-법인이면-몇-장을-떼야-할까";
 import { post113 } from "./00113-사업자등록-업종코드-6자리와-지원사업이-보는-5자리-산업분류";
 import { post114 } from "./00114-무료-웨비나-합격-사업계획서의-시작-내-사업을-설명하는-한-문장";
+import { post115 } from "./00115-창업중소기업-세액감면-사업장-주소와-대표-나이로-감면율이-갈립니다";
+import { post116 } from "./00116-법인설립-절차와-비용-자본금-2812만-원까지-세금이-같습니다";
+import { post117 } from "./00117-창업기업확인서-발급-중소기업확인서가-먼저-나와야-끝납니다";
+import { post118 } from "./00118-간이과세자-기준-1억-400만-원-아래여도-일반과세자가-나은-창업자";
+import { post119 } from "./00119-소상공인-기준-직원이-5명이어도-해당될-수-있는-이유";
+import { post120 } from "./00120-부가세-신고기간-올해-창업한-사업자의-첫-신고는-1월일까-7월일까";
+import { post121 } from "./00121-두루누리-지원대상-1년-안에-4대보험-직장을-다닌-직원은-빠집니다";
+import { post122 } from "./00122-상표등록-사업자등록증의-상호만으로는-이름을-지킬-수-없습니다";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -122,6 +130,14 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "trademark-registration": { category: "support-programs" },
+  "durunuri-eligibility": { category: "support-programs" },
+  "vat-filing-period": { category: "support-programs" },
+  "small-business-owner-criteria": { category: "support-programs" },
+  "simplified-taxpayer-criteria": { category: "support-programs" },
+  "startup-company-confirmation-certificate": { category: "startup-programs" },
+  "corporation-setup-procedure-cost": { category: "support-programs" },
+  "startup-sme-tax-reduction": { category: "support-programs" },
   "docshunt-loudmakers-free-webinar": { category: "docshunt-news" },
   "business-registration-industry-code": { category: "support-programs" },
   "national-local-tax-payment-certificate": { category: "support-programs" },
@@ -275,6 +291,14 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post122,
+  post121,
+  post120,
+  post119,
+  post118,
+  post117,
+  post116,
+  post115,
   post114,
   post113,
   post112,
