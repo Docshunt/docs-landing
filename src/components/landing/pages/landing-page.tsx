@@ -8,6 +8,7 @@ import { buildAppUrl, type LandingPageClientProps } from "../data";
 import { DraftLandingTemplate, LegacyLandingTemplate } from "../templates";
 import { ReviewedLandingTemplate } from "../templates/reviewed-landing";
 import { LandingPromotionBanner } from "../organisms/landing-promotion-banner";
+import { WebinarStrip } from "@/components/site/molecules/webinar-strip/webinar-strip";
 
 export function LandingPageClient({
   initialDraft = false,
@@ -93,6 +94,7 @@ export function LandingPageClient({
         />
       )}
 
+      {showNavigation && pathname === "/" && <WebinarStrip />}
       {showNavigation && pathname === "/" && <LandingPromotionBanner />}
 
       {reviewed ? (
