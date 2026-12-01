@@ -121,6 +121,7 @@ import { post120 } from "./00120-부가세-신고기간-올해-창업한-사업�
 import { post121 } from "./00121-두루누리-지원대상-1년-안에-4대보험-직장을-다닌-직원은-빠집니다";
 import { post122 } from "./00122-상표등록-사업자등록증의-상호만으로는-이름을-지킬-수-없습니다";
 import { post123 } from "./00123-원천세-신고-매달-낼지-반기마다-낼지는-12월-신청으로-정해집니다";
+import { post124 } from "./00124-기업부설연구소-조건-창업-3년-안에는-대표도-연구원-2명에-들어갑니다";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -131,6 +132,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "company-rnd-lab-requirements": { category: "startup-programs" },
   "withholding-tax-filing": { category: "support-programs" },
   "trademark-registration": { category: "support-programs" },
   "durunuri-eligibility": { category: "support-programs" },
@@ -293,6 +295,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post124,
   post123,
   post122,
   post121,
