@@ -1,8 +1,8 @@
 // The app (app.docshunt.ai) records the signup source from the URL it opens with.
 // Visitors who reach this site from search or another site arrive without UTM
-// parameters, and the app then only sees docshunt.ai as the referrer, so the
-// real source was lost for about a third of signups. These helpers carry the
-// campaign (or, without one, the external referrer) into the app link.
+// parameters, and the app then only sees docshunt.ai as the referrer. These
+// helpers carry the campaign (or, without one, the external referrer) into the
+// app link.
 
 export const ATTRIBUTION_KEYS = ["atTrackId", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
 
