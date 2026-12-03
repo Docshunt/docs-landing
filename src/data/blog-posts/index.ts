@@ -124,6 +124,7 @@ import { post123 } from "./00123-원천세-신고-매달-낼지-반기마다-낼
 import { post124 } from "./00124-기업부설연구소-조건-창업-3년-안에는-대표도-연구원-2명에-들어갑니다";
 import { post125 } from "./00125-청년창업사관학교-자격-나이와-업력-말고도-걸러지는-조건이-있습니다";
 import { post126 } from "./00126-복식부기의무자-기준-올해-매출이-넘으면-내년-1월부터-무엇이-달라지나";
+import { post127 } from "./00127-전자세금계산서-발행-개인사업자는-언제부터-의무이고-며칠-안에-끊어야-하나";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -134,6 +135,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "e-tax-invoice-issuance": { category: "support-programs" },
   "double-entry-bookkeeping-threshold": { category: "support-programs" },
   "youth-startup-academy-eligibility": { category: "startup-programs" },
   "company-rnd-lab-requirements": { category: "startup-programs" },
@@ -299,6 +301,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post127,
   post126,
   post125,
   post124,
