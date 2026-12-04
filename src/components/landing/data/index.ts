@@ -3,6 +3,7 @@
 import type { MouseEvent } from "react";
 
 import { APP_URL } from "@/seo/metadata";
+import { appendAttribution, currentAttribution } from "./attribution";
 
 export const assets = "/docshunt-assets";
 export const startPath = APP_URL;
@@ -544,14 +545,7 @@ export function youtubeEmbedSrc(id: string) {
 }
 
 export function buildAppUrl() {
-  const url = new URL(startPath);
-  if (typeof window === "undefined") return url.toString();
-  const params = new URLSearchParams(window.location.search);
-  ["atTrackId", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((key) => {
-    const value = params.get(key);
-    if (value) url.searchParams.set(key, value);
-  });
-  return url.toString();
+  return appendAttribution(startPath, currentAttribution());
 }
 
 export const draftMemoryChatMessages = [

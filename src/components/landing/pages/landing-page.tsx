@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { LandingFooter, LandingHeader, LandingShell } from "../organisms";
 import { buildAppUrl, type LandingPageClientProps } from "../data";
+import { rememberLandingAttribution } from "../data/attribution";
 import { DraftLandingTemplate, LegacyLandingTemplate } from "../templates";
 import { ReviewedLandingTemplate } from "../templates/reviewed-landing";
 import { LandingPromotionBanner } from "../organisms/landing-promotion-banner";
@@ -40,6 +41,10 @@ export function LandingPageClient({
         window.clearTimeout(logoTapTimerRef.current);
       }
     };
+  }, []);
+
+  useEffect(() => {
+    rememberLandingAttribution();
   }, []);
 
   useEffect(() => {
