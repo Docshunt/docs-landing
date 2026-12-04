@@ -126,6 +126,7 @@ import { post125 } from "./00125-청년창업사관학교-자격-나이와-업�
 import { post126 } from "./00126-복식부기의무자-기준-올해-매출이-넘으면-내년-1월부터-무엇이-달라지나";
 import { post127 } from "./00127-전자세금계산서-발행-개인사업자는-언제부터-의무이고-며칠-안에-끊어야-하나";
 import { post128 } from "./00128-근로계약서-직원-한-명뿐인-회사도-안-써-주면-벌금-대상입니다";
+import { post129 } from "./00129-특허출원-비용과-순서-제품을-먼저-공개했다면-12개월-안에-내야-합니다";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -136,6 +137,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "patent-application-guide": { category: "support-programs" },
   "employment-contract-checklist": { category: "support-programs" },
   "e-tax-invoice-issuance": { category: "support-programs" },
   "double-entry-bookkeeping-threshold": { category: "support-programs" },
@@ -303,6 +305,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post129,
   post128,
   post127,
   post126,
