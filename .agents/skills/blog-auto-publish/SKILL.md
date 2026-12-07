@@ -37,13 +37,32 @@ The reader is a **예비창업자** or a founder **within three years of startin
 
 Read the last 30 lines of `history.md` and the `seo.mainKeyword` values of all files in `src/data/blog-posts/`. Never repeat a main keyword or a source that is already used.
 
-### What to write: questions first, notices second
+### What to write: the three core pillars
 
-Most posts answer a question this reader keeps asking, in a form that stays useful for a year or more. A notice summary that dies at its deadline is the exception.
+The maintainer decided on 2026-12-07 that every post must sit on one of three pillars that lead straight to DocsHunt: writing a government-grant business plan, applying to a 지원사업, and 모두의 창업. In Search Console, the 모두의 창업 and business-plan posts bring most blog clicks. The tax and admin posts from 2026-11-24 to 2026-12-07 brought almost none.
 
-- **Evergreen task question (default, about four runs in five).** Examples of the kind of question, not a list to fill in: how 창업 업력 is counted for eligibility, whether to register as 개인사업자 or 법인 before applying, when to get a 사업자등록 if you are a 예비창업자, which expenses a grant can and cannot pay, how 정산 works and what gets rejected, 창업기업 확인서, 청년창업사관학교 vs 예비창업패키지, 중진공 창업자금 or 신보·기보 창업보증 for a first loan, 벤처기업 확인, what changes when you hire the first employee.
-- **Timely notice (about one run in five).** Only for a program many readers can apply to and many people search, such as 예비창업패키지, 초기창업패키지, 청년창업사관학교, 창업중심대학, 모두의 창업, 소상공인 정책자금, or a large regional program. Write it so it keeps working after the deadline: explain how the program works and how to prepare, and put this round's dates in one clearly dated box.
-- **Improving an existing post** counts as a run. When the best question is already covered by a weak or outdated post, rewrite that post under the Legacy Post Rewrite rules in `.agents/skills/docshunt-blog-editor/SKILL.md` instead of adding a competing page.
+Pick the pillar in this order, and record the pillar on the `history.md` line:
+
+1. **사업계획서 작성법 (about two runs in five).** How to write one section or meet one evaluation item of a grant business plan. Examples of the kind of question, not a list to fill in:
+   - how to write 문제 인식, 실현 가능성, 성장 전략, or 팀 구성;
+   - how to show market size or a competitor table;
+   - what evaluators score in the 예비창업패키지, 초기창업패키지, or 모두의 창업 form;
+   - how to cut a plan to the page limit;
+   - how to turn a written plan into a 발표평가 deck;
+   - what a weak versus a strong sentence looks like, marked as an example.
+2. **모두의 창업 (about one run in five, more while a round is open or a new year's plan is announced).** Its rules, stages, tracks, forms, money, mentors, and how it relates to 예비창업패키지 from 2027. Check the existing `modoo-startup-*` posts first. When the question is already covered, update that post instead of adding a competing page.
+3. **지원사업 신청과 운영 (about two runs in five).** How a major program works and how to prepare for it:
+   - which program fits which founder, for example 예비창업패키지, 초기창업패키지, 청년창업사관학교, 창업중심대학, TIPS, or 소상공인 정책자금;
+   - eligibility traps;
+   - required documents and the order to prepare them;
+   - evaluation stages;
+   - what happens after selection, such as 협약, 사업비 집행, and 정산;
+   - the yearly calendar.
+     Timely notices belong here, but only for programs many readers can apply to. Write them so they keep working after the deadline: explain how the program works and how to prepare, and put this round's dates in one clearly dated box.
+
+**Tax, registration, and admin topics are no longer standalone posts.** Topics like 간이과세자, 부가세, 원천세, 전자세금계산서, 4대보험, 근로계약서, 상표, 특허, and 공유오피스 do not get their own page. They may appear only inside a pillar post, and only where they block an application or an expense, for example 사업자등록 timing in a 예비창업패키지 eligibility post. A candidate whose answer would be useful to a founder who never applies for a grant fails the pillar test.
+
+**Improving an existing post** counts as a run, and it is the preferred run when Search Console shows a pillar post with many impressions and a CTR under 2%, or a position of 8–20. Rewrite that post under the Legacy Post Rewrite rules in `.agents/skills/docshunt-blog-editor/SKILL.md` instead of adding a competing page.
 
 Do not write a standalone post about a program that most of our readers cannot apply to: corporation-only investment or accelerator programs, programs limited to one gender, age band, region, or industry, or rounds selecting about ten companies or fewer. Such a program may appear as one example inside a broader post.
 
@@ -52,7 +71,7 @@ Do not write a standalone post about a program that most of our readers cannot a
 Collect five to eight candidates from at least three of these pools.
 
 1. **What readers ask (demand).**
-   - Naver and Google autocomplete and 연관검색어 for seed words like `예비창업자`, `창업 3년 이내`, `정부지원사업`, `사업계획서`, `개인사업자 법인`, `지원금 정산`.
+   - Naver and Google autocomplete and 연관검색어 for seed words like `사업계획서 작성법`, `사업계획서 양식`, `모두의 창업`, `예비창업패키지`, `초기창업패키지`, `정부지원사업`, `지원사업 발표평가`, `지원금 정산`.
    - Recent questions in Naver 지식iN and startup cafes, and the comments on popular YouTube videos about grants. Note the exact wording people use.
    - Search Console, `sc-domain:docshunt.ai`, on the ego-browser profile "독스헌트 업무": open 실적 → 검색어 and look for queries with many impressions and low CTR, or a position of 8–20. Read only. If the profile is signed out, write `서치콘솔: 로그아웃` in `history.md`; do not just skip it silently.
    - Naver monthly search volume (maintainer decision, 2026-11-27).
@@ -72,6 +91,7 @@ Browse politely: use ego-browser read-only, wait 3–5 seconds between pages, st
 
 Pick one candidate that passes all of these:
 
+- **Pillar:** the main question is about writing a grant business plan, applying to or running a 지원사업, or 모두의 창업. Name the pillar.
 - **Reader:** most 예비창업자 or founders within three years could use it this month.
 - **Demand:** the question or its keyword shows up in autocomplete, 연관검색어, Search Console, or several real reader questions. Write down the evidence.
   - When the volume lookup worked, the main keyword should have a Naver monthly volume (PC + mobile) of **at least 100**.
