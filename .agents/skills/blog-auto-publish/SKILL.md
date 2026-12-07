@@ -69,11 +69,15 @@ The maintainer decided on 2026-12-07 that about half of the runs improve an exis
 Decide the run type first:
 
 1. Read the last entries in `history.md`. If the last published entry was a new post, this run is a **refresh run**. If it was a refresh, this run writes a new post. A `SKIP` or `WEEKLY` line does not count.
-2. In a refresh run, open Search Console → 실적 → 검색결과 → 페이지 for the last 28 days, filtered to `/blog_detail/`. Pick one pillar post that:
-   - has at least 200 impressions and a CTR under 2%, or an average position between 8 and 20;
-   - was not refreshed in the last 30 days, according to `history.md`.
-3. Prefer 모두의 창업 posts until the 2027 모두의 창업 round opens. Then prefer the post with the most impressions.
-4. If no post qualifies, or Search Console is signed out, write a new post instead. Record the reason in `history.md`.
+2. In a refresh run, open Search Console → 실적 → 검색결과 → 페이지 for the last 28 days, filtered to `/blog_detail/`.
+3. **Protect the top 10.** The 10 posts with the most clicks in that 28-day table are never refreshed. Most of them are 모두의 창업 posts, and an automatic title change could cost them their ranking. Take the list from the latest weekly report file in `/Users/laude/docshunt/blog-auto/weekly/`; if that file is missing or older than 8 days, compute it from the table you just opened. The maintainer approved this rule on 2026-12-07.
+4. From the remaining posts, pick one pillar post that was not refreshed in the last 30 days, according to `history.md`, in this order:
+   1. posts with at least 200 impressions and a CTR under 2%;
+   2. then posts with an average position between 8 and 20.
+
+   Within each group, prefer 모두의 창업 posts until the 2027 모두의 창업 round opens, then the post with the most impressions. This preference applies only to posts outside the protected top 10.
+
+5. If no post qualifies, or Search Console is signed out, write a new post instead. Record the reason in `history.md`.
 
 A refresh follows the Legacy Post Rewrite rules in `.agents/skills/docshunt-blog-editor/SKILL.md`, and also:
 
@@ -226,13 +230,15 @@ The maintainer asked on 2026-12-07 for a weekly report of how the blog, and espe
 
 1. Open Search Console, `sc-domain:docshunt.ai`, on the ego-browser profile "독스헌트 업무": 실적 → 검색결과 → 페이지, last 28 days, filtered to `/blog_detail/`, 500 rows per page. Read only.
 2. Save every row as `slug<TAB>clicks<TAB>impressions<TAB>CTR<TAB>position` to `/Users/laude/docshunt/blog-auto/weekly/<YYYY-MM-DD>.tsv`. Compare it with the most recent earlier file in that folder.
-3. Write the report in Korean, with at most 15 lines:
+3. Write the report in Korean, with at most 20 lines:
    - the blog total: clicks, impressions, and CTR, with the change from last week;
    - the 모두의 창업 posts (`modoo-startup-*`) as one group;
    - the auto-published posts as one group, taken from `history.md`: count, clicks, and impressions;
    - the three posts with the most clicks;
    - every post refreshed since the last report: its clicks and CTR before and after;
-   - the next refresh candidates: up to three pillar posts with many impressions and a low CTR.
+   - the protected top 10: the list of slugs by 28-day clicks, and each post's click change from last week;
+   - the next refresh candidates: up to three pillar posts outside the protected top 10 with many impressions and a low CTR;
+   - once refreshed posts have two to three weeks of results, one line asking the maintainer whether to shrink the protected list, for example to the top 5.
 4. Send it with `python3 /Users/laude/docshunt/blog-auto/notify_slack.py weekly "<본문>"`.
 5. Append `WEEKLY | <날짜> | 블로그 클릭 <n> | 자동 발행 클릭 <n>` to `history.md`.
 
