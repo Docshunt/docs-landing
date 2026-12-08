@@ -71,7 +71,7 @@ Decide the run type first:
 1. Read the last entries in `history.md`. If the last published entry was a new post, this run is a **refresh run**. If it was a refresh, this run writes a new post. A `SKIP` or `WEEKLY` line does not count.
 2. In a refresh run, open Search Console → 실적 → 검색결과 → 페이지 for the last 28 days, filtered to `/blog_detail/`.
 3. **Protect the top 10.** The 10 posts with the most clicks in that 28-day table are never refreshed. Most of them are 모두의 창업 posts, and an automatic title change could cost them their ranking. Take the list from the latest weekly report file in `/Users/laude/docshunt/blog-auto/weekly/`; if that file is missing or older than 8 days, compute it from the table you just opened. The maintainer approved this rule on 2026-12-07.
-4. From the remaining posts, pick one pillar post that was not refreshed in the last 30 days, according to `history.md`, in this order:
+4. From the remaining posts, pick one pillar post that was not changed in the last 30 days, in this order. A post counts as changed if `history.md` has a `REFRESH` line for it, or if its `modifiedDate` (or `date`, when there is no `modifiedDate`) in its data file is within 30 days; this also skips new and hand-edited posts.
    1. posts with at least 200 impressions and a CTR under 2%;
    2. then posts with an average position between 8 and 20.
 
@@ -230,7 +230,7 @@ If the run is skipped at any point, run `notify_slack.py skipped "<이유>"`, ap
 The maintainer asked on 2026-12-07 for a weekly report of how the blog, and especially the auto-published posts, are doing. On a run that starts on a Monday (KST), send the report first, then continue with the normal run. The report never replaces the day's post.
 
 1. Open Search Console, `sc-domain:docshunt.ai`, on the ego-browser profile "독스헌트 업무": 실적 → 검색결과 → 페이지, last 28 days, filtered to `/blog_detail/`, 500 rows per page. Read only.
-2. Save every row as `slug<TAB>clicks<TAB>impressions<TAB>CTR<TAB>position` to `/Users/laude/docshunt/blog-auto/weekly/<YYYY-MM-DD>.tsv`. Compare it with the most recent earlier file in that folder. If there is none, this is the first report: save the snapshot and write `비교 없음 (첫 보고)` instead of each change.
+2. Save every row as `slug<TAB>clicks<TAB>impressions<TAB>CTR<TAB>position` to `/Users/laude/docshunt/blog-auto/weekly/<YYYY-MM-DD>.tsv`. Compare it with the most recent earlier file in that folder. If there is none, this is the first report: save the snapshot and write `비교 없음 (첫 보고)` instead of each change. If that file is not from 5 to 9 days ago, for example because last week's report was skipped, name the real period in each change, such as `2주 전 대비`.
 3. Write the report in Korean, with at most 20 lines:
    - the blog total: clicks, impressions, and CTR, with the change from last week;
    - the 모두의 창업 posts (`modoo-startup-*`) as one group: clicks and impressions, with the change from last week;
@@ -243,7 +243,7 @@ The maintainer asked on 2026-12-07 for a weekly report of how the blog, and espe
 4. Send it with `python3 /Users/laude/docshunt/blog-auto/notify_slack.py weekly "<본문>"`.
 5. Append `WEEKLY | <날짜> | 블로그 클릭 <n> | 자동 발행 클릭 <n>` to `history.md`.
 
-If Search Console is signed out, send `notify_slack.py weekly "서치콘솔 로그아웃으로 이번 주 보고를 건너뜁니다"`, record it in `history.md`, and continue with the normal run.
+If Search Console is signed out, send `notify_slack.py weekly "서치콘솔 로그아웃으로 이번 주 보고를 건너뜁니다"`, append `WEEKLY | <날짜> | 서치콘솔 로그아웃` to `history.md`, and continue with the normal run.
 
 ## Pulling a Post
 
