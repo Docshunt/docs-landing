@@ -62,7 +62,38 @@ Pick the pillar in this order, and record the pillar on the `history.md` line:
 
 **Tax, registration, and admin topics are no longer standalone posts.** Topics like 간이과세자, 부가세, 원천세, 전자세금계산서, 4대보험, 근로계약서, 상표, 특허, and 공유오피스 do not get their own page. They may appear only inside a pillar post, and only where they block an application or an expense, for example 사업자등록 timing in a 예비창업패키지 eligibility post. A candidate whose answer would be useful to a founder who never applies for a grant fails the pillar test.
 
-**Improving an existing post** counts as a run, and it is the preferred run when Search Console shows a pillar post with many impressions and a CTR under 2%, or a position of 8–20. Rewrite that post under the Legacy Post Rewrite rules in `.agents/skills/docshunt-blog-editor/SKILL.md` instead of adding a competing page.
+### Refresh runs: improve a post before adding one
+
+The maintainer decided on 2026-12-07 that about half of the runs improve an existing pillar post instead of adding a new one. Many 사업계획서 posts earn impressions but almost no clicks, and the 모두의 창업 posts already rank between 4 and 8. Making these posts better pays off faster than adding new pages.
+
+Decide the run type first:
+
+1. Read the last entries in `history.md`. If the last published entry was a new post, this run is a **refresh run**. If it was a refresh, this run writes a new post. A `SKIP` or `WEEKLY` line does not count.
+2. In a refresh run, open Search Console → 실적 → 검색결과 → 페이지 for the last 28 days, filtered to `/blog_detail/`.
+3. **Protect the top 10.** The 10 posts with the most clicks in that 28-day table are never refreshed. Most of them are 모두의 창업 posts, and an automatic title change could cost them their ranking. Take the list from the latest weekly report file in `/Users/laude/docshunt/blog-auto/weekly/`; if that file is missing or older than 8 days, compute it from the table you just opened. The maintainer approved this rule on 2026-12-07.
+4. From the remaining posts, pick one pillar post that was not changed in the last 30 days, in this order. A post counts as changed if `history.md` has a `REFRESH` line for it, or if its `modifiedDate` (or `date`, when there is no `modifiedDate`) in its data file is within 30 days; this also skips new and hand-edited posts.
+   1. posts with at least 200 impressions and a CTR under 2%;
+   2. then posts with an average position between 8 and 20.
+
+   Within each group, prefer 모두의 창업 posts until the 2027 모두의 창업 round opens, then the post with the most impressions. This preference applies only to posts outside the protected top 10.
+
+5. If no post qualifies, or Search Console is signed out, write a new post instead. Record the reason in `history.md`.
+
+A refresh follows the Legacy Post Rewrite rules in `.agents/skills/docshunt-blog-editor/SKILL.md`, and also:
+
+- **Match real searches.** Open the post's own 검색어 list in Search Console. Put the query with the most impressions at the start of the title and description. For a closed notice, keep the `[지난 공고]` prefix from the Legacy Post Rewrite rules first and put the query right after it.
+- **Answer first.** Rewrite the first paragraph so it answers that query directly.
+- **Re-verify facts.** Check every date, amount, and rule again against an official source. Update to 2027 facts only when an official 2027 source exists; never guess next year's rules.
+- **Keep the address.** Never change the slug. Set `modifiedDate` and `verification.date` to today; keep `date`.
+- **Link from older posts.** Add one sentence with a link to this post in at most two related older posts, preferring the tax and admin posts from 2026-11-23 to 2026-12-07.
+- **Checks.** Run every check in section 3.
+
+Publish a refresh the same way as a new post, with these differences:
+
+- Stage only the changed post files and any new cover.
+- Commit as `fix: 블로그 <짧은 제목> 글 개선`.
+- In `history.md`, start the line with `REFRESH` and add the post's 28-day clicks, impressions, CTR, and position before the change, so the weekly report can compare later.
+- Write those before-change numbers down before the release. If the deploy fails, add them to the `DEPLOY_FAILED` line as `REFRESH <클릭>/<노출>/<CTR>/<순위>`. The recovery run then writes the final line as `REFRESH` with those numbers, not as a new post.
 
 Do not write a standalone post about a program that most of our readers cannot apply to: corporation-only investment or accelerator programs, programs limited to one gender, age band, region, or industry, or rounds selecting about ten companies or fewer. Such a program may appear as one example inside a broader post.
 
@@ -178,7 +209,7 @@ Run every command from the repository root. All must pass.
    - Watch the `Vercel` workflow run for that release until it finishes, up to 20 minutes. If the release deploy fails, do not create another release in this run.
    - The post is already in `main` and has passed every check, so it stays there in the state `배포 대기`. Do not revert it.
    - Append `DEPLOY_FAILED | <태그> | <슬러그> | <이유>` to `history.md`, run `notify_slack.py skipped "<태그> 배포 실패: <이유>. 글은 다음 배포 때 올라갑니다"`, clean up, and stop.
-   - The next run starts by reading `history.md`. If the last entry is `DEPLOY_FAILED`, it re-runs that release's failed workflow once with `gh run rerun <run-id> --failed`, then finishes steps 6–10 for that post instead of writing a new one. If the rerun fails again, it notifies Slack that the maintainer must look at the deploy, and writes nothing that day.
+   - The next run starts by reading `history.md`. If the last entry other than a `WEEKLY` line is `DEPLOY_FAILED`, it re-runs that release's failed workflow once with `gh run rerun <run-id> --failed`, then finishes steps 6–10 for that post instead of writing a new one. If the rerun fails again, it notifies Slack that the maintainer must look at the deploy, and writes nothing that day.
    - If the maintainer wants the waiting post removed instead, follow Pulling a Post.
 6. Live check:
    - `https://docshunt.ai/blog_detail/<slug>` returns 200 with the new title.
@@ -193,6 +224,26 @@ Run every command from the repository root. All must pass.
 11. Remove the run's worktree with `git worktree remove`. Keep nothing else.
 
 If the run is skipped at any point, run `notify_slack.py skipped "<이유>"`, append a `SKIP` line with the reason to `history.md`, and clean up.
+
+## Weekly Report (Mondays)
+
+The maintainer asked on 2026-12-07 for a weekly report of how the blog, and especially the auto-published posts, are doing. On a run that starts on a Monday (KST), send the report first, then continue with the normal run. The report never replaces the day's post.
+
+1. Open Search Console, `sc-domain:docshunt.ai`, on the ego-browser profile "독스헌트 업무": 실적 → 검색결과 → 페이지, last 28 days, filtered to `/blog_detail/`, 500 rows per page. Read only.
+2. Save every row as `slug<TAB>clicks<TAB>impressions<TAB>CTR<TAB>position` to `/Users/laude/docshunt/blog-auto/weekly/<YYYY-MM-DD>.tsv`. Compare it with the most recent earlier file in that folder. If there is none, this is the first report: save the snapshot and write `비교 없음 (첫 보고)` instead of each change. If that file is not from 5 to 9 days ago, for example because last week's report was skipped, name the real period in each change, such as `2주 전 대비`.
+3. Write the report in Korean, with at most 20 lines:
+   - the blog total: clicks, impressions, and CTR, with the change from last week;
+   - the 모두의 창업 posts (`modoo-startup-*`) as one group: clicks and impressions, with the change from last week;
+   - the auto-published posts as one group, taken from `history.md`: count, clicks, and impressions, with the change from last week;
+   - the three posts with the most clicks;
+   - every post refreshed in the last six weeks, according to `REFRESH` lines in `history.md`: its clicks and CTR before the refresh and now, and how many weeks have passed;
+   - the protected top 10: the list of slugs by 28-day clicks, and each post's click change from last week;
+   - the next refresh candidates: up to three pillar posts chosen with the same rules as a refresh run (protected top 10 excluded, 30-day exclusion, low CTR first, then position 8–20);
+   - once refreshed posts have two to three weeks of results, one line asking the maintainer whether to shrink the protected list, for example to the top 5.
+4. Send it with `python3 /Users/laude/docshunt/blog-auto/notify_slack.py weekly "<본문>"`.
+5. Append `WEEKLY | <날짜> | 블로그 클릭 <n> | 자동 발행 클릭 <n>` to `history.md`.
+
+If Search Console is signed out, send `notify_slack.py weekly "서치콘솔 로그아웃으로 이번 주 보고를 건너뜁니다"`, append `WEEKLY | <날짜> | 서치콘솔 로그아웃` to `history.md`, and continue with the normal run.
 
 ## Pulling a Post
 
