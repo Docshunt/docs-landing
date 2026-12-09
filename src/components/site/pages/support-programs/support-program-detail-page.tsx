@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 
 import { SupportProgramDetailTemplate } from "@/components/site/templates/support-programs/support-program-detail-template";
 import { SupportProgramErrorTemplate } from "@/components/site/templates/support-programs/support-program-error-template";
 import { buildPageMetadata } from "@/seo/metadata";
 import {
   SupportProgramNotFoundError,
+  fetchPublicFormQuestions,
   fetchSupportProgramDetail,
   supportProgramDescription,
   supportProgramId,
@@ -46,7 +48,10 @@ export async function generateMetadata({ params }: SupportProgramDetailPageProps
 }
 
 export default async function SupportProgramDetailPage({ params }: SupportProgramDetailPageProps) {
+  await connection();
   const { sourceId } = await params;
   const program = await getProgram(sourceId);
-  return program ? <SupportProgramDetailTemplate program={program} /> : <SupportProgramErrorTemplate />;
+  if (!program) return <SupportProgramErrorTemplate />;
+  const questions = program.hasApplicationForm === false ? [] : await fetchPublicFormQuestions(supportProgramId(program));
+  return <SupportProgramDetailTemplate program={program} questions={questions} />;
 }

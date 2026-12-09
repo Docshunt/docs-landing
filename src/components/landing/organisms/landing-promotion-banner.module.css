@@ -96,3 +96,14 @@
     font-size: 12px;
   }
 }
+
+.banner[data-hidden] {
+  transform: translateY(110%);
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner {
+    transition: transform 350ms ease;
+  }
+}

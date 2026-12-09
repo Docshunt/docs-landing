@@ -3,6 +3,8 @@
 import type { StartHandler } from "../data";
 import { LandingMain } from "../design-system/molecules";
 import { ReviewedFaqSection } from "../organisms/reviewed-landing-content";
+import { ComposerHero, CursorDemo } from "../organisms/redesign/landing-intro";
+import redesignStyles from "../organisms/redesign/landing-intro.module.css";
 import styles from "./draft-landing-updates.module.css";
 import {
   DraftFinalCtaSection,
@@ -14,17 +16,35 @@ import {
   DraftWorkflowSection,
 } from "../organisms/landing-draft-sections";
 
-export function DraftLandingTemplate({ onStart, selectedUpdates = false }: { onStart: StartHandler; selectedUpdates?: boolean }) {
+export function DraftLandingTemplate({
+  onStart,
+  selectedUpdates = false,
+  redesign = false,
+}: {
+  onStart: StartHandler;
+  selectedUpdates?: boolean;
+  redesign?: boolean;
+}) {
   return (
-    <LandingMain className={`draft-landing-main${selectedUpdates ? ` ${styles.main}` : ""}`} aria-label="독스헌트 새 랜딩 시안">
-      <DraftHeroSection onStart={onStart} selectedUpdates={selectedUpdates} />
-      <DraftStorySection selectedUpdates={selectedUpdates} />
-      <DraftProofSection marquee={selectedUpdates} />
+    <LandingMain
+      className={`draft-landing-main${selectedUpdates ? ` ${styles.main}` : ""}${redesign ? ` ${redesignStyles.main}` : ""}`}
+      aria-label="독스헌트 새 랜딩 시안"
+    >
+      {redesign ? (
+        <>
+          <ComposerHero />
+          <CursorDemo />
+        </>
+      ) : (
+        <DraftHeroSection onStart={onStart} selectedUpdates={selectedUpdates} />
+      )}
+      <DraftStorySection redesign={redesign} selectedUpdates={selectedUpdates} />
+      <DraftProofSection showEyebrow={!redesign} marquee={selectedUpdates} />
       {!selectedUpdates && <DraftRefineSection />}
-      <DraftWorkflowSection selectedUpdates={selectedUpdates} />
+      <DraftWorkflowSection redesign={redesign} selectedUpdates={selectedUpdates} />
       {!selectedUpdates && <DraftSecuritySection selectedUpdates={selectedUpdates} />}
       {selectedUpdates && <ReviewedFaqSection />}
-      <DraftFinalCtaSection onStart={onStart} selectedUpdates={selectedUpdates} />
+      <DraftFinalCtaSection redesign={redesign} onStart={onStart} selectedUpdates={selectedUpdates} />
     </LandingMain>
   );
 }

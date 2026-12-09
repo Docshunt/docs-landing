@@ -26,6 +26,7 @@ export type SupportProgram = {
   supportContent: string[];
   /** 신청 자격 조건(지원 대상·지역·업력 등). 공고에 없는 조건은 뺀다. */
   conditions?: SupportProgramCondition[] | undefined;
+  hasApplicationForm?: boolean | undefined;
   /** 공고 첨부 파일 이름. 내려받기 주소는 만료되는 서명 주소라 쓰지 않는다. */
   attachmentNames?: string[] | undefined;
   announcementSummary?:
@@ -134,6 +135,7 @@ function parseSupportProgram(value: unknown): SupportProgram {
     businessFields: stringArray(value.businessFields),
     supportContent: stringArray(value.supportContent),
     conditions: parseConditions(value.eligibilityConditions, value.directCheckConditions),
+    hasApplicationForm: typeof value.hasApplicationForm === "boolean" ? value.hasApplicationForm : undefined,
     attachmentNames: parseAttachmentNames(value.attachments),
     announcementSummary: summary,
   };
@@ -243,6 +245,35 @@ export const fetchSupportProgramDetail = cache(async (sourceId: string): Promise
   const data = await fetchApi(url, true);
   return parseSupportProgram(data.item);
 });
+
+export type PublicFormQuestion = { key: string; label: string; sectionLabel: string; order: number };
+
+export async function fetchPublicFormQuestions(sourceId: string): Promise<PublicFormQuestion[]> {
+  const url = new URL(`/api/products/business-plans/${encodeURIComponent(sourceId)}/form-questions`, APP_URL);
+  try {
+    const data = await fetchApi(url);
+    if (
+      typeof data.status !== "string" ||
+      !["ready", "completed", "success"].includes(data.status.toLowerCase()) ||
+      !Array.isArray(data.questions)
+    )
+      return [];
+    const questions: PublicFormQuestion[] = [];
+    const seen = new Set<string>();
+    for (const row of data.questions) {
+      if (!isObject(row) || typeof row.key !== "string" || typeof row.label !== "string" || typeof row.order !== "number") continue;
+      const key = row.key.trim();
+      const label = row.label.trim();
+      if (!key || !label || seen.has(key)) continue;
+      seen.add(key);
+      questions.push({ key, label, sectionLabel: optionalString(row.sectionLabel)?.trim() ?? "", order: row.order });
+    }
+    return questions.sort((a, b) => a.order - b.order);
+  } catch (error) {
+    if (error instanceof SupportProgramUpstreamError) return [];
+    throw error;
+  }
+}
 
 async function loadAllSupportPrograms() {
   // Cache the completed sitemap, not independently revalidating API pages.

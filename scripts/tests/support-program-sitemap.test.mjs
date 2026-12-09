@@ -19,6 +19,9 @@ test("마감 시각이 지난 공고만 닫힌 것으로 본다", () => {
   assert.equal(isSupportProgramClosed(program("b", "2026-11-22T12:30", { deadlineDateOnly: false }), now), false);
   assert.equal(isSupportProgramClosed(program("c", "2026-11-22", { deadlineDateOnly: true }), now), false);
   assert.equal(isSupportProgramClosed(program("d", "2026-11-21", { deadlineDateOnly: true }), now), true);
+  const dateOnly = program("당일", "2026-11-22T00:00:00", { deadlineDateOnly: true });
+  assert.equal(isSupportProgramClosed(dateOnly, new Date("2026-11-22T23:59:59.999+09:00")), false);
+  assert.equal(isSupportProgramClosed(dateOnly, new Date("2026-11-23T00:00:00+09:00")), true);
   assert.equal(isSupportProgramClosed(program("e", null), now), false);
   assert.equal(isSupportProgramClosed(program("f", "마감 시"), now), false);
 });
