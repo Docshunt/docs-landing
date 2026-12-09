@@ -99,15 +99,15 @@
 }
 @media (max-width: 767px) {
   .hero {
-    min-height: 660px;
     padding-inline: 16px;
     background-image:
       linear-gradient(color-mix(in srgb, var(--dh-dark) 62%, transparent), color-mix(in srgb, var(--dh-dark) 62%, transparent)),
       url("/docshunt-assets/landing/hero-background-mobile.png");
   }
-  .proofLine {
-    gap: 6px;
-    font-size: 12px;
+  .hero h1 {
+    font-size: clamp(30px, 7.8vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -1.2px;
   }
   .demo {
     padding: 72px 16px 32px;

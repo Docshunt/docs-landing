@@ -63,8 +63,17 @@ function ExampleRows({
         </div>
       ))}
       {onToggle && (
-        <button className={styles.motion} type="button" aria-pressed={paused} aria-label="예시 애니메이션 일시정지" onClick={onToggle}>
-          <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span> {paused ? "예시 재생" : "예시 일시정지"}
+        <button
+          className={styles.motion}
+          type="button"
+          aria-pressed={paused}
+          aria-label="예시 애니메이션 일시정지"
+          title={paused ? "예시 재생" : "예시 일시정지"}
+          onClick={onToggle}
+        >
+          <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path d={paused ? "M4 2v12l10-6z" : "M3 2h4v12H3zm6 0h4v12H9z"} />
+          </svg>
         </button>
       )}
     </div>

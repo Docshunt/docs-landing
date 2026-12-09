@@ -53,6 +53,37 @@ test.describe("개편 랜딩", () => {
     );
   });
 
+  test("정지 조작을 표시해도 메인 입력과 예시 두 줄은 같은 자리를 유지한다", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(baseUrl);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+    const line = page.locator("#landing-hero-line");
+    const field = await line.boundingBox();
+    expect(field).toBeTruthy();
+    expect(Math.abs(field!.y - 354)).toBeLessThan(2);
+    const firstChip = page.getByRole("button", { name: "작은 매장용 재고 관리 서비스" }).first();
+    const secondRow = page.getByRole("button", { name: "1인 사장님 세무 자동화" }).first();
+    const chipTops = async () => Promise.all([firstChip, secondRow].map(async (chip) => (await chip.boundingBox())!.y));
+    const initialTops = await chipTops();
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(page.getByRole("button", { name: "예시 애니메이션 일시정지" })).toBeVisible();
+    expect(await line.boundingBox()).toEqual(field);
+    expect(await chipTops()).toEqual(initialTops);
+    await expect(line).toHaveCSS("color", "rgb(25, 31, 40)");
+    await expect(firstChip).toHaveCSS("background-color", "rgba(255, 255, 255, 0.1)");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileField = await line.boundingBox();
+    const toggle = await page.getByRole("button", { name: "예시 애니메이션 일시정지" }).boundingBox();
+    const [firstTop] = await chipTops();
+    expect(Math.abs(mobileField!.y - 311)).toBeLessThan(2);
+    expect(toggle!.y + toggle!.height).toBeCloseTo(firstTop!);
+  });
+
   test("예시 재생을 멈추고 키보드로 화면 밖 칩에 접근한다", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "no-preference" });

@@ -3,7 +3,6 @@
 .notice {
   color-scheme: light;
   --paper: var(--dh-surface, Canvas);
-  --muted: color-mix(in srgb, var(--color-ink) 78%, var(--paper));
   width: 100%;
   text-align: left;
   word-break: keep-all;
@@ -14,10 +13,10 @@
 }
 .box {
   background: var(--paper);
-  color: var(--color-ink);
+  color: var(--landing-notice-ink);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 60px color-mix(in srgb, var(--dh-dark, CanvasText) 45%, transparent);
+  box-shadow: var(--landing-hero-input-shadow);
 }
 .box:focus-within {
   outline: 2px solid var(--color-primary);
@@ -58,8 +57,8 @@
   height: 40px;
   padding: 0 14px;
   border-radius: 20px;
-  background: color-mix(in srgb, var(--paper) 95%, var(--color-ink));
-  color: var(--muted);
+  background: var(--landing-notice-subtle);
+  color: var(--landing-upload-text);
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
@@ -92,9 +91,7 @@
   stroke-width: 2.4;
 }
 .notice .box {
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-ink) 8%, transparent),
-    0 16px 48px color-mix(in srgb, var(--color-ink) 18%, transparent);
+  box-shadow: var(--landing-notice-shadow);
 }
 .notice textarea {
   min-height: 60px;
@@ -162,17 +159,18 @@
   gap: 8px;
   height: 38px;
   padding: 0 16px 0 6px;
-  border: 1px solid color-mix(in srgb, var(--paper) 16%, transparent);
+  border: 0;
+  box-shadow: var(--landing-chip-edge);
   border-radius: 19px;
-  background: color-mix(in srgb, var(--paper) 10%, transparent);
-  color: var(--paper);
+  background: var(--landing-chip-background);
+  color: var(--landing-chip-text);
   white-space: nowrap;
   font: inherit;
   font-size: 14px;
   cursor: pointer;
 }
 .group button:hover {
-  background: color-mix(in srgb, var(--paper) 18%, transparent);
+  background: var(--landing-chip-hover);
 }
 .group span {
   display: grid;
@@ -200,29 +198,50 @@
   }
 }
 @media (max-width: 600px) {
-  .box textarea {
-    font-size: 17px;
-    line-height: 26px;
-    padding: 16px 16px 4px;
-  }
-  .hero {
-    margin-top: 28px;
+  .notice textarea:placeholder-shown {
+    padding-block: 2px;
+    align-content: center;
   }
 }
 .notice .arrow {
   background: var(--landing-notice-blue);
 }
 .motion {
-  justify-self: center;
-  min-height: 32px;
-  border: 1px solid currentColor;
-  border-radius: 16px;
-  padding: 0 12px;
+  position: absolute;
+  inset-inline-end: 16px;
+  bottom: 100%;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
   background: transparent;
   color: var(--paper);
-  font: inherit;
-  font-size: 13px;
   cursor: pointer;
+}
+.motion svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.motion:hover,
+.motion:focus-visible {
+  background: var(--landing-chip-hover);
+}
+.motion:focus-visible {
+  outline: 2px solid currentColor;
+}
+@media (min-width: 1000px) {
+  .motion {
+    inset-inline-end: auto;
+    inset-inline-start: calc(100% + 4px);
+    bottom: 50%;
+    transform: translateY(50%);
+    width: 32px;
+    height: 32px;
+  }
 }
 .examples[data-paused] .track,
 .row:has(:focus-visible) .track {

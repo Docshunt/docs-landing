@@ -2,6 +2,12 @@
   --font-docshunt: "PyeojinGothic", Helvetica, Arial, sans-serif;
   --color-ink: #25262c;
   --color-primary: #1e6df6;
+  --landing-upload-text: #4e5968;
+  --landing-hero-input-shadow: 0 20px 60px rgb(0 0 0 / 45%);
+  --landing-chip-background: rgb(255 255 255 / 10%);
+  --landing-chip-hover: rgb(255 255 255 / 18%);
+  --landing-chip-text: rgb(255 255 255 / 88%);
+  --landing-chip-edge: inset 0 0 0 1px rgb(255 255 255 / 16%);
   --landing-notice-blue: #3182f6;
   --landing-notice-ink: #191f28;
   --landing-notice-secondary: #6b7684;
