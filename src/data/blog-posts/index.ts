@@ -130,6 +130,7 @@ import { post129 } from "./00129-특허출원-비용과-순서-제품을-먼저-
 import { post130 } from "./00130-4대보험-가입-첫-직원을-뽑으면-대표-본인-보험도-바뀝니다";
 import { post131 } from "./00131-공유오피스-비상주-사무실-사업자등록-계약서-한-장으로-끝나지-않는-이유";
 import { post132 } from "./00132-창업중심대학-주소지-권역을-잘못-고르면-평가-없이-탈락합니다";
+import { post133 } from "./00133-사업계획서-PPT-발표평가-15분에-맞춘-장표-구성과-순서";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -140,6 +141,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "business-plan-ppt-presentation-evaluation": { category: "business-plan-writing" },
   "startup-central-university-region": { category: "startup-programs" },
   "shared-office-business-registration": { category: "support-programs" },
   "four-major-insurance-first-employee": { category: "support-programs" },
@@ -311,6 +313,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post133,
   post132,
   post131,
   post130,
