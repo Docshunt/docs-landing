@@ -187,7 +187,7 @@ export const post133 = {
     <li><strong>서류와 숫자 대조:</strong> 발표 장표의 매출 목표, 고객 수, 사업비 금액이 서류 사업계획서와 같은지 봅니다. 서류와 발표는 같은 네 항목으로 채점되니, 그사이 숫자를 고쳤다면 무엇이 왜 바뀌었는지 먼저 말할 수 있어야 합니다.</li>
     <li><strong>녹음·녹화:</strong> 두 공고 모두 주관기관이 본인 동의하에 발표평가 전 과정을 녹음 또는 녹화할 수 있다고 적었습니다. 당일 동의 여부를 물으면 당황하지 않도록 알아 둡니다.</li>
   </ol>
-  <p>투자자에게 보내는 IR 자료는 사정이 다릅니다. 발표 없이 미리 읽히는 경우도 있어 장수와 구성을 다르게 잡습니다. 그 경우는 <a href="/blog_detail/startup-ir-deck-structure">IR 자료 구조 글</a>을 참고하세요.</p>
+  <p>투자자에게 보내는 IR 자료는 사정이 다릅니다. 발표 없이 미리 읽히는 경우도 있어 장수와 구성을 다르게 잡습니다. 그 경우는 <a href="/blog_detail/startup-ir-deck-structure">IR 자료 구조 글</a>을 참고하세요. 장표의 바탕이 되는 서류 양식의 4개 장과 세부항목은 <a href="/blog_detail/business-plan-table-of-contents-evidence-map">사업계획서 목차 글</a>에 정리했습니다.</p>
 
   <div class="dh-note">
     <p><strong>2027년 공고를 기다린다면 (2026년 12월 9일 확인)</strong></p>
