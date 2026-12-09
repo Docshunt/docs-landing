@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   appendAttribution,
   attributionFromReferrer,
+  attributionFromParams,
+  ATTRIBUTION_KEYS,
   currentAttribution,
   rememberLandingAttribution,
   resolveAttribution,
@@ -158,4 +160,26 @@ test("falls back safely when session storage access is blocked", () => {
       assert.deepEqual(currentAttribution(), { utm_source: "partner.example", utm_medium: "referral" });
     },
   );
+});
+
+test("each campaign key works on its own in server and browser entry URLs", () => {
+  for (const key of ATTRIBUTION_KEYS) {
+    const expected = { [key]: "봄 & 여름" };
+    assert.deepEqual(attributionFromParams({ [key]: [" 봄 & 여름 ", "ignored"], private: "ignored" }), expected);
+    const search = new URLSearchParams(expected).toString();
+    const values = new Map<string, string>();
+    withBrowser(
+      {
+        search,
+        referrer: "https://www.google.com/",
+        sessionStorage: { getItem: (name) => values.get(name) ?? null, setItem: (name, value) => values.set(name, value) },
+      },
+      (location) => {
+        assert.deepEqual(currentAttribution(), expected);
+        rememberLandingAttribution();
+        location.search = "";
+        assert.deepEqual(currentAttribution(), expected);
+      },
+    );
+  }
 });

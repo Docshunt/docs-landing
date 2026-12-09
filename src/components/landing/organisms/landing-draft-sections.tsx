@@ -1,5 +1,6 @@
 "use client";
 
+import type { Attribution } from "@/components/landing/data/attribution";
 import { LandingBox, LandingBreak, LandingHeading, LandingImage, LandingText } from "../design-system/atoms";
 import { LandingCard, LandingCopy, LandingCta, LandingMediaFrame, LandingSection } from "../design-system/molecules";
 import { assets, draftWorkflowCards, startPath, type StartHandler } from "../data";
@@ -267,10 +268,12 @@ export function DraftSecuritySection({ selectedUpdates = false }: { selectedUpda
 }
 
 export function DraftFinalCtaSection({
+  attribution = {},
   onStart,
   selectedUpdates = false,
   redesign = false,
 }: {
+  attribution?: Attribution;
   onStart: StartHandler;
   selectedUpdates?: boolean;
   redesign?: boolean;
@@ -311,7 +314,7 @@ export function DraftFinalCtaSection({
         )}
       </LandingText>
       {redesign ? (
-        <LandingComposer mode="footer" />
+        <LandingComposer mode="footer" attribution={attribution} />
       ) : (
         <LandingCta dark href={startPath} onClick={onStart}>
           무료로 시작하기

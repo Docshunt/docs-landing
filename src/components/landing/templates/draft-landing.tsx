@@ -1,5 +1,6 @@
 "use client";
 
+import type { Attribution } from "@/components/landing/data/attribution";
 import type { StartHandler } from "../data";
 import { LandingMain } from "../design-system/molecules";
 import { ReviewedFaqSection } from "../organisms/reviewed-landing-content";
@@ -17,10 +18,12 @@ import {
 } from "../organisms/landing-draft-sections";
 
 export function DraftLandingTemplate({
+  attribution = {},
   onStart,
   selectedUpdates = false,
   redesign = false,
 }: {
+  attribution?: Attribution;
   onStart: StartHandler;
   selectedUpdates?: boolean;
   redesign?: boolean;
@@ -32,7 +35,7 @@ export function DraftLandingTemplate({
     >
       {redesign ? (
         <>
-          <ComposerHero />
+          <ComposerHero attribution={attribution} />
           <CursorDemo />
         </>
       ) : (
@@ -44,7 +47,7 @@ export function DraftLandingTemplate({
       <DraftWorkflowSection redesign={redesign} selectedUpdates={selectedUpdates} />
       {!selectedUpdates && <DraftSecuritySection selectedUpdates={selectedUpdates} />}
       {selectedUpdates && <ReviewedFaqSection />}
-      <DraftFinalCtaSection redesign={redesign} onStart={onStart} selectedUpdates={selectedUpdates} />
+      <DraftFinalCtaSection attribution={attribution} redesign={redesign} onStart={onStart} selectedUpdates={selectedUpdates} />
     </LandingMain>
   );
 }

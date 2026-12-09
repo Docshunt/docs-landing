@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
+import { landingEntryAttribution } from "@/server/landing-attribution";
+import { landingRedesignEnabled } from "@/config/landing-redesign";
 import { SupportProgramDetailTemplate } from "@/components/site/templates/support-programs/support-program-detail-template";
 import { SupportProgramErrorTemplate } from "@/components/site/templates/support-programs/support-program-error-template";
 import { buildPageMetadata } from "@/seo/metadata";
 import {
   SupportProgramNotFoundError,
-  fetchPublicFormQuestions,
   fetchSupportProgramDetail,
   supportProgramDescription,
   supportProgramId,
@@ -16,6 +17,7 @@ import {
 
 type SupportProgramDetailPageProps = {
   params: Promise<{ sourceId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 async function getProgram(sourceId: string) {
@@ -47,11 +49,11 @@ export async function generateMetadata({ params }: SupportProgramDetailPageProps
   });
 }
 
-export default async function SupportProgramDetailPage({ params }: SupportProgramDetailPageProps) {
-  await connection();
-  const { sourceId } = await params;
+export default async function SupportProgramDetailPage(props: SupportProgramDetailPageProps) {
+  if (landingRedesignEnabled) await connection();
+  const { sourceId } = await props.params;
   const program = await getProgram(sourceId);
   if (!program) return <SupportProgramErrorTemplate />;
-  const questions = program.hasApplicationForm === false ? [] : await fetchPublicFormQuestions(supportProgramId(program));
-  return <SupportProgramDetailTemplate program={program} questions={questions} />;
+  if (!landingRedesignEnabled) return <SupportProgramDetailTemplate program={program} />;
+  return <SupportProgramDetailTemplate program={program} attribution={await landingEntryAttribution(await props.searchParams)} />;
 }

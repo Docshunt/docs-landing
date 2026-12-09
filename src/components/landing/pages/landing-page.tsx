@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { LandingFooter, LandingHeader, LandingShell } from "../organisms";
 import { buildAppUrl, type LandingPageClientProps } from "../data";
-import { rememberLandingAttribution } from "../data/attribution";
+import { rememberLandingAttribution, type Attribution } from "../data/attribution";
 import { DraftLandingTemplate, LegacyLandingTemplate } from "../templates";
 import { ReviewedLandingTemplate } from "../templates/reviewed-landing";
 import { LandingPromotionBanner } from "../organisms/landing-promotion-banner";
@@ -27,11 +27,18 @@ function focusHero(event: MouseEvent<HTMLAnchorElement>) {
 
 export function LandingPageClient({
   initialDraft = false,
+  attribution = {},
   reviewed = false,
   redesign = false,
   selectedUpdates = false,
   showNavigation = true,
-}: LandingPageClientProps & { reviewed?: boolean; redesign?: boolean; selectedUpdates?: boolean; showNavigation?: boolean }) {
+}: LandingPageClientProps & {
+  attribution?: Attribution;
+  reviewed?: boolean;
+  redesign?: boolean;
+  selectedUpdates?: boolean;
+  showNavigation?: boolean;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
@@ -121,7 +128,7 @@ export function LandingPageClient({
       {reviewed ? (
         <ReviewedLandingTemplate onStart={handleStart} />
       ) : draftLanding ? (
-        <DraftLandingTemplate redesign={redesign} onStart={handleStart} selectedUpdates={selectedUpdates} />
+        <DraftLandingTemplate attribution={attribution} redesign={redesign} onStart={handleStart} selectedUpdates={selectedUpdates} />
       ) : (
         <LegacyLandingTemplate onStart={handleStart} />
       )}

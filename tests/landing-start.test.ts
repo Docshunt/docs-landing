@@ -7,7 +7,7 @@ test("한글·특수문자를 인코딩하고 공고에서만 notice를 넘긴�
   const url = new URL(landingStartUrl(origin, "공고/1", { line: "  매장 & AI + 1  " }));
   assert.equal(url.pathname, "/start");
   assert.deepEqual(Object.fromEntries(url.searchParams), { notice: "공고/1", line: "매장 & AI + 1" });
-  assert.equal(new URL(landingStartUrl(origin, undefined, { line: "" })).search, "?line=");
+  assert.equal(new URL(landingStartUrl(origin, undefined, { line: "" })).search, "?mode=basic&line=");
 });
 test("앱에 최대 500자를 전달한다", () => {
   const line = "🧑".repeat(501);

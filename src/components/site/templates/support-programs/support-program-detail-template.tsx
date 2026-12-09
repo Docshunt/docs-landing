@@ -1,12 +1,16 @@
 import Link from "next/link";
+import { Suspense } from "react";
+
+import type { Attribution } from "@/components/landing/data/attribution";
+import { landingRedesignEnabled } from "@/config/landing-redesign";
 
 import { JsonLd } from "@/components/json-ld";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { LandingComposer } from "@/components/landing/organisms/landing-composer";
-import { breadcrumbJsonLd, webPageJsonLd } from "@/seo/metadata";
-import { isSupportProgramClosed } from "@/seo/support-programs-xml";
+import { APP_URL, breadcrumbJsonLd, webPageJsonLd } from "@/seo/metadata";
+import { isLegacySupportProgramClosed, isSupportProgramClosed } from "@/seo/support-programs-xml";
 import {
-  type PublicFormQuestion,
+  fetchPublicFormQuestions,
   type SupportProgram,
   formatSupportProgramDeadline,
   safePostingUrl,
@@ -15,6 +19,7 @@ import {
   supportProgramPath,
 } from "@/server/support-programs";
 
+import { ClosedNoticeLink } from "./closed-notice-link";
 import styles from "./support-program-detail.module.css";
 
 type SummaryBlock = { kind: "heading"; text: string } | { kind: "list"; items: string[] } | { kind: "text"; text: string };
@@ -36,7 +41,25 @@ function summaryBlocks(markdown: string | null | undefined): SummaryBlock[] {
   return blocks;
 }
 
-export function SupportProgramDetailTemplate({ program, questions }: { program: SupportProgram; questions: PublicFormQuestion[] }) {
+async function PublicFormQuestions({ sourceId }: { sourceId: string }) {
+  const questions = await fetchPublicFormQuestions(sourceId);
+  if (!questions.length) return null;
+  return (
+    <section className="support-program-content">
+      <h2>이 공고 사업계획서에서 묻는 것</h2>
+      <ul className={`support-program-facts ${styles.questions}`}>
+        {questions.map(({ key, sectionLabel, label }) => (
+          <li key={key}>
+            {sectionLabel && <span className={styles.sectionLabel}>{sectionLabel}</span>}
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function SupportProgramDetailTemplate({ program, attribution = {} }: { program: SupportProgram; attribution?: Attribution }) {
   const noticeId = supportProgramId(program);
   const path = supportProgramPath(noticeId);
   const description = supportProgramDescription(program);
@@ -45,13 +68,16 @@ export function SupportProgramDetailTemplate({ program, questions }: { program: 
   const postingLabel = sourceName === "kstartup" ? "K-Startup에서 보기" : sourceName === "bizinfo" ? "기업마당에서 보기" : "원문 공고 보기";
   const supportContent = program.supportContent;
   const deadline = formatSupportProgramDeadline(program);
-  const closed = isSupportProgramClosed(program, new Date());
+  const closed = landingRedesignEnabled ? isSupportProgramClosed(program, new Date()) : isLegacySupportProgramClosed(program, new Date());
   const conditions = program.conditions ?? [];
   const attachmentNames = program.attachmentNames ?? [];
   const summary = summaryBlocks(program.announcementSummary?.markdown);
 
   return (
-    <BlogPageShell mainClassName="support-program-detail-main" pageClassName={`support-programs-page ${styles.withDock}`}>
+    <BlogPageShell
+      mainClassName="support-program-detail-main"
+      pageClassName={landingRedesignEnabled ? `support-programs-page ${styles.withDock}` : "support-programs-page"}
+    >
       <JsonLd data={webPageJsonLd({ name: program.title, description, path })} />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -77,7 +103,10 @@ export function SupportProgramDetailTemplate({ program, questions }: { program: 
           {deadline ? (
             <div>
               <dt>마감일</dt>
-              <dd>{deadline}</dd>
+              <dd>
+                {deadline}
+                {!landingRedesignEnabled && closed ? <span className="support-program-closed">접수 마감</span> : null}
+              </dd>
             </div>
           ) : null}
           {program.supportAmount ? (
@@ -92,7 +121,7 @@ export function SupportProgramDetailTemplate({ program, questions }: { program: 
               <dd>{program.region}</dd>
             </div>
           ) : null}
-          {postingUrl ? (
+          {landingRedesignEnabled && postingUrl ? (
             <div>
               <dt>원문 공고</dt>
               <dd>
@@ -142,18 +171,10 @@ export function SupportProgramDetailTemplate({ program, questions }: { program: 
             )}
           </section>
         ) : null}
-        {questions.length ? (
-          <section className="support-program-content">
-            <h2>이 공고 사업계획서에서 묻는 것</h2>
-            <ul className={`support-program-facts ${styles.questions}`}>
-              {questions.map(({ key, sectionLabel, label }) => (
-                <li key={key}>
-                  {sectionLabel && <span className={styles.sectionLabel}>{sectionLabel}</span>}
-                  <span>{label}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+        {landingRedesignEnabled && program.hasApplicationForm !== false ? (
+          <Suspense fallback={null}>
+            <PublicFormQuestions sourceId={noticeId} />
+          </Suspense>
         ) : null}
         {attachmentNames.length ? (
           <section className="support-program-content">
@@ -164,11 +185,14 @@ export function SupportProgramDetailTemplate({ program, questions }: { program: 
               ))}
             </ul>
             <p className="support-program-note">
-              첨부 서류는 원문 공고에서 내려받을 수 있습니다.{" "}
-              {postingUrl ? (
-                <a className={styles.original} href={postingUrl} target="_blank" rel="noreferrer">
-                  원문 공고 보기
-                </a>
+              첨부 서류는 원문 공고에서 내려받을 수 있습니다.
+              {landingRedesignEnabled && postingUrl ? (
+                <>
+                  {" "}
+                  <a className={styles.original} href={postingUrl} target="_blank" rel="noreferrer">
+                    원문 공고 보기
+                  </a>
+                </>
               ) : null}
             </p>
           </section>
@@ -176,20 +200,34 @@ export function SupportProgramDetailTemplate({ program, questions }: { program: 
         <p className="support-program-note">
           독스헌트가 공고문을 요약한 내용입니다. 신청 전에 원문 공고에서 자격과 마감 시간을 꼭 다시 확인하세요.
         </p>
+        {!landingRedesignEnabled && (
+          <>
+            {postingUrl ? (
+              <a className="support-program-original" href={postingUrl} target="_blank" rel="noreferrer">
+                원문 공고 보기
+              </a>
+            ) : null}
+            <section className="support-program-cta" aria-label="독스헌트 시작하기">
+              <p>이 공고에 낼 사업계획서, 공고 양식에 맞춘 초안부터 만들어 보세요.</p>
+              <a href={APP_URL}>독스헌트 무료로 시작하기</a>
+            </section>
+          </>
+        )}
       </article>
-      {closed ? (
-        <aside className={`${styles.dock} ${styles.closed}`} aria-label="마감된 공고">
-          <div>
-            <strong>마감된 공고예요</strong>
-            <p>{deadline?.split("(")[0]}에 접수가 끝났어요</p>
-          </div>
-          <Link href="/support-programs">모집 중인 공고 보기</Link>
-        </aside>
-      ) : (
-        <aside className={styles.dock} aria-label="이 공고로 사업계획서 시작하기">
-          <LandingComposer noticeId={noticeId} />
-        </aside>
-      )}
+      {landingRedesignEnabled &&
+        (closed ? (
+          <aside className={`${styles.dock} ${styles.closed}`} aria-label="마감된 공고">
+            <div>
+              <strong>마감된 공고예요</strong>
+              <p>{deadline?.split("(")[0]}에 접수가 끝났어요</p>
+            </div>
+            <ClosedNoticeLink sourceId={noticeId} />
+          </aside>
+        ) : (
+          <aside className={styles.dock} aria-label="이 공고로 사업계획서 시작하기">
+            <LandingComposer noticeId={noticeId} attribution={attribution} />
+          </aside>
+        ))}
     </BlogPageShell>
   );
 }

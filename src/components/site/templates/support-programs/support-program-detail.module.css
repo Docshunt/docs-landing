@@ -22,9 +22,7 @@
 .closed {
   color-scheme: light;
   background: Canvas;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-ink) 8%, transparent),
-    0 16px 48px color-mix(in srgb, var(--color-ink) 18%, transparent);
+  box-shadow: var(--landing-notice-shadow);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -32,37 +30,33 @@
   box-sizing: border-box;
   padding: 12px 12px 12px 24px;
   border-radius: 20px;
-  color: var(--color-ink);
+  font-family:
+    Pretendard,
+    -apple-system,
+    sans-serif;
+  color: var(--landing-notice-ink);
   font-size: 16px;
   line-height: 24px;
 }
 
 .closed p {
   margin: 2px 0 0;
-  color: color-mix(in srgb, var(--color-ink) 68%, Canvas);
+  color: var(--landing-notice-secondary);
   font-size: 14px;
+  line-height: normal;
 }
 
 .closed a {
   flex: none;
-  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--color-ink) 6%, Canvas);
+  background: var(--landing-notice-subtle);
   color: inherit;
   font-weight: 600;
   text-decoration: none;
-}
-
-@media (max-width: 480px) {
-  .closed {
-    gap: 8px;
-    padding-left: 16px;
-  }
-
-  .closed a {
-    padding-inline: 12px;
-    font-size: 14px;
-  }
 }
 
 .questions {

@@ -46,11 +46,22 @@ ${items}
 </rss>`;
 }
 
-function kstTime(value: string) {
+function kstTime(value: string, endOfDay = false) {
   const hasTimeZone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(value);
-  const normalized = hasTimeZone ? value : /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00+09:00` : `${value}+09:00`;
+  const normalized = hasTimeZone
+    ? value
+    : /^\d{4}-\d{2}-\d{2}$/.test(value)
+      ? `${value}T${endOfDay ? "23:59:59" : "00:00:00"}+09:00`
+      : `${value}+09:00`;
   const time = new Date(normalized).getTime();
   return Number.isNaN(time) ? undefined : time;
+}
+
+/** 기존 상세 페이지 배지는 API가 준 시각을 그대로 사용한다. */
+export function isLegacySupportProgramClosed(program: SupportProgram, now: Date) {
+  if (!program.deadline) return false;
+  const deadline = kstTime(program.deadline, program.deadlineDateOnly !== false);
+  return deadline !== undefined && deadline < now.getTime();
 }
 
 /** 마감이 지난 공고인지. 마감일이 없거나 읽을 수 없으면 지나지 않은 것으로 본다. */
@@ -62,8 +73,7 @@ export function isSupportProgramClosed(program: SupportProgram, now: Date) {
     const start = kstTime(calendarDate);
     return start !== undefined && now.getTime() >= start + 86_400_000;
   }
-  const deadline = kstTime(program.deadline);
-  return deadline !== undefined && deadline < now.getTime();
+  return isLegacySupportProgramClosed(program, now);
 }
 
 function sitemapDate(value: string | null | undefined) {

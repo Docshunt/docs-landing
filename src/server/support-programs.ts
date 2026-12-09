@@ -141,12 +141,12 @@ function parseSupportProgram(value: unknown): SupportProgram {
   };
 }
 
-async function fetchApi(url: URL, notFoundOn404 = false, cache?: "no-store") {
+async function fetchApi(url: URL, notFoundOn404 = false, cache?: "no-store", timeoutMs = REQUEST_TIMEOUT_MS) {
   let response: Response;
   try {
     response = await fetch(url, {
       ...(cache ? { cache } : { next: { revalidate: REVALIDATE_SECONDS } }),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
     throw new SupportProgramUpstreamError();
@@ -248,16 +248,11 @@ export const fetchSupportProgramDetail = cache(async (sourceId: string): Promise
 
 export type PublicFormQuestion = { key: string; label: string; sectionLabel: string; order: number };
 
-export async function fetchPublicFormQuestions(sourceId: string): Promise<PublicFormQuestion[]> {
+async function loadPublicFormQuestions(sourceId: string): Promise<PublicFormQuestion[]> {
   const url = new URL(`/api/products/business-plans/${encodeURIComponent(sourceId)}/form-questions`, APP_URL);
   try {
-    const data = await fetchApi(url);
-    if (
-      typeof data.status !== "string" ||
-      !["ready", "completed", "success"].includes(data.status.toLowerCase()) ||
-      !Array.isArray(data.questions)
-    )
-      return [];
+    const data = await fetchApi(url, false, "no-store", 1250);
+    if (data.status !== "READY" || !Array.isArray(data.questions)) return [];
     const questions: PublicFormQuestion[] = [];
     const seen = new Set<string>();
     for (const row of data.questions) {
@@ -273,6 +268,33 @@ export async function fetchPublicFormQuestions(sourceId: string): Promise<Public
     if (error instanceof SupportProgramUpstreamError) return [];
     throw error;
   }
+}
+
+// Public labels can be shared between readers. Keep the optional request independent
+// of the 24-hour catalogue cache so a pending analysis becomes visible on the next retry.
+const questionCache = new Map<string, { expiresAt: number; result: Promise<PublicFormQuestion[]> }>();
+
+export function fetchPublicFormQuestions(sourceId: string): Promise<PublicFormQuestion[]> {
+  const now = Date.now();
+  const cached = questionCache.get(sourceId);
+  if (cached && cached.expiresAt > now) return cached.result;
+
+  questionCache.delete(sourceId);
+  if (questionCache.size >= 256) {
+    const oldest = questionCache.keys().next().value;
+    if (oldest !== undefined) questionCache.delete(oldest);
+  }
+  const entry = { expiresAt: now + 15_000, result: loadPublicFormQuestions(sourceId) };
+  questionCache.set(sourceId, entry);
+  entry.result.then(
+    (rows) => {
+      entry.expiresAt = Date.now() + (rows.length ? 300_000 : 15_000);
+    },
+    () => {
+      if (questionCache.get(sourceId) === entry) questionCache.delete(sourceId);
+    },
+  );
+  return entry.result;
 }
 
 async function loadAllSupportPrograms() {

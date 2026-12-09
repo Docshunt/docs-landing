@@ -8,7 +8,7 @@ export const ATTRIBUTION_KEYS = ["atTrackId", "utm_source", "utm_medium", "utm_c
 
 const STORAGE_KEY = "docshunt:landing-attribution";
 
-type Attribution = Partial<Record<(typeof ATTRIBUTION_KEYS)[number], string>>;
+export type Attribution = Partial<Record<(typeof ATTRIBUTION_KEYS)[number], string>>;
 
 const SEARCH_ENGINES: ReadonlyArray<[RegExp, string]> = [
   [/(^|\.)google\./, "google"],
@@ -21,14 +21,25 @@ const SEARCH_ENGINES: ReadonlyArray<[RegExp, string]> = [
 
 const OWN_HOST = /(^|\.)docshunt\.ai$/;
 
-export function attributionFromSearch(search: string): Attribution {
-  const params = new URLSearchParams(search);
+function readCampaign(read: (key: (typeof ATTRIBUTION_KEYS)[number]) => string | null | undefined): Attribution {
   const result: Attribution = {};
   for (const key of ATTRIBUTION_KEYS) {
-    const value = params.get(key)?.trim();
+    const value = read(key)?.trim();
     if (value) result[key] = value;
   }
   return result;
+}
+
+export function attributionFromParams(params: Record<string, string | string[] | undefined>): Attribution {
+  return readCampaign((key) => {
+    const raw = params[key];
+    return Array.isArray(raw) ? raw[0] : raw;
+  });
+}
+
+export function attributionFromSearch(search: string): Attribution {
+  const params = new URLSearchParams(search);
+  return readCampaign((key) => params.get(key));
 }
 
 /** A source for visits without a campaign: search engines count as organic. */
@@ -44,7 +55,7 @@ export function attributionFromReferrer(referrer: string): Attribution {
   return engine ? { utm_source: engine, utm_medium: "organic" } : { utm_source: host.replace(/^www\./, ""), utm_medium: "referral" };
 }
 
-const hasCampaign = (attribution: Attribution) => Boolean(attribution.utm_source || attribution.atTrackId);
+const hasCampaign = (attribution: Attribution) => ATTRIBUTION_KEYS.some((key) => Boolean(attribution[key]));
 
 /**
  * The link's own campaign wins, then the campaign seen earlier in this visit,

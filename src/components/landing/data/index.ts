@@ -3,7 +3,8 @@
 import type { MouseEvent } from "react";
 
 import { APP_URL } from "@/seo/metadata";
-import { appendAttribution, currentAttribution } from "./attribution";
+import { landingRedesignEnabled } from "@/config/landing-redesign";
+import { appendAttribution, currentAttribution, attributionFromSearch } from "./attribution";
 
 export const assets = "/docshunt-assets";
 export const startPath = APP_URL;
@@ -545,7 +546,10 @@ export function youtubeEmbedSrc(id: string) {
 }
 
 export function buildAppUrl() {
-  return appendAttribution(startPath, currentAttribution());
+  const attribution = landingRedesignEnabled
+    ? currentAttribution()
+    : attributionFromSearch(typeof window === "undefined" ? "" : window.location.search);
+  return appendAttribution(startPath, attribution);
 }
 
 export const draftMemoryChatMessages = [
