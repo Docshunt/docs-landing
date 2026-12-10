@@ -110,7 +110,7 @@ export function LandingPageClient({
   };
 
   return (
-    <LandingShell draftLanding={draftLanding}>
+    <LandingShell draftLanding={draftLanding} redesign={redesign}>
       {showNavigation && (
         <LandingHeader
           mobileMenuOpen={mobileMenuOpen}

@@ -1,6 +1,7 @@
 import { expect, test } from "playwright/test";
 
 const baseUrl = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3001";
+const siteOrigin = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "https://docshunt.ai";
 const redesign = process.env.NEXT_PUBLIC_LANDING_REDESIGN === "true";
 
 for (const javaScriptEnabled of [false, true]) {
@@ -16,7 +17,7 @@ for (const javaScriptEnabled of [false, true]) {
       detail.searchParams.set("utm_source", "notice-test");
       await page.goto(detail.href);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:\/\/docshunt\.ai\/support-programs\//);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new URL(detail.pathname, siteOrigin).href);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S+/);
 
       const field = page.getByRole("textbox", { name: "이 공고에 쓸 사업을 한 줄로 적기" });
@@ -34,6 +35,14 @@ for (const javaScriptEnabled of [false, true]) {
       expect(upload.searchParams.get("upload")).toBe("1");
       expect(upload.searchParams.get("utm_source")).toBe("notice-test");
       expect(upload.searchParams.has("mode")).toBe(false);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await field.fill("사업 소개 ".repeat(80));
+      await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+      const dock = await page.getByRole("complementary", { name: "이 공고로 사업계획서 시작하기" }).boundingBox();
+      const footer = await page.getByRole("contentinfo").boundingBox();
+      expect(dock!.x).toBe(16);
+      expect(dock!.y + dock!.height).toBe(844 - 16);
+      expect(footer!.y + footer!.height).toBeLessThan(dock!.y);
       await field.fill("재고 관리 & 발주");
       await page.route(`${upload.origin}/start**`, (route) => route.fulfill({ body: "app" }));
       await page.getByRole("button", { name: "이 공고 양식으로 초안 만들기" }).click();

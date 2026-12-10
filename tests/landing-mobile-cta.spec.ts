@@ -2,17 +2,18 @@ import { expect, test } from "playwright/test";
 
 const baseUrl = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3001";
 
+const appOrigin = process.env.NEXT_PUBLIC_APP_ORIGIN ?? "https://app.docshunt.ai";
 const redesign = process.env.NEXT_PUBLIC_LANDING_REDESIGN === "true";
 
 test("기본 모바일 무료 시작은 기존 앱 홈을 연다", async ({ page }) => {
   test.skip(redesign, "기본 랜딩에서 검증");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(baseUrl + "/?utm_source=campaign");
-  await page.route("https://app.docshunt.ai/**", (route) => route.fulfill({ body: "app" }));
+  await page.route(`${appOrigin}/**`, (route) => route.fulfill({ body: "app" }));
   await expect(page.locator("#landing-hero-line")).toHaveCount(0);
   await page.getByRole("link", { name: "무료로 시작하기" }).first().click();
   await expect(page).toHaveURL(
-    (url) => url.origin === "https://app.docshunt.ai" && url.pathname === "/" && url.searchParams.get("utm_source") === "campaign",
+    (url) => url.origin === appOrigin && url.pathname === "/" && url.searchParams.get("utm_source") === "campaign",
   );
 });
 
@@ -21,7 +22,7 @@ test.describe("개편 랜딩", () => {
   test("모바일 무료 시작은 입력창에 초점을 주고 작성한 한 줄과 유입 경로를 앱에 전달한다", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(baseUrl + "/?utm_source=campaign");
-    await page.route("https://app.docshunt.ai/start**", (route) => route.fulfill({ body: "app" }));
+    await page.route(`${appOrigin}/start**`, (route) => route.fulfill({ body: "app" }));
     await page.getByRole("link", { name: "무료로 시작하기" }).first().click();
     const line = page.locator("#landing-hero-line");
     await expect(line).toBeFocused();
@@ -42,7 +43,7 @@ test.describe("개편 랜딩", () => {
     await page.goto(baseUrl);
     await page.getByRole("button", { name: "작은 매장용 재고 관리 서비스" }).click();
     await expect(page.locator("#landing-hero-line")).toHaveValue(/^동네 소규모 매장이.+목표예요\.$/);
-    await page.route("https://app.docshunt.ai/start**", (route) => route.fulfill({ body: "app" }));
+    await page.route(`${appOrigin}/start**`, (route) => route.fulfill({ body: "app" }));
     await page.getByRole("link", { name: "예전 사업계획서 올리기" }).click();
     await expect(page).toHaveURL(
       (url) =>
@@ -77,11 +78,12 @@ test.describe("개편 랜딩", () => {
     await expect(firstChip).toHaveCSS("background-color", "rgba(255, 255, 255, 0.1)");
 
     await page.setViewportSize({ width: 390, height: 844 });
-    const mobileField = await line.boundingBox();
     const toggle = await page.getByRole("button", { name: "예시 애니메이션 일시정지" }).boundingBox();
-    const [firstTop] = await chipTops();
-    expect(Math.abs(mobileField!.y - 311)).toBeLessThan(2);
-    expect(toggle!.y + toggle!.height).toBeCloseTo(firstTop!);
+    const row = await firstChip.locator("../../..").boundingBox();
+    expect(Math.abs((await line.boundingBox())!.y - 311)).toBeLessThan(2);
+    expect(toggle!.height).toBeGreaterThanOrEqual(44);
+    expect(toggle!.x).toBeGreaterThanOrEqual(row!.x + row!.width);
+    expect(toggle!.x + toggle!.width).toBeLessThanOrEqual(390);
   });
 
   test("예시 재생을 멈추고 키보드로 화면 밖 칩에 접근한다", async ({ page }) => {
@@ -112,7 +114,7 @@ test.describe("개편 랜딩", () => {
     await line.press("Enter");
     await expect(page).toHaveURL(baseUrl + "/");
     await line.dispatchEvent("compositionend");
-    await page.route("https://app.docshunt.ai/start**", (route) => route.fulfill({ body: "app" }));
+    await page.route(`${appOrigin}/start**`, (route) => route.fulfill({ body: "app" }));
     await line.press("Enter");
     await expect(page).toHaveURL((url) => url.searchParams.get("line") === "🧑".repeat(500));
   });
@@ -123,13 +125,13 @@ test.describe("개편 랜딩", () => {
       await page.goto(baseUrl + "/?utm_term=standalone");
       const upload = new URL((await page.getByRole("link", { name: "예전 사업계획서 올리기" }).getAttribute("href"))!);
       expect(Object.fromEntries(upload.searchParams)).toEqual({ upload: "1", utm_term: "standalone" });
-      await page.route("https://app.docshunt.ai/start**", (route) => route.fulfill({ body: "app" }));
+      await page.route(`${appOrigin}/start**`, (route) => route.fulfill({ body: "app" }));
       await page.locator("#landing-hero-line").fill("🧑".repeat(501));
       await page.getByRole("button", { name: "초안 만들기", exact: true }).first().click();
       await expect(page).toHaveURL(
         (url) =>
           url.searchParams.get("mode") === "basic" &&
-          url.hostname === "app.docshunt.ai" &&
+          url.origin === appOrigin &&
           url.searchParams.get("line") === "🧑".repeat(500) &&
           url.searchParams.get("utm_term") === "standalone",
       );

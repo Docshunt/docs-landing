@@ -76,7 +76,7 @@ export function SupportProgramDetailTemplate({ program, attribution = {} }: { pr
   return (
     <BlogPageShell
       mainClassName="support-program-detail-main"
-      pageClassName={landingRedesignEnabled ? `support-programs-page ${styles.withDock}` : "support-programs-page"}
+      pageClassName={landingRedesignEnabled ? `support-programs-page landing-redesign ${styles.withDock}` : "support-programs-page"}
     >
       <JsonLd data={webPageJsonLd({ name: program.title, description, path })} />
       <JsonLd

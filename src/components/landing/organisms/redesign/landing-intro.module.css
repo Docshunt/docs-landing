@@ -1,6 +1,8 @@
 .main {
   --surface-muted: color-mix(in srgb, var(--dh-ink) 4%, var(--dh-surface));
   --line: color-mix(in srgb, var(--dh-ink) 12%, var(--dh-surface));
+  max-width: var(--landing-content-limit, 100%);
+  margin-inline: auto;
   word-break: keep-all;
 }
 .hero {
@@ -9,20 +11,20 @@
   align-items: center;
   justify-content: center;
   min-height: 760px;
-  padding: 104px var(--dh-gutter, 24px) 40px;
+  padding: var(--landing-hero-top) var(--landing-gutter) 40px;
   text-align: center;
   color: var(--dh-surface);
   background:
     linear-gradient(color-mix(in srgb, var(--dh-dark) 62%, transparent), color-mix(in srgb, var(--dh-dark) 62%, transparent)),
-    url("/docshunt-assets/landing/hero-background-desktop.png") center/cover,
+    var(--landing-hero-image) center/cover,
     var(--dh-dark);
 }
 .hero h1 {
   margin: 0;
-  font-size: clamp(30px, 5vw, 64px);
+  font-size: var(--landing-hero-title-size);
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.035em;
+  line-height: var(--landing-title-leading);
+  letter-spacing: var(--landing-title-spacing);
 }
 .proofLine {
   display: flex;
@@ -35,6 +37,9 @@
   color: color-mix(in srgb, var(--dh-surface) 62%, transparent);
 }
 .proofLine a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--landing-touch-min);
   color: var(--dh-surface);
   font-weight: 600;
   text-decoration: none;
@@ -45,13 +50,11 @@
 .main :global(.draft-result-section) {
   background: var(--surface-muted);
 }
-@media (min-width: 1024px) {
-  .main :global(.draft-dark-workflow .draft-workflow-grid) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.main :global(.draft-dark-workflow .draft-workflow-grid) {
+  grid-template-columns: repeat(var(--landing-card-columns), minmax(0, 1fr));
 }
 .demo {
-  padding: 120px 24px 40px;
+  padding: var(--landing-demo-top) var(--landing-gutter) 40px;
   text-align: center;
   color: var(--dh-ink);
   background: var(--dh-surface);
@@ -70,7 +73,7 @@
 }
 .window {
   width: min(100%, 1080px);
-  margin: 56px auto 0;
+  margin: var(--landing-demo-gap) auto 0;
   border-radius: 20px;
   overflow: hidden;
   box-shadow:
@@ -79,7 +82,7 @@
   text-align: left;
 }
 .chrome {
-  height: 36px;
+  height: max(36px, var(--landing-touch-min));
   display: flex;
   align-items: center;
   gap: 6px;
@@ -97,41 +100,12 @@
   width: 100%;
   height: auto;
 }
-@media (max-width: 767px) {
-  .hero {
-    padding-inline: 16px;
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--dh-dark) 62%, transparent), color-mix(in srgb, var(--dh-dark) 62%, transparent)),
-      url("/docshunt-assets/landing/hero-background-mobile.png");
-  }
-  .hero h1 {
-    font-size: clamp(30px, 7.8vw, 42px);
-    line-height: 1.16;
-    letter-spacing: -1.2px;
-  }
-  .demo {
-    padding: 72px 16px 32px;
-  }
-  .window {
-    margin-top: 32px;
-    border-radius: 12px;
-  }
-  .chrome {
-    height: 22px;
-    gap: 4px;
-  }
-  .chrome i {
-    width: 6px;
-    height: 6px;
-  }
-}
-
 .playback {
   display: grid;
   place-items: center;
   margin-left: auto;
   min-width: 36px;
-  min-height: 32px;
+  min-height: max(32px, var(--landing-touch-min));
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -142,9 +116,4 @@
 .playback:hover,
 .playback:focus-visible {
   background: var(--line);
-}
-@media (max-width: 767px) {
-  .chrome {
-    height: 32px;
-  }
 }

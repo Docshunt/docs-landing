@@ -54,7 +54,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 40px;
+  height: max(40px, var(--landing-touch-min));
   padding: 0 14px;
   border-radius: 20px;
   background: var(--landing-notice-subtle);
@@ -95,6 +95,7 @@
 }
 .notice textarea {
   min-height: 60px;
+  max-height: var(--landing-notice-input-max);
   font-size: 18px;
   line-height: 28px;
   padding-top: 20px;
@@ -117,6 +118,7 @@
     0 12px 32px color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
 .footer input {
+  min-height: var(--landing-touch-min);
   min-width: 0;
   font-size: 18px;
 }
@@ -130,6 +132,7 @@
   margin: 24px auto 0;
 }
 .row {
+  max-width: var(--landing-track-limit);
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, currentColor 10%, currentColor 90%, transparent);
 }
@@ -157,7 +160,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
+  height: var(--landing-chip-height);
   padding: 0 16px 0 6px;
   border: 0;
   box-shadow: var(--landing-chip-edge);
@@ -197,23 +200,22 @@
     display: none;
   }
 }
-@media (max-width: 600px) {
-  .notice textarea:placeholder-shown {
-    padding-block: 2px;
-    align-content: center;
-  }
+.notice textarea:placeholder-shown {
+  padding-top: var(--landing-hint-padding);
+  padding-bottom: min(4px, var(--landing-hint-padding));
 }
 .notice .arrow {
   background: var(--landing-notice-blue);
 }
 .motion {
   position: absolute;
-  inset-inline-end: 16px;
-  bottom: 100%;
+  inset-inline-start: var(--landing-pause-left);
+  bottom: 50%;
+  transform: translateY(50%);
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: var(--landing-pause-size);
+  height: var(--landing-pause-size);
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -232,16 +234,6 @@
 }
 .motion:focus-visible {
   outline: 2px solid currentColor;
-}
-@media (min-width: 1000px) {
-  .motion {
-    inset-inline-end: auto;
-    inset-inline-start: calc(100% + 4px);
-    bottom: 50%;
-    transform: translateY(50%);
-    width: 32px;
-    height: 32px;
-  }
 }
 .examples[data-paused] .track,
 .row:has(:focus-visible) .track {
