@@ -1,3 +1,4 @@
+import { LandingView } from "@/components/landing/organisms/landing-view";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -78,6 +79,7 @@ export function SupportProgramDetailTemplate({ program, attribution = {} }: { pr
       mainClassName="support-program-detail-main"
       pageClassName={landingRedesignEnabled ? `support-programs-page landing-redesign ${styles.withDock}` : "support-programs-page"}
     >
+      <LandingView sourceId={noticeId} />
       <JsonLd data={webPageJsonLd({ name: program.title, description, path })} />
       <JsonLd
         data={breadcrumbJsonLd([
