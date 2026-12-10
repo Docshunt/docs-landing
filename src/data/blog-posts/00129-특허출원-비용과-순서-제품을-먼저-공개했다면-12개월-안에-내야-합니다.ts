@@ -128,7 +128,7 @@ export const post129 = {
     <li>국가연구개발사업 결과물에 관한 출원(제6호)</li>
     <li>출원인이 출원한 발명을 실시하고 있거나 실시를 준비 중인 출원(제8호)</li>
   </ul>
-  <p>각 항목은 지식재산처장이 정하는 기준을 함께 갖춰야 하고, 대상이 아니라고 결정돼도 신청료 4만 원은 남습니다. 벤처기업 확인 요건은 <a href="/blog_detail/venture-company-certification-requirements">벤처기업 인증 요건 글</a>에서 따로 다뤘습니다. 제품 이름을 지키는 일은 특허가 아니라 상표의 몫이라, <a href="/blog_detail/trademark-registration">상표등록 글</a>도 함께 확인하세요.</p>
+  <p>각 항목은 지식재산처장이 정하는 기준을 함께 갖춰야 하고, 대상이 아니라고 결정돼도 신청료 4만 원은 남습니다. 벤처기업 확인 요건은 <a href="/blog_detail/venture-company-certification-requirements">벤처기업 인증 요건 글</a>에서 따로 다뤘습니다. 제품 이름을 지키는 일은 특허가 아니라 상표의 몫이라, <a href="/blog_detail/trademark-registration">상표등록 글</a>도 함께 확인하세요. 2026년 예비창업패키지는 특허를 가점이 아닌 평가 참고 증빙으로 받았는데, 점수가 붙는 항목은 <a href="/blog_detail/pre-startup-package-bonus-evidence-submission">예비창업패키지 가점 글</a>에 정리했습니다.</p>
 
   <div class="dh-cta">
     <p>지원사업 사업계획서에 기술의 차별성과 지식재산 확보 계획을 적을 때는 출원번호, 출원일, 심사청구 여부처럼 확인할 수 있는 사실부터 써야 문장이 흔들리지 않습니다. 독스헌트에 공고와 사업 내용을 넣으면 공고 양식에 맞춘 사업계획서 초안을 먼저 만들고, 기술·지식재산 칸을 지금 상태에 맞게 고칠 수 있습니다.</p>
