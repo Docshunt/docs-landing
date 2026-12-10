@@ -55,3 +55,19 @@ for (const javaScriptEnabled of [false, true]) {
     });
   });
 }
+
+test("마감 공고 띠는 개편을 켰을 때만 시안 색으로 표시된다", async ({ page }) => {
+  // WebLandNoticeClosed 대조에 사용한 마감 공고. 최신 목록의 정렬에 의존하지 않는다.
+  await page.goto(baseUrl + "/support-programs/cf801245-b25e-588a-66d5-ce0268cbf887");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const dock = page.getByRole("complementary", { name: "마감된 공고", exact: true });
+  if (!redesign) {
+    await expect(page.getByText("접수 마감", { exact: true })).toBeVisible();
+    await expect(dock).toHaveCount(0);
+    return;
+  }
+  await expect(dock).toBeVisible();
+  await expect(dock).toHaveCSS("color", "rgb(37, 38, 44)");
+  await expect(dock.getByText("마감된 공고예요")).toHaveCSS("color", "rgb(25, 31, 40)");
+  await expect(dock.getByRole("link", { name: "모집 중인 공고 보기" })).toHaveCSS("color", "rgb(25, 31, 40)");
+});

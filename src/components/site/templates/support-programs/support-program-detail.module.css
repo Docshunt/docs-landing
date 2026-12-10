@@ -48,9 +48,14 @@
     Pretendard,
     -apple-system,
     sans-serif;
-  color: var(--landing-notice-ink);
+  color: var(--color-ink);
   font-size: 16px;
   line-height: 24px;
+}
+
+.closed strong,
+.closed a {
+  color: var(--landing-notice-ink);
 }
 
 .closed p {
@@ -68,7 +73,6 @@
   padding: 0 20px;
   border-radius: 14px;
   background: var(--landing-notice-subtle);
-  color: inherit;
   font-weight: 600;
   text-decoration: none;
 }
