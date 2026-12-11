@@ -2,6 +2,7 @@ import { APP_URL } from "@/seo/metadata";
 
 import type { BlogPost } from "./types";
 
+const SMALL_BIZ_2025_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1055474&cbIdx=310";
 const SMALL_BIZ_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1064353&cbIdx=310";
 const MODOO1_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066642&cbIdx=310";
 const MODOO1_PRESS_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1066657";
@@ -13,11 +14,11 @@ export const post135 = {
   index: 1,
   slug: "new-business-startup-academy-modoo-local-track",
   sourceUrl: "https://docshunt.ai/blog_detail/new-business-startup-academy-modoo-local-track",
-  title: "신사업창업사관학교, 2026년부터 바뀐 이름과 모두의 창업 로컬트랙",
-  titleLines: ["신사업창업사관학교,", "2026년부터 바뀐 이름과", "모두의 창업 로컬트랙"],
+  title: "신사업창업사관학교, 바뀐 이름과 2026년 모두의 창업 로컬트랙",
+  titleLines: ["신사업창업사관학교,", "바뀐 이름과 2026년", "모두의 창업 로컬트랙"],
   titleLineBreaks: "always",
   description:
-    "신사업창업사관학교는 2026년 통합공고에서 '혁신 소상공인 창업지원'으로 이름이 바뀌었고, 같은 해 소상공인시장진흥공단은 모두의 창업 로컬트랙을 맡았습니다. 공고문으로 확인한 이름·자격·지원금 변화와 2027년 준비 순서를 정리했습니다.",
+    "신사업창업사관학교는 2025년 통합공고부터 '혁신 소상공인 창업지원'으로 적혔고, 2026년에는 소상공인시장진흥공단이 모두의 창업 로컬트랙을 맡았습니다. 공고문으로 확인한 신청 창구·자격·지원금 변화와 2027년 준비 순서를 정리했습니다.",
   seo: {
     mainKeyword: "신사업창업사관학교",
     supportKeywords: ["혁신 소상공인 창업지원", "신사업창업사관학교 2027", "모두의 창업 로컬트랙"],
@@ -28,8 +29,9 @@ export const post135 = {
   modifiedDate: "2026.12.11",
   verification: {
     date: "2026.12.11",
-    note: "사업 이름 변경과 2026년 계획(지원규모, 지원내용, 신청 창구, 일정)은 중소벤처기업부 공고 제2025-652호 「2026년 중소벤처기업부 소상공인 지원사업 통합 공고」 첨부 공고문에서, 모두의 창업 로컬트랙의 자격·제외 대상·라운드별 지원·관련 규정은 공고 제2026-208호(1차)와 제2026-511호(2차) 첨부 공고문 및 2026년 3월 26일 보도자료에서, 2027년 모두의 창업 규모는 2026년 12월 4일 정책브리핑 기사에서 2026년 12월 11일 확인했습니다. 2026년 1~2월에 '혁신 소상공인 창업지원'이 모두의 창업과 별도로 모집됐는지는 공식 자료로 확인하지 못해 본문에서 단정하지 않았습니다. 2027년 로컬트랙의 이름·일정·자격은 아직 공고되지 않았습니다.",
+    note: "사업 이름은 중소벤처기업부 공고 제2024-617호 「2025년 소상공인 지원사업 통합 공고」(신청은 신사업창업사관학교 홈페이지)부터 '혁신소상공인 창업지원(옛 신사업창업사관학교)'으로 적혔고, 2026년 계획(지원규모, 지원내용, 신청 창구, 일정)은 중소벤처기업부 공고 제2025-652호 「2026년 중소벤처기업부 소상공인 지원사업 통합 공고」 첨부 공고문에서, 모두의 창업 로컬트랙의 자격·제외 대상·라운드별 지원·관련 규정은 공고 제2026-208호(1차)와 제2026-511호(2차) 첨부 공고문 및 2026년 3월 26일 보도자료에서, 2027년 모두의 창업 규모는 2026년 12월 4일 정책브리핑 기사에서 2026년 12월 11일 확인했습니다. 2026년 1~2월에 '혁신 소상공인 창업지원'이 모두의 창업과 별도로 모집됐는지는 공식 자료로 확인하지 못해 본문에서 단정하지 않았습니다. 2027년 로컬트랙의 이름·일정·자격은 아직 공고되지 않았습니다.",
     sources: [
+      { label: "중소벤처기업부, 2025년 소상공인 지원사업 통합 공고(공고 제2024-617호)", url: SMALL_BIZ_2025_NOTICE_URL },
       { label: "중소벤처기업부, 2026년 소상공인 지원사업 통합 공고(공고 제2025-652호)", url: SMALL_BIZ_NOTICE_URL },
       { label: "중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고(공고 제2026-208호)", url: MODOO1_NOTICE_URL },
       { label: "중소벤처기업부 보도자료, '모두의 창업 프로젝트' 도전자 모집(2026.3.26)", url: MODOO1_PRESS_URL },
@@ -40,18 +42,18 @@ export const post135 = {
   image: "/docshunt-assets/blog-covers/00135-new-business-startup-academy-modoo-local-track-list.jpg",
   heroImage: "/docshunt-assets/blog-covers/00135-new-business-startup-academy-modoo-local-track-hero.jpg",
   paragraphs: [
-    "신사업창업사관학교라는 이름으로는 2026년 새 공고를 찾기 어렵습니다. 중소벤처기업부의 2026년 소상공인 지원사업 통합 공고는 이 사업을 '혁신 소상공인 창업지원(옛 신사업창업사관학교)'으로 적었습니다.",
+    "신사업창업사관학교라는 이름으로는 새 공고를 찾기 어렵습니다. 중소벤처기업부 소상공인 지원사업 통합 공고는 2025년부터 이 사업을 '혁신 소상공인 창업지원(옛 신사업창업사관학교)'으로 적었고, 2026년 공고는 신청 창구를 소상공인24로 안내했습니다.",
     "같은 해 소상공인시장진흥공단은 모두의 창업 프로젝트의 로컬트랙을 맡아 예비창업자를 뽑았고, 사업화자금은 최대 3천만원이었습니다. 2차 모집공고는 선정자가 지켜야 할 규정에 '신사업창업사관학교 운영지침'을 넣었습니다.",
     "1차 모집공고의 로컬트랙은 예전 신사업창업사관학교에서 사업화 자금을 받은 사람을 기수와 관계없이 신청 제외 대상으로 두었습니다. 2차 공고의 로컬트랙 제외 목록에는 이 항목이 따로 적혀 있지 않았습니다.",
     "1차 로컬트랙은 사업자등록이 없는 예비창업자만 받았고, 2차는 업력 7년 이내 기창업자도 받되 2라운드에 오르면 사업자등록을 하도록 했습니다.",
     "2027년 모두의 창업은 연 2회, 총 2만 명 규모로 예산이 확정됐습니다. 로컬트랙의 이름과 일정은 아직 공고되지 않았으니 소상공인24와 모두의 창업 플랫폼을 함께 확인하세요.",
   ],
   contentHtml: `<div class="dh-seo-post">
-  <p>신사업창업사관학교라는 이름으로는 2026년 새 공고를 찾기 어렵습니다. 중소벤처기업부의 <a href="${SMALL_BIZ_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2026년 소상공인 지원사업 통합 공고</a>는 이 사업을 <strong>'혁신 소상공인 창업지원(옛 신사업창업사관학교)'</strong>으로 적었습니다. 그리고 같은 해 소상공인시장진흥공단은 <a href="${MODOO1_NOTICE_URL}" target="_blank" rel="noopener noreferrer">모두의 창업 프로젝트</a>의 <strong>로컬트랙</strong>을 맡아 예비창업자를 뽑았습니다.</p>
+  <p>신사업창업사관학교라는 이름으로는 새 공고를 찾기 어렵습니다. 중소벤처기업부 소상공인 지원사업 통합 공고는 <a href="${SMALL_BIZ_2025_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2025년 공고</a>부터 이 사업을 <strong>'혁신 소상공인 창업지원(옛 신사업창업사관학교)'</strong>으로 적었고, <a href="${SMALL_BIZ_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2026년 공고</a>는 신청 창구를 소상공인24로 안내했습니다. 그리고 2026년 소상공인시장진흥공단은 <a href="${MODOO1_NOTICE_URL}" target="_blank" rel="noopener noreferrer">모두의 창업 프로젝트</a>의 <strong>로컬트랙</strong>을 맡아 예비창업자를 뽑았습니다.</p>
   <p>옛 이름으로 검색하면 2025년 이전 모집 기사와 후기가 먼저 나옵니다. 그 글에 적힌 교육 기간, 점포 체험, 지원금 액수를 그대로 믿고 준비하면 지금 공고와 어긋납니다. 아래는 공고문 원문에서 확인한 것만 모았습니다.</p>
 
-  <h2>공고문에 남은 세 가지 단서</h2>
-  <p>두 사업이 같은 사업이라고 한 문장으로 못 박은 공고는 찾지 못했습니다. 다만 공식 문서 세 곳이 같은 방향을 가리킵니다.</p>
+  <h2>공고문에 남은 네 가지 단서</h2>
+  <p>두 사업이 같은 사업이라고 한 문장으로 못 박은 공고는 찾지 못했습니다. 다만 공식 문서 네 곳이 같은 방향을 가리킵니다.</p>
   <table>
     <thead>
       <tr>
@@ -60,6 +62,10 @@ export const post135 = {
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <td>2025년 소상공인 지원사업 통합 공고<br />(제2024-617호, 2024.12.27)</td>
+        <td>사업명 '혁신소상공인 창업지원(옛 신사업창업사관학교)', 예비창업자 510명 내외, 예산 192.3억원, 신청은 신사업창업사관학교 홈페이지</td>
+      </tr>
       <tr>
         <td>2026년 소상공인 지원사업 통합 공고<br />(제2025-652호, 2025.12.29)</td>
         <td>사업명 '혁신 소상공인 창업지원(옛 신사업창업사관학교)', 예비창업자 560명 내외, 예산 225.5억원, 소상공인24(sbiz24.kr) 온라인 신청</td>
@@ -165,6 +171,7 @@ export const post135 = {
   <section class="dh-sources">
     <h2>참고자료</h2>
     <ul>
+      <li><a href="${SMALL_BIZ_2025_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2025년 소상공인 지원사업 통합 공고(공고 제2024-617호, 첨부 공고문, 2026.12.11 확인)</a></li>
       <li><a href="${SMALL_BIZ_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 중소벤처기업부 소상공인 지원사업 통합 공고(공고 제2025-652호, 첨부 공고문, 2026.12.11 확인)</a></li>
       <li><a href="${MODOO1_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고(공고 제2026-208호, 첨부 공고문, 2026.12.11 확인)</a></li>
       <li><a href="${MODOO1_PRESS_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부 보도자료, 아이디어 한 줄로 창업에 도전한다, '모두의 창업 프로젝트' 도전자 모집(2026.3.26)</a></li>
