@@ -132,6 +132,7 @@ import { post131 } from "./00131-공유오피스-비상주-사무실-사업자�
 import { post132 } from "./00132-창업중심대학-주소지-권역을-잘못-고르면-평가-없이-탈락합니다";
 import { post133 } from "./00133-사업계획서-PPT-발표평가-15분에-맞춘-장표-구성과-순서";
 import { post134 } from "./00134-사업비-정산-협약-끝나고-15일-안에-낼-서류와-돌려줄-돈";
+import { post135 } from "./00135-신사업창업사관학교-2026년부터-바뀐-이름과-모두의-창업-로컬트랙";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -142,6 +143,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "new-business-startup-academy-modoo-local-track": { category: "support-programs" },
   "grant-budget-settlement": { category: "support-programs" },
   "business-plan-ppt-presentation-evaluation": { category: "business-plan-writing" },
   "startup-central-university-region": { category: "startup-programs" },
@@ -315,6 +317,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post135,
   post134,
   post133,
   post132,
