@@ -176,7 +176,7 @@ export const post137 = {
 
   <h2>캔버스를 고친 날짜를 남겨 두세요</h2>
   <p>Strategyzer는 캔버스를 계획이 아니라 검증할 주장으로 보고, 날짜와 버전을 적어 두었다가 근거가 생길 때마다 다시 그리라고 권합니다. 또 회사 전체가 아니라 비즈니스 모델 하나마다 한 장을 채우라고 설명합니다. 지원사업 양식으로 옮길 때도 이 두 가지가 쓸모 있습니다. 신청하는 아이템 하나의 캔버스만 옮기고, 고객 인터뷰나 시범 운영으로 바뀐 블록은 바뀐 날짜와 함께 기록해 두면 발표평가에서 "왜 가격을 바꿨나요" 같은 질문에 근거를 들어 답할 수 있습니다.</p>
-  <p>캔버스에서 비어 있는 블록이 경쟁사나 시장 규모라면 <a href="/blog_detail/business-plan-competitor-analysis-no-competitors">사업계획서 경쟁사 분석</a>과 <a href="/blog_detail/business-plan-market-size-tam-sam-som">사업계획서 시장규모</a> 글을, 양식 전체의 채우는 순서가 궁금하다면 <a href="/blog_detail/business-plan-table-of-contents-evidence-map">사업계획서 목차</a> 글을 함께 보세요.</p>
+  <p>캔버스에는 없지만 양식 3장과 1장에서 따로 채워야 하는 경쟁사 분석이나 시장 규모가 막힌다면 <a href="/blog_detail/business-plan-competitor-analysis-no-competitors">사업계획서 경쟁사 분석</a>과 <a href="/blog_detail/business-plan-market-size-tam-sam-som">사업계획서 시장규모</a> 글을, 양식 전체의 채우는 순서가 궁금하다면 <a href="/blog_detail/business-plan-table-of-contents-evidence-map">사업계획서 목차</a> 글을 함께 보세요.</p>
 
   <h2>자주 묻는 것</h2>
   <p><strong>캔버스를 꼭 그려야 하나요?</strong><br />2026년 예비창업패키지·초기창업패키지 양식과 예비창업패키지 공고문의 평가지표에는 캔버스를 내라는 요구가 없습니다. 캔버스는 쓰기 전에 빠진 블록을 찾는 도구로 쓰고, 제출물은 양식 칸을 채운 문장입니다.</p>
