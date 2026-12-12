@@ -134,6 +134,7 @@ import { post133 } from "./00133-사업계획서-PPT-발표평가-15분에-맞�
 import { post134 } from "./00134-사업비-정산-협약-끝나고-15일-안에-낼-서류와-돌려줄-돈";
 import { post135 } from "./00135-신사업창업사관학교-2026년부터-바뀐-이름과-모두의-창업-로컬트랙";
 import { post136 } from "./00136-정책자금-브로커와-컨설팅-수수료-내기-전에-가를-6가지-유형";
+import { post137 } from "./00137-비즈니스-모델-캔버스-지원사업-사업계획서-어느-칸에-옮길까";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -144,6 +145,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "business-model-canvas-grant-plan": { category: "business-plan-writing" },
   "policy-fund-broker-consulting-fee": { category: "support-programs" },
   "new-business-startup-academy-modoo-local-track": { category: "support-programs" },
   "grant-budget-settlement": { category: "support-programs" },
@@ -319,6 +321,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post137,
   post136,
   post135,
   post134,
