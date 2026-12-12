@@ -1,5 +1,6 @@
 "use client";
 
+import type { Attribution } from "@/components/landing/data/attribution";
 import { LandingBox, LandingBreak, LandingHeading, LandingImage, LandingText } from "../design-system/atoms";
 import { LandingCard, LandingCopy, LandingCta, LandingMediaFrame, LandingSection } from "../design-system/molecules";
 import { assets, draftWorkflowCards, startPath, type StartHandler } from "../data";
@@ -8,6 +9,7 @@ import { DraftProgramAnnouncementOverlay, HeroWorkflowCarousel } from "./landing
 import { InterviewMarquee } from "./interview-marquee";
 import { DocumentMarquee } from "./document-marquee";
 import { MemoryReusePreview } from "./memory-reuse-preview";
+import { LandingComposer } from "./landing-composer";
 import workflowStyles from "./memory-reuse-preview.module.css";
 
 export function DraftHeroSection({ onStart, selectedUpdates = false }: { onStart: StartHandler; selectedUpdates?: boolean }) {
@@ -41,7 +43,7 @@ export function DraftHeroSection({ onStart, selectedUpdates = false }: { onStart
   );
 }
 
-export function DraftStorySection({ selectedUpdates = false }: { selectedUpdates?: boolean }) {
+export function DraftStorySection({ selectedUpdates = false, redesign = false }: { selectedUpdates?: boolean; redesign?: boolean }) {
   if (selectedUpdates) {
     return (
       <LandingSection className="draft-story-section draft-result-section" labelledBy="draft-result-title">
@@ -49,7 +51,7 @@ export function DraftStorySection({ selectedUpdates = false }: { selectedUpdates
           <LandingCopy
             title={
               <>
-                AI와 대화하면,
+                {redesign ? "한 줄로 시작해도," : "AI와 대화하면,"}
                 <LandingBreak />
                 양식에 맞는 사업계획서가 완성됩니다
               </>
@@ -112,7 +114,15 @@ export function DraftStorySection({ selectedUpdates = false }: { selectedUpdates
   );
 }
 
-export function DraftProofSection({ marquee = false, pricingPreview = false }: { marquee?: boolean; pricingPreview?: boolean }) {
+export function DraftProofSection({
+  marquee = false,
+  pricingPreview = false,
+  showEyebrow = true,
+}: {
+  marquee?: boolean;
+  pricingPreview?: boolean;
+  showEyebrow?: boolean;
+}) {
   return (
     <LandingSection className="draft-proof-section" labelledBy="draft-proof-title">
       {pricingPreview ? (
@@ -124,7 +134,7 @@ export function DraftProofSection({ marquee = false, pricingPreview = false }: {
         </>
       ) : (
         <>
-          {marquee && <LandingText className="draft-proof-eyebrow">대표 15,000명이 선택한 독스헌트</LandingText>}
+          {marquee && showEyebrow && <LandingText className="draft-proof-eyebrow">대표 15,000명이 선택한 독스헌트</LandingText>}
           <LandingCopy
             title={
               <>
@@ -163,7 +173,7 @@ export function DraftRefineSection() {
   );
 }
 
-export function DraftWorkflowSection({ selectedUpdates = false }: { selectedUpdates?: boolean }) {
+export function DraftWorkflowSection({ selectedUpdates = false, redesign = false }: { selectedUpdates?: boolean; redesign?: boolean }) {
   const cards = selectedUpdates
     ? ([
         {
@@ -202,13 +212,15 @@ export function DraftWorkflowSection({ selectedUpdates = false }: { selectedUpda
         </LandingText>
       </LandingCopy>
       <LandingBox className={`draft-workflow-grid${selectedUpdates ? ` ${workflowStyles.grid}` : ""}`}>
-        {cards.map((card) => (
-          <LandingCard body={card.body} key={card.title} title={card.title}>
-            <LandingBox className="draft-workflow-image">
-              <DraftWorkflowPreview type={card.preview} compact={selectedUpdates} />
-            </LandingBox>
-          </LandingCard>
-        ))}
+        {cards
+          .filter((card) => !redesign || card.preview !== "research")
+          .map((card) => (
+            <LandingCard body={card.body} key={card.title} title={card.title}>
+              <LandingBox className="draft-workflow-image">
+                <DraftWorkflowPreview type={card.preview} compact={selectedUpdates} />
+              </LandingBox>
+            </LandingCard>
+          ))}
         {selectedUpdates && (
           <LandingCard
             title="기존 사업 정보 자동 반영"
@@ -255,7 +267,17 @@ export function DraftSecuritySection({ selectedUpdates = false }: { selectedUpda
   );
 }
 
-export function DraftFinalCtaSection({ onStart, selectedUpdates = false }: { onStart: StartHandler; selectedUpdates?: boolean }) {
+export function DraftFinalCtaSection({
+  attribution = {},
+  onStart,
+  selectedUpdates = false,
+  redesign = false,
+}: {
+  attribution?: Attribution;
+  onStart: StartHandler;
+  selectedUpdates?: boolean;
+  redesign?: boolean;
+}) {
   return (
     <LandingSection className="draft-final-cta" labelledBy="draft-final-title">
       <LandingHeading as="h2" id="draft-final-title">
@@ -291,9 +313,13 @@ export function DraftFinalCtaSection({ onStart, selectedUpdates = false }: { onS
           </>
         )}
       </LandingText>
-      <LandingCta dark href={startPath} onClick={onStart}>
-        무료로 시작하기
-      </LandingCta>
+      {redesign ? (
+        <LandingComposer mode="footer" attribution={attribution} />
+      ) : (
+        <LandingCta dark href={startPath} onClick={onStart}>
+          무료로 시작하기
+        </LandingCta>
+      )}
     </LandingSection>
   );
 }

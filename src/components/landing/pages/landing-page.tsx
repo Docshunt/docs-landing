@@ -5,17 +5,40 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { LandingFooter, LandingHeader, LandingShell } from "../organisms";
 import { buildAppUrl, type LandingPageClientProps } from "../data";
+import { rememberLandingAttribution, type Attribution } from "../data/attribution";
 import { DraftLandingTemplate, LegacyLandingTemplate } from "../templates";
 import { ReviewedLandingTemplate } from "../templates/reviewed-landing";
 import { LandingPromotionBanner } from "../organisms/landing-promotion-banner";
 import { WebinarStrip } from "@/components/site/molecules/webinar-strip/webinar-strip";
 
+function focusHero(event: MouseEvent<HTMLAnchorElement>) {
+  const input = document.getElementById("landing-hero-line");
+  if (!input) return;
+  event.preventDefault();
+  input.focus({ preventScroll: true });
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
+  if (!reducedMotion) {
+    input
+      .closest("form")
+      ?.animate([{ boxShadow: "0 0 0 5px var(--color-primary)" }, { boxShadow: "0 0 0 14px transparent" }], { duration: 900 });
+  }
+}
+
 export function LandingPageClient({
   initialDraft = false,
+  attribution = {},
   reviewed = false,
+  redesign = false,
   selectedUpdates = false,
   showNavigation = true,
-}: LandingPageClientProps & { reviewed?: boolean; selectedUpdates?: boolean; showNavigation?: boolean }) {
+}: LandingPageClientProps & {
+  attribution?: Attribution;
+  reviewed?: boolean;
+  redesign?: boolean;
+  selectedUpdates?: boolean;
+  showNavigation?: boolean;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
@@ -26,13 +49,13 @@ export function LandingPageClient({
 
   useEffect(() => {
     const onScroll = () => {
-      const threshold = window.matchMedia("(max-width: 767px)").matches ? 780 : 1080;
+      const threshold = redesign ? 560 : window.matchMedia("(max-width: 767px)").matches ? 780 : 1080;
       setScrolled(window.scrollY > threshold);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [redesign]);
 
   useEffect(() => {
     return () => {
@@ -40,6 +63,10 @@ export function LandingPageClient({
         window.clearTimeout(logoTapTimerRef.current);
       }
     };
+  }, []);
+
+  useEffect(() => {
+    rememberLandingAttribution();
   }, []);
 
   useEffect(() => {
@@ -83,24 +110,25 @@ export function LandingPageClient({
   };
 
   return (
-    <LandingShell draftLanding={draftLanding}>
+    <LandingShell draftLanding={draftLanding} redesign={redesign}>
       {showNavigation && (
         <LandingHeader
           mobileMenuOpen={mobileMenuOpen}
           onLogoClick={handleLogoClick}
-          onStart={(event) => handleStart(event)}
+          startHref={redesign ? "#landing-hero-line" : undefined}
+          onStart={redesign ? focusHero : handleStart}
           onToggleMenu={() => setMobileMenuOpen((value) => !value)}
           scrolled={scrolled}
         />
       )}
 
       {showNavigation && pathname === "/" && <WebinarStrip />}
-      {showNavigation && pathname === "/" && <LandingPromotionBanner />}
+      {showNavigation && pathname === "/" && <LandingPromotionBanner hidden={redesign && !scrolled} />}
 
       {reviewed ? (
         <ReviewedLandingTemplate onStart={handleStart} />
       ) : draftLanding ? (
-        <DraftLandingTemplate onStart={handleStart} selectedUpdates={selectedUpdates} />
+        <DraftLandingTemplate attribution={attribution} redesign={redesign} onStart={handleStart} selectedUpdates={selectedUpdates} />
       ) : (
         <LegacyLandingTemplate onStart={handleStart} />
       )}

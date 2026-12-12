@@ -1,0 +1,115 @@
+// The app (app.docshunt.ai) records the signup source from the URL it opens with.
+// Visitors who reach this site from search or another site arrive without UTM
+// parameters, and the app then only sees docshunt.ai as the referrer. These
+// helpers carry the campaign (or, without one, the external referrer) into the
+// app link.
+
+export const ATTRIBUTION_KEYS = ["atTrackId", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
+
+const STORAGE_KEY = "docshunt:landing-attribution";
+
+export type Attribution = Partial<Record<(typeof ATTRIBUTION_KEYS)[number], string>>;
+
+const SEARCH_ENGINES: ReadonlyArray<[RegExp, string]> = [
+  [/(^|\.)google\./, "google"],
+  [/(^|\.)naver\.com$/, "naver"],
+  [/(^|\.)daum\.net$/, "daum"],
+  [/(^|\.)bing\.com$/, "bing"],
+  [/(^|\.)yahoo\./, "yahoo"],
+  [/(^|\.)duckduckgo\.com$/, "duckduckgo"],
+];
+
+const OWN_HOST = /(^|\.)docshunt\.ai$/;
+
+function readCampaign(read: (key: (typeof ATTRIBUTION_KEYS)[number]) => string | null | undefined): Attribution {
+  const result: Attribution = {};
+  for (const key of ATTRIBUTION_KEYS) {
+    const value = read(key)?.trim();
+    if (value) result[key] = value;
+  }
+  return result;
+}
+
+export function attributionFromParams(params: Record<string, string | string[] | undefined>): Attribution {
+  return readCampaign((key) => {
+    const raw = params[key];
+    return Array.isArray(raw) ? raw[0] : raw;
+  });
+}
+
+export function attributionFromSearch(search: string): Attribution {
+  const params = new URLSearchParams(search);
+  return readCampaign((key) => params.get(key));
+}
+
+/** A source for visits without a campaign: search engines count as organic. */
+export function attributionFromReferrer(referrer: string): Attribution {
+  let host: string;
+  try {
+    host = new URL(referrer).hostname.toLowerCase();
+  } catch {
+    return {};
+  }
+  if (!host || OWN_HOST.test(host)) return {};
+  const engine = SEARCH_ENGINES.find(([pattern]) => pattern.test(host))?.[1];
+  return engine ? { utm_source: engine, utm_medium: "organic" } : { utm_source: host.replace(/^www\./, ""), utm_medium: "referral" };
+}
+
+const hasCampaign = (attribution: Attribution) => ATTRIBUTION_KEYS.some((key) => Boolean(attribution[key]));
+
+/**
+ * The link's own campaign wins, then the campaign seen earlier in this visit,
+ * then the external referrer. A direct visit adds nothing.
+ */
+export function resolveAttribution(input: { search: string; stored: Attribution; referrer: string }): Attribution {
+  const fromUrl = attributionFromSearch(input.search);
+  if (hasCampaign(fromUrl)) return fromUrl;
+  if (hasCampaign(input.stored)) return input.stored;
+  return attributionFromReferrer(input.referrer);
+}
+
+export function appendAttribution(appUrl: string, attribution: Attribution): string {
+  const url = new URL(appUrl);
+  for (const key of ATTRIBUTION_KEYS) {
+    const value = attribution[key];
+    if (value && !url.searchParams.has(key)) url.searchParams.set(key, value);
+  }
+  return url.toString();
+}
+
+function readStored(): Attribution {
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const result: Attribution = {};
+    for (const key of ATTRIBUTION_KEYS) {
+      const value = parsed[key];
+      if (typeof value === "string" && value) result[key] = value;
+    }
+    return result;
+  } catch {
+    return {};
+  }
+}
+
+/** Keeps a campaign from the entry URL after the visitor moves to another page here. */
+export function rememberLandingAttribution() {
+  if (typeof window === "undefined") return;
+  const fromUrl = attributionFromSearch(window.location.search);
+  if (!hasCampaign(fromUrl)) return;
+  try {
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(fromUrl));
+  } catch {
+    // Storage can be blocked; the current URL and referrer still apply.
+  }
+}
+
+export function currentAttribution(): Attribution {
+  if (typeof window === "undefined") return {};
+  return resolveAttribution({
+    search: window.location.search,
+    stored: readStored(),
+    referrer: document.referrer,
+  });
+}

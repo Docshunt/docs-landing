@@ -1,0 +1,78 @@
+/* SEED layout tiers for the public redesign. Legacy pages do not receive this class. */
+.landing-redesign {
+  --landing-gutter: 16px;
+  --landing-touch-min: 44px;
+  --landing-card-columns: 1;
+  --landing-chip-height: 44px;
+  --landing-track-limit: calc(100% - 52px);
+  --landing-pause-left: calc(100% - 48px);
+  --landing-pause-size: 44px;
+  --landing-notice-input-max: min(200px, 25dvh);
+  --landing-hero-image: url("/docshunt-assets/landing/hero-background-mobile.png");
+  --landing-hero-title-size: clamp(30px, 7.8vw, 42px);
+  --landing-title-leading: 1.16;
+  --landing-title-spacing: -1.2px;
+  --landing-hint-padding: 2px;
+  --landing-hero-top: 144px;
+  --landing-demo-top: 72px;
+  --landing-demo-gap: 32px;
+}
+
+.landing-redesign .site-header {
+  inset-inline: 0;
+  max-width: var(--landing-content-limit, 100%);
+  margin-inline: auto;
+}
+
+@media (min-width: 480px) {
+  .landing-redesign {
+    --landing-hint-padding: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .page.landing-redesign .site-header .header-nav {
+    display: flex;
+  }
+  .page.landing-redesign .site-header :is(.menu-button, .mobile-menu, .blog-header-mobile-menu) {
+    display: none;
+  }
+
+  .landing-redesign {
+    --landing-gutter: 24px;
+    --landing-touch-min: 0px;
+    --landing-chip-height: 38px;
+    --landing-card-columns: 2;
+    --landing-pause-size: 32px;
+    --landing-hero-image: url("/docshunt-assets/landing/hero-background-desktop.png");
+    --landing-hero-title-size: clamp(30px, 5vw, 64px);
+    --landing-title-leading: 1.22;
+    --landing-title-spacing: -0.035em;
+    --landing-hero-top: 104px;
+    --landing-demo-top: 120px;
+    --landing-demo-gap: 56px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .landing-redesign {
+    --landing-card-columns: 3;
+    --landing-track-limit: 100%;
+    --landing-pause-left: calc(100% + 4px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .landing-redesign {
+    --landing-content-limit: 1440px;
+  }
+}
+
+@media (width < 768px) {
+  .page.landing-redesign .site-header :is(.header-button, .menu-button, .logo-link, .mobile-menu-link),
+  .page.landing-redesign .site-footer :is(.instagram, .legal-links a),
+  .landing-redesign .support-program-back {
+    align-content: center;
+    min-height: var(--landing-touch-min);
+  }
+}

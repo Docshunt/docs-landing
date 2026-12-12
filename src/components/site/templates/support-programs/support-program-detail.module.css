@@ -1,0 +1,95 @@
+.withDock {
+  padding-bottom: calc(var(--landing-notice-input-max) + 68px + var(--landing-gutter) + 16px + env(safe-area-inset-bottom, 0px));
+  word-break: keep-all;
+}
+
+.withDock :global(.support-program-detail-main) {
+  padding-inline: max(var(--landing-gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+.withDock:has(.closed) {
+  padding-bottom: calc(96px + var(--landing-gutter) + env(safe-area-inset-bottom, 0px));
+}
+
+.withDock :global(.support-program-back),
+.original {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--landing-touch-min);
+}
+
+.original {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 28%, transparent);
+  text-underline-offset: 3px;
+}
+
+.dock {
+  position: fixed;
+  z-index: 50;
+  bottom: calc(var(--landing-gutter) + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 2 * max(var(--landing-gutter), env(safe-area-inset-left), env(safe-area-inset-right))));
+}
+
+.closed {
+  color-scheme: light;
+  background: Canvas;
+  box-shadow: var(--landing-notice-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 12px 12px 12px 24px;
+  border-radius: 20px;
+  font-family:
+    Pretendard,
+    -apple-system,
+    sans-serif;
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.closed strong,
+.closed a {
+  color: var(--landing-notice-ink);
+}
+
+.closed p {
+  margin: 2px 0 0;
+  color: var(--landing-notice-secondary);
+  font-size: 14px;
+  line-height: normal;
+}
+
+.closed a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  background: var(--landing-notice-subtle);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.questions {
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.questions li:has(.sectionLabel) {
+  display: grid;
+  grid-template-columns: minmax(64px, 112px) minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  gap: 12px;
+}
+
+.sectionLabel {
+  color: color-mix(in srgb, var(--color-ink) 58%, Canvas);
+}

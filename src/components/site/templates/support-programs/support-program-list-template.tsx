@@ -5,7 +5,7 @@ import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { SUPPORT_PROGRAMS_DESCRIPTION, SUPPORT_PROGRAMS_TITLE, absoluteUrl, webPageJsonLd } from "@/seo/metadata";
 import { type SupportProgram, supportProgramId, supportProgramPath } from "@/server/support-programs";
 
-export function SupportProgramListTemplate({ programs }: { programs: SupportProgram[] }) {
+export function SupportProgramListTemplate({ programs, weekly = false }: { programs: SupportProgram[]; weekly?: boolean }) {
   return (
     <BlogPageShell mainClassName="support-programs-main" pageClassName="support-programs-page">
       <JsonLd
@@ -25,14 +25,14 @@ export function SupportProgramListTemplate({ programs }: { programs: SupportProg
       />
       <header className="support-programs-hero">
         <p className="support-programs-eyebrow">정부지원사업 · 창업지원사업</p>
-        <h1>지원사업 공고</h1>
+        <h1>{weekly ? "이번 주 마감 공고" : "지원사업 공고"}</h1>
         <p>{SUPPORT_PROGRAMS_DESCRIPTION}</p>
         <a className="support-programs-rss" href="/rss.xml">
           RSS로 구독하기
         </a>
       </header>
       {programs.length ? (
-        <section className="support-program-grid" aria-label="최신 지원사업 공고">
+        <section className="support-program-grid" aria-label={weekly ? "이번 주 마감 공고" : "최신 지원사업 공고"}>
           {programs.map((program) => (
             <article className="support-program-card" key={supportProgramId(program)}>
               {program.source ? <span className="support-program-source">{program.source}</span> : null}
@@ -66,7 +66,9 @@ export function SupportProgramListTemplate({ programs }: { programs: SupportProg
           ))}
         </section>
       ) : (
-        <p className="support-program-empty">현재 표시할 수 있는 지원사업 공고가 없습니다.</p>
+        <p className="support-program-empty">
+          {weekly ? "이번 주에 마감하는 공고가 없습니다." : "현재 표시할 수 있는 지원사업 공고가 없습니다."}
+        </p>
       )}
     </BlogPageShell>
   );

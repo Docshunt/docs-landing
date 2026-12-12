@@ -11,13 +11,14 @@ const {
   SupportProgramNotFoundError,
   SupportProgramUpstreamError,
   fetchAllSupportPrograms,
+  fetchPublicFormQuestions,
   fetchSupportProgramDetail,
   fetchSupportProgramListPage,
   safePostingUrl,
   supportProgramDescription,
   supportProgramPath,
 } = require("../src/server/support-programs.ts") as typeof SupportProgramsModule;
-const { buildSupportProgramsRss, supportProgramSitemapUrls } =
+const { buildSupportProgramsRss, isLegacySupportProgramClosed, isSupportProgramClosed, supportProgramSitemapUrls } =
   require("../src/seo/support-programs-xml.ts") as typeof SupportProgramsXmlModule;
 
 const originalFetch = globalThis.fetch;
@@ -210,14 +211,82 @@ test("waits for the failed batch to drain before allowing another sitemap scan",
 test("builds escaped RSS and sitemap links to canonical detail pages", () => {
   const items = [program(), program({ productFileId: "no-date", fileSourceId: "no-date", createdAt: null })];
   const rss = buildSupportProgramsRss("https://docshunt.ai", items);
-  const urls = supportProgramSitemapUrls(items);
+  const urls = supportProgramSitemapUrls(items, new Date("2026-09-10T00:00:00+09:00"));
 
   assert.match(rss, /<title>2026년 수출지원 &amp; 성장 공고<\/title>/);
   assert.match(rss, /<link>https:\/\/docshunt\.ai\/support-programs\/notice%3A178097<\/link>/);
   assert.match(rss, /<pubDate>Wed, 09 Sep 2026 00:10:03 GMT<\/pubDate>/);
   assert.equal((rss.match(/<pubDate>/g) ?? []).length, 1);
   assert.deepEqual(urls, [
-    { loc: "/support-programs/notice%3A178097", priority: "0.7", changefreq: "daily" },
+    { loc: "/support-programs/notice%3A178097", lastmod: "2026-09-09", priority: "0.7", changefreq: "daily" },
     { loc: "/support-programs/no-date", priority: "0.7", changefreq: "daily" },
   ]);
+});
+
+test("reads ordered public form labels from the encoded questions endpoint", async () => {
+  const second = { key: "team", label: "역할 분담", sectionLabel: "인력", order: 2 };
+  const first = { key: "market", label: "주요 고객은 누구인가요?", order: 1 };
+  globalThis.fetch = async (url) => {
+    assert.equal(new URL(String(url)).pathname, "/api/products/business-plans/notice%3A178097/form-questions");
+    return apiResponse({ status: "READY", revision: "1", questions: [second, first, null, second] });
+  };
+  assert.deepEqual(await fetchPublicFormQuestions("notice:178097"), [{ ...first, sectionLabel: "" }, second]);
+});
+
+test("hides the questions section when analysis is unavailable", async () => {
+  for (const status of ["PENDING", "NONE", "ready", "completed", "success", "failed"]) {
+    globalThis.fetch = async () => apiResponse({ status, questions: [{ key: "q", label: "질문", order: 1 }] });
+    assert.deepEqual(await fetchPublicFormQuestions(status), []);
+  }
+  for (const response of [
+    apiResponse({ status: "ready", questions: [] }),
+    new Response(null, { status: 404 }),
+    new Response(null, { status: 503 }),
+  ]) {
+    globalThis.fetch = async () => response;
+    assert.deepEqual(await fetchPublicFormQuestions(`empty-or-unavailable-${response.status}`), []);
+  }
+});
+
+test("retries unavailable questions after 15 seconds and shares ready results for at most five minutes", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: 0 });
+  const timeout = t.mock.method(AbortSignal, "timeout");
+  const key = "analysis-cache";
+  const rows = [{ key: "q", label: "공개 질문", order: 1, sectionLabel: "" }];
+  let calls = 0;
+  globalThis.fetch = async (_url, options) => {
+    assert.equal(options?.cache, "no-store");
+    calls++;
+    if (calls === 1) return apiResponse({ status: "PENDING", questions: [] });
+    if (calls === 2) return new Response(null, { status: 404 });
+    if (calls === 3) throw new Error("upstream offline");
+    return apiResponse({ status: "READY", questions: rows });
+  };
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    assert.deepEqual(await fetchPublicFormQuestions(key), []);
+    t.mock.timers.tick(14_999);
+    assert.deepEqual(await fetchPublicFormQuestions(key), []);
+    assert.equal(calls, attempt);
+    t.mock.timers.tick(1);
+  }
+  const pending = fetchPublicFormQuestions(key);
+  assert.equal(fetchPublicFormQuestions(key), pending);
+  assert.deepEqual(await pending, rows);
+  t.mock.timers.tick(299_999);
+  assert.equal(fetchPublicFormQuestions(key), pending);
+  assert.equal(calls, 4);
+  t.mock.timers.tick(1);
+  assert.deepEqual(await fetchPublicFormQuestions(key), rows);
+  assert.equal(calls, 5);
+  assert.deepEqual(
+    timeout.mock.calls.map(({ arguments: args }) => args[0]),
+    Array(5).fill(1250),
+  );
+});
+
+test("keeps the original date-only badge when the redesign is disabled", () => {
+  const dayOnly = program({ deadline: "2026-09-30T00:00:00", deadlineDateOnly: true });
+  const noon = new Date("2026-09-30T12:00:00+09:00");
+  assert.equal(isLegacySupportProgramClosed(dayOnly, noon), true);
+  assert.equal(isSupportProgramClosed(dayOnly, noon), false);
 });
