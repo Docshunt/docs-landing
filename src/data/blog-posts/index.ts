@@ -136,6 +136,7 @@ import { post135 } from "./00135-신사업창업사관학교-2026년부터-바�
 import { post136 } from "./00136-정책자금-브로커와-컨설팅-수수료-내기-전에-가를-6가지-유형";
 import { post137 } from "./00137-비즈니스-모델-캔버스-지원사업-사업계획서-어느-칸에-옮길까";
 import { post138 } from "./00138-모두의-창업-3기-2027년-2만-명-모집-전에-확정된-것과-아직-모르는-것";
+import { post139 } from "./00139-시장조사-사업계획서에-쓸-통계는-어디서-찾고-출처는-어떻게-적나";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -146,6 +147,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "market-research-public-statistics-business-plan": { category: "business-plan-writing" },
   "modoo-startup-3-2027-changes": { category: "support-programs" },
   "business-model-canvas-grant-plan": { category: "business-plan-writing" },
   "policy-fund-broker-consulting-fee": { category: "support-programs" },
@@ -323,6 +325,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post139,
   post138,
   post137,
   post136,
