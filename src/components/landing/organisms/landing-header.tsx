@@ -13,9 +13,10 @@ type LandingHeaderProps = {
   onStart: MouseEventHandler<HTMLAnchorElement>;
   onToggleMenu: () => void;
   scrolled: boolean;
+  startHref?: string | undefined;
 };
 
-export function LandingHeader({ mobileMenuOpen, onLogoClick, onStart, onToggleMenu, scrolled }: LandingHeaderProps) {
+export function LandingHeader({ mobileMenuOpen, onLogoClick, onStart, onToggleMenu, scrolled, startHref = APP_URL }: LandingHeaderProps) {
   return (
     <LandingBox as="header" className={`site-header ${scrolled ? "scrolled" : ""}`} aria-label="독스헌트 사이트 내비게이션">
       <LandingLink className="logo-link" href="/" aria-label="독스헌트 홈" onClick={onLogoClick}>
@@ -39,7 +40,7 @@ export function LandingHeader({ mobileMenuOpen, onLogoClick, onStart, onToggleMe
         </LandingLink>
       </LandingBox>
       <LandingBox className="header-actions">
-        <LandingLink className="header-button primary" href={APP_URL} onClick={onStart}>
+        <LandingLink className="header-button primary" href={startHref} onClick={onStart}>
           <LandingText as="span" className="desktop-label">
             무료로 시작하기
           </LandingText>

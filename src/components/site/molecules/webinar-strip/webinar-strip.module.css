@@ -89,3 +89,12 @@
     font-size: 13px;
   }
 }
+
+:global(.landing-redesign) .strip {
+  height: max(40px, var(--landing-touch-min));
+  border-bottom: 0;
+  box-shadow: inset 0 -1px rgb(255 255 255 / 10%);
+}
+:global(.landing-redesign):has(.strip) :global(.site-header) {
+  top: max(40px, var(--landing-touch-min));
+}

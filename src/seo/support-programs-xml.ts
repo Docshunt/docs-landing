@@ -46,7 +46,7 @@ ${items}
 </rss>`;
 }
 
-function kstTime(value: string, endOfDay: boolean) {
+function kstTime(value: string, endOfDay = false) {
   const hasTimeZone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(value);
   const normalized = hasTimeZone
     ? value
@@ -57,16 +57,28 @@ function kstTime(value: string, endOfDay: boolean) {
   return Number.isNaN(time) ? undefined : time;
 }
 
-/** 마감이 지난 공고인지. 마감일이 없거나 읽을 수 없으면 지나지 않은 것으로 본다. */
-export function isSupportProgramClosed(program: SupportProgram, now: Date) {
+/** 기존 상세 페이지 배지는 API가 준 시각을 그대로 사용한다. */
+export function isLegacySupportProgramClosed(program: SupportProgram, now: Date) {
   if (!program.deadline) return false;
   const deadline = kstTime(program.deadline, program.deadlineDateOnly !== false);
   return deadline !== undefined && deadline < now.getTime();
 }
 
+/** 마감이 지난 공고인지. 마감일이 없거나 읽을 수 없으면 지나지 않은 것으로 본다. */
+export function isSupportProgramClosed(program: SupportProgram, now: Date) {
+  if (!program.deadline) return false;
+  // 날짜만 지정한 공고도 API에서는 자정이 붙은 ISO 문자열로 올 수 있다.
+  const calendarDate = /^\d{4}-\d{2}-\d{2}/.exec(program.deadline)?.[0];
+  if (calendarDate && (program.deadlineDateOnly === true || calendarDate === program.deadline)) {
+    const start = kstTime(calendarDate);
+    return start !== undefined && now.getTime() >= start + 86_400_000;
+  }
+  return isLegacySupportProgramClosed(program, now);
+}
+
 function sitemapDate(value: string | null | undefined) {
   if (!value) return undefined;
-  const time = kstTime(value, false);
+  const time = kstTime(value);
   return time === undefined ? undefined : new Date(time).toISOString().slice(0, 10);
 }
 

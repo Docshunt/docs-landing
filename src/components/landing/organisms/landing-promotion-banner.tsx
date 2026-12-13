@@ -17,7 +17,7 @@ function formatRemainingTime(end: string, now: number | null) {
   return `${days}일 ${[hours, minutes, remainder].map((value) => String(value).padStart(2, "0")).join(":")}`;
 }
 
-export function LandingPromotionBanner() {
+export function LandingPromotionBanner({ hidden = false }: { hidden?: boolean }) {
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export function LandingPromotionBanner() {
   const discount = Math.floor((1 - phase.max / (monthlyPlanPrices.Max * 6)) * 100);
 
   return (
-    <div className={styles.banner}>
+    <div className={styles.banner} data-hidden={hidden || undefined} inert={hidden}>
       <Link className={styles.link} href="/pricing">
         <span className={styles.copy}>
           마스터플랜 {phase.name} 최대 <strong>{discount}%</strong> 할인

@@ -16,6 +16,7 @@ import {
   websiteJsonLd,
 } from "@/seo/metadata";
 import "./globals.css";
+import "./landing-responsive.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
