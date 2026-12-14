@@ -73,6 +73,21 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
       ));
       return block.ordered ? <ol>{items}</ol> : <ul>{items}</ul>;
     }
+    case "subheading":
+      return <h3>{block.text}</h3>;
+    case "example":
+      return (
+        <div className="guide-example">
+          <p className="guide-example-title">예시 · {block.title}</p>
+          <dl>
+            <dt>고치기 전</dt>
+            <dd>{block.before}</dd>
+            <dt>고친 뒤</dt>
+            <dd>{block.after}</dd>
+          </dl>
+          <p className="guide-example-disclaimer">설명을 위해 만든 문장입니다. 실제 합격 사업계획서가 아니며 숫자도 가상입니다.</p>
+        </div>
+      );
     case "note":
       return (
         <div className="dh-note">
@@ -169,6 +184,11 @@ export function GuidePageTemplate({ guide }: { guide: GuidePage }) {
                 <span className="guide-status-checked">마지막 확인 {guide.status.checkedAt}</span>
               </div>
             </div>
+            <p className="guide-top-cta">
+              <GuideAppLink appUrl={GUIDE_APP_URL} campaign={guide.slug} className="dh-cta-button">
+                {GUIDE_CTA_LABEL}
+              </GuideAppLink>
+            </p>
             {guide.lead.map((paragraph) => (
               <p key={paragraph}>
                 <RichText text={paragraph} />
