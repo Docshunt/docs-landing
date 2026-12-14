@@ -7,6 +7,7 @@ register("./src-alias-loader.mjs", import.meta.url);
 const { GET } = await import("../../src/app/(crawler)/(blog)/feed.xml/route.ts");
 const { FULL_CONTENT_SLUGS, feedContentHtml } = await import("../../src/seo/blog-feed.ts");
 const { BLOG_POSTS } = await import("../../src/data/docshunt-blogs.ts");
+const { GUIDE_PAGES } = await import("../../src/data/guides/index.ts");
 
 const MAX_FEED_BYTES = 600_000;
 
@@ -44,6 +45,10 @@ test("RSS 본문 전체를 핵심 글과 최근 글에 넣고, XML이 올바르�
   assert.match(xml, /xmlns:content="http:\/\/purl\.org\/rss\/1\.0\/modules\/content\/"/);
 
   const byLink = new Map(feedItems.map((item) => [item.link, item]));
+  assert.deepEqual(
+    feedItems.slice(0, GUIDE_PAGES.length).map((item) => item.link),
+    GUIDE_PAGES.map((guide) => `https://docshunt.ai/guides/${guide.slug}`),
+  );
   const contentFor = (post) => byLink.get(new URL(post.sourceUrl, "https://docshunt.ai").href)?.content;
   const fullPosts = [...FULL_CONTENT_SLUGS].map((slug) => BLOG_POSTS.find((post) => post.slug === slug));
   for (const post of [...fullPosts, ...BLOG_POSTS.slice(0, 5)])

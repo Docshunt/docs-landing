@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { JsonLd } from "@/components/json-ld";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
+import { GuideNavLinks } from "@/components/site/molecules/guide-links/guide-nav-links";
 import { SUPPORT_PROGRAMS_DESCRIPTION, SUPPORT_PROGRAMS_TITLE, absoluteUrl, webPageJsonLd } from "@/seo/metadata";
 import { type SupportProgram, supportProgramId, supportProgramPath } from "@/server/support-programs";
 
@@ -31,6 +32,7 @@ export function SupportProgramListTemplate({ programs }: { programs: SupportProg
           RSS로 구독하기
         </a>
       </header>
+      <GuideNavLinks title="사업별 전체 정리" className="support-programs-guide-links" />
       {programs.length ? (
         <section className="support-program-grid" aria-label="최신 지원사업 공고">
           {programs.map((program) => (
