@@ -117,7 +117,7 @@ export const post96 = {
 
   <div class="dh-cta">
     <p>로컬트랙 사업비를 정리하고 있다면 독스헌트에서 과업별 비용, 증빙, 결제 시점과 사업자등록 일정을 함께 적어보세요. 부가세 처리처럼 놓치기 쉬운 항목을 제출 전 점검할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-local-track-vat-before-registration&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업비 계획 점검하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-local-track-vat-before-registration&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업비 계획 점검하기</a>
   </div>
 
   <section class="dh-sources">

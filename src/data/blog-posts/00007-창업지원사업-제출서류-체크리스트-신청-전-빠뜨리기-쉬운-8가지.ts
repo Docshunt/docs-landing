@@ -194,7 +194,7 @@ export const post07 = {
 
   <div class="dh-cta">
     <p>서류 목록을 정리했다면 남은 일은 사업계획서입니다. 독스헌트에 공고문과 기업 정보를 넣으면 공고 양식과 평가 항목에 맞춰 사업계획서 초안을 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-support-application-documents-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-support-application-documents-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

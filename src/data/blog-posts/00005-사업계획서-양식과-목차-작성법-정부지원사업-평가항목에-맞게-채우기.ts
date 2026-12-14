@@ -187,7 +187,7 @@ export const post05 = {
 
   <div class="dh-cta">
     <p>공고문과 아이템 정보를 넣으면 독스헌트가 네 평가항목에 맞춰 사업계획서 초안을 나누고, 항목마다 비어 있는 근거를 짚어 줍니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1778461267147x278620001529366040&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 평가항목별 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1778461267147x278620001529366040&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 평가항목별 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

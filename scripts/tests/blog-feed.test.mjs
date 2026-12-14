@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { register } from "node:module";
+import test from "node:test";
+
+register("./src-alias-loader.mjs", import.meta.url);
+
+const { GET } = await import("../../src/app/(crawler)/(blog)/feed.xml/route.ts");
+const { FULL_CONTENT_SLUGS, feedContentHtml } = await import("../../src/seo/blog-feed.ts");
+const { BLOG_POSTS } = await import("../../src/data/docshunt-blogs.ts");
+
+const MAX_FEED_BYTES = 600_000;
+
+function items(xml) {
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => ({
+    link: item.match(/<link>(.*?)<\/link>/)[1],
+    content: item.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/)?.[1],
+  }));
+}
+
+// Well-formedness outside CDATA: balanced tags and only predefined or numeric entities.
+function assertWellFormedXml(xml) {
+  assert.doesNotMatch(xml, /[\x00-\x08\x0B\x0C\x0E-\x1F]/);
+  const markup = xml.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, "").replace(/^<\?xml[^>]*\?>/, "");
+  assert.doesNotMatch(markup, /&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/i);
+  const stack = [];
+  for (const [tag, closing, name, selfClosing] of markup.matchAll(/<(\/?)([\w:]+)[^<>]*?(\/?)>/g)) {
+    if (selfClosing) continue;
+    if (closing) assert.equal(stack.pop(), name, `unbalanced ${tag}`);
+    else stack.push(name);
+  }
+  assert.deepEqual(stack, []);
+  assert.doesNotMatch(markup.replace(/<[^<>]*>/g, ""), /[<>]/);
+}
+
+test("RSS 본문 전체를 핵심 글과 최근 글에 넣고, XML이 올바르며 크기를 잰다", async () => {
+  const xml = await (await GET(new Request("https://docshunt.ai/feed.xml"))).text();
+  const feedItems = items(xml);
+  const bytes = Buffer.byteLength(xml);
+  console.log(
+    `feed.xml: ${bytes} bytes, ${feedItems.length} items, ${feedItems.filter((item) => item.content).length} with content:encoded`,
+  );
+  assert.ok(bytes < MAX_FEED_BYTES, `feed.xml is ${bytes} bytes`);
+  assertWellFormedXml(xml);
+  assert.match(xml, /xmlns:content="http:\/\/purl\.org\/rss\/1\.0\/modules\/content\/"/);
+
+  const byLink = new Map(feedItems.map((item) => [item.link, item]));
+  const contentFor = (post) => byLink.get(new URL(post.sourceUrl, "https://docshunt.ai").href)?.content;
+  const fullPosts = [...FULL_CONTENT_SLUGS].map((slug) => BLOG_POSTS.find((post) => post.slug === slug));
+  for (const post of [...fullPosts, ...BLOG_POSTS.slice(0, 5)])
+    assert.ok(post && contentFor(post), `missing full content for ${post?.slug}`);
+  const summaryOnly = BLOG_POSTS.slice(5).find((post) => !FULL_CONTENT_SLUGS.has(post.slug));
+  assert.ok(byLink.has(new URL(summaryOnly.sourceUrl, "https://docshunt.ai").href));
+  assert.equal(contentFor(summaryOnly), undefined);
+
+  for (const { content } of feedItems.filter((item) => item.content)) {
+    assert.doesNotMatch(content, /<style|\sstyle=|dh-cta|app\.docshunt\.ai|\$\{/);
+    for (const [, url] of content.matchAll(/\s(?:href|src)="([^"]*)"/g)) assert.match(url, /^https:\/\/docshunt\.ai\//);
+  }
+});
+
+test("본문의 주소, 앱 버튼, 외부 링크, CDATA 끝 표시를 피드용으로 바꾼다", () => {
+  const html = `<style>.x{}</style><p style="color:red">a]]>b <a href="https://example.com/x?a=1&amp;b=2" target="_blank">출처</a> <a href="/blog_detail/other">다른 글</a> <a href="#faq">FAQ</a> <a href="http://[">깨진 링크</a></p>
+<img src="/docshunt-assets/blog-inline/a.png" alt="그림"><img src="http://[" alt="깨진 그림"><div class="dh-cta"><p>초안</p><a class="dh-cta-button" href="https://app.docshunt.ai/f?utm_source=blog">시작</a></div><p>끝</p>`;
+  assert.equal(
+    feedContentHtml(html, "http://localhost:3011", "http://localhost:3011/blog_detail/this"),
+    `<p>a]]]]><![CDATA[>b 출처 <a href="http://localhost:3011/blog_detail/other">다른 글</a> <a href="http://localhost:3011/blog_detail/this#faq">FAQ</a> 깨진 링크</p>
+<img src="http://localhost:3011/docshunt-assets/blog-inline/a.png" alt="그림"><img alt="깨진 그림"><p>끝</p>`,
+  );
+});

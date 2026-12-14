@@ -114,7 +114,7 @@ export const post79 = {
 
   <div class="dh-cta">
     <p>한 트랙을 골랐다면 고객·문제·해결 근거가 같은 방향을 가리키는지 독스헌트에서 도전신청서 초안을 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-one-track-one-idea-rule&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 아이디어 구조 잡기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-one-track-one-idea-rule&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 아이디어 구조 잡기</a>
   </div>
 
   <section class="dh-sources">

@@ -197,7 +197,7 @@ export const post10 = {
 
   <div class="dh-cta">
     <p>근거 자료와 공고문이 준비됐다면 4단계 초안부터 독스헌트에 맡겨 볼 수 있습니다. 공고문과 기업 정보를 넣으면 평가항목에 맞춰 사업계획서 초안을 정리할 수 있습니다. 숫자와 고객 기록은 직접 채워 넣으세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777343094612x229953857115337000&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777343094612x229953857115337000&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

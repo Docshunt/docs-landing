@@ -108,7 +108,7 @@ export const post131 = {
 
   <div class="dh-cta">
     <p>사업장 주소가 정해지면 지원사업 신청서의 기업 정보와 사업계획서의 사업장 항목도 그 주소로 맞춰야 합니다. 독스헌트에 공고와 사업 내용을 넣으면 공고 양식에 맞춘 사업계획서 초안을 먼저 만들고, 소재지 조건이 있는 공고인지도 함께 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=shared-office-business-registration&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=shared-office-business-registration&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

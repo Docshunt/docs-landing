@@ -78,7 +78,7 @@ export const post58 = {
 
   <div class="dh-cta">
     <p>지원사업 공고와 신청서 질문을 함께 확인하면서, 멘토링에서 검증받을 핵심 질문을 먼저 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-mentor-registration-role&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-mentor-registration-role&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 준비하기</a>
   </div>
 
   <section class="dh-sources">

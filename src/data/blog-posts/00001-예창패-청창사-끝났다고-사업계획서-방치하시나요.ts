@@ -98,7 +98,7 @@ export const post01 = {
 
   <div class="dh-cta">
     <p>써둔 사업계획서와 새 공고문을 올리면 독스헌트가 새 양식의 문항 순서에 맞춰 초안을 다시 잡아줍니다. 숫자와 일정은 제출 전에 직접 확인하세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-reuse-support-program-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 다시 쓰기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-reuse-support-program-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 다시 쓰기</a>
   </div>
 
   <section class="dh-sources">

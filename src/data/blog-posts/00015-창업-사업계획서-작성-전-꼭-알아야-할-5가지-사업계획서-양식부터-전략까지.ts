@@ -100,7 +100,7 @@ export const post15 = {
 
   <div class="dh-cta">
     <p>준비표를 만들었다면 독스헌트에서 K-Startup·기업마당 공고를 고르거나 공고문과 양식을 직접 올려, 문항 순서에 맞춘 초안으로 옮겨 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-business-plan-form-prep&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 양식 맞춤 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-business-plan-form-prep&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 양식 맞춤 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

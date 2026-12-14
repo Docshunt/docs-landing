@@ -75,7 +75,7 @@ export const post51 = {
 
   <div class="dh-cta">
     <p>확인한 출처와 기존 사업 자료를 바탕으로 초안을 만들고, 아직 근거가 부족한 문장을 차례로 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-source-number-verification&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-source-number-verification&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
   </div>
 
   <section class="dh-sources">

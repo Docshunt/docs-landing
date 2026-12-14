@@ -83,7 +83,7 @@ export const post35 = {
 
   <div class="dh-cta">
     <p>기존 사업계획서에서 남길 내용과 새로 작성할 내용을 나누고 싶다면, 독스헌트에서 공고를 확인하며 다음 초안을 준비해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-revision-after-rejection&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 다시 작성하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-revision-after-rejection&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 다시 작성하기</a>
   </div>
 
   <section class="dh-sources">

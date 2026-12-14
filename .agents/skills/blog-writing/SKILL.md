@@ -131,7 +131,7 @@ npm run blog:check-copy
 node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 ```
 
-`blog:check-copy` fails strict posts (dated on or after its effective date) on emoji, banned AI phrases, unsupported performance numbers, out-of-range title/description length, and duplicate descriptions. Legacy posts are reported with `--backlog` and do not block unrelated work. It also lists time-sensitive posts whose verification is older than 180 days or whose title still says a notice is open.
+`blog:check-copy` fails strict posts (dated on or after its effective date) on emoji, banned AI phrases, unsupported performance numbers, out-of-range title/description length, and duplicate descriptions. Legacy posts are reported with `--backlog` and do not block unrelated work. In every post, legacy included, it fails `[app-link]` when a link goes to `${APP_URL}/f`; use `${APP_URL}/f/template`, which opens the notice list without a login wall. It also lists time-sensitive posts whose verification is older than 180 days or whose title still says a notice is open.
 
 ## Writing Guidelines
 

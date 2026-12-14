@@ -69,7 +69,7 @@ export const post52 = {
 
   <div class="dh-cta">
     <p>독스헌트에서는 공고를 선택한 뒤 요약된 조건을 확인하고, 기존 사업 정보를 바탕으로 항목별 초안을 이어서 작성할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-writing-ai-public-notice-first&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 공고부터 확인하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-writing-ai-public-notice-first&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 공고부터 확인하기</a>
   </div>
 
   <section class="dh-sources">

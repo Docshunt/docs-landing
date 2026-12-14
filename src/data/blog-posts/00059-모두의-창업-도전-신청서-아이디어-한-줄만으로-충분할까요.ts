@@ -82,7 +82,7 @@ export const post59 = {
 
   <div class="dh-cta">
     <p>아이디어 한 줄을 고객·문제·현재 대안·검증 계획으로 나누고, 다음 지원사업 공고에 맞춰 초안을 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-challenge-application-one-page&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-challenge-application-one-page&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 준비하기</a>
   </div>
 
   <section class="dh-sources">

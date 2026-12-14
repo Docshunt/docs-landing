@@ -164,7 +164,7 @@ export const post24 = {
 
   <div class="dh-cta">
     <p>컨설팅을 받기 전이라도, 독스헌트로 공고 양식에 맞춘 초안을 먼저 만들어 두면 검토받을 문서가 생깁니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-consulting-cost&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 초안 먼저 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-consulting-cost&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 초안 먼저 만들기</a>
   </div>
 
   <section class="dh-sources">

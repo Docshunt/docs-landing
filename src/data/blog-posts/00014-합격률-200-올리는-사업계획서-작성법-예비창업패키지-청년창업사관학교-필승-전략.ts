@@ -102,7 +102,7 @@ export const post14 = {
 
   <div class="dh-cta">
     <p>평가항목별 근거를 모았다면 독스헌트에서 공고 양식에 맞춰 초안을 만들고, 항목끼리 숫자가 어긋나지 않는지 점검해 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-business-plan&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-business-plan&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

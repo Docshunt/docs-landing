@@ -142,7 +142,7 @@ export const post64 = {
 
   <div class="dh-cta">
     <p>흩어진 고객 인터뷰와 실행 기록을 새 공고의 사업계획서 항목별 초안으로 옮겨 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-review-reading-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-review-reading-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

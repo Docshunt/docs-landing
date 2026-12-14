@@ -109,7 +109,7 @@ export const post87 = {
 
   <div class="dh-cta">
     <p>활동 목적과 예상 결과를 정했다면 독스헌트에서 고객 문제, 검증 방법과 다음 실행이 서로 맞물리는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-activity-fund-eligible-expenses&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 검증계획 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-activity-fund-eligible-expenses&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 검증계획 정리하기</a>
   </div>
 
   <section class="dh-sources">

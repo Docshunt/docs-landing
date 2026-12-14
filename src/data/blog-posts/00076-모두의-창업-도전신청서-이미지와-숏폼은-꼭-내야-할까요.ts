@@ -121,7 +121,7 @@ export const post76 = {
 
   <div class="dh-cta">
     <p>이미지를 고르기 전에 고객 문제와 현재 검증 내용을 문장으로 정리하고, 글만으로 부족한 한 장면만 선택 자료로 보완해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-application-image-shortform&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 도전신청서 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-application-image-shortform&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 도전신청서 정리하기</a>
   </div>
 
   <section class="dh-sources">

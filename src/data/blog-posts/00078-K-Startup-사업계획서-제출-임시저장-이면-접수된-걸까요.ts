@@ -105,7 +105,7 @@ export const post78 = {
 
   <div class="dh-cta">
     <p>K-Startup에 올릴 최종 파일을 준비하고 있다면, 공고 질문과 근거가 빠짐없이 연결됐는지 독스헌트에서 먼저 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=k-startup-business-plan-submission-complete&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 제출 전 점검하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=k-startup-business-plan-submission-complete&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 제출 전 점검하기</a>
   </div>
 
   <section class="dh-sources">

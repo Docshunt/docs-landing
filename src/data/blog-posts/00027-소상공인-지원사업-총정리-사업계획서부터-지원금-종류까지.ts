@@ -109,7 +109,7 @@ export const post27 = {
 
   <div class="dh-cta">
     <p>지원사업 공고를 골랐다면 독스헌트에 공고문과 양식을 올려 평가 기준에 맞춘 사업계획서 초안을 만들어 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=small-business-support-programs&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=small-business-support-programs&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

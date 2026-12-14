@@ -65,7 +65,7 @@ export const post50 = {
 
   <div class="dh-cta">
     <p>공고별로 필요한 질문에 답하며, 사업계획서를 제출 전 단계까지 고도화해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=ai-business-plan-interview-update&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">AI 인터뷰로 사업계획서 시작하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=ai-business-plan-interview-update&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">AI 인터뷰로 사업계획서 시작하기</a>
   </div>
 </div>`,
 } satisfies BlogPost;

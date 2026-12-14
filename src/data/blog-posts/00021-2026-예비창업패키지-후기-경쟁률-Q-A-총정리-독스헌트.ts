@@ -141,7 +141,7 @@ export const post21 = {
 
   <div class="dh-cta">
     <p>신청 자격을 확인했다면 독스헌트에서 공고와 양식을 고르고, 질문에 답하며 평가항목별 사업계획서 초안을 만들어 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-eligibility&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-eligibility&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
   </div>
 
   <section class="dh-sources">

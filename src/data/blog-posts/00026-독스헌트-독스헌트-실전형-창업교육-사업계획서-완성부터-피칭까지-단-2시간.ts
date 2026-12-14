@@ -74,7 +74,7 @@ export const post26 = {
 
   <div class="dh-cta">
     <p>지금 독스헌트에서는 K-Startup·기업마당 공고를 고르거나 공고문과 양식을 올려, 문항별 사업계획서 초안을 만들 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=practical-startup-education&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=practical-startup-education&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

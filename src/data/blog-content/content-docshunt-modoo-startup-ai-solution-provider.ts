@@ -63,7 +63,7 @@ export default `<div class="dh-seo-post" style="font-size:18px; line-height:1.88
   <p style="margin:0 0 20px;">핵심은 모두의 창업 참가자가 문서 작업에 시간을 빼앗기지 않고, 아이디어 검증과 실행 준비에 더 집중할 수 있게 만드는 것입니다. 독스헌트는 기존 서비스 안에서 아이디어 정리와 사업계획서 초안 작성을 자연스럽게 이어갈 수 있도록 돕겠습니다.</p>
 
   <div class="dh-cta-row">
-    <a class="dh-cta-button" href="${APP_URL}/f" target="_blank" rel="noopener">모두의 창업 사업계획서 초안 무료로 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template" target="_blank" rel="noopener">모두의 창업 사업계획서 초안 무료로 만들기</a>
   </div>
 
   <p style="margin:36px 0 0; color:#6E7687; font-size:15px; line-height:1.7;">참고: 모두의 창업 세부 지원 내용과 일정은 <a href="https://www.modoo.or.kr/" target="_blank" rel="noopener">모두의 창업 공식 홈페이지</a>에서 확인할 수 있습니다.</p>

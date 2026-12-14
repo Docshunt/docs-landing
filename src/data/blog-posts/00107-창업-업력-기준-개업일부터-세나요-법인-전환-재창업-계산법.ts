@@ -151,7 +151,7 @@ export const post107 = {
 
   <div class="dh-cta">
     <p>업력이 맞는 공고를 찾았다면 다음은 사업계획서입니다. 독스헌트에 기업 정보와 공고문을 넣으면 신청 자격과 평가 항목에 맞춰 사업계획서 초안을 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-business-age-criteria&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-business-age-criteria&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

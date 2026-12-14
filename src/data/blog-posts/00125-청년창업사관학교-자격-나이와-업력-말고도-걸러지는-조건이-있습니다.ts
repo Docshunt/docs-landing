@@ -152,7 +152,7 @@ export const post125 = {
 
   <div class="dh-cta">
     <p>청년창업사관학교 서류심사는 공고 양식에 맞춘 사업계획서로만 평가합니다. 독스헌트에 공고와 회사 정보를 넣으면 양식 목차에 맞춘 사업계획서 초안을 먼저 만들어 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=youth-startup-academy-eligibility&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=youth-startup-academy-eligibility&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">
