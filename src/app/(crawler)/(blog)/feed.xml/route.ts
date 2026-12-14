@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from "@/data/docshunt-blogs";
+import { feedContentHtml, feedPosts } from "@/seo/blog-feed";
 import { BLOG_LIST_DESCRIPTION, dateToIso } from "@/seo/metadata";
 import { requestOrigin, absoluteOriginUrl } from "@/seo/request-origin";
 import { escapeXml } from "@/seo/sitemap-xml";
@@ -20,8 +21,8 @@ export function GET(request: Request) {
   const lastBuildDate = BLOG_POSTS.map((post) => post.modifiedDate ?? post.date)
     .sort()
     .at(-1)!;
-  const items = BLOG_POSTS.slice(0, 50)
-    .map((post) => {
+  const items = feedPosts()
+    .map(({ post, html }) => {
       const link = url(post.sourceUrl);
 
       return `  <item>
@@ -29,14 +30,16 @@ export function GET(request: Request) {
     <link>${escapeXml(link)}</link>
     <guid isPermaLink="true">${escapeXml(link)}</guid>
     <pubDate>${rssDate(post.date)}</pubDate>
-    <description>${escapeXml(post.description)}</description>
+    <description>${escapeXml(post.description)}</description>${
+      html ? `\n    <content:encoded><![CDATA[${feedContentHtml(html, origin, link)}]]></content:encoded>` : ""
+    }
   </item>`;
     })
     .join("\n");
 
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>독스헌트 블로그</title>
     <link>${url("/blog_list")}</link>
