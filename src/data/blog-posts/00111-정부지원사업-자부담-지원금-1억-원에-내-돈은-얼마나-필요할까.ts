@@ -166,7 +166,7 @@ export const post111 = {
 
   <div class="dh-cta">
     <p>현금과 현물 금액을 정했다면 사업비 표와 본문 계획을 맞출 차례입니다. 독스헌트에 공고와 사업 내용을 넣으면 양식에 맞춘 사업계획서 초안을 만들 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=government-grant-self-funding&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=government-grant-self-funding&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

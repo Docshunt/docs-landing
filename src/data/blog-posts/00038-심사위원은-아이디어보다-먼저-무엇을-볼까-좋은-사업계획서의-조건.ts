@@ -219,7 +219,7 @@ export const post38 = {
 
 <div class="dh-cta">
   <p>아이디어를 한 문장으로 정리하고 문제·해결책·시장·팀의 흐름을 초안으로 만들어보세요. 그다음 독스헌트와 계속 질문하며 근거를 보완할 수 있습니다.</p>
-  <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-evaluation-interview&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
+  <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-evaluation-interview&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
 </div>
 </div>`,
 } satisfies BlogPost;

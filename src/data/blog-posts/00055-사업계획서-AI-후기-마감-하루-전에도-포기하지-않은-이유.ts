@@ -136,7 +136,7 @@ export const post55 = {
 
   <div class="dh-cta">
     <p>마감이 가까운 지원사업의 질문을 확인했다면, 독스헌트에서 검수할 수 있는 첫 초안부터 만들어보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-review-deadline-day-jigu-on-earth-interview&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-review-deadline-day-jigu-on-earth-interview&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 초안 만들기</a>
   </div>
 
   <p>영상 인터뷰 보기 → <a href="https://youtu.be/2pamKM3ZhCQ" target="_blank" rel="noopener noreferrer">마감 하루 전, 사업계획서 완성하는 방법</a></p>

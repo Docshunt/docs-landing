@@ -138,7 +138,7 @@ export const post130 = {
 
   <div class="dh-cta">
     <p>지원사업 사업계획서의 인력 계획에는 채용 시기와 월 인건비를 함께 적습니다. 독스헌트에 공고와 사업 내용을 넣으면 공고 양식에 맞춘 사업계획서 초안을 먼저 만들고, 인건비 칸에 4대보험 회사 몫까지 넣어 다시 맞춰 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=four-major-insurance-first-employee&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=four-major-insurance-first-employee&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

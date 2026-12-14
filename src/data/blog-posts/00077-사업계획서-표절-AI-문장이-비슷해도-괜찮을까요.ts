@@ -108,7 +108,7 @@ export const post77 = {
 
   <div class="dh-cta">
     <p>출처를 확인한 고객 기록과 실험 결과를 준비했다면, 질문별로 근거를 나눠 독스헌트에서 사업계획서 초안을 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-plagiarism-similarity-check&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 내 근거로 초안 쓰기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-plagiarism-similarity-check&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 내 근거로 초안 쓰기</a>
   </div>
 
   <section class="dh-sources">

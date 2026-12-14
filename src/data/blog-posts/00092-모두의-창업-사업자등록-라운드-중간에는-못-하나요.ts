@@ -109,7 +109,7 @@ export const post92 = {
 
   <div class="dh-cta">
     <p>등록 시점과 업종을 정해야 한다면 독스헌트에서 현재 라운드, 사업화 단계와 남은 실행 과업을 먼저 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-business-registration-during-round&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 등록 전 과업 점검하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-business-registration-during-round&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 등록 전 과업 점검하기</a>
   </div>
 
   <section class="dh-sources">

@@ -114,7 +114,7 @@ export const post104 = {
   </div>
   <div class="dh-cta">
     <p>사업이 바꾸고 싶은 고객의 불편과 남기고 싶은 변화를 사업계획서에 먼저 적어보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=mark-cuban-cost-plus-drugs-price-transparency&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=mark-cuban-cost-plus-drugs-price-transparency&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

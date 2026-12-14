@@ -115,7 +115,7 @@ export const post41 = {
 
   <div class="dh-cta">
     <p>기존 사업계획서의 핵심 맥락을 유지하면서 다음 공고의 문항과 HWP 양식에 맞는 초안을 준비해보세요. 마지막 사실 확인과 제출 판단은 대표가 직접 맡아야 합니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-application-strategy&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 다음 지원사업 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-application-strategy&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 다음 지원사업 준비하기</a>
   </div>
 
   <section class="dh-sources">

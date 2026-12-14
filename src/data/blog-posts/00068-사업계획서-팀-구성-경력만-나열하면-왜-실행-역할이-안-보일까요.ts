@@ -80,7 +80,7 @@ export const post68 = {
 
   <div class="dh-cta">
     <p>팀원의 경력과 이번 공고의 과업을 따로 정리한 뒤, 담당자·완료 시점·근거가 연결된 초안으로 바꿔보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-team-role-evidence&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 팀 구성 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-team-role-evidence&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 팀 구성 정리하기</a>
   </div>
 
   <section class="dh-sources">

@@ -191,7 +191,7 @@ export const post39 = {
 
   <div class="dh-cta">
     <p>인터뷰 메모에서 확인한 사실과 다음 검증을 정리했다면, 독스헌트에서 공고 문항에 맞는 문제 정의와 실행계획으로 연결해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=customer-interview-evidence-business-plan&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 근거 문장 작성하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=customer-interview-evidence-business-plan&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 근거 문장 작성하기</a>
   </div>
 
   <section class="dh-sources">

@@ -165,7 +165,7 @@ export const post08 = {
 
   <div class="dh-cta">
     <p>심사 의견을 정리했다면 독스헌트에 아이디어와 바꾼 점을 넣어 고객 문제, 해결 방식, 실행 계획 순서로 신청서 초안을 다시 잡아 볼 수 있습니다. 초안은 내가 확인한 사실에 맞게 직접 고쳐 쓰세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777862024151x122956064282869310&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 재도전 초안 잡기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777862024151x122956064282869310&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 재도전 초안 잡기</a>
   </div>
 
   <section class="dh-sources">

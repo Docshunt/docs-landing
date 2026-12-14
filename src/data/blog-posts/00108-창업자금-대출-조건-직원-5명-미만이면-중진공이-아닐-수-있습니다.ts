@@ -159,7 +159,7 @@ export const post108 = {
 
   <div class="dh-cta">
     <p>정책자금 평가도 결국 사업계획의 타당성을 봅니다. 독스헌트에 기업 정보와 자금 사용 계획을 넣으면 평가 항목에 맞춰 사업계획서 초안을 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-loan-conditions&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-loan-conditions&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

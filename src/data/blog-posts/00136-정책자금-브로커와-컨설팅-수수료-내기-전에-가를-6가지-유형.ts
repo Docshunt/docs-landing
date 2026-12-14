@@ -161,7 +161,7 @@ export const post136 = {
 
   <div class="dh-cta">
     <p>사업계획 문단을 혼자 쓰기 어렵다면 독스헌트에 회사 정보와 공고를 넣어 초안을 먼저 받아 보세요. 초안은 대표 본인 계정에서 만들고 고치기 때문에, 제출하는 문장을 끝까지 본인이 확인할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=policy-fund-broker-consulting-fee&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=policy-fund-broker-consulting-fee&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

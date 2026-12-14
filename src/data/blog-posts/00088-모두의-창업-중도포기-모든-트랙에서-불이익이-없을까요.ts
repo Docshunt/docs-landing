@@ -107,7 +107,7 @@ export const post88 = {
 
   <div class="dh-cta">
     <p>계속 참여할지 판단하려면 남은 일정과 검증 목표를 먼저 나눠보세요. 독스헌트에서 현재 근거와 다음 과업을 다시 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-withdrawal-track-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 남은 과업 점검하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-withdrawal-track-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 남은 과업 점검하기</a>
   </div>
 
   <section class="dh-sources">

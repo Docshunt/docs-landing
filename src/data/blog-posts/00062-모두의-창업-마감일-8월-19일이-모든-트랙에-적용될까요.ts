@@ -97,7 +97,7 @@ export const post62 = {
 
   <div class="dh-cta">
     <p>다음 모집 전에 도전신청서에 쓸 고객 문제, 검증 기록, 실행 계획을 미리 정리해 두면 공고가 나온 뒤 문항에 맞춰 옮기기만 하면 됩니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-deadline-track-check&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 초안 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-deadline-track-check&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 초안 준비하기</a>
   </div>
 
   <section class="dh-sources">

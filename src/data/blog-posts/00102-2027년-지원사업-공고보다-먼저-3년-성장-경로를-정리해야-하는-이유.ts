@@ -111,7 +111,7 @@ export const post102 = {
 
   <div class="dh-cta">
     <p>공고에 맞춰 급하게 고치는 대신, 우리 사업의 문제·목표·필요한 자원·증명할 지표를 먼저 정리해보세요. 독스헌트에서 사업계획서의 흐름을 바로 시작할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=2027-support-program-budget-growth-path&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=2027-support-program-budget-growth-path&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

@@ -111,7 +111,7 @@ export const post93 = {
 
   <div class="dh-cta">
     <p>상담 신청 전에 기술창업 문제, 보유 근거, 사업계획서에 반영할 내용을 한 번에 정리해보세요. 독스헌트에서 지원사업 질문을 사업계획서 문장으로 바꿔볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-onestop-center-eligibility-consultation&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 질문 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-onestop-center-eligibility-consultation&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 질문 정리하기</a>
   </div>
 
   <section class="dh-sources">

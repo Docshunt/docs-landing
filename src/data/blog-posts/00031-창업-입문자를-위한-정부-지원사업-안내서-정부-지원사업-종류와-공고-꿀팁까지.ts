@@ -116,7 +116,7 @@ export const post31 = {
 
   <div class="dh-cta">
     <p>내 단계에 맞는 공고를 골랐다면 독스헌트에서 공고를 선택하거나 공고문과 양식을 올려, 평가항목에 맞춘 사업계획서 초안을 만들어 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=government-support-program-types&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=government-support-program-types&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
   </div>
 
   <section class="dh-sources">

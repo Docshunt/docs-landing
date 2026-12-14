@@ -155,7 +155,7 @@ export const post113 = {
 
   <div class="dh-cta">
     <p>업종을 정리했다면 사업계획서의 아이템 설명도 같은 말로 맞춰 둘 차례입니다. 독스헌트에 공고와 사업 내용을 넣으면 공고 양식에 맞춘 초안을 먼저 만들어 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-registration-industry-code&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-registration-industry-code&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

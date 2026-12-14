@@ -81,7 +81,7 @@ export const post71 = {
 
   <div class="dh-cta">
     <p>아이디어 설명을 잠시 덮고 문제를 처음 본 장면, 반복을 확인한 기록, 다음에 물어볼 질문을 세 줄로 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-idea-background-story&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 배경 문장 다듬기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-idea-background-story&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 배경 문장 다듬기</a>
   </div>
 
   <section class="dh-sources">

@@ -78,7 +78,7 @@ export const post56 = {
 
   <div class="dh-cta">
     <p>공고문과 팀 정보를 바탕으로 초안을 만들고, 부족한 근거를 다시 묻는 방식으로 사업계획서를 준비해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-recommendation-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-recommendation-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업계획서 시작하기</a>
   </div>
 
   <section class="dh-sources">

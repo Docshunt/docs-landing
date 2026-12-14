@@ -112,7 +112,7 @@ export const post95 = {
 
   <div class="dh-cta">
     <p>외주 계약을 넣어야 한다면 독스헌트에서 과업, 산출물, 지급 시점과 사업비 항목을 먼저 정리해보세요. 계약서 문장과 사업계획서 실행계획이 어긋나는 부분을 줄일 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-outsourcing-advance-payment-limit&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 외주 과업 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-outsourcing-advance-payment-limit&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 외주 과업 정리하기</a>
   </div>
 
   <section class="dh-sources">

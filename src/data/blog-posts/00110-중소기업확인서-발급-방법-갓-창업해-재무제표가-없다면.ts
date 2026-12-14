@@ -151,7 +151,7 @@ export const post110 = {
 
   <div class="dh-cta">
     <p>확인서를 신청해 두었다면 남은 시간은 사업계획서에 쓰면 됩니다. 독스헌트에 공고와 기업 정보를 넣으면 양식에 맞춘 사업계획서 초안을 만들 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=sme-confirmation-certificate&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=sme-confirmation-certificate&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

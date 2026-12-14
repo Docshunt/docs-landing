@@ -165,7 +165,7 @@ export const post135 = {
 
   <div class="dh-cta">
     <p>아이디어 한 줄을 정리했다면 독스헌트에 공고와 아이디어를 넣어 사업계획서 초안을 받아 보세요. 지역 예선과 공개 피칭에서 쓸 문제·해결·판매 계획 문단을 한 번에 펼쳐 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=new-business-startup-academy-modoo-local-track&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=new-business-startup-academy-modoo-local-track&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

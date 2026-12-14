@@ -16,6 +16,8 @@ const STALE_AFTER_DAYS = 180;
 const TIME_SENSITIVE_CATEGORIES = new Set(["support-programs", "startup-programs"]);
 const TIME_SENSITIVE_TITLE = /공고|모집|마감|접수|신청/;
 const OPEN_NOTICE_WORDING = /공고\s*오픈|모집\s*중|접수\s*중|D-\d+/;
+// App /f shows logged-out visitors a login modal they cannot close; /f/template opens the notice list first.
+const LOGIN_WALL_APP_LINK = /href="\$\{APP_URL\}\/f[?"]/;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../");
 const postsDir = path.join(root, "src/data/blog-posts");
@@ -134,6 +136,7 @@ const posts = fs
       category: categories.get(slug),
       modified,
       verificationDate,
+      loginWallLink: LOGIN_WALL_APP_LINK.test(source),
       text: visibleText(source),
       claimText: visibleText(source, { skipVerifiedClaims: true }),
       strict: allStrict || (parseDate(modified) ?? new Date(0)) >= effective,
@@ -189,6 +192,15 @@ for (const post of posts) {
   for (const phrase of WATCH_PHRASES) {
     const count = post.text.split(phrase).length - 1;
     if (count >= 2) report(post, "warn", "watch-phrase", `body: "${phrase}" x${count}`);
+  }
+  if (post.loginWallLink) {
+    findings.push({
+      file: post.file,
+      slug: post.slug,
+      level: "error",
+      rule: "app-link",
+      detail: "link to ${APP_URL}/f; use ${APP_URL}/f/template",
+    });
   }
   const exclamations = (post.text.match(/!/g) ?? []).length;
   if (exclamations > 2) report(post, "warn", "exclamation", `body: ${exclamations} exclamation marks`);

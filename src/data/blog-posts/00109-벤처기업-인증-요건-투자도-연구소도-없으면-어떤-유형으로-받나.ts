@@ -173,7 +173,7 @@ export const post109 = {
 
   <div class="dh-cta">
     <p>혁신성장·예비벤처유형의 평가는 사업계획서가 좌우합니다. 독스헌트에 기업 정보와 기술 설명을 넣으면 기술 혁신성과 시장 전망이 드러나도록 사업계획서 초안을 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=venture-company-certification-requirements&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=venture-company-certification-requirements&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

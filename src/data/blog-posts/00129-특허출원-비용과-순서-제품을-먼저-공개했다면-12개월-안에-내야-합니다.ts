@@ -132,7 +132,7 @@ export const post129 = {
 
   <div class="dh-cta">
     <p>지원사업 사업계획서에 기술의 차별성과 지식재산 확보 계획을 적을 때는 출원번호, 출원일, 심사청구 여부처럼 확인할 수 있는 사실부터 써야 문장이 흔들리지 않습니다. 독스헌트에 공고와 사업 내용을 넣으면 공고 양식에 맞춘 사업계획서 초안을 먼저 만들고, 기술·지식재산 칸을 지금 상태에 맞게 고칠 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=patent-application-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=patent-application-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

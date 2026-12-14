@@ -76,7 +76,7 @@ export default `<div class="dh-seo-post" style="font-size:18px; line-height:1.88
   <p style="margin:0 0 20px;">이미 수많은 밤을 새우며 고생해 써둔 귀한 사업계획서입니다. 아깝게 방치하지 말고, 올 한 해 쏟아질 수많은 지원사업 합격을 위한 발판으로 다시 활용해보시길 바랍니다.</p>
 
   <div class="dh-cta-row">
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=docshunt_blog&amp;utm_medium=owned&amp;utm_campaign=business_plan_reuse&amp;utm_content=blog_cta" target="_blank" rel="noopener">독스헌트로 사업계획서 다시 활용하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=docshunt_blog&amp;utm_medium=owned&amp;utm_campaign=business_plan_reuse&amp;utm_content=blog_cta" target="_blank" rel="noopener">독스헌트로 사업계획서 다시 활용하기</a>
   </div>
 
   <p class="dh-source">참고: <a href="https://www.k-startup.go.kr/web" target="_blank" rel="noopener">K-Startup 창업지원포털</a>, <a href="https://start.kosmes.or.kr/" target="_blank" rel="noopener">청년창업사관학교</a></p>

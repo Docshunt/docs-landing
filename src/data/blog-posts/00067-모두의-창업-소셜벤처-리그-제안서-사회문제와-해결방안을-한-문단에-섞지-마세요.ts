@@ -106,7 +106,7 @@ export const post67 = {
 
   <div class="dh-cta">
     <p>네 개 항목의 질문을 분리한 뒤, 보유한 통계·인터뷰·실행 자료를 해당 질문의 근거로 연결해 초안을 작성해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-social-venture-solution-proposal&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 제안서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-social-venture-solution-proposal&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 제안서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

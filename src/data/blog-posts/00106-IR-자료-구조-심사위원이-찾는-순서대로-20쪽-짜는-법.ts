@@ -168,7 +168,7 @@ export const post106 = {
 
   <div class="dh-cta">
     <p>공고문과 지금 쓰고 있는 사업계획서를 독스헌트에 올리면, 공고가 요구한 평가 항목과 필수 기재사항이 빠짐없이 들어갔는지 확인하고 IR 장표 순서로 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-ir-deck-structure&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 IR 자료 점검하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-ir-deck-structure&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 IR 자료 점검하기</a>
   </div>
 
   <section class="dh-sources">

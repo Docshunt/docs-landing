@@ -105,7 +105,7 @@ export const post16 = {
 
   <div class="dh-cta">
     <p>새 공고가 나오면 독스헌트에 공고문을 올려 문항과 평가항목을 정리하고, 미리 모아둔 기록으로 초안을 만들어 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=early-startup-package-notice&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 다음 공고 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=early-startup-package-notice&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 다음 공고 준비하기</a>
   </div>
 
   <section class="dh-sources">

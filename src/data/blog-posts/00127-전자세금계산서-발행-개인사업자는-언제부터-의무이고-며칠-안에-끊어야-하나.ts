@@ -121,7 +121,7 @@ export const post127 = {
 
   <div class="dh-cta">
     <p>세금계산서 발급 내역은 거래처와 날짜, 금액이 함께 남는 매출 기록입니다. 지원사업 사업계획서에 매출 실적이나 첫 고객 사례를 적을 때 이 기록을 기준으로 숫자를 맞춰 두면 설명이 흔들리지 않습니다. 독스헌트에 공고와 사업 내용을 넣으면 공고 양식에 맞춘 사업계획서 초안을 먼저 만들어 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=e-tax-invoice-issuance&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=e-tax-invoice-issuance&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

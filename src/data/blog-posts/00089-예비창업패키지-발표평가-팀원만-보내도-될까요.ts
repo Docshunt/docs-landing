@@ -103,7 +103,7 @@ export const post89 = {
 
   <div class="dh-cta">
     <p>발표자료를 만들기 전에 대표자 답변과 팀원 보완 답변을 나눠보세요. 독스헌트에서 개발 동기, 시장진입 전략, 성과 계획과 팀 역량을 한 흐름으로 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-presentation-applicant-attendance&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 발표 흐름 점검하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-presentation-applicant-attendance&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 발표 흐름 점검하기</a>
   </div>
 
   <section class="dh-sources">

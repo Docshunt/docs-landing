@@ -81,7 +81,7 @@ export const post61 = {
 
   <div class="dh-cta">
     <p>경쟁률만 비교하기 전에 최신 공고의 분야·주관기관·평가항목을 정리하고, 내 사업의 근거를 항목별로 연결해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-competition-managing-institution&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-competition-managing-institution&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 준비하기</a>
   </div>
 
   <section class="dh-sources">

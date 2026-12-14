@@ -128,7 +128,7 @@ export const post17 = {
 
   <div class="dh-cta">
     <p>독스헌트에 공고문과 한글(HWP·HWPX) 양식을 올리면 문항 구조에 맞춘 초안을 만들고, 고친 문서를 한글 파일로 내보낼 수 있습니다. 근거가 남았는지는 제출 전에 직접 확인하세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=hwp-business-plan-template&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 한글 양식 채우기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=hwp-business-plan-template&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 한글 양식 채우기</a>
   </div>
 
   <section class="dh-sources">

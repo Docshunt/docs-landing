@@ -92,7 +92,7 @@ export const post20 = {
 
   <div class="dh-cta">
     <p>지난 사업계획서가 있다면 독스헌트에 올려 새 공고 양식에 맞춘 초안으로 다시 정리해 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-interview&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 재도전 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-interview&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 재도전 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

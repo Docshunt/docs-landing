@@ -63,7 +63,7 @@ export const post12 = {
 
   <div class="dh-cta">
     <p>신청할 공고를 골랐다면 독스헌트에서 공고문과 양식을 기준으로 초안을 만들어 보세요. 한 번 정리한 아이템·고객 정보는 사업 메모리에 남아 다음 지원사업을 준비할 때 다시 쓸 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-business-plan-costs&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 공고 맞춤 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-business-plan-costs&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 공고 맞춤 초안 만들기</a>
   </div>
 
   <section class="dh-sources">
