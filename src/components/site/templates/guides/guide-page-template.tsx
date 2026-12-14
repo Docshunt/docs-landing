@@ -41,7 +41,7 @@ export function GuidePageTemplate({ guide }: { guide: GuidePage }) {
             <GuideRelatedPosts slugs={guide.relatedPostSlugs} />
           </div>
         </div>
-        <BlogVerification date={guide.status.checkedAt} {...guide.verification} />
+        <BlogVerification date={guide.status.checkedAt} note={guide.verification.note} sources={guide.verification.sources} />
       </article>
     </BlogPageShell>
   );
