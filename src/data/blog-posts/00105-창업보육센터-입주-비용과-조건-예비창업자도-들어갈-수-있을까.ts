@@ -162,7 +162,7 @@ export const post105 = {
 
   <div class="dh-cta">
     <p>입주 공고마다 사업계획서 양식과 평가 항목이 다릅니다. 독스헌트에 공고문을 올리면 그 센터의 평가 방식과 프로그램에 맞춰 입주 필요성과 활용 계획 문단을 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-incubator-move-in-cost-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 입주 사업계획서 쓰기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-incubator-move-in-cost-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 입주 사업계획서 쓰기</a>
   </div>
 
   <section class="dh-sources">

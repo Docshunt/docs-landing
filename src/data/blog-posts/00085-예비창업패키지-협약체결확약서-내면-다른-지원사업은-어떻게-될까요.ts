@@ -98,7 +98,7 @@ export const post85 = {
 
   <div class="dh-cta">
     <p>선택한 사업이 정해졌다면 독스헌트에서 협약기간 안에 끝낼 과업, 비용과 검증 일정을 나란히 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-agreement-commitment-other-programs&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 실행계획 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-agreement-commitment-other-programs&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 실행계획 정리하기</a>
   </div>
 
   <section class="dh-sources">

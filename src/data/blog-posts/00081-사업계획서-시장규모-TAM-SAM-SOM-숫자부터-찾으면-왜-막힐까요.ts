@@ -105,7 +105,7 @@ export const post81 = {
 
   <div class="dh-cta">
     <p>고객 수와 가격의 근거를 정리했다면 독스헌트에서 문제인식, 목표시장과 시장진입 전략의 숫자가 서로 맞는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-market-size-tam-sam-som&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 시장규모 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-market-size-tam-sam-som&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 시장규모 정리하기</a>
   </div>
 
   <section class="dh-sources">

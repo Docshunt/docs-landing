@@ -118,7 +118,7 @@ export const post91 = {
 
   <div class="dh-cta">
     <p>아이템을 바꾸기 전에 독스헌트에서 기존 사업계획서와 새 방향을 나란히 정리해보세요. 고객, 문제, 핵심가치가 유지되는지 먼저 확인할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-item-change-after-selection&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 변경 범위 점검하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-item-change-after-selection&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 변경 범위 점검하기</a>
   </div>
 
   <section class="dh-sources">

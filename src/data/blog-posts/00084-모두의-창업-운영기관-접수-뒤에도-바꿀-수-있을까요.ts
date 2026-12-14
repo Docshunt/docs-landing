@@ -111,7 +111,7 @@ export const post84 = {
 
   <div class="dh-cta">
     <p>운영기관과 지역을 정했다면, 독스헌트에서 고객 검증과 실행 일정이 선택한 기관의 프로그램과 맞는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-operating-organization-change&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 실행계획 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-operating-organization-change&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 실행계획 정리하기</a>
   </div>
 
   <section class="dh-sources">

@@ -105,7 +105,7 @@ export const post19 = {
 
   <div class="dh-cta">
     <p>고객 기록과 화면 캡처를 모았다면 독스헌트에서 평가항목에 맞춘 초안을 미리 만들어 두고, 공고가 나오면 그 양식에 맞춰 옮겨 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-preparation&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 미리 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-preparation&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 미리 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

@@ -176,7 +176,7 @@ export const post117 = {
 
   <div class="dh-cta">
     <p>확인서를 기다리는 동안에는 발표평가 자료와 협약 서류를 준비하게 됩니다. 독스헌트에 공고와 사업 내용을 넣으면 공고 양식에 맞춘 사업계획서 초안을 먼저 만들어 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-company-confirmation-certificate&amp;utm_content=blog_cta" ${ext}>독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-company-confirmation-certificate&amp;utm_content=blog_cta" ${ext}>독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

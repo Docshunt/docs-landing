@@ -157,7 +157,7 @@ export const post132 = {
 
   <div class="dh-cta">
     <p>창업중심대학 서류평가는 10쪽 이내 사업계획서 하나로 문제인식, 실현가능성, 성장전략, 팀 구성을 봅니다. 독스헌트에 공고와 회사 정보를 넣으면 평가 항목 순서에 맞춘 사업계획서 초안을 먼저 만들어 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-central-university-region&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-central-university-region&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

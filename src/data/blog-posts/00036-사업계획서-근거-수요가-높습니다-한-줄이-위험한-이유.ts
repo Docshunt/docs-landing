@@ -93,7 +93,7 @@ export const post36 = {
 
   <div class="dh-cta">
     <p>근거가 필요한 문장과 다음에 확인할 내용을 정리하고 싶다면, 독스헌트에서 기존 사업계획서를 바탕으로 다음 초안을 작성해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-missing-evidence&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 근거 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-missing-evidence&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 근거 정리하기</a>
   </div>
 
   <section class="dh-sources">

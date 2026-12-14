@@ -82,7 +82,7 @@ export const post46 = {
 
   <div class="dh-cta">
     <p>희망 지원금부터 적기보다 단계별로 만들 결과와 필요한 비용을 먼저 계산해 사업계획서를 준비해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-funding-stages&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 실행계획 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-funding-stages&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 실행계획 만들기</a>
   </div>
 
   <section class="dh-sources">

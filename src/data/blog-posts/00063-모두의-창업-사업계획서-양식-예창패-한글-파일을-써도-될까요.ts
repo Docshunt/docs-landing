@@ -87,7 +87,7 @@ export const post63 = {
 
   <div class="dh-cta">
     <p>기존 사업계획서에서 확인된 고객·문제·검증 근거를 정리한 뒤, 선택한 공고의 입력 항목에 맞는 초안으로 바꿔보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-business-plan-form-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-business-plan-form-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

@@ -191,7 +191,7 @@ export const post140 = {
 
   <div class="dh-cta">
     <p>입주 신청서에 붙일 사업계획서가 아직 없다면, 독스헌트에 아이템 정보와 지원할 공고를 넣어 초안을 먼저 받아 보세요. 초안에 '입주가 필요한 이유와 입주 기간의 계획' 단락을 더하면 센터 신청서로 쓸 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=one-person-creative-company-support-center&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=one-person-creative-company-support-center&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

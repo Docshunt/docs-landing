@@ -70,7 +70,7 @@ export const post54 = {
 
   <div class="dh-cta">
     <p>다음 지원사업을 찾을 때는 지난 결과 발표와 현재 모집 중인 공고를 구분해서 확인해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-fast-screening-final-selection&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 확인하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-fast-screening-final-selection&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 확인하기</a>
   </div>
 
   <section class="dh-sources">

@@ -117,7 +117,7 @@ export const ${exportName} = {
   <p>TODO: 근거, 예시, 다음 행동을 작성하세요.</p>
   <div class="dh-cta">
     <p>TODO: 독스헌트로 이어지는 구체적인 다음 행동</p>
-    <a class="dh-cta-button" href="\${APP_URL}/f">무료로 시작하기</a>
+    <a class="dh-cta-button" href="\${APP_URL}/f/template">무료로 시작하기</a>
   </div>
 </div>\`,
 } satisfies BlogPost;

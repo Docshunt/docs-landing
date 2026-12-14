@@ -82,7 +82,7 @@ export const post69 = {
 
   <div class="dh-cta">
     <p>작성한 홍보 문장에서 채널 이름을 잠시 지우고 고객·행동·지표·다음 결정이 남는지 확인해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-example-market-entry-action&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 성장전략 다듬기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-example-market-entry-action&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 성장전략 다듬기</a>
   </div>
 
   <section class="dh-sources">

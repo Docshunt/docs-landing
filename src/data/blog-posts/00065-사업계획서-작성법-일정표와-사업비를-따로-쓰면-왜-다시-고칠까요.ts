@@ -101,7 +101,7 @@ export const post65 = {
 
   <div class="dh-cta">
     <p>실행계획의 과업과 산출물을 먼저 정리한 뒤, 일정과 사업비 항목이 서로 연결되는지 초안에서 확인해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-schedule-budget-alignment&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 실행계획 작성하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-schedule-budget-alignment&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 실행계획 작성하기</a>
   </div>
 
   <section class="dh-sources">

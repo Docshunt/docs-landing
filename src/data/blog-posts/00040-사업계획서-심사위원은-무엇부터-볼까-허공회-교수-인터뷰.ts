@@ -135,7 +135,7 @@ export const post40 = {
 
   <div class="dh-cta">
     <p>심사위원이 확인하는 질문을 기준으로 사업계획서의 빈 근거를 정리했다면, 독스헌트에서 공고 양식에 맞는 초안으로 연결해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-review-criteria-professor-interview&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 작성하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-review-criteria-professor-interview&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 작성하기</a>
   </div>
 </div>`,
 } satisfies BlogPost;

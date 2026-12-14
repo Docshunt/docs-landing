@@ -146,7 +146,7 @@ export const post22 = {
 
   <div class="dh-cta">
     <p>준비 중인 공고가 있다면 독스헌트에서 공고를 고르고, AI 질문에 답하며 양식에 맞춘 초안을 만들어 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=gpt-business-plan-comparison&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 공고 맞춤 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=gpt-business-plan-comparison&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 공고 맞춤 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

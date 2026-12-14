@@ -76,7 +76,7 @@ export const post53 = {
 
   <div class="dh-cta">
     <p>모두의 창업과 다른 지원사업의 공고·제출 조건을 한곳에서 확인하고 준비할 내용을 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-idea-proof-technology-escrow&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 확인하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-idea-proof-technology-escrow&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 확인하기</a>
   </div>
 
   <section class="dh-sources">

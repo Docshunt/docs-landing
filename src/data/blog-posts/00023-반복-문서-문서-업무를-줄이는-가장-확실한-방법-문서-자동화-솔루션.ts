@@ -95,7 +95,7 @@ export const post23 = {
 
   <div class="dh-cta">
     <p>사업 기본 자료를 만들었다면 독스헌트에서 공고문과 양식을 올려 문항별 초안으로 옮겨 보세요. 정리한 아이템·고객 정보는 사업 메모리에 남아 다음 공고에서도 다시 쓸 수 있고, Pro 이상 플랜에서는 한글(HWPX) 파일로 내보낼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-document-automation&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 양식 맞춤 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-document-automation&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 양식 맞춤 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

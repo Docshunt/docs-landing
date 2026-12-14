@@ -256,7 +256,7 @@ export const post09 = {
 
   <div class="dh-cta">
     <p>공고문과 사업 아이템을 넣으면 독스헌트가 공고의 비목에 맞춰 사업비 집행계획 초안을 잡고, 일정표와 어긋나는 줄을 찾아 줍니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777511331543x693426580638985500&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업비 계획 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777511331543x693426580638985500&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업비 계획 정리하기</a>
   </div>
 
   <section class="dh-sources">

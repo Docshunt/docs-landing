@@ -84,7 +84,7 @@ export const post43 = {
 
   <div class="dh-cta">
     <p>공고문과 기존 원고를 함께 보면서 첫 문단에 빠진 사업 목적과 결과를 찾고 싶다면, 독스헌트에서 다음 사업계획서를 준비해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-business-plan-first-sentence&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 첫 문단 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-business-plan-first-sentence&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 첫 문단 정리하기</a>
   </div>
 
   <section class="dh-sources">

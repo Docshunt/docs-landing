@@ -70,7 +70,7 @@ export const post42 = {
 
   <div class="dh-cta">
     <p>고객이 지금 쓰는 방법과 우리 제품으로 바꿀 이유를 나란히 놓고 싶다면, 독스헌트에서 기존 사업계획서의 경쟁사 분석을 다시 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-competitor-analysis-no-competitors&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 경쟁사 분석하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-competitor-analysis-no-competitors&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 경쟁사 분석하기</a>
   </div>
 
   <section class="dh-sources">

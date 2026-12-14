@@ -120,7 +120,7 @@ export const post25 = {
 
   <div class="dh-cta">
     <p>샘플 대신 내 답변에서 시작하고 싶다면, 독스헌트에 공고와 양식을 고른 뒤 질문에 답해 보세요. 답변을 바탕으로 문항 구조에 맞춘 초안을 만들고, 근거가 부족한 곳은 직접 보완하면 됩니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-business-plan-sample&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 내 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-business-plan-sample&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 내 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

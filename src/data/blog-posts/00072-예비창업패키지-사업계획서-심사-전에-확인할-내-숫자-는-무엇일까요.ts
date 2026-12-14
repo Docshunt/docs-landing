@@ -122,7 +122,7 @@ export const post72 = {
 
   <div class="dh-cta">
     <p>고객 인터뷰와 결제 근거를 정리했다면, 독스헌트에서 공고 질문에 맞는 초안을 만들고 비어 있는 ‘내 숫자’를 다시 확인해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-business-plan-own-numbers&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 작성하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-business-plan-own-numbers&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 작성하기</a>
   </div>
 </div>`,
 } satisfies BlogPost;

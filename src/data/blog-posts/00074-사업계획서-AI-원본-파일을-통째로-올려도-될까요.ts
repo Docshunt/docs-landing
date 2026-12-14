@@ -115,7 +115,7 @@ export const post74 = {
 
   <div class="dh-cta">
     <p>민감정보를 뺀 검토용 사본을 준비했다면, 공고 질문별로 필요한 근거만 나눠 독스헌트에서 초안을 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-file-privacy-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 안전하게 초안 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-file-privacy-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 안전하게 초안 준비하기</a>
   </div>
 
   <section class="dh-sources">

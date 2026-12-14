@@ -186,7 +186,7 @@ export const post138 = {
 
   <div class="dh-cta">
     <p>공고가 나오면 도전신청서를 쓸 시간은 길지 않습니다. 독스헌트에 아이디어와 지원할 공고를 넣으면 공고 양식 순서대로 사업계획서 초안을 받아 볼 수 있으니, 위 세 문장을 넣어 미리 한 번 돌려 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-3-2027-changes&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-3-2027-changes&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

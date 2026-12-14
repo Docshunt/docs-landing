@@ -94,7 +94,7 @@ export const post30 = {
 
   <div class="dh-cta">
     <p>창업 동기가 된 경험이 있다면, 독스헌트의 질문에 그 장면부터 답해 사업 배경 초안을 만들어 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-interview-business-background&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업 배경 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-interview-business-background&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 사업 배경 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

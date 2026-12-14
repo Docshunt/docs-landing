@@ -82,7 +82,7 @@ export const post49 = {
 
   <div class="dh-cta">
     <p>MVP 기능 목록보다 먼저 검증할 가설과 고객 행동 지표를 정해 사업계획서에 연결해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-mvp-evidence&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 검증계획 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-mvp-evidence&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 검증계획 정리하기</a>
   </div>
 
   <section class="dh-sources">

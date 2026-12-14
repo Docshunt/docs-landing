@@ -112,7 +112,7 @@ export const post29 = {
 
   <div class="dh-cta">
     <p>후기만으로 판단하기 어렵다면 Free 플랜으로 내 아이템의 기본 사업계획서를 먼저 만들어 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=docshunt-review&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트 무료로 써보기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=docshunt-review&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트 무료로 써보기</a>
   </div>
 
   <section class="dh-sources">

@@ -92,7 +92,7 @@ export const post37 = {
 
   <div class="dh-cta">
     <p>첫 페이지에서 고객, 문제, 해결 방법이 바로 보이는지 확인하고 싶다면, 독스헌트에서 기존 사업계획서를 바탕으로 다음 초안을 작성해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-first-page&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 첫 페이지 다듬기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-first-page&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 첫 페이지 다듬기</a>
   </div>
 
   <section class="dh-sources">

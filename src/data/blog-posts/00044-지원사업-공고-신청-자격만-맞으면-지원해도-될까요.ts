@@ -76,7 +76,7 @@ export const post44 = {
 
   <div class="dh-cta">
     <p>기업 조건과 공고 요구사항을 나란히 비교하고 싶다면, 독스헌트에서 지금 단계에 맞는 지원사업부터 확인해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-notice-eligibility-fit&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 맞는 공고 찾기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-notice-eligibility-fit&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 맞는 공고 찾기</a>
   </div>
 
   <section class="dh-sources">

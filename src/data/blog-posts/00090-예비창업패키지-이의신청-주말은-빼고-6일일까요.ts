@@ -114,7 +114,7 @@ export const post90 = {
 
   <div class="dh-cta">
     <p>이의신청 여부와 별개로 다음 지원사업을 준비해야 한다면 독스헌트에서 평가 통보, 보완할 근거와 다음 제출 일정을 한 화면에 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-review-objection-six-days&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 다음 제출 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-review-objection-six-days&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 다음 제출 준비하기</a>
   </div>
 
   <section class="dh-sources">
