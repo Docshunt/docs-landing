@@ -90,7 +90,7 @@ export const post60 = {
 
   <div class="dh-cta">
     <p>공고의 질문을 먼저 나누고, 저장한 사업 자료에서 항목별 근거를 골라 사업계획서 초안을 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-overlapping-answers&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 항목별 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ai-overlapping-answers&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 항목별 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

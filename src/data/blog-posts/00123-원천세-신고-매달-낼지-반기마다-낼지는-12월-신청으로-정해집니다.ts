@@ -149,7 +149,7 @@ export const post123 = {
 
   <div class="dh-cta">
     <p>지원사업 사업계획서에 인건비나 외주용역비를 넣는다면, 지급할 금액과 함께 원천세를 떼고 남는 실제 지급액도 미리 계산해 두면 집행 단계에서 덜 헤맵니다. 독스헌트에 공고와 사업 내용을 넣으면 공고 양식에 맞춘 사업비 집행계획까지 포함한 사업계획서 초안을 먼저 만들어 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=withholding-tax-filing&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=withholding-tax-filing&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

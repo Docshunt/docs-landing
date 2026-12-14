@@ -83,7 +83,7 @@ export const post70 = {
 
   <div class="dh-cta">
     <p>아이디어 설명 옆에 차별성·효과성 또는 창의성·지역적 가치를 입증할 기록을 붙여보고, 비어 있는 근거부터 보완해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-evaluation-track-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 아이디어 근거 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-evaluation-track-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 아이디어 근거 정리하기</a>
   </div>
 
   <section class="dh-sources">

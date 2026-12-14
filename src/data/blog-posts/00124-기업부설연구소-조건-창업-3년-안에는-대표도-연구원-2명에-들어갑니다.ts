@@ -153,7 +153,7 @@ export const post124 = {
 
   <div class="dh-cta">
     <p>연구소를 세우면 R&amp;D 지원사업에 지원할 때 사업계획서에 연구 인력과 연구 내용을 구체적으로 적게 됩니다. 독스헌트에 공고와 회사 정보를 넣으면 공고 양식에 맞춘 사업계획서 초안을 먼저 만들어 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=company-rnd-lab-requirements&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=company-rnd-lab-requirements&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

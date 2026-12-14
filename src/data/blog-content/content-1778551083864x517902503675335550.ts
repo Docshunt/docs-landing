@@ -153,7 +153,7 @@ export default `<div class="dh-seo-post" style="font-size:18px; line-height:1.88
 
   <div class="dh-callout">창업 아이디어를 입력하면 고객 문제, 해결 방법, 실행 계획, 사업계획서 초안으로 이어지는 구조를 빠르게 잡을 수 있습니다. 작성 화면에 들어가기 전에 초안을 먼저 만들고, 제출 뒤에는 알림톡과 홈페이지에서 최종 접수 상태까지 확인하세요.</div>
   <div class="dh-cta-row">
-    <a class="dh-cta-button" href="${APP_URL}/f" target="_blank" rel="noopener">사업계획서 AI 무료로 사용하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template" target="_blank" rel="noopener">사업계획서 AI 무료로 사용하기</a>
   </div>
 
   <p style="margin:44px 0 0; color:#6E7687; font-size:15px; line-height:1.7;">참고: 화면과 접수 현황은 모두의 창업 운영 상황에 따라 바뀔 수 있습니다. 제출한 도전신청서는 접수 마감 전까지 수정 후 재제출할 수 있지만, 모집 종료 후에는 수정 및 삭제가 제한됩니다. 최종 제출 전에는 <a href="https://www.modoo.or.kr/" target="_blank" rel="noopener">모두의 창업 홈페이지</a>, <a href="https://www.modoo.or.kr/intro" target="_blank" rel="noopener">프로젝트 소개</a>, <a href="https://www.modoo.or.kr/apply/status" target="_blank" rel="noopener">접수 현황</a>, <a href="https://www.modoo.or.kr/notice/list" target="_blank" rel="noopener">공지사항</a>을 함께 확인하세요.</p>

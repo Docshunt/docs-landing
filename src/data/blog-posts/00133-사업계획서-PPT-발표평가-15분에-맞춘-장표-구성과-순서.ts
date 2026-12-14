@@ -196,7 +196,7 @@ export const post133 = {
 
   <div class="dh-cta">
     <p>발표 장표는 서류 사업계획서가 정리돼 있을수록 빨리 만들 수 있습니다. 독스헌트에 공고와 회사 정보를 넣으면 문제인식, 실현가능성, 성장전략, 팀 구성 순서로 사업계획서 초안을 먼저 만들고, 그 문장을 장표 제목으로 옮겨 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ppt-presentation-evaluation&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-ppt-presentation-evaluation&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

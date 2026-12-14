@@ -147,7 +147,7 @@ export const post75 = {
 
   <div class="dh-cta">
     <p>공고가 확정되기 전에는 고객 문제와 검증 기록을 먼저 모으고, 새 문항이 나오면 독스헌트에서 항목별 초안으로 옮겨보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-pre-startup-package-status&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 공통 근거 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-pre-startup-package-status&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 공통 근거 정리하기</a>
   </div>
 
   <section class="dh-sources">

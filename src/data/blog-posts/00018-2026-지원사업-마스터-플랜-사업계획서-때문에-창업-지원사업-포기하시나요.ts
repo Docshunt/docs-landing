@@ -126,7 +126,7 @@ export const post18 = {
 
   <div class="dh-cta">
     <p>독스헌트는 아이템·고객·핵심 근거를 사업 메모리에 모아 두고, K-Startup·기업마당 공고나 직접 올린 양식에 맞춰 새 초안을 만듭니다. 다음 공고를 고르면 거기서 시작해 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-support-integrated-notice&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 다음 공고 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=startup-support-integrated-notice&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 다음 공고 준비하기</a>
   </div>
 
   <section class="dh-sources">

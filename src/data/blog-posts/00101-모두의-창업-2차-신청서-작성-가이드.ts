@@ -369,7 +369,7 @@ export const post101 = {
   <p><strong>빈 화면에서 막막하게 시작하지 말고, 지금 내 아이디어를 신청서로 옮겨보세요.</strong></p>
 
   <div class="dh-cta">
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-application-writing-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 모두의 창업 신청서 작성 시작하기 →</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-application-writing-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 모두의 창업 신청서 작성 시작하기 →</a>
   </div>
 
 </div>`,

@@ -121,7 +121,7 @@ export const post80 = {
 
   <div class="dh-cta">
     <p>이전 아이디어와 달라진 고객·문제·해결 근거를 정리했다면, 독스헌트에서 사업 아이디어 초안이 한 방향으로 이어지는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-public-idea-reapplication&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 달라진 근거 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-public-idea-reapplication&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 달라진 근거 정리하기</a>
   </div>
 
   <section class="dh-sources">

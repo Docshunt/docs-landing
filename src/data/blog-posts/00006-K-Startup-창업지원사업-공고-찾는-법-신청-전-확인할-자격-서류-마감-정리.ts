@@ -194,7 +194,7 @@ export const post06 = {
 
   <div class="dh-cta">
     <p>공고문을 다 읽었다면 남은 일은 그 공고의 양식과 평가 항목에 맞춘 사업계획서입니다. 독스헌트에 공고문을 넣으면 신청대상과 평가 항목에 맞춰 사업계획서 초안을 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=k-startup-application-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=k-startup-application-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

@@ -94,7 +94,7 @@ export const post11 = {
 
   <div class="dh-cta">
     <p>가설·지표·판단 기준을 적었다면 독스헌트에서 공고 양식에 맞춰 실현가능성 항목 초안으로 옮기고, 문제인식과 일정이 같은 내용을 말하는지 확인해 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=lean-startup-mvp-validation-plan&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 검증 계획 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=lean-startup-mvp-validation-plan&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 검증 계획 정리하기</a>
   </div>
 
   <section class="dh-sources">

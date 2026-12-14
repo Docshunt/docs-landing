@@ -174,7 +174,7 @@ export const post134 = {
 
   <div class="dh-cta">
     <p>다음 공고를 준비한다면 독스헌트에 공고와 회사 정보를 넣어 사업계획서 초안을 먼저 받아 보세요. 지난 사업의 결과물과 집행 내역을 넣으면 실현가능성과 성장전략 문단에 바로 옮겨 쓸 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=grant-budget-settlement&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=grant-budget-settlement&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

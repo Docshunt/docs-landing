@@ -128,7 +128,7 @@ export const post32 = {
 
   <div class="dh-cta">
     <p>공고문과 양식을 올리면 독스헌트가 평가항목 순서로 목차를 잡고, 이미 써둔 내용을 항목별로 나눠 초안을 만듭니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-table-of-contents&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 목차 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-table-of-contents&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 목차 정리하기</a>
   </div>
 
   <section class="dh-sources">

@@ -185,7 +185,7 @@ export const post137 = {
 
   <div class="dh-cta">
     <p>캔버스 블록을 양식 칸에 하나씩 옮겨 쓰기 어렵다면, 독스헌트에 아이템 정보와 지원할 공고를 넣어 양식 순서대로 된 사업계획서 초안을 먼저 받아 보세요. 초안의 비즈니스 모델 문단을 캔버스와 나란히 놓고 빠진 블록을 채우면 됩니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-model-canvas-grant-plan&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-model-canvas-grant-plan&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

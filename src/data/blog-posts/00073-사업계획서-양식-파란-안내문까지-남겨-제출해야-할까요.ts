@@ -107,7 +107,7 @@ export const post73 = {
 
   <div class="dh-cta">
     <p>최신 양식의 항목을 그대로 유지한 제출용 사본을 만든 뒤, 각 질문에 들어갈 근거와 답변을 독스헌트에서 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-template-instruction-text-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 작성하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-template-instruction-text-checklist&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 작성하기</a>
   </div>
 
   <section class="dh-sources">

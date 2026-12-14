@@ -136,7 +136,7 @@ export default `<div class="dh-seo-post" style="font-size:18px; line-height:1.88
   <p style="margin:0 0 20px;">지원사업 준비는 내 상황에 맞는 공고를 빠르게 찾는 데서 시작됩니다. 공고를 찾는 데 쓰는 시간을 줄이고, 선택한 공고에 맞춰 사업계획서 작성에 더 집중해보세요.</p>
 
   <div class="dh-cta-row final">
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=docshunt_blog&amp;utm_medium=owned&amp;utm_campaign=kstartup_recommendation&amp;utm_content=blog_cta" target="_blank" rel="noopener">내 조건에 맞는 지원사업 추천받기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=docshunt_blog&amp;utm_medium=owned&amp;utm_campaign=kstartup_recommendation&amp;utm_content=blog_cta" target="_blank" rel="noopener">내 조건에 맞는 지원사업 추천받기</a>
   </div>
 
   <p class="dh-source">출처: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148956820" target="_blank" rel="noopener">정책브리핑 2026년 창업지원 통합공고</a>, <a href="https://www.k-startup.go.kr/web" target="_blank" rel="noopener">K-Startup 창업지원포털</a>, <a href="https://bizinfo.go.kr/" target="_blank" rel="noopener">기업마당</a></p>

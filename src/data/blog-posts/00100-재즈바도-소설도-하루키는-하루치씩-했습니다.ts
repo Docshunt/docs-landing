@@ -109,7 +109,7 @@ export const post100 = {
 
   <div class="dh-cta">
     <p>하루치씩 이어갈 사업계획서를 독스헌트와 함께 준비하세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=haruki-murakami-routine-startup-consistency&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=haruki-murakami-routine-startup-consistency&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

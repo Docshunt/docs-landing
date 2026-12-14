@@ -77,7 +77,7 @@ export const post47 = {
 
   <div class="dh-cta">
     <p>결제자·과금 기준·가격·결제 시점·유지 이유를 한 흐름으로 연결해 수익모델을 구체화해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-revenue-model&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 수익모델 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-revenue-model&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 수익모델 정리하기</a>
   </div>
 
   <section class="dh-sources">

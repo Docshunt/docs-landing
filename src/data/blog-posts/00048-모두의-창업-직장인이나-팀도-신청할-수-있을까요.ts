@@ -82,7 +82,7 @@ export const post48 = {
 
   <div class="dh-cta">
     <p>신청자와 팀원의 역할, 현재 확인한 고객 문제를 먼저 정리해 하나의 사업계획서 흐름으로 연결해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-team-employee&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 역할 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-team-employee&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 역할 정리하기</a>
   </div>
 
   <section class="dh-sources">

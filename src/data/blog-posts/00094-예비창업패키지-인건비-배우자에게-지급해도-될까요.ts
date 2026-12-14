@@ -85,7 +85,7 @@ export const post94 = {
 
   <div class="dh-cta">
     <p>인건비 계획을 작성하기 전에 팀원 관계, 담당 업무, 지급 비목, 증빙 자료를 분리해보세요. 독스헌트에서 사업계획서의 인력 계획과 사업비 집행 문장을 함께 점검할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-payroll-family-restriction&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 인건비 계획 점검하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-payroll-family-restriction&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 인건비 계획 점검하기</a>
   </div>
 
   <section class="dh-sources">

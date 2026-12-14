@@ -197,7 +197,7 @@ export const post97 = {
 
   <div class="dh-cta">
     <p>기존 사업계획서와 고객·시장·비용 자료가 흩어져 있다면 독스헌트에서 근거 파일을 정리하고, 다음 공고의 문항에 맞춰 어떤 내용을 유지·보완할지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-business-plan-before-notice&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=support-program-business-plan-before-notice&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
   </div>
 
   <section class="dh-sources">

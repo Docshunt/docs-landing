@@ -168,7 +168,7 @@ export const post57 = {
 
   <div class="dh-cta">
     <p>공고 양식의 4개 장과 지금 가진 자료를 나란히 놓고, 어느 세부항목이 비어 있는지부터 확인해 보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-table-of-contents-evidence-map&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 목차별 초안 잡기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=business-plan-table-of-contents-evidence-map&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트로 목차별 초안 잡기</a>
   </div>
 
   <section class="dh-sources">

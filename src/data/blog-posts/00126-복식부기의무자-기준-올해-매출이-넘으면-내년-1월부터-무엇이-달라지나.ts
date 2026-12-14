@@ -156,7 +156,7 @@ export const post126 = {
 
   <div class="dh-cta">
     <p>지원사업 사업계획서에 매출 실적과 내년 매출 목표를 적을 때, 그 숫자가 장부 의무가 바뀌는 선 근처라면 세금과 관리 비용까지 같이 계획에 넣어 두는 편이 현실적입니다. 독스헌트에 공고와 사업 내용을 넣으면 공고 양식에 맞춘 사업계획서 초안을 먼저 만들어 볼 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=double-entry-bookkeeping-threshold&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=double-entry-bookkeeping-threshold&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

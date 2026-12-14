@@ -101,7 +101,7 @@ export const post86 = {
 
   <div class="dh-cta">
     <p>등록할 업종과 시점을 정했다면 독스헌트에서 제품 개발, 고객 검증과 사업비 일정이 협약기간 안에 이어지는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-business-registration-deadline&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 협약 일정 정리하기</a>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=pre-startup-package-business-registration-deadline&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 협약 일정 정리하기</a>
   </div>
 
   <section class="dh-sources">
