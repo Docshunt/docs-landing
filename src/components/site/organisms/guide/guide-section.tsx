@@ -1,3 +1,4 @@
+import { GuideExample } from "@/components/site/molecules/guide/guide-example";
 import { GuideRichText } from "@/components/site/molecules/guide/guide-rich-text";
 import { GuideTable } from "@/components/site/molecules/guide/guide-table";
 
@@ -19,6 +20,10 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
       ));
       return block.ordered ? <ol>{items}</ol> : <ul>{items}</ul>;
     }
+    case "subheading":
+      return <h3>{block.text}</h3>;
+    case "example":
+      return <GuideExample example={block} />;
     case "note":
       return (
         <div className="dh-note">
