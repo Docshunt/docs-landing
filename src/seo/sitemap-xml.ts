@@ -1,4 +1,5 @@
 import { BLOG_CATEGORIES, BLOG_PAGE_COUNT, BLOG_POSTS, BLOG_POSTS_PER_PAGE, getPostsByCategory } from "@/data/docshunt-blogs";
+import { GUIDE_PAGES, guidePath } from "@/data/guides";
 
 import { dateToIso, videoWatchPath } from "./metadata";
 import { absoluteOriginUrl } from "./request-origin";
@@ -30,6 +31,10 @@ export const STATIC_SITEMAP_URLS: SitemapUrl[] = [
   { loc: "/review", priority: "0.7", changefreq: "monthly" },
   { loc: "/updates", priority: "0.6", changefreq: "weekly" },
   { loc: "/support-programs", priority: "0.8", changefreq: "daily" },
+  ...GUIDE_PAGES.map(({ slug, dateModified }): SitemapUrl => {
+    const lastmod = dateToIso(dateModified);
+    return { loc: guidePath(slug), ...(lastmod ? { lastmod } : {}), priority: "0.8", changefreq: "weekly" };
+  }),
   { loc: "/how_to_convert_hwpx", priority: "0.6", changefreq: "yearly" },
   { loc: "/privacy_policy", priority: "0.3", changefreq: "yearly" },
   { loc: "/business_info", priority: "0.3", changefreq: "yearly" },

@@ -10830,6 +10830,50 @@ img {
   text-underline-offset: 2px;
 }
 
+.guide-page .guide-status .dh-callout-content {
+  display: grid;
+  gap: 4px;
+}
+
+.guide-page .guide-status-checked {
+  color: #697184;
+  font-size: 14px;
+}
+
+.blog-detail-body .dh-seo-post .guide-table {
+  margin: 24px 0 34px;
+}
+
+.blog-detail-body .dh-seo-post.guide-content a:not(.dh-cta-button) {
+  color: #2c6fd6;
+  text-decoration: underline;
+}
+
+.guide-page .guide-table-scroll {
+  overflow-x: auto;
+}
+
+.blog-detail-body .dh-seo-post .guide-table table {
+  margin: 0;
+}
+
+.blog-detail-body .dh-seo-post .guide-table .guide-table--wide {
+  min-width: 680px;
+}
+
+.guide-page .guide-table caption {
+  padding: 0 0 10px;
+  font-weight: 750;
+  text-align: left;
+}
+
+.guide-page .guide-table figcaption {
+  margin-top: 10px;
+  color: #697184;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .blog-topic-hubs h2 {
   margin: 0 0 12px;
   color: #1a1a1a;

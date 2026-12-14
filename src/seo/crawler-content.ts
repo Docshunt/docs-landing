@@ -1,4 +1,5 @@
 import { BLOG_CATEGORIES, BLOG_TOPIC_GROUPS } from "@/data/docshunt-blogs";
+import { GUIDE_PAGES, guidePath } from "@/data/guides";
 
 import { APP_URL, CHANNEL_URL, DEFAULT_DESCRIPTION } from "./metadata";
 import { absoluteOriginUrl } from "./request-origin";
@@ -40,6 +41,7 @@ export function llmsTxt(origin: string) {
 - 독스헌트 사용자 후기: ${siteUrl("/review")}
 - 사업계획서·지원사업 가이드: ${siteUrl("/blog_list")}
 - 최신 지원사업 공고: ${siteUrl("/support-programs")}
+${GUIDE_PAGES.map(({ heading, slug }) => `- ${heading}: ${siteUrl(guidePath(slug))}`).join("\n")}
 - 블로그 카테고리 허브:
 ${BLOG_CATEGORIES.map(({ id, label }) => `  - ${label}: ${siteUrl(`/blog_list?category=${id}`)}`).join("\n")}
 - 제품 업데이트와 변경 사항: ${siteUrl("/updates")}

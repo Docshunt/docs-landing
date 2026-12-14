@@ -1,5 +1,7 @@
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { WEBINAR_POST_SLUG } from "@/components/site/molecules/webinar-strip/webinar-strip-config";
+import { BlogPostMeta } from "@/components/site/molecules/blog/blog-post-meta";
+import { BlogVerification } from "@/components/site/molecules/blog/blog-verification";
 import { BlogViewCount } from "@/components/site/molecules/blog/blog-view-count";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,16 +10,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { BLOG_CONTENT_HTML } from "@/data/docshunt-blog-content";
 import { BLOG_POSTS, BLOG_TOPIC_GROUPS, decodeBlogSlug, findBlogPost, getRecommendedPosts } from "@/data/docshunt-blogs";
-import {
-  APP_URL,
-  articleJsonLd,
-  BLOG_AUTHOR_NAME,
-  BLOG_AUTHOR_PATH,
-  breadcrumbJsonLd,
-  buildPageMetadata,
-  dateToIso,
-  videoWatchPath,
-} from "@/seo/metadata";
+import { APP_URL, articleJsonLd, BLOG_AUTHOR_NAME, breadcrumbJsonLd, buildPageMetadata, videoWatchPath } from "@/seo/metadata";
 
 type BlogDetailParams = {
   params: Promise<{
@@ -104,16 +97,9 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
               ))
             : post.title}
         </h1>
-        <div className="blog-post-meta">
-          <span>
-            작성·검수 <Link href={BLOG_AUTHOR_PATH}>{post.author ?? BLOG_AUTHOR_NAME}</Link>
-          </span>
-          <time dateTime={dateToIso(post.date)}>게시 {post.date}</time>
-          {post.modifiedDate && post.modifiedDate !== post.date ? (
-            <time dateTime={dateToIso(post.modifiedDate)}>수정 {post.modifiedDate}</time>
-          ) : null}
+        <BlogPostMeta author={post.author ?? BLOG_AUTHOR_NAME} date={post.date} modifiedDate={post.modifiedDate}>
           <BlogViewCount slug={post.slug} />
-        </div>
+        </BlogPostMeta>
         {post.videoEmbedUrl ? (
           <Link
             className="blog-detail-video blog-detail-video-link"
@@ -135,21 +121,7 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
             )
           )}
         </div>
-        {post.verification ? (
-          <details className="blog-verification">
-            <summary>작성 기준 및 출처 · {post.verification.date}</summary>
-            <p>{post.verification.note}</p>
-            <ul>
-              {post.verification.sources.map((source) => (
-                <li key={source.url}>
-                  <a href={source.url} target="_blank" rel="noopener noreferrer">
-                    {source.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ) : null}
+        {post.verification ? <BlogVerification {...post.verification} /> : null}
         <nav className="blog-topic-hubs" aria-labelledby="topic-hubs-title">
           <h2 id="topic-hubs-title">주제별 핵심 가이드</h2>
           <ul>

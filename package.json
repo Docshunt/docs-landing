@@ -44,7 +44,7 @@
     "prepare": "node scripts/install-git-hooks.mjs",
     "check": "npm run security:scan && npm run precommit && npm run build",
     "test:pricing": "node --test scripts/tests/master-plan-schedule.test.mjs",
-    "test:seo": "node --test scripts/tests/support-program-sitemap.test.mjs scripts/tests/blog-feed.test.mjs"
+    "test:seo": "node --test scripts/tests/support-program-sitemap.test.mjs scripts/tests/blog-feed.test.mjs scripts/tests/guide-app-url.test.mjs"
   },
   "dependencies": {
     "next": "16.2.10",

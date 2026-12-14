@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import type { BlogPost } from "@/data/docshunt-blogs";
+import type { GuidePage } from "@/data/guides/types";
 
 const DEFAULT_SITE_ORIGIN = "https://docshunt.ai";
 
@@ -364,6 +365,47 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
       position: index + 1,
       name: item.name,
       item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function guideArticleJsonLd(guide: GuidePage, path: string) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.heading,
+    description: guide.description,
+    keywords: guide.keywords,
+    url,
+    image: OG_IMAGE,
+    datePublished: dateToIso(guide.datePublished),
+    dateModified: dateToIso(guide.dateModified),
+    citation: guide.verification.sources.map(({ url: sourceUrl }) => sourceUrl),
+    inLanguage: "ko-KR",
+    author: {
+      "@type": "Organization",
+      "@id": BLOG_AUTHOR_URL,
+      name: BLOG_AUTHOR_NAME,
+      url: BLOG_AUTHOR_URL,
+      parentOrganization: { "@id": `${SITE_URL}/#organization` },
+    },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  };
+}
+
+export function faqPageJsonLd(faqs: Array<{ question: string; answer: string }>, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl(path)}#faq`,
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
     })),
   };
 }
