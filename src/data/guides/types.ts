@@ -48,6 +48,8 @@ export type GuidePage = {
   };
   /** 시작 버튼의 앱 안 도착지("/business-plan")와 글자. 없으면 앱 기본 사업계획서 버튼을 쓴다. */
   startButton?: { path: `/${string}`; label: string };
+  /** 첫 시작 버튼 바로 위 한 줄. 앱에 그 사업 양식이 없을 때처럼 누르기 전에 알아야 할 내용이 있을 때만 쓴다. */
+  startNote?: string;
   /** 첫 화면에서 보이게 시작 버튼 위에 두는 짧은 요약표 */
   summary?: Extract<GuideBlock, { type: "table" }>;
   lead: string[];
