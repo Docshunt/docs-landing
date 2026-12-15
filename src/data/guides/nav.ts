@@ -5,4 +5,6 @@
 export const GUIDE_NAV = [
   { href: "/guides/startup-integrated-notice", label: "창업지원사업 통합공고 정리" },
   { href: "/guides/early-startup-package", label: "초기창업패키지 사업계획서 작성법" },
+  { href: "/guides/startup-leap-package", label: "창업도약패키지 사업계획서 작성법" },
+  { href: "/guides/youth-startup-academy", label: "청년창업사관학교 사업계획서 작성법" },
 ];
