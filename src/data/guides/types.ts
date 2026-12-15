@@ -43,7 +43,13 @@ export type GuidePage = {
     title: string;
     text: string;
     checkedAt: string;
+    /** 이 시각(시간대까지 쓴 ISO 8601)부터 제목과 문구를 바꿔 보여 준다. 접수 마감처럼 정해진 시각에만 쓴다. */
+    after?: { at: string; title: string; text: string };
   };
+  /** 시작 버튼의 앱 안 도착지("/business-plan")와 글자. 없으면 앱 기본 사업계획서 버튼을 쓴다. */
+  startButton?: { path: `/${string}`; label: string };
+  /** 첫 화면에서 보이게 시작 버튼 위에 두는 짧은 요약표 */
+  summary?: Extract<GuideBlock, { type: "table" }>;
   lead: string[];
   sections: GuideSection[];
   faqs: GuideFaq[];

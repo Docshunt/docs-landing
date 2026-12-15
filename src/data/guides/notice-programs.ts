@@ -13,12 +13,27 @@ const NOTICE_GUIDES: [RegExp, string][] = [
   [/예비\s*창업\s*패키지|창업\s*중심\s*대학|재도전\s*성공\s*패키지|모두의\s*창업|초격차\s*스타트업/, "startup-integrated-notice"],
 ];
 
-/** 창업자가 아니라 운영 기관·공급 기업을 뽑는 공고 */
-const OPERATOR_NOTICE = /(?:(?:주관|운영)\s*기관|공급\s*기업)\s*(?:추가\s*)?모집/;
+/**
+ * 수출 사업은 지역과 다른 부처에도 같은 이름이 많아 주관기관이 중소벤처기업부나 그 사업의 운영기관인 공고만 잇는다.
+ * '[전북] 수출물류비 지원'처럼 부처가 중소벤처기업부로 적힌 지역 공고도 있어 [지역]으로 시작하는 제목은 뺀다.
+ */
+const EXPORT_AGENCY = /^\s*(?:중소벤처기업부|중소벤처기업진흥공단|창업진흥원|소상공인시장진흥공단)/;
+const EXPORT_NOTICE_GUIDES: [RegExp, string][] = [
+  [/수출\s*(?:기반\s*)?바우처|수출\s*성장\s*패키지|수출\s*지원\s*기반\s*활용/, "export-voucher"],
+  [
+    /중소기업\s*수출\s*지원\s*사업\s*통합|글로벌\s*강소\s*기업|신성장\s*분야\s*혁신\s*기업|수출\s*컨소시엄|동반\s*진출|수출\s*전략\s*품목|글로벌\s*쇼핑몰|해외\s*규격\s*인증\s*획득|해외\s*수출\s*규제\s*대응|글로벌\s*비즈니스\s*센터|글로벌\s*액셀러레이팅|글로벌\s*기업\s*협업|글로벌\s*소상공인/,
+    "export-support-programs",
+  ],
+];
 
-export function guideForNotice(title: string) {
+/** 신청자가 아니라 운영 기관·공급 기업을 뽑는 공고 */
+const OPERATOR_NOTICE = /(?:(?:주관|운영|수행)\s*(?:기관|기업|단체)|공급\s*기업)\s*(?:및\s*과제\s*)?(?:(?:추가|신규|\d+차)\s*)?모집/;
+
+export function guideForNotice(title: string, agency?: string | null) {
   const name = title.replace(/\([^)]*\)/g, " ");
-  const slug = NOTICE_GUIDES.find(([pattern]) => pattern.test(name))?.[1];
+  const canBeExport = EXPORT_AGENCY.test(agency ?? "") && !/^\s*\[/.test(title);
+  const programs = canBeExport ? [...NOTICE_GUIDES, ...EXPORT_NOTICE_GUIDES] : NOTICE_GUIDES;
+  const slug = programs.find(([pattern]) => pattern.test(name))?.[1];
   const guide = slug ? findGuidePage(slug) : undefined;
   return guide ? { guide, forOperators: OPERATOR_NOTICE.test(name) } : undefined;
 }
