@@ -59,5 +59,11 @@ test("공고 제목으로 사업 안내 페이지를 찾는다(운영 공고 제
   assert.deepEqual(found("2026년 창업도약패키지(일반형) 창업기업 사업계획서 양식"), ["startup-integrated-notice", false]);
   assert.deepEqual(found("예비창업패키지 2026"), ["startup-integrated-notice", false]);
   assert.deepEqual(found("2027년 창업중심대학 신규 주관기관 모집공고"), ["startup-integrated-notice", true]);
+  assert.deepEqual(found("모두의 창업 프로젝트 2기 AI 솔루션 공급기업 모집공고"), ["startup-integrated-notice", true]);
+  assert.deepEqual(found("2026년 초기창업패키지 로켓십 IR 경진대회 참가기업 모집 (4회차: 자율 분야)"), ["early-startup-package", false]);
+  assert.deepEqual(found("초기창업패키지 주관기관별 창업기업 모집"), ["early-startup-package", false]);
+  assert.equal(found("[인천] 2026년 IP창업존 51기 교육(모두의창업 연계과정) 모집 공고"), undefined);
+  assert.equal(found("전남형 청년창업사관학교_2026"), undefined);
+  assert.equal(found("초기창업·벤처기업 지원사업 모집"), undefined);
   assert.equal(found("[충북] 2026년 AX 수준진단ㆍ컨설팅 수요기업 수시 모집 공고"), undefined);
 });
