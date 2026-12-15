@@ -54,7 +54,7 @@ export function SupportProgramListTemplate({ programs }: { programs: SupportProg
                     <dd>{program.organizingAgency}</dd>
                   </div>
                 ) : null}
-                {program.deadline ? (
+                {formatSupportProgramDeadline(program) ? (
                   <div>
                     <dt>마감일</dt>
                     <dd>{formatSupportProgramDeadline(program)}</dd>
