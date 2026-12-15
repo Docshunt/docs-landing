@@ -2,6 +2,7 @@ import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { WEBINAR_POST_SLUG } from "@/components/site/molecules/webinar-strip/webinar-strip-config";
 import { BlogPostMeta } from "@/components/site/molecules/blog/blog-post-meta";
 import { BlogVerification } from "@/components/site/molecules/blog/blog-verification";
+import { GuidePostLink } from "@/components/site/molecules/guide-links/guide-post-link";
 import { BlogViewCount } from "@/components/site/molecules/blog/blog-view-count";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -100,6 +101,7 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
         <BlogPostMeta author={post.author ?? BLOG_AUTHOR_NAME} date={post.date} modifiedDate={post.modifiedDate}>
           <BlogViewCount slug={post.slug} />
         </BlogPostMeta>
+        <GuidePostLink postSlug={post.slug} />
         {post.videoEmbedUrl ? (
           <Link
             className="blog-detail-video blog-detail-video-link"
