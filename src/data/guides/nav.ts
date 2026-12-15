@@ -1,12 +1,24 @@
 /**
  * 푸터와 목록 상자에 쓰는 안내 페이지 링크. 홈·가격 푸터는 브라우저로 내려가는 코드라서
- * 본문 데이터(index.ts)를 불러오지 않는다. 안내 페이지를 더하면 여기에도 한 줄 더한다(test:seo가 확인).
+ * 본문 데이터(index.ts)를 불러오지 않는다. 안내 페이지를 더하면 맞는 묶음에 한 줄 더한다(test:seo가 확인).
  */
-export const GUIDE_NAV = [
-  { href: "/guides/startup-integrated-notice", label: "창업지원사업 통합공고 정리" },
-  { href: "/guides/early-startup-package", label: "초기창업패키지 사업계획서 작성법" },
-  { href: "/guides/startup-leap-package", label: "창업도약패키지 사업계획서 작성법" },
-  { href: "/guides/youth-startup-academy", label: "청년창업사관학교 사업계획서 작성법" },
-  { href: "/guides/export-support-programs", label: "중소기업 수출지원사업 통합공고 정리" },
-  { href: "/guides/export-voucher", label: "수출바우처 신청·사업계획서 정리" },
+export const GUIDE_NAV_GROUPS = [
+  {
+    title: "창업지원사업 안내",
+    links: [
+      { href: "/guides/startup-integrated-notice", label: "창업지원사업 통합공고 정리" },
+      { href: "/guides/early-startup-package", label: "초기창업패키지 사업계획서 작성법" },
+      { href: "/guides/startup-leap-package", label: "창업도약패키지 사업계획서 작성법" },
+      { href: "/guides/youth-startup-academy", label: "청년창업사관학교 사업계획서 작성법" },
+    ],
+  },
+  {
+    title: "수출지원사업 안내",
+    links: [
+      { href: "/guides/export-support-programs", label: "중소기업 수출지원사업 통합공고 정리" },
+      { href: "/guides/export-voucher", label: "수출바우처 신청·사업계획서 정리" },
+    ],
+  },
 ];
+
+export const GUIDE_NAV = GUIDE_NAV_GROUPS.flatMap(({ links }) => links);

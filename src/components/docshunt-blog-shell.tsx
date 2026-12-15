@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { AccessibleMobileMenu } from "@/components/accessible-mobile-menu";
-import { GuideNavLinks } from "@/components/site/molecules/guide-links/guide-nav-links";
+import { FooterGuideLinks } from "@/components/site/molecules/guide-links/guide-nav-links";
 import { APP_URL } from "@/seo/metadata";
 
 const assets = "/docshunt-assets";
@@ -60,7 +60,7 @@ export function DocshuntFooter() {
         <span>사업자등록번호 : 575-86-03204</span>
         <span>통신판매업신고번호 : 제 2024-서울동작-0430 호</span>
       </div>
-      <GuideNavLinks className="footer-guide-links" />
+      <FooterGuideLinks />
       <div className="footer-bottom">
         <a className="instagram" href="https://www.instagram.com/docshunt.ai/" target="_blank" rel="noreferrer">
           <img src={`${assets}/instagram-icon.png`} alt="독스헌트 인스타그램" />
