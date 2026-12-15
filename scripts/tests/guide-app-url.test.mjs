@@ -3,8 +3,10 @@ import { register } from "node:module";
 import test from "node:test";
 
 import { buildGuideAppUrl } from "../../src/components/site/molecules/guide/guide-app-url.ts";
+import { hasPassed } from "../../src/components/site/molecules/guide/has-passed.ts";
 
 register("./src-alias-loader.mjs", import.meta.url);
+const { GUIDE_PAGES } = await import("../../src/data/guides/index.ts");
 const { guideForNotice } = await import("../../src/data/guides/notice-programs.ts");
 
 const APP = "https://app.docshunt.ai/business-plan";
@@ -49,11 +51,12 @@ test("공고 상세 버튼은 공고 ID를 두고, utm이 없을 때만 support_
   );
 });
 
+const found = (title, agency) => {
+  const match = guideForNotice(title, agency);
+  return match && [match.guide.slug, match.forOperators];
+};
+
 test("공고 제목으로 사업 안내 페이지를 찾는다(운영 공고 제목)", () => {
-  const found = (title) => {
-    const match = guideForNotice(title);
-    return match && [match.guide.slug, match.forOperators];
-  };
   assert.deepEqual(found("2026년 초기창업패키지(일반형) 사업계획서 양식"), ["early-startup-package", false]);
   assert.deepEqual(found("2027년도 초기창업·창업도약 패키지 사업 신규 주관기관 모집 공고"), ["early-startup-package", true]);
   assert.deepEqual(found("2026년 창업도약패키지(일반형) 창업기업 사업계획서 양식"), ["startup-leap-package", false]);
@@ -67,4 +70,36 @@ test("공고 제목으로 사업 안내 페이지를 찾는다(운영 공고 제
   assert.equal(found("전남형 청년창업사관학교_2026"), undefined);
   assert.equal(found("초기창업·벤처기업 지원사업 모집"), undefined);
   assert.equal(found("[충북] 2026년 AX 수준진단ㆍ컨설팅 수요기업 수시 모집 공고"), undefined);
+});
+
+test("중소벤처기업부와 운영기관의 수출 사업 공고만 수출 안내로 잇는다", () => {
+  const MSS = "중소벤처기업부";
+  assert.deepEqual(found("2026년 수출지원기반활용사업 참여기업 3차 모집공고", MSS), ["export-voucher", false]);
+  assert.deepEqual(found("2027년 중소기업 수출지원사업 통합공고", "중소벤처기업부 장관"), ["export-support-programs", false]);
+  assert.deepEqual(found("2026년 글로벌 강소기업 1,000+ 프로젝트 참여기업 모집공고", MSS), ["export-support-programs", false]);
+  assert.deepEqual(found("2027년 신성장 분야 혁신기업 육성 참여기업 모집공고", MSS), ["export-support-programs", false]);
+  assert.deepEqual(found("2026년 글로벌기업 협업프로그램 창업기업 모집 공고", "창업진흥원"), ["export-support-programs", false]);
+  assert.deepEqual(found("2027년 글로벌 액셀러레이팅(GMEP) 지원사업 주관기관 모집 공고", MSS), ["export-support-programs", true]);
+  assert.deepEqual(found("2026년 수출컨소시엄 주관단체 및 과제 모집 공고", MSS), ["export-support-programs", true]);
+  assert.deepEqual(found("2027년 수출컨소시엄 주관단체 2차 모집 공고", MSS), ["export-support-programs", true]);
+  assert.equal(found("[전북] 2026년 수출바우처 지원사업 참여기업 모집 공고", MSS), undefined);
+  assert.equal(found("2026년 수출바우처사업 참여기업 모집공고", "산업통상부"), undefined);
+  assert.equal(found("2026년 글로벌 액셀러레이팅 참여기업 모집", "부산광역시"), undefined);
+  assert.equal(found("2026년 수출바우처사업 참여기업 모집공고"), undefined);
+});
+
+test("정해진 시각부터 상태 문구를 바꾼다", () => {
+  const at = "2026-12-30T18:00:00+09:00";
+  assert.equal(hasPassed(undefined), false);
+  assert.equal(hasPassed(at, Date.parse("2026-12-30T08:59:59Z")), false);
+  assert.equal(hasPassed(at, Date.parse("2026-12-30T09:00:00Z")), true);
+  const growthNotice = GUIDE_PAGES.find(({ slug }) => slug === "export-support-programs");
+  assert.equal(Date.parse(growthNotice.status.after.at), Date.parse(at));
+  for (const { slug, status } of GUIDE_PAGES) {
+    if (status.after)
+      assert.ok(
+        /(?:Z|[+-]\d{2}:\d{2})$/.test(status.after.at) && Date.parse(status.after.at),
+        `${slug}: status.after.at needs a time zone`,
+      );
+  }
 });

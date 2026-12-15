@@ -190,6 +190,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
             "만 39세 이하 창업 3년 이내 대표: [청년창업사관학교](/guides/youth-startup-academy)",
             "폐업 뒤 다시 창업하려는 사람: 재도전성공패키지",
             "신산업 분야 창업 10년 이내: 초격차 스타트업 프로젝트",
+            "수출을 준비하는 기업: 따로 나온 [2027년 수출지원사업 통합공고](/guides/export-support-programs)",
           ],
         },
         {
