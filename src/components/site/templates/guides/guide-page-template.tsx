@@ -34,7 +34,7 @@ export function GuidePageTemplate({ guide }: { guide: GuidePage }) {
           <div className="dh-seo-post guide-content">
             <GuideStatus status={guide.status} passed={hasPassed(guide.status.after?.at)} />
             {guide.summary && <GuideTable table={guide.summary} />}
-            <GuideTopCta note={guide.startNote} campaign={guide.slug} button={guide.startButton} />
+            <GuideTopCta campaign={guide.slug} button={guide.startButton} />
             <GuideBlockList blocks={guide.lead.map((text) => ({ type: "paragraph", text }))} keyPrefix="lead" />
             {guide.sections.map((section) => (
               <GuideSection key={section.id} section={section} />

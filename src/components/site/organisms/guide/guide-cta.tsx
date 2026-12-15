@@ -15,15 +15,12 @@ function GuideStartLink({ campaign, button = DEFAULT_START_BUTTON }: { campaign:
   );
 }
 
-/** 첫 화면 시작 버튼. note가 있으면 버튼 바로 위에 한 줄로 둔다. */
-export function GuideTopCta({ note, campaign, button }: { note: string | undefined; campaign: string; button: StartButton | undefined }) {
+/** 상태 상자 바로 아래 버튼 */
+export function GuideTopCta({ campaign, button }: { campaign: string; button: StartButton | undefined }) {
   return (
-    <>
-      {note && <p>{note}</p>}
-      <p className="guide-top-cta">
-        <GuideStartLink campaign={campaign} button={button} />
-      </p>
-    </>
+    <p className="guide-top-cta">
+      <GuideStartLink campaign={campaign} button={button} />
+    </p>
   );
 }
 
