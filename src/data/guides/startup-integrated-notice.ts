@@ -186,8 +186,8 @@ export const startupIntegratedNoticeGuide: GuidePage = {
           items: [
             "사업자등록 전 예비창업자: 예비창업패키지, 창업중심대학(예비창업자 유형), 모두의 창업",
             "창업 3년 이내: [초기창업패키지](/guides/early-startup-package), 창업중심대학",
-            "창업 3년 초과 7년 미만: 창업도약패키지",
-            "만 39세 이하 창업 3년 이내 대표: 청년창업사관학교",
+            "창업 3년 초과 7년 이내: [창업도약패키지](/guides/startup-leap-package)",
+            "만 39세 이하 창업 3년 이내 대표: [청년창업사관학교](/guides/youth-startup-academy)",
             "폐업 뒤 다시 창업하려는 사람: 재도전성공패키지",
             "신산업 분야 창업 10년 이내: 초격차 스타트업 프로젝트",
           ],

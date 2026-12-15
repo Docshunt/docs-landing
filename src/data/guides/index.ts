@@ -1,8 +1,15 @@
 import { earlyStartupPackageGuide } from "./early-startup-package";
 import { startupIntegratedNoticeGuide } from "./startup-integrated-notice";
+import { startupLeapPackageGuide } from "./startup-leap-package";
 import type { GuidePage } from "./types";
+import { youthStartupAcademyGuide } from "./youth-startup-academy";
 
-export const GUIDE_PAGES: GuidePage[] = [startupIntegratedNoticeGuide, earlyStartupPackageGuide];
+export const GUIDE_PAGES: GuidePage[] = [
+  startupIntegratedNoticeGuide,
+  earlyStartupPackageGuide,
+  startupLeapPackageGuide,
+  youthStartupAcademyGuide,
+];
 
 export function guidePath(slug: string) {
   return `/guides/${slug}`;
