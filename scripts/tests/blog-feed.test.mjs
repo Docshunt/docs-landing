@@ -7,12 +7,15 @@ register("./src-alias-loader.mjs", import.meta.url);
 const { GET } = await import("../../src/app/(crawler)/(blog)/feed.xml/route.ts");
 const { FULL_CONTENT_SLUGS, feedContentHtml } = await import("../../src/seo/blog-feed.ts");
 const { BLOG_POSTS } = await import("../../src/data/docshunt-blogs.ts");
+const { GUIDE_PAGES } = await import("../../src/data/guides/index.ts");
+const { GUIDE_NAV } = await import("../../src/data/guides/nav.ts");
 
 const MAX_FEED_BYTES = 600_000;
 
 function items(xml) {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => ({
     link: item.match(/<link>(.*?)<\/link>/)[1],
+    time: Date.parse(item.match(/<pubDate>(.*?)<\/pubDate>/)[1]),
     content: item.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/)?.[1],
   }));
 }
@@ -44,6 +47,15 @@ test("RSS 본문 전체를 핵심 글과 최근 글에 넣고, XML이 올바르�
   assert.match(xml, /xmlns:content="http:\/\/purl\.org\/rss\/1\.0\/modules\/content\/"/);
 
   const byLink = new Map(feedItems.map((item) => [item.link, item]));
+  assert.equal(byLink.size, feedItems.length);
+  for (const guide of GUIDE_PAGES) {
+    const item = byLink.get(`https://docshunt.ai/guides/${guide.slug}`);
+    assert.ok(item && !item.content, `guide ${guide.slug} must be in the feed as a summary`);
+  }
+  assert.deepEqual(
+    feedItems.map((item) => item.time),
+    feedItems.map((item) => item.time).sort((a, b) => b - a),
+  );
   const contentFor = (post) => byLink.get(new URL(post.sourceUrl, "https://docshunt.ai").href)?.content;
   const fullPosts = [...FULL_CONTENT_SLUGS].map((slug) => BLOG_POSTS.find((post) => post.slug === slug));
   for (const post of [...fullPosts, ...BLOG_POSTS.slice(0, 5)])
@@ -56,6 +68,10 @@ test("RSS 본문 전체를 핵심 글과 최근 글에 넣고, XML이 올바르�
     assert.doesNotMatch(content, /<style|\sstyle=|dh-cta|app\.docshunt\.ai|\$\{/);
     for (const [, url] of content.matchAll(/\s(?:href|src)="([^"]*)"/g)) assert.match(url, /^https:\/\/docshunt\.ai\//);
   }
+});
+
+test("푸터 링크 목록이 안내 페이지와 하나씩 맞는다", () => {
+  assert.deepEqual(GUIDE_NAV.map(({ href }) => href).sort(), GUIDE_PAGES.map(({ slug }) => `/guides/${slug}`).sort());
 });
 
 test("본문의 주소, 앱 버튼, 외부 링크, CDATA 끝 표시를 피드용으로 바꾼다", () => {

@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { JsonLd } from "@/components/json-ld";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
+import { GuideAppLink } from "@/components/site/molecules/guide/guide-app-link";
+import { SupportProgramGuideLink } from "@/components/site/organisms/support-programs/support-program-guide-link";
 import { APP_URL, breadcrumbJsonLd, webPageJsonLd } from "@/seo/metadata";
 import { isSupportProgramClosed } from "@/seo/support-programs-xml";
 import {
@@ -33,7 +35,8 @@ function summaryBlocks(markdown: string | null | undefined): SummaryBlock[] {
 }
 
 export function SupportProgramDetailTemplate({ program }: { program: SupportProgram }) {
-  const path = supportProgramPath(supportProgramId(program));
+  const id = supportProgramId(program);
+  const path = supportProgramPath(id);
   const description = supportProgramDescription(program);
   const postingUrl = safePostingUrl(program.postingUrl);
   const supportContent = program.supportContent;
@@ -60,6 +63,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
         {program.source ? <p className="support-programs-eyebrow">{program.source}</p> : null}
         <h1>{program.title}</h1>
         <p className="support-program-summary">{description}</p>
+        <SupportProgramGuideLink title={program.title} closed={closed} />
         <dl className="support-program-facts">
           {program.organizingAgency ? (
             <div>
@@ -149,7 +153,9 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
         ) : null}
         <section className="support-program-cta" aria-label="독스헌트 시작하기">
           <p>이 공고에 낼 사업계획서, 공고 양식에 맞춘 초안부터 만들어 보세요.</p>
-          <a href={APP_URL}>독스헌트 무료로 시작하기</a>
+          <GuideAppLink appUrl={`${APP_URL}/f/template?detailNoticeId=${encodeURIComponent(id)}`} source="support_program" campaign={id}>
+            독스헌트 무료로 시작하기
+          </GuideAppLink>
         </section>
       </article>
     </BlogPageShell>

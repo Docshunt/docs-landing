@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from "@/data/docshunt-blogs";
+import { GUIDE_PAGES, guidePath } from "@/data/guides";
 import { feedContentHtml, feedPosts } from "@/seo/blog-feed";
 import { BLOG_LIST_DESCRIPTION, dateToIso } from "@/seo/metadata";
 import { requestOrigin, absoluteOriginUrl } from "@/seo/request-origin";
@@ -18,23 +19,30 @@ function rssDate(date: string) {
 export function GET(request: Request) {
   const origin = requestOrigin(request);
   const url = (path: string) => absoluteOriginUrl(origin, path);
-  const lastBuildDate = BLOG_POSTS.map((post) => post.modifiedDate ?? post.date)
+  const lastBuildDate = [...BLOG_POSTS.map((post) => post.modifiedDate ?? post.date), ...GUIDE_PAGES.map((guide) => guide.dateModified)]
     .sort()
     .at(-1)!;
-  const items = feedPosts()
-    .map(({ post, html }) => {
-      const link = url(post.sourceUrl);
-
-      return `  <item>
-    <title>${escapeXml(post.title)}</title>
+  const item = (title: string, link: string, date: string, description: string, html?: string) => `  <item>
+    <title>${escapeXml(title)}</title>
     <link>${escapeXml(link)}</link>
     <guid isPermaLink="true">${escapeXml(link)}</guid>
-    <pubDate>${rssDate(post.date)}</pubDate>
-    <description>${escapeXml(post.description)}</description>${
+    <pubDate>${rssDate(date)}</pubDate>
+    <description>${escapeXml(description)}</description>${
       html ? `\n    <content:encoded><![CDATA[${feedContentHtml(html, origin, link)}]]></content:encoded>` : ""
     }
   </item>`;
-    })
+  const items = [
+    ...GUIDE_PAGES.map((guide) => ({
+      date: guide.dateModified,
+      xml: item(guide.heading, url(guidePath(guide.slug)), guide.dateModified, guide.description),
+    })),
+    ...feedPosts().map(({ post, html }) => ({
+      date: post.date,
+      xml: item(post.title, url(post.sourceUrl), post.date, post.description, html),
+    })),
+  ]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(({ xml }) => xml)
     .join("\n");
 
   return new Response(
