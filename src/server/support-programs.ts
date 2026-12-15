@@ -183,6 +183,16 @@ export function supportProgramDescription(program: SupportProgram) {
   return value.replace(/\s+/g, " ").slice(0, 160);
 }
 
+const SOURCE_LABELS = new Map([
+  ["kstartup", "K-Startup"],
+  ["bizinfo", "기업마당"],
+]);
+
+/** 공고 출처를 화면에 보일 이름으로 바꾼다. 모르는 값은 그대로 돌려준다. */
+export function supportProgramSourceLabel(source: string) {
+  return SOURCE_LABELS.get(source) ?? source;
+}
+
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
 /** "2026-12-03T18:00" → "2026년 12월 3일(목) 18:00". 읽을 수 없으면 원래 값을 돌려준다. */

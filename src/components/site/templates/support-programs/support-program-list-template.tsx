@@ -4,7 +4,13 @@ import { JsonLd } from "@/components/json-ld";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { GuideNavLinks } from "@/components/site/molecules/guide-links/guide-nav-links";
 import { SUPPORT_PROGRAMS_DESCRIPTION, SUPPORT_PROGRAMS_TITLE, absoluteUrl, webPageJsonLd } from "@/seo/metadata";
-import { type SupportProgram, supportProgramId, supportProgramPath } from "@/server/support-programs";
+import {
+  type SupportProgram,
+  formatSupportProgramDeadline,
+  supportProgramId,
+  supportProgramPath,
+  supportProgramSourceLabel,
+} from "@/server/support-programs";
 
 export function SupportProgramListTemplate({ programs }: { programs: SupportProgram[] }) {
   return (
@@ -37,7 +43,7 @@ export function SupportProgramListTemplate({ programs }: { programs: SupportProg
         <section className="support-program-grid" aria-label="최신 지원사업 공고">
           {programs.map((program) => (
             <article className="support-program-card" key={supportProgramId(program)}>
-              {program.source ? <span className="support-program-source">{program.source}</span> : null}
+              {program.source ? <span className="support-program-source">{supportProgramSourceLabel(program.source)}</span> : null}
               <h2>
                 <Link href={supportProgramPath(supportProgramId(program))}>{program.title}</Link>
               </h2>
@@ -51,7 +57,7 @@ export function SupportProgramListTemplate({ programs }: { programs: SupportProg
                 {program.deadline ? (
                   <div>
                     <dt>마감일</dt>
-                    <dd>{program.deadline}</dd>
+                    <dd>{formatSupportProgramDeadline(program)}</dd>
                   </div>
                 ) : null}
                 {program.region ? (
