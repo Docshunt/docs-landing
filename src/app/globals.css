@@ -10933,6 +10933,10 @@ img {
   margin: 0;
 }
 
+.guide-page .guide-table :is(th, td) {
+  word-break: keep-all;
+}
+
 .blog-detail-body .dh-seo-post .guide-table .guide-table--wide {
   min-width: 680px;
 }

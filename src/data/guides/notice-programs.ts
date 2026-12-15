@@ -8,10 +8,9 @@ import { findGuidePage } from "./index";
  */
 const NOTICE_GUIDES: [RegExp, string][] = [
   [/초기\s*창업\s*(?:패키지|[·ㆍ]\s*창업\s*도약)/, "early-startup-package"],
-  [
-    /예비\s*창업\s*패키지|창업\s*도약\s*패키지|(?<!형\s*)청년\s*창업\s*사관\s*학교|창업\s*중심\s*대학|재도전\s*성공\s*패키지|모두의\s*창업|초격차\s*스타트업/,
-    "startup-integrated-notice",
-  ],
+  [/창업\s*도약\s*패키지/, "startup-leap-package"],
+  [/(?<!형\s*)청년\s*창업\s*사관\s*학교/, "youth-startup-academy"],
+  [/예비\s*창업\s*패키지|창업\s*중심\s*대학|재도전\s*성공\s*패키지|모두의\s*창업|초격차\s*스타트업/, "startup-integrated-notice"],
 ];
 
 /** 창업자가 아니라 운영 기관·공급 기업을 뽑는 공고 */
