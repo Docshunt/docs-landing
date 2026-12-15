@@ -230,6 +230,22 @@ a {
   margin: 24px 0 36px;
 }
 
+.support-program-guide-link {
+  margin: -12px 0 32px;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #f2f6ff;
+  color: #344054;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.support-program-guide-link a {
+  color: #1a5fd6;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .support-program-facts {
   border-block: 1px solid #edf0f4;
   padding: 28px 0;
