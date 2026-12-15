@@ -240,7 +240,7 @@ export const exportVoucherGuide: GuidePage = {
         },
         {
           type: "paragraph",
-          text: "온라인 판매, 해외인증, 해외 전시회 같은 다른 사업의 신청 월은 [2027년 수출지원사업 통합공고 정리](/guides/export-support-programs)에 있습니다. 지금 모집 중인 공고는 [지원사업 공고 목록](/support-programs)에서 찾을 수 있습니다.",
+          text: "온라인 판매, 해외인증, 해외 전시회 같은 다른 사업의 신청 월은 [2027년 수출지원사업 통합공고 정리](/guides/export-support-programs)에 있습니다. 지금 모집 중인 공고는 [지원사업 공고 목록](/support-programs)에서 찾을 수 있습니다. 창업 초기 기업이라면 사업화 자금을 주는 예비·초기·도약 사업도 [2027 창업지원사업 통합공고 정리](/guides/startup-integrated-notice)에서 함께 확인해 보세요.",
         },
       ],
     },
@@ -279,7 +279,7 @@ export const exportVoucherGuide: GuidePage = {
     "startup-support-application-documents-checklist",
   ],
   ctaText:
-    "독스헌트에 수출바우처 양식은 아직 없습니다. 제품, 목표시장, 목표처럼 수출 사업계획서에도 들어갈 내용을 기본 사업계획서로 먼저 정리해 둘 수 있습니다.",
+    "독스헌트는 예비·초기·도약 등 창업지원사업 사업계획서를 쓰는 AI입니다. 제품·목표시장·수출 목표처럼 수출 사업계획서에도 들어갈 내용을 기본 사업계획서 무료 초안으로 먼저 정리할 수 있습니다.",
   verification: {
     note: "2027년 신청 월, 규모, 대상, 한도, 보조율은 2027년 중소기업 수출지원사업 통합공고 원문에서 확인했습니다. 제외 조건, 제출서류, 평가 절차, 사업계획서 구성은 2026년 1차 모집공고와 첨부 서식 원문에서 확인했습니다. 예시 문장의 회사와 숫자는 만든 것입니다.",
     sources: [

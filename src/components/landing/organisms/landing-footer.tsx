@@ -1,4 +1,4 @@
-import { GuideNavLinks } from "@/components/site/molecules/guide-links/guide-nav-links";
+import { FooterGuideLinks } from "@/components/site/molecules/guide-links/guide-nav-links";
 
 import { LandingBox, LandingImage, LandingLink, LandingText } from "../design-system/atoms";
 
@@ -22,7 +22,7 @@ export function LandingFooter() {
         <LandingText as="span">사업자등록번호 : 575-86-03204</LandingText>
         <LandingText as="span">통신판매업신고번호 : 제 2024-서울동작-0430 호</LandingText>
       </LandingBox>
-      <GuideNavLinks className="footer-guide-links" />
+      <FooterGuideLinks />
       <LandingBox className="footer-bottom">
         <LandingLink className="instagram" href="https://www.instagram.com/docshunt.ai/" target="_blank" rel="noreferrer">
           <LandingImage src={`${assets}/instagram-icon.webp`} alt="독스헌트 인스타그램" />
