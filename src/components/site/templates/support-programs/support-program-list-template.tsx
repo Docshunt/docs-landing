@@ -43,7 +43,9 @@ export function SupportProgramListTemplate({ programs }: { programs: SupportProg
         <section className="support-program-grid" aria-label="최신 지원사업 공고">
           {programs.map((program) => (
             <article className="support-program-card" key={supportProgramId(program)}>
-              {program.source ? <span className="support-program-source">{supportProgramSourceLabel(program.source)}</span> : null}
+              {supportProgramSourceLabel(program.source) ? (
+                <span className="support-program-source">{supportProgramSourceLabel(program.source)}</span>
+              ) : null}
               <h2>
                 <Link href={supportProgramPath(supportProgramId(program))}>{program.title}</Link>
               </h2>

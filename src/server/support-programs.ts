@@ -188,8 +188,9 @@ const SOURCE_LABELS = new Map([
   ["bizinfo", "기업마당"],
 ]);
 
-/** 공고 출처를 화면에 보일 이름으로 바꾼다. 모르는 값은 그대로 돌려준다. */
-export function supportProgramSourceLabel(source: string) {
+/** 공고 출처를 화면에 보일 이름으로 바꾼다. 직접 올린 공고(manual_template)는 숨기고, 모르는 값은 그대로 돌려준다. */
+export function supportProgramSourceLabel(source: SupportProgram["source"]) {
+  if (!source || source === "manual_template") return undefined;
   return SOURCE_LABELS.get(source) ?? source;
 }
 

@@ -50,9 +50,10 @@ test("마감일을 한국어 날짜로 보여준다", async () => {
   assert.equal(formatSupportProgramDeadline({ deadline: null }), undefined);
 });
 
-test("공고 출처를 화면 이름으로 보여주고 모르는 값은 그대로 둔다", async () => {
+test("공고 출처를 화면 이름으로 보여주고, 직접 올린 공고는 숨기고, 모르는 값은 그대로 둔다", async () => {
   const { supportProgramSourceLabel } = await import("../../src/server/support-programs.ts");
   assert.equal(supportProgramSourceLabel("kstartup"), "K-Startup");
   assert.equal(supportProgramSourceLabel("bizinfo"), "기업마당");
-  assert.equal(supportProgramSourceLabel("manual_template"), "manual_template");
+  assert.equal(supportProgramSourceLabel("manual_template"), undefined);
+  assert.equal(supportProgramSourceLabel("new_source"), "new_source");
 });

@@ -161,6 +161,10 @@ a {
   line-height: 1.45;
 }
 
+.support-program-card h2:first-child {
+  margin-top: 0;
+}
+
 .support-program-card h2 a,
 .support-program-card-link,
 .support-program-back {
