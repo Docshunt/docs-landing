@@ -31,11 +31,19 @@ export function GET(request: Request) {
       html ? `\n    <content:encoded><![CDATA[${feedContentHtml(html, origin, link)}]]></content:encoded>` : ""
     }
   </item>`;
-  // 해마다 같은 주소로 고쳐 쓰는 안내 페이지는 고친 날짜로 맨 앞에 둔다.
   const items = [
-    ...GUIDE_PAGES.map((guide) => item(guide.heading, url(guidePath(guide.slug)), guide.dateModified, guide.description)),
-    ...feedPosts().map(({ post, html }) => item(post.title, url(post.sourceUrl), post.date, post.description, html)),
-  ].join("\n");
+    ...GUIDE_PAGES.map((guide) => ({
+      date: guide.dateModified,
+      xml: item(guide.heading, url(guidePath(guide.slug)), guide.dateModified, guide.description),
+    })),
+    ...feedPosts().map(({ post, html }) => ({
+      date: post.date,
+      xml: item(post.title, url(post.sourceUrl), post.date, post.description, html),
+    })),
+  ]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(({ xml }) => xml)
+    .join("\n");
 
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>

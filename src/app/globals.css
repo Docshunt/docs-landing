@@ -107,7 +107,7 @@ a {
 }
 
 .support-programs-guide-links {
-  margin: -24px 0 40px;
+  margin: 0 0 40px;
   padding: 14px 18px;
   border: 1px solid #e4e7ec;
   border-radius: 12px;
@@ -115,13 +115,6 @@ a {
   color: #344054;
   font-size: 15px;
   line-height: 22px;
-}
-
-.support-programs-guide-links a {
-  color: #1a5fd6;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .support-programs-hero > p:not(.support-programs-eyebrow),
@@ -9990,6 +9983,7 @@ img {
   line-height: 22px;
 }
 
+.support-programs-guide-links a,
 .guide-post-link a {
   color: #1a5fd6;
   font-weight: 600;
