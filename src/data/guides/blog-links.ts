@@ -11,7 +11,7 @@ const GUIDE_SLUG_BY_POST: Record<string, string> = {
   "2027-support-program-budget-growth-path": "startup-integrated-notice",
   "k-startup-application-guide": "startup-integrated-notice",
   "youth-startup-academy-eligibility": "youth-startup-academy",
-  "startup-central-university-region": "startup-integrated-notice",
+  "startup-central-university-region": "startup-central-university",
   "2026ai": "early-startup-package",
 };
 
