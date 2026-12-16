@@ -66,6 +66,12 @@ test("공고 제목으로 사업 안내 페이지를 찾는다(운영 공고 제
   assert.deepEqual(found("2026년도 창업중심대학 지역기반 (예비)창업기업 모집공고(수정)"), ["startup-central-university", false]);
   assert.deepEqual(found("재도전성공패키지(추경)_2026"), ["restart-success-package", false]);
   assert.deepEqual(found("2026년도 재도전성공패키지 예비재창업자 및 재창업기업 모집공고"), ["restart-success-package", false]);
+  assert.deepEqual(found("2026년도 딥테크 특화 창업중심대학 추천형 창업기업 모집공고"), ["startup-central-university", false]);
+  assert.equal(found("2026  한남대학교 창업중심대학 Lab-Start 교원창업 역량강화 세미나 참가자 모집"), undefined);
+  assert.equal(found("[창업중심대학]2026 대학연합 지역관광 창업경진대회(K-TOURISM STARTUP CHALLENGE)"), undefined);
+  assert.equal(found("2026년 재도전성공패키지 충청·강원권 커뮤니티 데이"), undefined);
+  assert.equal(found("재도전성공패키지 성과교류(커뮤니티 데이) 참가자 모집"), undefined);
+  assert.deepEqual(found("2026년 창업중심대학 빅데이터 분야 창업기업 모집공고"), ["startup-central-university", false]);
   assert.deepEqual(found("모두의 창업 프로젝트 2기 AI 솔루션 공급기업 모집공고"), ["startup-integrated-notice", true]);
   assert.deepEqual(found("2026년 초기창업패키지 로켓십 IR 경진대회 참가기업 모집 (4회차: 자율 분야)"), ["early-startup-package", false]);
   assert.deepEqual(found("초기창업패키지 주관기관별 창업기업 모집"), ["early-startup-package", false]);

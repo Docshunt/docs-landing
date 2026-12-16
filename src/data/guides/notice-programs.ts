@@ -32,11 +32,16 @@ const EXPORT_NOTICE_GUIDES: [RegExp, string][] = [
 /** 신청자가 아니라 운영 기관·공급 기업을 뽑는 공고 */
 const OPERATOR_NOTICE = /(?:(?:주관|운영|수행)\s*(?:기관|기업|단체)|공급\s*기업)\s*(?:및\s*과제\s*)?(?:(?:추가|신규|\d+차)\s*)?모집/;
 
+/** 같은 이름으로 세미나·경진대회도 올라오는 사업은 행사 공고에 안내를 달지 않는다. 행사 이름은 괄호 안에도 온다. */
+const EVENT_NOTICE = /행사|세미나|설명회|특강|캠프|교육생|네트워킹|공유회|경진\s*대회|데이(?!터)|\bday\b/i;
+const GUIDES_WITHOUT_EVENTS = ["startup-central-university", "restart-success-package"];
+
 export function guideForNotice(title: string, agency?: string | null) {
   const name = title.replace(/\([^)]*\)/g, " ");
   const canBeExport = EXPORT_AGENCY.test(agency ?? "") && !/^\s*\[/.test(title);
   const programs = canBeExport ? [...NOTICE_GUIDES, ...EXPORT_NOTICE_GUIDES] : NOTICE_GUIDES;
   const slug = programs.find(([pattern]) => pattern.test(name))?.[1];
-  const guide = slug ? findGuidePage(slug) : undefined;
+  if (!slug || (GUIDES_WITHOUT_EVENTS.includes(slug) && EVENT_NOTICE.test(title))) return undefined;
+  const guide = findGuidePage(slug);
   return guide ? { guide, forOperators: OPERATOR_NOTICE.test(name) } : undefined;
 }
