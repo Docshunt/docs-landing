@@ -27,7 +27,8 @@ export function LandingLoginRedirect() {
         return;
 
       cleanup();
-      if (event.data.loggedIn) window.location.replace(buildAppUrl());
+      const typing = [...document.querySelectorAll("textarea")].some((input) => input.value || input === document.activeElement);
+      if (event.data.loggedIn && !typing) window.location.replace(buildAppUrl());
     };
     const timeout = window.setTimeout(cleanup, 5000);
     frame.onload = () => frame.contentWindow?.postMessage("docshunt:login-status:request", APP_URL);
