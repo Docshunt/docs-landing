@@ -6,6 +6,8 @@ const kStartupNotice = (id: number) => `https://www.k-startup.go.kr/web/contents
 
 const EXPORT_NOTICE_2027 = mssNotice(1073228);
 const GROWTH_NOTICE_2027 = mssNotice(1073062);
+/** 신성장 분야 접수 마감. 상태 상자 문구와 앱 양식 링크가 이 시각에 함께 바뀐다. */
+const GROWTH_DEADLINE = "2026-12-30T18:00:00+09:00";
 
 /**
  * 중소기업 수출지원사업 통합공고 안내 페이지(`/guides/export-support-programs`).
@@ -26,12 +28,13 @@ export const exportSupportProgramsGuide: GuidePage = {
     text: "2026년 12월 30일(수) 18시까지 300개사를 모집합니다. 신안보, 제약바이오, 기후테크, K-소비재 중소기업이 대상이고 사업계획서를 냅니다.",
     checkedAt: "2026-12-15",
     after: {
-      at: "2026-12-30T18:00:00+09:00",
+      at: GROWTH_DEADLINE,
       title: "신성장 분야 혁신기업 육성 접수가 끝났습니다",
       text: "2026년 12월 30일 18시에 마감했습니다. 다른 수출지원사업은 아래 표의 신청 월과 사업별 모집공고를 확인하세요.",
     },
   },
-  // 앱에 수출 사업 양식이 올라오면 여기에 startButton: { path: "/도착지", label: "버튼 글자" }를 넣고 아래 ctaText를 함께 바꾼다.
+  // 앱에 있는 수출 사업 양식은 신성장 분야 4개뿐이라 공통 버튼은 기본 사업계획서로 두고, 분야별 링크는 growth-fields의 formLinks에 둔다.
+  startButton: { path: "/business-plan", label: "기본 사업계획서 시작하기" },
   summary: {
     type: "table",
     caption: "2027년 수출지원사업 요약",
@@ -288,6 +291,17 @@ export const exportSupportProgramsGuide: GuidePage = {
             ["Ⅳ. 분야별 특화사항", "기후테크와 제약바이오에만 있음"],
           ],
         },
+        {
+          type: "formLinks",
+          until: GROWTH_DEADLINE,
+          text: "독스헌트에서 분야별 2027년 양식을 열어 사업계획서 초안을 쓸 수 있습니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
+          links: [
+            { path: "/f/template?detailNoticeId=8fbd50d5-d693-752e-b593-386637fbff14", label: "신안보 양식으로 쓰기" },
+            { path: "/f/template?detailNoticeId=937a790b-9625-1334-33b0-3c63451b85d1", label: "제약바이오 양식으로 쓰기" },
+            { path: "/f/template?detailNoticeId=8f0d1282-45ce-2d11-cc4e-72a3e52ee324", label: "기후테크 양식으로 쓰기" },
+            { path: "/f/template?detailNoticeId=6aeb2038-6b12-7dba-2268-bd572220a945", label: "K-소비재 양식으로 쓰기" },
+          ],
+        },
       ],
     },
     {
@@ -362,7 +376,7 @@ export const exportSupportProgramsGuide: GuidePage = {
     "business-plan-market-size-tam-sam-som",
   ],
   ctaText:
-    "독스헌트는 예비·초기·도약 등 창업지원사업 사업계획서를 쓰는 AI입니다. 제품·목표시장·성장 목표처럼 여러 사업계획서에 함께 쓰는 내용을 기본 사업계획서 무료 초안으로 먼저 정리할 수 있습니다.",
+    "독스헌트는 예비·초기·도약 등 창업지원사업 사업계획서를 쓰는 AI입니다. 제품·목표시장·성장 목표처럼 여러 사업계획서에 함께 쓰는 내용을 기본 사업계획서 초안으로 먼저 정리할 수 있습니다.",
   verification: {
     note: "2027년 신청 월, 규모, 대상은 2027년 중소기업 수출지원사업 통합공고, 신성장 분야 조건은 같은 해 모집공고 원문에서 확인했습니다. 사업계획서 제출 여부는 표에 링크한 사업별 2026년 공고와 첨부 서식에서 확인했습니다. 2027년 사업별 공고가 나오면 그 원문으로 다시 확인합니다.",
     sources: [
