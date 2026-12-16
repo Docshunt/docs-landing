@@ -50,9 +50,9 @@ export const BUSINESS_INFO_TITLE = "독스헌트 사업자 정보 | 사업자등
 export const BUSINESS_INFO_DESCRIPTION = "주식회사 사페레아우데의 사업자등록, 대표자, 주소, 통신판매업 신고 정보를 확인할 수 있습니다.";
 export const TERMS_TITLE = "독스헌트 서비스 이용약관 | 회원·결제·콘텐츠 기준";
 export const TERMS_DESCRIPTION = "독스헌트 서비스 이용 조건, 회원의 권리와 의무, 결제·환불 및 콘텐츠 관리 기준을 안내합니다.";
-export const SAMPLE_TITLE = "사업계획서 예시·샘플 | 정부지원사업 문항별 AI 작성 과정과 활용 기준 안내";
+export const SAMPLE_TITLE = "사업계획서 예시 PDF 2종 비교와 문항별 작성법 | 독스헌트";
 export const SAMPLE_DESCRIPTION =
-  "사업계획서 예시와 샘플을 보며 지원사업 문항에 어떤 근거를 넣어야 하는지 확인하세요. 독스헌트 AI가 아이디어를 사업계획서 초안으로 정리하는 과정, 문항별 작성 포인트와 활용 기준을 소개합니다.";
+  "문서 자동화 서비스와 숙소 공유 플랫폼의 사업계획서 예시 PDF를 비교하세요. 문제 인식, 실현 가능성, 성장 전략, 팀 구성의 한국어 작성 예와 내 계획서에 적용할 팁, PDF 근거 쪽을 확인할 수 있습니다.";
 export const MARKETING_CONSENT_TITLE = "마케팅 정보 수집 및 이용동의 | 독스헌트";
 export const MARKETING_CONSENT_DESCRIPTION = "독스헌트의 마케팅 정보 수집 목적, 수집 항목, 보유 기간과 동의 철회 방법을 안내합니다.";
 export const MARKETING_CONSENT_EN_TITLE = "Marketing Consent | DocsHunt";
