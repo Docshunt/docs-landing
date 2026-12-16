@@ -4,6 +4,8 @@ import test from "node:test";
 
 register("./src-alias-loader.mjs", import.meta.url);
 
+const { GET: getLlms } = await import("../../src/app/(crawler)/(ai)/llms.txt/route.ts");
+const { GET: getAi } = await import("../../src/app/(crawler)/(ai)/ai.txt/route.ts");
 const { GET } = await import("../../src/app/(crawler)/(blog)/feed.xml/route.ts");
 const { FULL_CONTENT_SLUGS, feedContentHtml } = await import("../../src/seo/blog-feed.ts");
 const { BLOG_POSTS } = await import("../../src/data/docshunt-blogs.ts");
@@ -82,4 +84,15 @@ test("본문의 주소, 앱 버튼, 외부 링크, CDATA 끝 표시를 피드용
     `<p>a]]]]><![CDATA[>b 출처 <a href="http://localhost:3011/blog_detail/other">다른 글</a> <a href="http://localhost:3011/blog_detail/this#faq">FAQ</a> 깨진 링크</p>
 <img src="http://localhost:3011/docshunt-assets/blog-inline/a.png" alt="그림"><img alt="깨진 그림"><p>끝</p>`,
   );
+});
+
+test("크롤러용 텍스트는 한글 양식 업로드와 문서 다운로드 형식을 구분한다", async () => {
+  const response = getLlms(new Request("https://docshunt.ai/llms.txt"));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-type"), "text/plain; charset=utf-8");
+
+  const body = await response.text();
+  assert.ok(body.includes("HWP·HWPX 양식을 직접 올려 작성하는 기능은 Pro 이상에서 제공됩니다."));
+  assert.ok(body.includes("완성한 문서는 Pro 이상에서 HWPX 파일로 내려받을 수 있습니다."));
+  assert.equal(await getAi(new Request("https://docshunt.ai/ai.txt")).text(), body);
 });
