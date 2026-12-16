@@ -210,14 +210,14 @@ test("waits for the failed batch to drain before allowing another sitemap scan",
 test("builds escaped RSS and sitemap links to canonical detail pages", () => {
   const items = [program(), program({ productFileId: "no-date", fileSourceId: "no-date", createdAt: null })];
   const rss = buildSupportProgramsRss("https://docshunt.ai", items);
-  const urls = supportProgramSitemapUrls(items);
+  const urls = supportProgramSitemapUrls(items, new Date("2026-09-15T00:00:00+09:00"));
 
   assert.match(rss, /<title>2026년 수출지원 &amp; 성장 공고<\/title>/);
   assert.match(rss, /<link>https:\/\/docshunt\.ai\/support-programs\/notice%3A178097<\/link>/);
   assert.match(rss, /<pubDate>Wed, 09 Sep 2026 00:10:03 GMT<\/pubDate>/);
   assert.equal((rss.match(/<pubDate>/g) ?? []).length, 1);
   assert.deepEqual(urls, [
-    { loc: "/support-programs/notice%3A178097", priority: "0.7", changefreq: "daily" },
+    { loc: "/support-programs/notice%3A178097", lastmod: "2026-09-09", priority: "0.7", changefreq: "daily" },
     { loc: "/support-programs/no-date", priority: "0.7", changefreq: "daily" },
   ]);
 });
