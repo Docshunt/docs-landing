@@ -63,6 +63,16 @@ test("공고 제목으로 사업 안내 페이지를 찾는다(운영 공고 제
   assert.deepEqual(found("2026년 창업성공패키지 청년창업사관학교 신청서"), ["youth-startup-academy", false]);
   assert.deepEqual(found("예비창업패키지 2026"), ["startup-integrated-notice", false]);
   assert.deepEqual(found("2027년 창업중심대학 신규 주관기관 모집공고"), ["startup-integrated-notice", true]);
+  assert.deepEqual(found("2026년 「창업도시 조성 프로젝트」 창업기업 모집 통합공고(투자연계형 창업패키지, 지역창업패키지)"), [
+    "regional-startup-package",
+    false,
+  ]);
+  assert.deepEqual(found("2026년 창업도시 조성 프로젝트 창업기업 통합 공고(투자연계형 창업패키지ㆍ지역창업패키지)"), [
+    "regional-startup-package",
+    false,
+  ]);
+  assert.equal(found("2026년 창업도시 조성 프로젝트 창업도시 모집 공고"), undefined);
+  assert.equal(found("[대구] 2026년 창업도시 조성 프로젝트 참가기업 모집 공고"), undefined);
   assert.deepEqual(found("모두의 창업 프로젝트 2기 AI 솔루션 공급기업 모집공고"), ["startup-integrated-notice", true]);
   assert.deepEqual(found("2026년 초기창업패키지 로켓십 IR 경진대회 참가기업 모집 (4회차: 자율 분야)"), ["early-startup-package", false]);
   assert.deepEqual(found("초기창업패키지 주관기관별 창업기업 모집"), ["early-startup-package", false]);
@@ -78,7 +88,7 @@ test("중소벤처기업부와 운영기관의 수출 사업 공고만 수출 �
   assert.deepEqual(found("2027년 중소기업 수출지원사업 통합공고", "중소벤처기업부 장관"), ["export-support-programs", false]);
   assert.deepEqual(found("2026년 글로벌 강소기업 1,000+ 프로젝트 참여기업 모집공고", MSS), ["export-support-programs", false]);
   assert.deepEqual(found("2027년 신성장 분야 혁신기업 육성 참여기업 모집공고", MSS), ["export-support-programs", false]);
-  assert.deepEqual(found("2026년 글로벌기업 협업프로그램 창업기업 모집 공고", "창업진흥원"), ["export-support-programs", false]);
+  assert.deepEqual(found("2026년 글로벌기업 협업프로그램 창업기업 모집 공고", "창업진흥원"), ["global-corporate-collaboration", false]);
   assert.deepEqual(found("2027년 글로벌 액셀러레이팅(GMEP) 지원사업 주관기관 모집 공고", MSS), ["export-support-programs", true]);
   assert.deepEqual(found("2026년 수출컨소시엄 주관단체 및 과제 모집 공고", MSS), ["export-support-programs", true]);
   assert.deepEqual(found("2027년 수출컨소시엄 주관단체 2차 모집 공고", MSS), ["export-support-programs", true]);

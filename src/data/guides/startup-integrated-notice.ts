@@ -16,7 +16,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
     "2027 창업지원사업 통합공고는 아직 발표 전입니다. 2026 통합공고를 기준으로 통합공고가 무엇인지, 예비·초기·도약 등 주요 사업의 예산과 접수 기간, 사업별 공고가 나온 순서를 정리했습니다.",
   keywords: ["창업지원사업 통합공고", "2027 창업지원사업", "2027 통합공고", "예비창업패키지", "초기창업패키지", "창업도약패키지"],
   datePublished: "2026.12.14",
-  dateModified: "2026.12.15",
+  dateModified: "2026.12.16",
   status: {
     title: "2027 통합공고 발표 전입니다",
     text: "아래 표와 일정은 2026 기준입니다. 2026 통합공고는 2025년 12월 19일에 나왔습니다. 2027 통합공고가 나오면 공고 번호와 원문, 2027 값으로 이 페이지를 고칩니다.",
@@ -188,6 +188,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
             "창업 3년 이내: [초기창업패키지](/guides/early-startup-package), 창업중심대학",
             "창업 3년 초과 7년 이내: [창업도약패키지](/guides/startup-leap-package)",
             "만 39세 이하 창업 3년 이내 대표: [청년창업사관학교](/guides/youth-startup-academy)",
+            "광주(나주 포함)·대구·대전·울산에 본사가 있거나 법인을 새로 세우려는 창업 7년(신산업 10년) 이내 기업: [지역창업패키지](/guides/regional-startup-package)",
             "폐업 뒤 다시 창업하려는 사람: 재도전성공패키지",
             "신산업 분야 창업 10년 이내: 초격차 스타트업 프로젝트",
             "수출을 준비하는 기업: 따로 나온 [2027년 수출지원사업 통합공고](/guides/export-support-programs)",
