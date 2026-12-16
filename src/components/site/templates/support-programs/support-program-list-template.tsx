@@ -3,25 +3,34 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { GuideNavLinks } from "@/components/site/molecules/guide-links/guide-nav-links";
-import { SUPPORT_PROGRAMS_DESCRIPTION, SUPPORT_PROGRAMS_TITLE, absoluteUrl, webPageJsonLd } from "@/seo/metadata";
-import {
-  type SupportProgram,
-  formatSupportProgramDeadline,
-  supportProgramId,
-  supportProgramPath,
-  supportProgramSourceLabel,
-} from "@/server/support-programs";
+import { SupportProgramPagination } from "@/components/site/organisms/support-programs/support-program-pagination";
+import { absoluteUrl, webPageJsonLd } from "@/seo/metadata";
+import type { SupportProgramDiscoveryEntry } from "@/server/support-program-discovery";
+import { formatSupportProgramDeadline, supportProgramId, supportProgramPath, supportProgramSourceLabel } from "@/server/support-programs";
 
-export function SupportProgramListTemplate({ programs }: { programs: SupportProgram[] }) {
+export function SupportProgramListTemplate({
+  programs,
+  page,
+  totalPages,
+  title,
+  description,
+  path,
+}: {
+  programs: SupportProgramDiscoveryEntry[];
+  page: number;
+  totalPages: number;
+  title: string;
+  description: string;
+  path: string;
+}) {
   return (
     <BlogPageShell mainClassName="support-programs-main" pageClassName="support-programs-page">
-      <JsonLd
-        data={webPageJsonLd({ name: SUPPORT_PROGRAMS_TITLE, description: SUPPORT_PROGRAMS_DESCRIPTION, path: "/support-programs" })}
-      />
+      <JsonLd data={webPageJsonLd({ name: title, description, path })} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
+          url: absoluteUrl(path),
           itemListElement: programs.map((program, index) => ({
             "@type": "ListItem",
             position: index + 1,
@@ -32,8 +41,8 @@ export function SupportProgramListTemplate({ programs }: { programs: SupportProg
       />
       <header className="support-programs-hero">
         <p className="support-programs-eyebrow">정부지원사업 · 창업지원사업</p>
-        <h1>지원사업 공고</h1>
-        <p>{SUPPORT_PROGRAMS_DESCRIPTION}</p>
+        <h1>지원사업 공고{page > 1 ? ` ${page}페이지` : ""}</h1>
+        <p>{description}</p>
         <a className="support-programs-rss" href="/rss.xml">
           RSS로 구독하기
         </a>
@@ -78,6 +87,7 @@ export function SupportProgramListTemplate({ programs }: { programs: SupportProg
       ) : (
         <p className="support-program-empty">현재 표시할 수 있는 지원사업 공고가 없습니다.</p>
       )}
+      <SupportProgramPagination page={page} totalPages={totalPages} />
     </BlogPageShell>
   );
 }

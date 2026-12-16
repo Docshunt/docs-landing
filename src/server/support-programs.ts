@@ -166,7 +166,7 @@ async function fetchApi(url: URL, notFoundOn404 = false, cache?: "no-store") {
   return body.data;
 }
 
-export function supportProgramId(program: SupportProgram) {
+export function supportProgramId(program: Pick<SupportProgram, "fileSourceId" | "productFileId">) {
   return program.fileSourceId?.trim() || program.productFileId.trim();
 }
 
