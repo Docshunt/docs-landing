@@ -161,6 +161,10 @@ a {
   line-height: 1.45;
 }
 
+.support-program-card h2:first-child {
+  margin-top: 0;
+}
+
 .support-program-card h2 a,
 .support-program-card-link,
 .support-program-back {
@@ -359,7 +363,7 @@ a {
 @media (max-width: 767.98px) {
   .support-programs-main,
   .support-program-detail-main {
-    padding: 56px 20px 80px;
+    padding: 88px 20px 80px;
   }
 
   .support-program-grid {

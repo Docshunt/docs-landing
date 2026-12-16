@@ -13,6 +13,7 @@ import {
   supportProgramDescription,
   supportProgramId,
   supportProgramPath,
+  supportProgramSourceLabel,
 } from "@/server/support-programs";
 
 type SummaryBlock = { kind: "heading"; text: string } | { kind: "list"; items: string[] } | { kind: "text"; text: string };
@@ -40,6 +41,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
   const description = supportProgramDescription(program);
   const postingUrl = safePostingUrl(program.postingUrl);
   const supportContent = program.supportContent;
+  const sourceLabel = supportProgramSourceLabel(program.source);
   const deadline = formatSupportProgramDeadline(program);
   const closed = isSupportProgramClosed(program, new Date());
   const conditions = program.conditions ?? [];
@@ -60,7 +62,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
         <Link className="support-program-back" href="/support-programs">
           ← 지원사업 공고 목록
         </Link>
-        {program.source ? <p className="support-programs-eyebrow">{program.source}</p> : null}
+        {sourceLabel ? <p className="support-programs-eyebrow">{sourceLabel}</p> : null}
         <h1>{program.title}</h1>
         <p className="support-program-summary">{description}</p>
         <SupportProgramGuideLink title={program.title} agency={program.organizingAgency} closed={closed} />
