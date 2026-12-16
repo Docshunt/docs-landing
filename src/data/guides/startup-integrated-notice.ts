@@ -184,12 +184,12 @@ export const startupIntegratedNoticeGuide: GuidePage = {
         {
           type: "list",
           items: [
-            "사업자등록 전 예비창업자: 예비창업패키지, 창업중심대학(예비창업자 유형), 모두의 창업",
-            "창업 3년 이내: [초기창업패키지](/guides/early-startup-package), 창업중심대학",
+            "사업자등록 전 예비창업자: 예비창업패키지, [창업중심대학](/guides/startup-central-university), 모두의 창업",
+            "창업 3년 이내: [초기창업패키지](/guides/early-startup-package), [창업중심대학](/guides/startup-central-university)",
             "창업 3년 초과 7년 이내: [창업도약패키지](/guides/startup-leap-package)",
             "만 39세 이하 창업 3년 이내 대표: [청년창업사관학교](/guides/youth-startup-academy)",
             "광주(나주 포함)·대구·대전·울산에 본사가 있거나 법인을 새로 세우려는 창업 7년(신산업 10년) 이내 기업: [지역창업패키지](/guides/regional-startup-package) (2027년 1월 창업도시 6곳 추가 선정 예정)",
-            "폐업 뒤 다시 창업하려는 사람: 재도전성공패키지",
+            "폐업 뒤 다시 창업하려는 사람: [재도전성공패키지](/guides/restart-success-package)",
             "신산업 분야 창업 10년 이내: 초격차 스타트업 프로젝트",
             "수출을 준비하는 기업: 따로 나온 [2027년 수출지원사업 통합공고](/guides/export-support-programs)",
           ],
