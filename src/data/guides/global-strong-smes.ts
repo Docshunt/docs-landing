@@ -30,7 +30,8 @@ export const globalStrongSmesGuide: GuidePage = {
     text: "모집 규모, 신청 시기, 단계 기준은 2027년 통합공고에서 가져왔습니다. 수출실적 증빙, 제출서류, 평가와 세부 혜택은 2025년 12월에 나온 2026년 모집공고 기준입니다.",
     checkedAt: "2026-12-16",
   },
-  // 앱에 강소기업 양식이 올라오면 여기에 startButton: { path: "/도착지", label: "버튼 글자" }를 넣고 아래 ctaText를 함께 바꾼다.
+  // 앱에 강소기업 양식이 올라오면 startButton과 아래 ctaText를 함께 바꾼다.
+  startButton: { path: "/business-plan", label: "기본 사업계획서 시작하기" },
   summary: {
     type: "table",
     caption: "2027년 글로벌 강소기업 1,000+ 요약",
@@ -295,7 +296,7 @@ export const globalStrongSmesGuide: GuidePage = {
     "startup-support-application-documents-checklist",
   ],
   ctaText:
-    "모집공고를 기다리는 동안 제품 소개, 목표시장, 수출 목표부터 정리해 보세요. 독스헌트의 기본 사업계획서 무료 초안으로 시작하고, 공고가 나오면 그 내용을 지정 양식에 옮겨 쓰면 됩니다.",
+    "모집공고를 기다리는 동안 제품 소개, 목표시장, 수출 목표부터 정리해 보세요. 독스헌트의 기본 사업계획서로 초안을 만들어 두고, 공고가 나오면 그 내용을 지정 양식에 옮겨 쓰면 됩니다.",
   verification: {
     note: "2027년 규모, 신청 시기, 단계 기준, 자동 선정은 2027년 중소기업 수출지원사업 통합공고 원문에서 확인했습니다. 수출실적 인정 방법, 혜택, 제출서류, 평가, 제외 조건, 사업계획서 구성은 2026년 모집공고와 첨부 양식 원문에서 확인했습니다. 예시의 회사와 숫자는 설명을 위한 가상 사례입니다.",
     sources: [
