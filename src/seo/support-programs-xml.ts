@@ -58,7 +58,7 @@ function kstTime(value: string, endOfDay: boolean) {
 }
 
 /** 마감이 지난 공고인지. 마감일이 없거나 읽을 수 없으면 지나지 않은 것으로 본다. */
-export function isSupportProgramClosed(program: SupportProgram, now: Date) {
+export function isSupportProgramClosed(program: Pick<SupportProgram, "deadline" | "deadlineDateOnly">, now: Date) {
   if (!program.deadline) return false;
   const deadline = kstTime(program.deadline, program.deadlineDateOnly !== false);
   return deadline !== undefined && deadline < now.getTime();
@@ -72,7 +72,10 @@ function sitemapDate(value: string | null | undefined) {
 
 // 마감이 지난 공고는 검색엔진이 우선순위를 낮춰 "발견됨 - 색인 생성 안 됨"으로 쌓이므로 사이트맵에서 뺀다.
 // 페이지 자체는 그대로 열리고, 이미 색인된 주소는 유지된다.
-export function supportProgramSitemapUrls(programs: SupportProgram[], now = new Date()): SitemapUrl[] {
+export function supportProgramSitemapUrls(
+  programs: Pick<SupportProgram, "productFileId" | "fileSourceId" | "createdAt" | "deadline" | "deadlineDateOnly">[],
+  now = new Date(),
+): SitemapUrl[] {
   return programs
     .filter((program) => !isSupportProgramClosed(program, now))
     .map((program) => {
