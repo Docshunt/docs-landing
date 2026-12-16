@@ -10,7 +10,9 @@ const NOTICE_GUIDES: [RegExp, string][] = [
   [/초기\s*창업\s*(?:패키지|[·ㆍ]\s*창업\s*도약)/, "early-startup-package"],
   [/창업\s*도약\s*패키지/, "startup-leap-package"],
   [/(?<!형\s*)청년\s*창업\s*사관\s*학교/, "youth-startup-academy"],
-  [/예비\s*창업\s*패키지|창업\s*중심\s*대학|재도전\s*성공\s*패키지|모두의\s*창업|초격차\s*스타트업/, "startup-integrated-notice"],
+  [/창업\s*중심\s*대학/, "startup-central-university"],
+  [/재도전\s*성공\s*패키지/, "restart-success-package"],
+  [/예비\s*창업\s*패키지|모두의\s*창업|초격차\s*스타트업/, "startup-integrated-notice"],
 ];
 
 /**
@@ -19,9 +21,10 @@ const NOTICE_GUIDES: [RegExp, string][] = [
  */
 const EXPORT_AGENCY = /^\s*(?:중소벤처기업부|중소벤처기업진흥공단|창업진흥원|소상공인시장진흥공단)/;
 const EXPORT_NOTICE_GUIDES: [RegExp, string][] = [
+  [/글로벌\s*강소\s*기업\s*(?:1,?000\s*\+\s*)?(?:프로젝트\s*)?참여\s*기업/, "global-strong-smes"],
   [/수출\s*(?:기반\s*)?바우처|수출\s*성장\s*패키지|수출\s*지원\s*기반\s*활용/, "export-voucher"],
   [
-    /중소기업\s*수출\s*지원\s*사업\s*통합|글로벌\s*강소\s*기업|신성장\s*분야\s*혁신\s*기업|수출\s*컨소시엄|동반\s*진출|수출\s*전략\s*품목|글로벌\s*쇼핑몰|해외\s*규격\s*인증\s*획득|해외\s*수출\s*규제\s*대응|글로벌\s*비즈니스\s*센터|글로벌\s*액셀러레이팅|글로벌\s*기업\s*협업|글로벌\s*소상공인/,
+    /중소기업\s*수출\s*지원\s*사업\s*통합|신성장\s*분야\s*혁신\s*기업|수출\s*컨소시엄|동반\s*진출|수출\s*전략\s*품목|글로벌\s*쇼핑몰|해외\s*규격\s*인증\s*획득|해외\s*수출\s*규제\s*대응|글로벌\s*비즈니스\s*센터|글로벌\s*액셀러레이팅|글로벌\s*기업\s*협업|글로벌\s*소상공인/,
     "export-support-programs",
   ],
 ];
