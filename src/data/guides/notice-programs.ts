@@ -10,6 +10,8 @@ const NOTICE_GUIDES: [RegExp, string][] = [
   [/초기\s*창업\s*(?:패키지|[·ㆍ]\s*창업\s*도약)/, "early-startup-package"],
   [/창업\s*도약\s*패키지/, "startup-leap-package"],
   [/(?<!형\s*)청년\s*창업\s*사관\s*학교/, "youth-startup-academy"],
+  // '창업도시' 이름의 공고에는 도시 선정, 교육, 실증 프로그램도 많아 창업기업 모집 통합공고만 잇는다.
+  [/지역\s*창업\s*패키지|창업\s*도시\s*조성\s*프로젝트\s*[」｣]?\s*창업\s*기업\s*(?:모집\s*)?통합\s*공고/, "regional-startup-package"],
   [/창업\s*중심\s*대학/, "startup-central-university"],
   [/재도전\s*성공\s*패키지/, "restart-success-package"],
   [/예비\s*창업\s*패키지|모두의\s*창업|초격차\s*스타트업/, "startup-integrated-notice"],
@@ -19,12 +21,14 @@ const NOTICE_GUIDES: [RegExp, string][] = [
  * 수출 사업은 지역과 다른 부처에도 같은 이름이 많아 주관기관이 중소벤처기업부나 그 사업의 운영기관인 공고만 잇는다.
  * '[전북] 수출물류비 지원'처럼 부처가 중소벤처기업부로 적힌 지역 공고도 있어 [지역]으로 시작하는 제목은 뺀다.
  */
-const EXPORT_AGENCY = /^\s*(?:중소벤처기업부|중소벤처기업진흥공단|창업진흥원|소상공인시장진흥공단)/;
+const EXPORT_AGENCY = /^\s*(?:중소벤처기업(?:부|장관)|중소벤처기업진흥공단|창업진흥원|소상공인시장진흥공단)/;
 const EXPORT_NOTICE_GUIDES: [RegExp, string][] = [
+  // 운영 공고에 2026년 글로벌 기업 협업 프로그램이 "(구글플레이) 창구 프로그램 사업계획서"로 올라와 있다.
+  [/글로벌\s*기업\s*협업\s*프로그램|^\s*창구\s*프로그램\s*사업계획서\s*$/, "global-corporate-collaboration"],
   [/글로벌\s*강소\s*기업\s*(?:1,?000\s*\+\s*)?(?:프로젝트\s*)?참여\s*기업/, "global-strong-smes"],
   [/수출\s*(?:기반\s*)?바우처|수출\s*성장\s*패키지|수출\s*지원\s*기반\s*활용/, "export-voucher"],
   [
-    /중소기업\s*수출\s*지원\s*사업\s*통합|신성장\s*분야\s*혁신\s*기업|수출\s*컨소시엄|동반\s*진출|수출\s*전략\s*품목|글로벌\s*쇼핑몰|해외\s*규격\s*인증\s*획득|해외\s*수출\s*규제\s*대응|글로벌\s*비즈니스\s*센터|글로벌\s*액셀러레이팅|글로벌\s*기업\s*협업|글로벌\s*소상공인/,
+    /중소기업\s*수출\s*지원\s*사업\s*통합|신성장\s*분야\s*혁신\s*기업|수출\s*컨소시엄|동반\s*진출|수출\s*전략\s*품목|글로벌\s*쇼핑몰|해외\s*규격\s*인증\s*획득|해외\s*수출\s*규제\s*대응|글로벌\s*비즈니스\s*센터|글로벌\s*액셀러레이팅|글로벌\s*소상공인/,
     "export-support-programs",
   ],
 ];
@@ -34,7 +38,7 @@ const OPERATOR_NOTICE = /(?:(?:주관|운영|수행)\s*(?:기관|기업|단체)|
 
 /** 같은 이름으로 세미나·경진대회도 올라오는 사업은 행사 공고에 안내를 달지 않는다. 행사 이름은 괄호 안에도 온다. */
 const EVENT_NOTICE = /행사|세미나|설명회|특강|캠프|교육생|네트워킹|공유회|경진\s*대회|데이(?!터)|\bday\b/i;
-const GUIDES_WITHOUT_EVENTS = ["startup-central-university", "restart-success-package"];
+const GUIDES_WITHOUT_EVENTS = ["startup-central-university", "restart-success-package", "global-corporate-collaboration"];
 
 export function guideForNotice(title: string, agency?: string | null) {
   const name = title.replace(/\([^)]*\)/g, " ");

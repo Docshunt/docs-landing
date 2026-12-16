@@ -12,6 +12,7 @@ export const GUIDE_NAV_GROUPS = [
       { href: "/guides/youth-startup-academy", label: "청년창업사관학교 사업계획서 작성법" },
       { href: "/guides/startup-central-university", label: "창업중심대학 사업계획서 작성법" },
       { href: "/guides/restart-success-package", label: "재도전성공패키지 자격·사업계획서 정리" },
+      { href: "/guides/regional-startup-package", label: "지역창업패키지 자격·사업계획서 정리" },
     ],
   },
   {
@@ -20,6 +21,7 @@ export const GUIDE_NAV_GROUPS = [
       { href: "/guides/export-support-programs", label: "중소기업 수출지원사업 통합공고 정리" },
       { href: "/guides/export-voucher", label: "수출바우처 신청·사업계획서 정리" },
       { href: "/guides/global-strong-smes", label: "글로벌 강소기업 1,000+ 자격·혜택 정리" },
+      { href: "/guides/global-corporate-collaboration", label: "글로벌 기업 협업(창구·엔업) 정리" },
     ],
   },
 ];

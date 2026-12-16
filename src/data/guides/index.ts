@@ -1,7 +1,9 @@
 import { earlyStartupPackageGuide } from "./early-startup-package";
 import { exportSupportProgramsGuide } from "./export-support-programs";
 import { exportVoucherGuide } from "./export-voucher";
+import { globalCorporateCollaborationGuide } from "./global-corporate-collaboration";
 import { globalStrongSmesGuide } from "./global-strong-smes";
+import { regionalStartupPackageGuide } from "./regional-startup-package";
 import { restartSuccessPackageGuide } from "./restart-success-package";
 import { startupCentralUniversityGuide } from "./startup-central-university";
 import { startupIntegratedNoticeGuide } from "./startup-integrated-notice";
@@ -16,9 +18,11 @@ export const GUIDE_PAGES: GuidePage[] = [
   youthStartupAcademyGuide,
   startupCentralUniversityGuide,
   restartSuccessPackageGuide,
+  regionalStartupPackageGuide,
   exportSupportProgramsGuide,
   exportVoucherGuide,
   globalStrongSmesGuide,
+  globalCorporateCollaborationGuide,
 ];
 
 export function guidePath(slug: string) {

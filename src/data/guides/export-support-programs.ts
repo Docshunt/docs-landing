@@ -151,7 +151,7 @@ export const exportSupportProgramsGuide: GuidePage = {
             ],
             ["글로벌 강소기업 1,000+", "수출바우처와 구성이 비슷한 사업계획서", `[2026년 강소기업 1,000+](${mssNotice(1064057)})`],
             [
-              "글로벌 기업 협업 프로그램",
+              "[글로벌 기업 협업 프로그램](/guides/global-corporate-collaboration)",
               "협업 프로그램별로 양식이 다른 사업계획서",
               `[2026년 글로벌 기업 협업](${kStartupNotice(176467)})`,
             ],
