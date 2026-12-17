@@ -50,9 +50,9 @@ export const BUSINESS_INFO_TITLE = "독스헌트 사업자 정보 | 사업자등
 export const BUSINESS_INFO_DESCRIPTION = "주식회사 사페레아우데의 사업자등록, 대표자, 주소, 통신판매업 신고 정보를 확인할 수 있습니다.";
 export const TERMS_TITLE = "독스헌트 서비스 이용약관 | 회원·결제·콘텐츠 기준";
 export const TERMS_DESCRIPTION = "독스헌트 서비스 이용 조건, 회원의 권리와 의무, 결제·환불 및 콘텐츠 관리 기준을 안내합니다.";
-export const SAMPLE_TITLE = "사업계획서 예시 PDF 2종 비교와 문항별 작성법 | 독스헌트";
+export const SAMPLE_TITLE = "사업계획서 예시와 PSST 작성법 · 지원사업 양식 2종 비교 | 독스헌트";
 export const SAMPLE_DESCRIPTION =
-  "문서 자동화 서비스와 숙소 공유 플랫폼의 사업계획서 예시 PDF를 비교하세요. 문제 인식, 실현 가능성, 성장 전략, 팀 구성의 한국어 작성 예와 내 계획서에 적용할 팁, PDF 근거 쪽을 확인할 수 있습니다.";
+  "숙소 공유 서비스의 사업계획서 예시를 PSST 네 문항으로 읽어보세요. 2026년 초기창업패키지 일정표와 청년창업사관학교 매출 목표 작성 예시, 영문 PDF 2종을 제공합니다.";
 export const MARKETING_CONSENT_TITLE = "마케팅 정보 수집 및 이용동의 | 독스헌트";
 export const MARKETING_CONSENT_DESCRIPTION = "독스헌트의 마케팅 정보 수집 목적, 수집 항목, 보유 기간과 동의 철회 방법을 안내합니다.";
 export const MARKETING_CONSENT_EN_TITLE = "Marketing Consent | DocsHunt";
@@ -61,7 +61,8 @@ export const MARKETING_CONSENT_EN_DESCRIPTION =
 export const PAYMENT_POLICY_TITLE = "독스헌트 결제·청약철회 정책 | 자동결제·환불 안내";
 export const PAYMENT_POLICY_DESCRIPTION = "독스헌트 유료서비스의 결제, 자동결제 중단, 청약철회와 환불 기준을 자세히 안내합니다.";
 export const HWPX_GUIDE_TITLE = "HWP를 HWPX로 변환하는 방법 | 한글 파일 변환 가이드";
-export const HWPX_GUIDE_DESCRIPTION = "한컴오피스와 온라인 변환 도구로 HWP 파일을 HWPX로 바꾸는 방법과 변환 전 확인할 점을 안내합니다.";
+export const HWPX_GUIDE_DESCRIPTION =
+  "한컴오피스 한글에서 HWP를 HWPX로 저장하는 순서와 온라인 변환 시 주의점, 표와 글꼴 확인 방법, 독스헌트에서 사업계획서 양식을 올리고 받는 형식을 안내합니다.";
 export const REVIEW_TITLE = "독스헌트 사용자 후기 | 정부지원사업 사업계획서 작성 AI 활용 과정과 경험";
 export const REVIEW_DESCRIPTION =
   "사업계획서 작성과 정부지원사업 준비에 독스헌트를 활용한 사용자의 경험을 살펴보세요. 공고 분석, AI 초안 작성, 문항 보완과 제출 전 검토에 어떻게 활용했는지 실제 작성 흐름을 확인할 수 있습니다.";

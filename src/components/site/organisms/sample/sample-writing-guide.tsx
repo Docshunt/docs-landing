@@ -1,31 +1,81 @@
 import Link from "next/link";
 
-import { sampleWritingSections } from "@/data/sample-business-plans";
+import { sampleBusinessPlans, sampleWritingSections } from "@/data/sample-business-plans";
 
 import styles from "./sample-writing-guide.module.css";
 
 export function SampleWritingGuide() {
   return (
     <section className={styles.guide} aria-labelledby="sample-writing-title">
-      <h2 id="sample-writing-title">사업계획서 문항별 작성법</h2>
-      <p>PDF의 내용을 한국어 예문으로 풀었습니다. 지원사업에 제출할 때는 해당 공고의 양식과 평가항목을 먼저 확인하세요.</p>
-      {sampleWritingSections.map(({ title, example, tip, source, page, section }) => (
+      <nav className={styles.jump} aria-label="사업계획서 예시 바로가기">
+        <a href="#sample-writing-title">PSST 예문</a>
+        <a href="#sample-forms">지원사업별 작성 예</a>
+        <a href="#sample-pdfs">영문 PDF 2종</a>
+      </nav>
+      <h2 id="sample-writing-title">PSST 사업계획서는 어떻게 쓰나요?</h2>
+      <p>
+        PSST는 문제 인식(Problem), 실현 가능성(Solution), 성장 전략(Scale-up), 팀 구성(Team)의 첫 글자를 딴 말입니다. 앞에서 짚은 문제를
+        뒤에서 누가 어떻게 해결하는지 확인하세요.
+      </p>
+      {sampleWritingSections.map(({ title, example, tip, page, section }, index) => (
         <section className={styles.item} key={title}>
-          <h3>{title}</h3>
-          <p>
-            <strong>작성 예</strong> {example}
-          </p>
-          <p>
+          <h3>
+            {index + 1}. {title}
+          </h3>
+          <p>{example}</p>
+          <p className={styles.tip}>
             <strong>내 계획서에 적용</strong> {tip}
           </p>
-          <a href={`${source.href}#page=${page}`} target="_blank" rel="noopener noreferrer">
-            {source.title} PDF {page}쪽 · {section} (새 탭)
+          <a href={`${sampleBusinessPlans.airbnc.href}#page=${page}`} target="_blank" rel="noopener noreferrer">
+            Airbnc PDF {page}쪽 · {section} (새 탭)
           </a>
         </section>
       ))}
+      <h2 id="sample-forms">지원사업 양식에는 어떻게 옮겨 쓰나요?</h2>
+      <p>아래 일정과 금액은 2026년 양식에 맞춰 만든 가상 예시입니다. 지원할 때는 해당 연도의 모집공고와 첨부 양식을 확인하세요.</p>
+      <section className={styles.item}>
+        <h3>2026년 초기창업패키지 일반형 · 일정표 두 개 구분하기</h3>
+        <p>
+          실현 가능성에는 협약기간에 끝낼 일과 산출물을 적습니다. 성장전략에는 그 결과를 바탕으로 사업을 어떻게 확장할지까지 보여줍니다.
+        </p>
+        <dl className={styles.tip}>
+          <dt>사업추진 일정(협약기간 내)</dt>
+          <dd>1~2개월 차에 숙소 등록과 예약·결제가 가능한 시제품 1개를 만든다. 3개월 차에 집주인 10명과 시범 운영한다.</dd>
+          <dt>사업추진 일정(전체 사업단계)</dt>
+          <dd>첫해에는 한 지역에서 시제품을 검증한다. 예약 취소율이 5% 이하로 3개월간 유지되면 이듬해 인접 지역 두 곳으로 넓힌다.</dd>
+        </dl>
+        <Link href="/guides/early-startup-package#form">초기창업패키지 양식과 작성 항목 보기</Link>
+        <a
+          href="https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176019"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          2026년 공고 원문 · 별첨 1 (새 탭)
+        </a>
+      </section>
+      <section className={styles.item}>
+        <h3>2026년 청년창업사관학교 기본과정 · 매출 목표 맞추기</h3>
+        <p>
+          일반현황과 3-2-3의 매출 목표는 신청 연도 11월 30일 기준으로 맞춥니다. 두 칸 모두 단위가 백만 원이므로 목표가 2천만 원이면 20을
+          적습니다.
+        </p>
+        <dl className={styles.tip}>
+          <dt>목표 계산</dt>
+          <dd>예약 2,000건 × 평균 예약 금액 10만 원 × 양쪽 수수료율 합계 10% = 수수료 매출 2천만 원</dd>
+          <dt>3-2-3 달성 방안</dt>
+          <dd>지역 숙소 100곳을 모집하고 관광 안내소와 제휴해 11월 말까지 숙소당 평균 20건의 예약을 성사시킨다.</dd>
+        </dl>
+        <Link href="/guides/youth-startup-academy#form">청년창업사관학교 신청서와 작성 항목 보기</Link>
+        <a
+          href="https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176107"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          2026년 공고 원문 · 첨부 3 (새 탭)
+        </a>
+      </section>
       <p className={styles.related}>
-        지원사업의 실제 양식에 옮겨 쓰려면 <Link href="/guides/early-startup-package">초기창업패키지 사업계획서 가이드</Link>에서 항목별
-        요구사항을 확인하세요. 문제를 뒷받침할 자료가 필요하다면{" "}
+        첫 문장에 쓸 근거가 필요하다면{" "}
         <Link href="/blog_detail/customer-interview-evidence-business-plan">고객 인터뷰를 근거 문장으로 바꾸는 법</Link>을 참고하세요.
       </p>
     </section>
