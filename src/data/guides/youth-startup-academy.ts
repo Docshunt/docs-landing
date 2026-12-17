@@ -7,7 +7,7 @@ const ACADEMY_2027_NEWS = "https://www.newstomato.com/ReadNews.aspx?no=1322899";
 /**
  * 청년창업사관학교 안내 페이지(`/guides/youth-startup-academy`).
  * 2027엔 지원·운영 방식이 바뀔 예정이라는 보도가 있어 '2026 기준'과 '바뀔 예정'을 나눠 쓴다.
- * 공고 날에는 이 파일만 고친다: status, 요약·사업비·일정 표, 신청서에서 바뀐 항목, dateModified, verification.
+ * 공고 날에는 이 파일만 고친다: status, startButton, 요약·사업비·일정 표, 신청서에서 바뀐 항목, ctaText, dateModified, verification.
  * 2026 값은 2026 기본과정 모집공고(K-Startup 176107)와 첨부 신청서, FAQ에서 가져온다.
  */
 export const youthStartupAcademyGuide: GuidePage = {
@@ -23,6 +23,10 @@ export const youthStartupAcademyGuide: GuidePage = {
     title: "2027 청년창업사관학교 공고 발표 전입니다",
     text: "아래 조건과 일정은 2026 기본과정 모집공고(중소벤처기업부 공고 제2026-60호) 기준입니다. 2027년엔 예산과 지원·운영 방식이 바뀔 예정이라는 언론 보도가 있어, 조건이 달라질 수 있습니다. 2027 공고가 나오면 이 페이지를 고칩니다.",
     checkedAt: "2026-12-15",
+  },
+  startButton: {
+    path: "/f/template?detailNoticeId=11eb546e-7f48-cf34-e26f-11f4b2fc27b6",
+    label: "2026년 양식으로 사업계획서 쓰기",
   },
   lead: [
     "청년창업사관학교(청창사)는 만 39세 이하이면서 창업 3년 이내인 대표에게 사업화 자금과 창업공간, 교육·코칭을 함께 지원하는 중소벤처기업부 사업입니다. 중소벤처기업진흥공단이 운영하고, 2026 공고의 정식 이름은 '창업성공패키지(청년창업사관학교) 기본과정'이었습니다.",
@@ -215,7 +219,8 @@ export const youthStartupAcademyGuide: GuidePage = {
     "startup-company-confirmation-certificate",
     "business-plan-ppt-presentation-evaluation",
   ],
-  ctaText: "공고 양식이 나오기 전에 개발 동기, 추진 일정, 성과 목표, 팀 구성에 들어갈 내용을 기본 사업계획서로 먼저 정리해 둘 수 있습니다.",
+  ctaText:
+    "독스헌트에서 사업계획서가 들어 있는 지난 2026년 기본과정 신청서 양식을 열어 개발 동기와 성과 목표부터 먼저 정리해 보세요. 2027년 양식은 달라질 수 있으니 공고가 나오면 새 양식으로 다시 확인합니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
   verification: {
     note: "조건, 금액, 일정, 신청서 구조는 2026 청년창업사관학교 기본과정 모집공고와 첨부 신청서, 자주 묻는 질문(FAQ) 원문에서 확인했습니다. 2027 예산과 개편 방침은 언론 보도이며, 2027 공고가 나오면 그 원문으로 다시 확인합니다.",
     sources: [

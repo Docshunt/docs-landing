@@ -11,7 +11,7 @@ const HOST_NOTICE_2027 = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongo
 /**
  * 창업중심대학 안내 페이지(`/guides/startup-central-university`).
  * 권역 탈락, 제외 조건, 선정 뒤 기한은 블로그 글 startup-central-university-region이 맡고, 여기서는 유형 선택과 양식을 다룬다.
- * 공고 날에는 이 파일만 고친다: status, summary, startButton, 유형·사업비·대학 표, 양식에서 바뀐 항목, dateModified, verification.
+ * 공고 날에는 이 파일만 고친다: status, summary, startButton(지역기반), 유형·사업비·대학 표, 양식에서 바뀐 항목, 유형별 양식 링크(formLinks), ctaText, dateModified, verification.
  * 2026 값은 수정 공고 2개(지역기반 제2026-205호, 대학발 제2026-206호)와 첨부 양식에서 가져온다.
  */
 export const startupCentralUniversityGuide: GuidePage = {
@@ -28,7 +28,7 @@ export const startupCentralUniversityGuide: GuidePage = {
     "2027 창업중심대학",
   ],
   datePublished: "2026.12.16",
-  dateModified: "2026.12.16",
+  dateModified: "2026.12.17",
   status: {
     title: "2027 창업중심대학 창업기업 모집공고 발표 전입니다",
     text: "아래 내용은 2026년 3월 모집공고 기준입니다. 2027년 모집은 2월 중 공고할 예정이고, 나오면 이 페이지를 고칩니다.",
@@ -234,6 +234,16 @@ export const startupCentralUniversityGuide: GuidePage = {
           type: "paragraph",
           text: `지역기반과 대학발 양식은 문항이 같고 지원 분야 칸과 금액 한도가 다릅니다. 지역기반은 제조·지식서비스와 전문기술분야 7개에서 고르고, 대학발은 주력기술분야 27개 가운데 신청한 대학의 주력산업에 드는 1개를 고릅니다. [2025년 권역 내 일반형 양식](${REGION_NOTICE_2025})과 비교하면 분량이 15쪽에서 10쪽으로 줄었고 기업 정보 표와 사업비 집행 계획(3-3-4)이 새로 들어갔습니다.`,
         },
+        {
+          type: "formLinks",
+          // 지난 공고 양식이라 정해진 마감이 없다. 2027 공고가 나오면 이 날짜를 기다리지 말고 링크를 바꾼다.
+          until: "2027-12-31T23:59:59+09:00",
+          text: "독스헌트에서 유형에 맞는 2026년 양식을 열어 사업계획서 초안을 쓸 수 있습니다. 두 유형에 함께 낼 수 없으니 유형을 먼저 정하고 고르세요. 2027년에는 유형과 양식이 달라질 수 있습니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
+          links: [
+            { path: "/f/template?detailNoticeId=88431467-7474-f740-69c6-872521a12c5f", label: "지역기반 양식으로 쓰기" },
+            { path: "/f/template?detailNoticeId=4cc22b3f-bc9e-fd10-4a0b-366717af02a1", label: "대학발 양식으로 쓰기" },
+          ],
+        },
       ],
     },
     {
@@ -364,7 +374,7 @@ export const startupCentralUniversityGuide: GuidePage = {
     "startup-business-age-criteria",
   ],
   ctaText:
-    "독스헌트에서 2026년 지역기반 양식을 열어 항목별로 무엇을 채워야 하는지 먼저 살펴보세요. 2027년 양식은 달라질 수 있으니 공고가 나오면 새 양식으로 다시 확인합니다.",
+    "독스헌트에서 지난 2026년 공고의 지역기반 양식을 열어 항목별로 무엇을 채워야 하는지 먼저 살펴보세요. 대학발 양식은 위 '사업계획서 양식 구조'에서 열 수 있습니다. 2027년 양식은 달라질 수 있으니 공고가 나오면 새 양식으로 다시 확인합니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
   verification: {
     note: "조건, 금액, 일정, 주력산업, 양식 구조는 2026년 지역기반·대학발 모집 수정 공고와 첨부 사업계획서 양식 원문에서 확인했습니다. 2025년 양식과의 차이는 2025년 권역 내 일반형 모집공고의 첨부 양식과 비교했습니다. 2027년 내용은 운영 대학을 뽑는 모집공고에 적힌 계획입니다. 예시의 회사와 숫자는 설명을 위한 가상 사례입니다.",
     sources: [

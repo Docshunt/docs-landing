@@ -5,7 +5,7 @@ const EARLY_NOTICE_2026 = `${K_STARTUP_NOTICE}176019`;
 
 /**
  * 초기창업패키지 안내 페이지(`/guides/early-startup-package`).
- * 공고 날에는 이 파일만 고친다: status, 요약·자부담·일정 표, 양식에서 바뀐 항목, dateModified, verification.
+ * 공고 날에는 이 파일만 고친다: status, startButton, 요약·자부담·일정 표, 양식에서 바뀐 항목, 유형별 양식 링크(formLinks), ctaText, dateModified, verification.
  * 2026 값은 2026 일반형 모집공고(K-Startup 176019)와 첨부 사업계획서 양식에서 가져온다.
  */
 export const earlyStartupPackageGuide: GuidePage = {
@@ -16,11 +16,15 @@ export const earlyStartupPackageGuide: GuidePage = {
     "2027 초기창업패키지 공고는 아직 발표 전입니다. 2026 일반형 공고를 기준으로 지원 대상과 지원금, 자부담, 평가 일정, 사업계획서 양식 구조와 문제인식·실현가능성·성장전략·팀 구성 작성법을 정리했습니다.",
   keywords: ["초기창업패키지", "초기창업패키지 사업계획서", "초기창업패키지 2027", "초기창업패키지 자부담", "초기창업패키지 공고"],
   datePublished: "2026.12.14",
-  dateModified: "2026.12.15",
+  dateModified: "2026.12.17",
   status: {
     title: "2027 초기창업패키지 공고 발표 전입니다",
     text: "아래 조건과 일정은 2026 일반형 모집공고(중소벤처기업부 공고 제2026-38호) 기준입니다. 2027 공고가 나오면 공고 번호와 원문, 2027 조건과 일정으로 이 페이지를 고칩니다.",
     checkedAt: "2026-12-15",
+  },
+  startButton: {
+    path: "/f/template?detailNoticeId=8a7e3c98-ca3e-cd3f-aa8c-2b726d11188f",
+    label: "2026년 양식으로 사업계획서 쓰기",
   },
   lead: [
     "초기창업패키지는 창업 3년 이내 기업에 사업화 자금과 주관기관의 창업프로그램을 지원하는 중소벤처기업부 사업입니다. 2026 일반형 공고의 선정 규모는 400개사 내외, 사업화 자금은 최대 1억 원, 평균 0.5억 원이었습니다.",
@@ -133,6 +137,16 @@ export const earlyStartupPackageGuide: GuidePage = {
               "경쟁사 분석, 시장 진입 전략, 비즈니스 모델, 투자유치(자금 확보) 전략, 전체 로드맵, 중장기 사회적 가치(ESG) 도입 계획",
             ],
             ["4. 팀 구성 (Team)", "대표자 역량, 팀원과 채용 예정 인력, 협력 기관 현황과 협업 방안"],
+          ],
+        },
+        {
+          type: "formLinks",
+          // 지난 공고 양식이라 정해진 마감이 없다. 2027 공고가 나오면 이 날짜를 기다리지 말고 링크를 바꾼다.
+          until: "2027-12-31T23:59:59+09:00",
+          text: "독스헌트에서 2026년 일반형과 딥테크 특화형 양식을 열어 사업계획서 초안을 쓸 수 있습니다. 두 양식은 작성 항목이 같고 정부지원사업비 한도가 다릅니다(일반형 1억 원, 딥테크 특화형 1.5억 원). 2027년에는 유형과 양식이 달라질 수 있습니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
+          links: [
+            { path: "/f/template?detailNoticeId=8a7e3c98-ca3e-cd3f-aa8c-2b726d11188f", label: "일반형 양식으로 쓰기" },
+            { path: "/f/template?detailNoticeId=c81a327b-7e1d-6140-48a9-03dc3714524b", label: "딥테크 특화형 양식으로 쓰기" },
           ],
         },
         {
@@ -319,12 +333,13 @@ export const earlyStartupPackageGuide: GuidePage = {
     "business-plan-ppt-presentation-evaluation",
     "startup-company-confirmation-certificate",
   ],
-  ctaText: "공고 양식이 나오기 전에 문제 인식·실현 가능성·성장전략·팀 구성에 들어갈 내용을 기본 사업계획서로 먼저 정리해 둘 수 있습니다.",
+  ctaText:
+    "독스헌트에서 지난 2026년 공고의 초기창업패키지 일반형 양식을 열어 문제 인식과 실현 가능성부터 먼저 정리해 보세요. 2027년 양식은 달라질 수 있으니 공고가 나오면 새 양식으로 다시 확인합니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
   verification: {
     note: "조건, 금액, 일정, 양식 구조, 가점은 2026 초기창업패키지(일반형) 모집공고와 첨부 사업계획서 양식 원문에서 확인했습니다. 다른 사업 비교는 각 사업의 2026 모집공고에서 확인했습니다. 2027 공고가 나오면 그 원문으로 다시 확인합니다.",
     sources: [
       { label: "K-Startup, 2026년도 초기창업패키지(일반형) 창업기업 모집공고(제2026-38호)와 첨부 양식", url: EARLY_NOTICE_2026 },
-      { label: "K-Startup, 2026년도 초기창업패키지(딥테크 특화형) 창업기업 모집공고", url: `${K_STARTUP_NOTICE}175854` },
+      { label: "K-Startup, 2026년도 초기창업패키지(딥테크 특화형) 창업기업 모집공고와 첨부 양식", url: `${K_STARTUP_NOTICE}175854` },
       { label: "K-Startup, 2026년도 예비창업패키지 예비창업자 모집 수정 공고", url: `${K_STARTUP_NOTICE}176458` },
       { label: "K-Startup, 2026년도 창업도약패키지(일반형) 창업기업 모집공고", url: `${K_STARTUP_NOTICE}176065` },
       { label: "K-Startup, 2026년 창업성공패키지 [청년창업사관학교] 기본과정 입교생 모집 공고", url: `${K_STARTUP_NOTICE}176107` },
