@@ -5,7 +5,7 @@
 export type GuideBlock =
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[]; ordered?: boolean }
-  | { type: "table"; caption: string; columns: string[]; rows: string[][]; note?: string }
+  | { type: "table"; caption: string; columns: string[]; rows: (string | { noticeId: string; label: string })[][]; note?: string }
   | { type: "note"; title: string; text: string }
   | { type: "subheading"; text: string }
   /** 만든 예시 문장. 화면에는 '예시'와 실제 합격작이 아니라는 안내가 붙는다. */

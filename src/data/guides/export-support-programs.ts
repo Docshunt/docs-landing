@@ -9,6 +9,14 @@ const GROWTH_NOTICE_2027 = mssNotice(1073062);
 /** 신성장 분야 접수 마감. 상태 상자 문구와 앱 양식 링크가 이 시각에 함께 바뀐다. */
 const GROWTH_DEADLINE = "2026-12-30T18:00:00+09:00";
 
+const GROWTH_GRADES = "신안보·제약바이오는 KOGPS 1~4등급 또는 K-TOP 60점 이상, 기후테크·K-소비재는 K-ACE 1~7등급입니다.";
+const GROWTH_FIELDS = [
+  { label: "신안보", noticeId: "8fbd50d5-d693-752e-b593-386637fbff14", size: "100개사", site: "smtech.go.kr" },
+  { label: "제약바이오", noticeId: "937a790b-9625-1334-33b0-3c63451b85d1", size: "50개사", site: "smtech.go.kr" },
+  { label: "기후테크", noticeId: "8f0d1282-45ce-2d11-cc4e-72a3e52ee324", size: "50개사", site: "kosmes.or.kr" },
+  { label: "K-소비재", noticeId: "6aeb2038-6b12-7dba-2268-bd572220a945", size: "100개사", site: "kosmes.or.kr" },
+];
+
 /**
  * 중소기업 수출지원사업 통합공고 안내 페이지(`/guides/export-support-programs`).
  * 사업별 공고가 나오면 이 파일만 고친다: status, 17개 사업 표, 사업계획서 표, dateModified, verification.
@@ -22,7 +30,7 @@ export const exportSupportProgramsGuide: GuidePage = {
     "2027년 중소기업 수출지원사업 17개의 신청 월, 규모, 지원 대상과 사업계획서 제출 여부를 표로 정리했습니다. 수출바우처, 수출성장패키지, 글로벌 강소기업, 신성장 분야 혁신기업 육성의 신청 조건도 담았습니다.",
   keywords: ["수출지원사업", "중소기업 수출지원사업", "수출지원사업 통합공고", "수출성장패키지", "신성장 분야 혁신기업"],
   datePublished: "2026.12.15",
-  dateModified: "2026.12.16",
+  dateModified: "2026.12.17",
   status: {
     title: "지금 접수 중: 신성장 분야 혁신기업 육성",
     text: "2026년 12월 30일(수) 18시까지 300개사를 모집합니다. 신안보, 제약바이오, 기후테크, K-소비재 중소기업이 대상이고 사업계획서를 냅니다.",
@@ -77,7 +85,13 @@ export const exportSupportProgramsGuide: GuidePage = {
               "3,000개사, 2,137억 원",
               "중소기업",
             ],
-            ["글로벌 강소기업 1,000+", "2026년 12월", "제출", "500개사 (지정 사업, 예산 없음)", "전년도 수출 10만 달러 이상 중소기업"],
+            [
+              "[글로벌 강소기업 1,000+](/guides/global-strong-smes)",
+              "2026년 12월",
+              "제출",
+              "500개사 (지정 사업, 예산 없음)",
+              "전년도 수출 10만 달러 이상 중소기업",
+            ],
             ["수출컨소시엄", "과제별 수시 (2027년 2~12월)", "참여기업 서류는 과제별 공고에서 확인", "1,500개사, 225억 원", "중소기업"],
             [
               "대중소기업 동반진출 (K-수출전략품목 포함)",
@@ -152,7 +166,11 @@ export const exportSupportProgramsGuide: GuidePage = {
               "수출바우처사업 사업계획서. 프로그램별 금액표와 제품·목표시장·준비현황·목표",
               `[2026년 수출바우처 1차](${mssNotice(1064056)})`,
             ],
-            ["글로벌 강소기업 1,000+", "수출바우처와 구성이 비슷한 사업계획서", `[2026년 강소기업 1,000+](${mssNotice(1064057)})`],
+            [
+              "[글로벌 강소기업 1,000+](/guides/global-strong-smes)",
+              "수출바우처와 구성이 비슷한 사업계획서",
+              `[2026년 강소기업 1,000+](${mssNotice(1064057)})`,
+            ],
             [
               "[글로벌 기업 협업 프로그램](/guides/global-corporate-collaboration)",
               "협업 프로그램별로 양식이 다른 사업계획서",
@@ -213,14 +231,18 @@ export const exportSupportProgramsGuide: GuidePage = {
         },
         {
           type: "table",
-          caption: "분야별 모집 규모와 접수처",
-          columns: ["분야", "규모", "접수처"],
-          rows: [
-            ["신안보", "100개사", "smtech.go.kr"],
-            ["제약바이오", "50개사", "smtech.go.kr"],
-            ["기후테크", "50개사", "kosmes.or.kr"],
-            ["K-소비재", "100개사", "kosmes.or.kr"],
-          ],
+          caption: "분야별 공고와 접수처",
+          columns: ["공고 상세", "규모", "접수처"],
+          rows: GROWTH_FIELDS.map(({ label, noticeId, size, site }) => [{ label, noticeId }, size, site]),
+        },
+        {
+          type: "formLinks",
+          until: GROWTH_DEADLINE,
+          text: "독스헌트에서 분야별 2027년 양식을 열어 사업계획서 초안을 쓸 수 있습니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
+          links: GROWTH_FIELDS.map(({ label, noticeId }) => ({
+            path: `/f/template?detailNoticeId=${noticeId}` as const,
+            label: `${label} 양식으로 쓰기`,
+          })),
         },
         { type: "subheading", text: "신안보 조건" },
         {
@@ -266,7 +288,7 @@ export const exportSupportProgramsGuide: GuidePage = {
         {
           type: "list",
           items: [
-            "공통 조건: 중소기업이면서, 최근 3년 매출이나 고용이 연평균 5% 이상 늘었거나 공고가 정한 기업평가 등급이나 점수를 채워야 합니다.",
+            `공통 조건: 중소기업이면서, 최근 3년간 매출액이나 고용인원이 연평균 5% 이상 늘었거나 분야별 성장잠재력 기준을 충족해야 합니다. ${GROWTH_GRADES}`,
             "지원: 최대 5년(기본 2년. 성과목표 달성을 증빙하고 자격과 협약상 의무를 지키면 3년 추가). 약 3,000만 원 상당의 전문 컨설팅을 받고, 컨설팅에서 제안된 지원사업을 배정받거나 우대받습니다. 컨설팅 부가가치세는 기업이 냅니다.",
             "수출: 컨설팅에서 제안받아 배정되면 수출성장패키지를 자격 검토만 거쳐 별도 평가 없이 지원합니다. 금액은 정부 예산안 기준 한 해 최대 2억 4,000만 원이고 전년도 수출액과 매출액에 따라 다릅니다. 공고는 모든 지원사업을 한꺼번에 주거나 다른 사업 선정을 보장하지는 않는다고 적었습니다.",
             "일정(안): 2027년 1~2월 평가, 2월 말 최종 선정, 3~5월 컨설팅, 6월 지원사업 배정.",
@@ -289,17 +311,6 @@ export const exportSupportProgramsGuide: GuidePage = {
             ],
             ["Ⅲ. 기업 성장전략", "성장목표와 걸림돌, 핵심 성장과제와 실행체계, 성과목표 지표. 계획 기간은 2년, 제약바이오는 5년"],
             ["Ⅳ. 분야별 특화사항", "기후테크와 제약바이오에만 있음"],
-          ],
-        },
-        {
-          type: "formLinks",
-          until: GROWTH_DEADLINE,
-          text: "독스헌트에서 분야별 2027년 양식을 열어 사업계획서 초안을 쓸 수 있습니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
-          links: [
-            { path: "/f/template?detailNoticeId=8fbd50d5-d693-752e-b593-386637fbff14", label: "신안보 양식으로 쓰기" },
-            { path: "/f/template?detailNoticeId=937a790b-9625-1334-33b0-3c63451b85d1", label: "제약바이오 양식으로 쓰기" },
-            { path: "/f/template?detailNoticeId=8f0d1282-45ce-2d11-cc4e-72a3e52ee324", label: "기후테크 양식으로 쓰기" },
-            { path: "/f/template?detailNoticeId=6aeb2038-6b12-7dba-2268-bd572220a945", label: "K-소비재 양식으로 쓰기" },
           ],
         },
       ],
@@ -362,6 +373,10 @@ export const exportSupportProgramsGuide: GuidePage = {
       question: "신성장 분야 혁신기업 육성은 언제까지 신청하나요?",
       answer:
         "접수 기간은 2026년 12월 7일부터 12월 30일 18시까지입니다. 신안보와 제약바이오는 중소기업기술개발사업 종합관리시스템, 기후테크와 K-소비재는 중소벤처기업진흥공단 누리집에서 신청합니다. 분야별 전용 링크에서 성장성·잠재력 확인 서류도 함께 내야 접수로 인정됩니다.",
+    },
+    {
+      question: "매출이 연평균 5% 늘지 않아도 신성장 분야에 신청할 수 있나요?",
+      answer: `최근 3년간 고용인원이 연평균 5% 이상 늘었다면 성장성 기준을 충족합니다. 매출과 고용 모두 기준에 못 미쳐도 성장잠재력으로 인정받을 수 있습니다. ${GROWTH_GRADES} 분야별 신청 요건도 따로 확인하세요.`,
     },
     {
       question: "소상공인도 신청할 수 있나요?",

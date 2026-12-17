@@ -5,7 +5,7 @@ import { GuideTable } from "@/components/site/molecules/guide/guide-table";
 import { GuideCta, GuideTopCta } from "@/components/site/organisms/guide/guide-cta";
 import { GuideFaq } from "@/components/site/organisms/guide/guide-faq";
 import { GuideRelatedPosts } from "@/components/site/organisms/guide/guide-related-posts";
-import { GuideBlockList, GuideSection } from "@/components/site/organisms/guide/guide-section";
+import { GuideBlockList, GuideSection, GuideShortcuts } from "@/components/site/organisms/guide/guide-section";
 import { GuideStatus } from "@/components/site/organisms/guide/guide-status";
 
 import { hasPassed } from "@/components/site/molecules/guide/has-passed";
@@ -33,6 +33,7 @@ export function GuidePageTemplate({ guide }: { guide: GuidePage }) {
         <div className="blog-detail-body">
           <div className="dh-seo-post guide-content">
             <GuideStatus status={guide.status} passed={hasPassed(guide.status.after?.at)} />
+            <GuideShortcuts sections={guide.sections} />
             {guide.summary && <GuideTable table={guide.summary} />}
             <GuideTopCta campaign={guide.slug} button={guide.startButton} />
             <GuideBlockList blocks={guide.lead.map((text) => ({ type: "paragraph", text }))} keyPrefix="lead" campaign={guide.slug} />

@@ -29,8 +29,8 @@ export const getSupportProgramDiscovery = unstable_cache(
       }),
     );
   },
-  ["support-program-discovery-v1", APP_URL],
-  { revalidate: 86_400 },
+  ["support-program-discovery-v2", APP_URL],
+  { revalidate: 3_600 },
 );
 
 export function supportProgramListPath(page: number) {

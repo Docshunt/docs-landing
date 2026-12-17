@@ -1,3 +1,6 @@
+import Link from "next/link";
+
+import { supportProgramPath } from "@/server/support-programs";
 import type { GuideBlock } from "@/data/guides/types";
 
 import { GuideRichText } from "./guide-rich-text";
@@ -25,17 +28,23 @@ export function GuideTable({ table }: GuideTableProps) {
           <tbody>
             {table.rows.map((row, rowIndex) => (
               <tr key={rowIndex}>
-                {row.map((cell, index) =>
-                  index === 0 ? (
-                    <th key={index} scope="row">
+                {row.map((cell, index) => {
+                  const content =
+                    typeof cell === "string" ? (
                       <GuideRichText text={cell} />
+                    ) : (
+                      <Link prefetch={false} href={supportProgramPath(cell.noticeId)}>
+                        {cell.label}
+                      </Link>
+                    );
+                  return index === 0 ? (
+                    <th key={index} scope="row">
+                      {content}
                     </th>
                   ) : (
-                    <td key={index}>
-                      <GuideRichText text={cell} />
-                    </td>
-                  ),
-                )}
+                    <td key={index}>{content}</td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
