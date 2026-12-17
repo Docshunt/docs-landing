@@ -23,7 +23,7 @@ export function LandingComposer({ placement }: { placement: "hero" | "final" }) 
   const inputId = useId();
   const [line, setLine] = useState("");
   const attribution = attributionFromSearch(useSyncExternalStore(subscribeToLocation, browserAttribution, serverAttribution));
-  const startUrl = appendAttribution(landingStartUrl(APP_URL, line), attribution);
+  const startUrl = (text: string) => appendAttribution(landingStartUrl(APP_URL, text), attribution);
   const empty = !line;
 
   // The hint types out example businesses while the field is empty.
@@ -60,14 +60,14 @@ export function LandingComposer({ placement }: { placement: "hero" | "final" }) 
           event.preventDefault();
           if (composing.current) return;
           trackLanding("submit", { placement });
-          window.location.assign(startUrl);
+          window.location.assign(startUrl(line));
         }}
       >
         <input type="hidden" name="mode" value="basic" />
+        {/* No name: without scripts the form would send the line in the address. */}
         <textarea
           ref={input}
           id={placement === "hero" ? "landing-hero-line" : inputId}
-          name="line"
           rows={2}
           aria-label="어떤 사업인지 한 줄로 적기"
           enterKeyHint="go"
@@ -91,7 +91,17 @@ export function LandingComposer({ placement }: { placement: "hero" | "final" }) 
           }}
         />
         <div className={styles.controls}>
-          <a className={styles.upload} href={startUrl} onClick={() => trackLanding("upload_click", { placement })}>
+          <a
+            className={styles.upload}
+            href={startUrl("")}
+            onClick={(event) => {
+              trackLanding("upload_click", { placement });
+              // A new tab or window opens the href, without the line.
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              window.location.assign(startUrl(line));
+            }}
+          >
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="m21 11-8.6 8.6a5 5 0 0 1-7-7L14 4a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4L15.5 7" />
             </svg>
