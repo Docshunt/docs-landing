@@ -31,7 +31,7 @@ const plans: Plan[] = [
     description: "부담 없이 시작하기",
     monthlyPrice: "0원",
     sixMonthMonthlyPrice: "0원",
-    features: ["기본 사업계획서 최초 2회", "AI 시각자료 자동 생성·배치 1회", "사업 아이템 1개 · 저장공간 500MB"],
+    features: ["기본 사업계획서 최초 1회", "AI 시각자료 자동 생성·배치 1회", "사업 아이템 1개 · 저장공간 500MB"],
   },
   {
     name: "Pro",
