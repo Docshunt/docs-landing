@@ -10962,6 +10962,34 @@ img {
   margin: 8px 0 28px;
 }
 
+.guide-page .guide-form-links {
+  margin: 0 0 34px;
+}
+
+.blog-detail-body .dh-seo-post .guide-form-links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-detail-body .dh-seo-post .guide-form-links li {
+  padding: 0;
+}
+
+.guide-page .guide-form-links a {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2c6fd6;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-weight: 700;
+}
+
 .guide-page .guide-example {
   margin: 20px 0 28px;
   border: 1px solid #e2e6ed;
