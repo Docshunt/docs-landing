@@ -6,7 +6,7 @@ const HOST_NOTICE_2027 = `${K_STARTUP_NOTICE}179660`;
 
 /**
  * 창업도약패키지 안내 페이지(`/guides/startup-leap-package`).
- * 공고 날에는 이 파일만 고친다: status, 요약·자부담·일정 표, 양식에서 바뀐 항목, dateModified, verification.
+ * 공고 날에는 이 파일만 고친다: status, startButton, 요약·자부담·일정 표, 양식에서 바뀐 항목, 유형별 양식 링크(formLinks), ctaText, dateModified, verification.
  * 2026 값은 2026 일반형 모집공고(K-Startup 176065)와 첨부 사업계획서 양식에서 가져온다.
  */
 export const startupLeapPackageGuide: GuidePage = {
@@ -17,11 +17,15 @@ export const startupLeapPackageGuide: GuidePage = {
     "2027 창업도약패키지 창업기업 모집 공고는 아직 발표 전입니다. 2026 일반형 공고를 기준으로 지원 대상과 패스트트랙, 지원금, 자부담, 평가 일정, 사업계획서 양식 구조와 항목별 작성법을 정리했습니다.",
   keywords: ["창업도약패키지", "창업도약패키지 사업계획서", "창업도약패키지 2027", "창업도약패키지 자부담", "창업도약패키지 공고"],
   datePublished: "2026.12.15",
-  dateModified: "2026.12.15",
+  dateModified: "2026.12.17",
   status: {
     title: "2027 창업도약패키지 공고 발표 전입니다",
     text: "아래 조건과 일정은 2026 일반형 모집공고(중소벤처기업부 공고 제2026-39호) 기준입니다. 2027 창업기업 모집 공고가 나오면 공고 번호와 원문, 2027 조건과 일정으로 이 페이지를 고칩니다.",
     checkedAt: "2026-12-15",
+  },
+  startButton: {
+    path: "/f/template?detailNoticeId=2076780f-bb93-c585-3661-ae337658ea25",
+    label: "2026년 양식으로 사업계획서 쓰기",
   },
   lead: [
     "창업도약패키지는 창업 3년 초과 7년 이내 기업에 사업화 자금과 주관기관의 창업프로그램을 지원하는 중소벤처기업부 사업입니다. 2026 일반형 공고의 선정 규모는 300개사 내외, 사업화 자금은 최대 2억 원, 평균 1.2억 원 내외였습니다.",
@@ -171,6 +175,16 @@ export const startupLeapPackageGuide: GuidePage = {
               "협약기간 내 목표 달성 방안, 추정 매출 표, 사업 추진 일정, 사업비 집행계획, 투자유치 등 향후 자금 조달계획",
             ],
             ["4. 기업 구성 (Team)", "대표자 역량, 전문 인력 현황과 채용 계획, 장비·시설 활용 계획, 등록된 산업재산권"],
+          ],
+        },
+        {
+          type: "formLinks",
+          // 지난 공고 양식이라 정해진 마감이 없다. 2027 공고가 나오면 이 날짜를 기다리지 말고 링크를 바꾼다.
+          until: "2027-12-31T23:59:59+09:00",
+          text: "독스헌트에서 2026년 일반형과 딥테크 특화형 양식을 열어 사업계획서 초안을 쓸 수 있습니다. 두 양식은 작성 항목이 같고 정부지원사업비 한도가 다릅니다(일반형 2억 원, 딥테크 특화형 3억 원). 딥테크 특화형은 빅데이터·AI, 로봇, 바이오·헬스, 미래모빌리티, 친환경·에너지 분야의 제품이나 서비스가 있는 창업 3년 초과 10년 이내 기업(패스트트랙은 예외)이 대상이었습니다. 2027년에는 유형과 양식이 달라질 수 있습니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
+          links: [
+            { path: "/f/template?detailNoticeId=2076780f-bb93-c585-3661-ae337658ea25", label: "일반형 양식으로 쓰기" },
+            { path: "/f/template?detailNoticeId=c9561d82-04c1-fefc-30b9-ac7c11dafd62", label: "딥테크 특화형 양식으로 쓰기" },
           ],
         },
         {
@@ -335,12 +349,13 @@ export const startupLeapPackageGuide: GuidePage = {
     "business-plan-ppt-presentation-evaluation",
     "startup-ir-deck-structure",
   ],
-  ctaText: "공고 양식이 나오기 전에 매출 실적, 목표시장, 성장전략, 자금 계획에 들어갈 내용을 기본 사업계획서로 먼저 정리해 둘 수 있습니다.",
+  ctaText:
+    "독스헌트에서 지난 2026년 공고의 창업도약패키지 일반형 양식을 열어 목표시장과 매출 실적부터 정리해 보세요. 2027년 양식은 달라질 수 있으니 공고가 나오면 새 양식과 비교해 보세요. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
   verification: {
     note: "조건, 금액, 일정, 양식 구조, 가점, 패스트트랙은 2026 창업도약패키지(일반형) 모집공고와 첨부 사업계획서 양식 원문에서 확인했습니다. 2027 계획(안)은 2027년도 신규 주관기관 모집 공고문에서 확인했습니다. 2027 창업기업 모집 공고가 나오면 그 원문으로 다시 확인합니다.",
     sources: [
       { label: "K-Startup, 2026년도 창업도약패키지(일반형) 창업기업 모집공고(제2026-39호)와 첨부 양식", url: LEAP_NOTICE_2026 },
-      { label: "K-Startup, 2026년도 창업도약패키지(딥테크 특화형) 창업기업 모집공고", url: `${K_STARTUP_NOTICE}175856` },
+      { label: "K-Startup, 2026년도 창업도약패키지(딥테크 특화형) 창업기업 모집공고와 첨부 양식", url: `${K_STARTUP_NOTICE}175856` },
       { label: "K-Startup, 2027년도 초기창업·창업도약 패키지 사업 신규 주관기관 모집 공고(제2026-621호)", url: HOST_NOTICE_2027 },
       { label: "K-Startup, 2026년도 초기창업패키지(일반형) 창업기업 모집공고", url: `${K_STARTUP_NOTICE}176019` },
     ],
