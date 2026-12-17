@@ -98,6 +98,14 @@ test("중소벤처기업부와 운영기관의 수출 사업 공고만 수출 �
   assert.deepEqual(found("2026년 글로벌 강소기업 1,000+ 프로젝트 참여기업 모집공고", MSS), ["global-strong-smes", false]);
   assert.equal(found("글로벌 강소기업 1,000+ 프로젝트 지정기업 해외마케팅 지원사업 참여기업 모집 공고", MSS), undefined);
   assert.deepEqual(found("2027년 신성장 분야 혁신기업 육성 참여기업 모집공고", MSS), ["export-support-programs", false]);
+  assert.deepEqual(found("2027년 신성장 분야 혁신기업 육성 (신안보)", "중소기업기술정보진흥원"), ["export-support-programs", false]);
+  assert.deepEqual(found("2027년 신성장 분야 혁신기업 육성 (제약바이오)", "중소기업기술정보진흥원, 한국보건산업진흥원"), [
+    "export-support-programs",
+    false,
+  ]);
+  assert.equal(found("2026년 창업성장기술개발사업(디딤돌) 창업기업 과제 모집공고", "중소기업기술정보진흥원"), undefined);
+  assert.equal(found("2026년 중소기업 기술혁신개발사업(수출지향형) 시행계획 공고", "중소기업기술정보진흥원"), undefined);
+  assert.equal(found("[경기] 2027년 신성장 분야 혁신기업 육성 (신안보)", "중소기업기술정보진흥원"), undefined);
   assert.deepEqual(found("2026년 글로벌기업 협업프로그램 창업기업 모집 공고", "창업진흥원"), ["global-corporate-collaboration", false]);
   assert.deepEqual(found("2026년 글로벌기업 협업프로그램(추경) 창업기업 모집", "중소벤처기업장관"), [
     "global-corporate-collaboration",
