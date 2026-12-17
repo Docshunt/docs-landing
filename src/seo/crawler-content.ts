@@ -36,7 +36,7 @@ export function llmsTxt(origin: string) {
 - 서비스 소개 및 시작: ${siteUrl("/")}
 - 요금제와 기능 비교: ${siteUrl("/pricing")}
 - 2026 지원사업 합격 환급 조건: ${siteUrl("/refund-event")}
-- 사업계획서 예시 샘플: ${siteUrl("/sample")}
+- 사업계획서 PSST 예시와 2026년 지원사업 양식 작성 예시: ${siteUrl("/sample")}
 - HWP를 HWPX로 변환하는 방법: ${siteUrl("/how_to_convert_hwpx")}
 - 독스헌트 사용자 후기: ${siteUrl("/review")}
 - 사업계획서·지원사업 가이드: ${siteUrl("/blog_list")}
