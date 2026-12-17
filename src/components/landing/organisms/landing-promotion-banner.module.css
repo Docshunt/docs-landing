@@ -10,6 +10,14 @@
   left: 0;
   background: linear-gradient(110deg, #2546df 0%, #2876ec 65%, #489bf6 100%);
   box-shadow: 0 -4px 20px rgb(24 70 185 / 25%);
+  transition:
+    transform 0.35s ease,
+    visibility 0.35s;
+}
+
+.banner[data-hidden] {
+  visibility: hidden;
+  transform: translateY(110%);
 }
 
 .link {
@@ -66,33 +74,55 @@
 
 @media (max-width: 767px) {
   :global(.landing-page):has(.banner) {
-    padding-bottom: 112px;
+    padding-bottom: calc(52px + env(safe-area-inset-bottom));
+  }
+
+  .banner {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Leave the room to the keyboard while the visitor is typing. */
+  :global(body):has(textarea:focus) .banner {
+    visibility: hidden;
+    transform: translateY(110%);
   }
 
   .link {
-    min-height: 72px;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    padding: 8px 16px;
-    text-align: center;
+    min-height: 52px;
+    gap: 10px;
+    padding: 0 14px;
   }
+
   .copy {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .label,
+  .ctaLabel {
+    display: none;
+  }
+
+  .clock {
+    font-size: 15px;
+  }
+
+  .cta {
+    padding: 0;
+    border: 0;
     font-size: 16px;
   }
-  .copy {
-    flex-basis: 100%;
+}
+
+@media (max-width: 400px) {
+  .wide {
+    display: none;
   }
-  .countdown {
-    gap: 8px;
-  }
-  .label {
-    font-size: 12px;
-  }
-  .clock {
-    font-size: 20px;
-  }
-  .cta {
-    padding: 3px 10px;
-    font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    transition: none;
   }
 }

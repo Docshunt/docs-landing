@@ -9,7 +9,9 @@ export type GuideBlock =
   | { type: "note"; title: string; text: string }
   | { type: "subheading"; text: string }
   /** 만든 예시 문장. 화면에는 '예시'와 실제 합격작이 아니라는 안내가 붙는다. */
-  | { type: "example"; title: string; before: string; after: string };
+  | { type: "example"; title: string; before: string; after: string }
+  /** 앱에서 공고 양식을 여는 링크 묶음. until(시간대까지 쓴 ISO 8601)이 지나면 배포 없이 사라진다. */
+  | { type: "formLinks"; text: string; until: string; links: { path: `/${string}`; label: string }[] };
 
 export type GuideSection = {
   id: string;

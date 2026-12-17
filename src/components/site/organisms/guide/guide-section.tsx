@@ -1,10 +1,13 @@
 import { GuideExample } from "@/components/site/molecules/guide/guide-example";
 import { GuideRichText } from "@/components/site/molecules/guide/guide-rich-text";
 import { GuideTable } from "@/components/site/molecules/guide/guide-table";
+import { GuideFormLinks } from "@/components/site/organisms/guide/guide-form-links";
 
+import { hasPassed } from "@/components/site/molecules/guide/has-passed";
 import type { GuideBlock, GuideSection as GuideSectionData } from "@/data/guides/types";
+import { APP_URL } from "@/seo/metadata";
 
-function GuideBlockView({ block }: { block: GuideBlock }) {
+function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: string }) {
   switch (block.type) {
     case "paragraph":
       return (
@@ -34,24 +37,26 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
       );
     case "table":
       return <GuideTable table={block} />;
+    case "formLinks":
+      return <GuideFormLinks block={block} appOrigin={APP_URL} campaign={campaign} passed={hasPassed(block.until)} />;
   }
 }
 
-export function GuideBlockList({ blocks, keyPrefix }: { blocks: GuideBlock[]; keyPrefix: string }) {
+export function GuideBlockList({ blocks, keyPrefix, campaign }: { blocks: GuideBlock[]; keyPrefix: string; campaign: string }) {
   return (
     <>
       {blocks.map((block, index) => (
-        <GuideBlockView block={block} key={`${keyPrefix}-${index}`} />
+        <GuideBlockView block={block} campaign={campaign} key={`${keyPrefix}-${index}`} />
       ))}
     </>
   );
 }
 
-export function GuideSection({ section }: { section: GuideSectionData }) {
+export function GuideSection({ section, campaign }: { section: GuideSectionData; campaign: string }) {
   return (
     <section aria-labelledby={section.id}>
       <h2 id={section.id}>{section.heading}</h2>
-      <GuideBlockList blocks={section.blocks} keyPrefix={section.id} />
+      <GuideBlockList blocks={section.blocks} keyPrefix={section.id} campaign={campaign} />
     </section>
   );
 }
