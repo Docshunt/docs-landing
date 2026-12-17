@@ -35,9 +35,9 @@ export function GuidePageTemplate({ guide }: { guide: GuidePage }) {
             <GuideStatus status={guide.status} passed={hasPassed(guide.status.after?.at)} />
             {guide.summary && <GuideTable table={guide.summary} />}
             <GuideTopCta campaign={guide.slug} button={guide.startButton} />
-            <GuideBlockList blocks={guide.lead.map((text) => ({ type: "paragraph", text }))} keyPrefix="lead" />
+            <GuideBlockList blocks={guide.lead.map((text) => ({ type: "paragraph", text }))} keyPrefix="lead" campaign={guide.slug} />
             {guide.sections.map((section) => (
-              <GuideSection key={section.id} section={section} />
+              <GuideSection key={section.id} section={section} campaign={guide.slug} />
             ))}
             <GuideCta text={guide.ctaText} campaign={guide.slug} button={guide.startButton} />
             <GuideFaq faqs={guide.faqs} />

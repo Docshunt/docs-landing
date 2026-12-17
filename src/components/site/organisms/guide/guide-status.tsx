@@ -13,16 +13,18 @@ function subscribeMinute(onChange: () => void) {
   return () => clearInterval(timer);
 }
 
-/**
- * 맨 위 상태 상자: 몇 년 기준인지와 마지막 확인일.
- * passed는 페이지를 만든 때의 값이라 브라우저에서 지금 시각으로 다시 본다(저장된 페이지가 마감 전 것이어도 맞는 문구가 나온다).
- */
-export function GuideStatus({ status, passed }: { status: GuidePage["status"]; passed: boolean }) {
-  const isPassed = useSyncExternalStore(
-    status.after ? subscribeMinute : subscribeNothing,
-    () => hasPassed(status.after?.at),
+/** passed는 페이지를 만든 때의 값이라 브라우저에서 지금 시각으로 다시 본다(저장된 페이지가 마감 전 것이어도 맞는 화면이 나온다). */
+export function useHasPassed(at: string | undefined, passed: boolean) {
+  return useSyncExternalStore(
+    at ? subscribeMinute : subscribeNothing,
+    () => hasPassed(at),
     () => passed,
   );
+}
+
+/** 맨 위 상태 상자: 몇 년 기준인지와 마지막 확인일. */
+export function GuideStatus({ status, passed }: { status: GuidePage["status"]; passed: boolean }) {
+  const isPassed = useHasPassed(status.after?.at, passed);
   const { title, text } = (isPassed && status.after) || status;
 
   return (
