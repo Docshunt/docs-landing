@@ -1,21 +1,16 @@
 import { PageDocument } from "@/components/site/layout/page-document";
 import { JsonLd } from "@/components/json-ld";
-import { LandingPageClient } from "@/components/landing/pages";
+import { HomeLanding } from "@/components/landing/organisms/home/home-landing";
 import { LandingLoginRedirect } from "@/components/landing-login-redirect";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, softwareApplicationJsonLd, webPageJsonLd } from "@/seo/metadata";
 
-type HomeTemplateProps = {
-  selectedUpdates?: boolean;
-  redirectLoggedIn?: boolean;
-};
-
-export function HomeTemplate({ selectedUpdates = false, redirectLoggedIn = false }: HomeTemplateProps) {
+export function HomeTemplate() {
   return (
     <PageDocument>
-      {redirectLoggedIn ? <LandingLoginRedirect /> : null}
+      <LandingLoginRedirect />
       <JsonLd data={webPageJsonLd({ name: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: "/" })} />
       <JsonLd data={softwareApplicationJsonLd()} />
-      <LandingPageClient initialDraft selectedUpdates={selectedUpdates} />
+      <HomeLanding />
     </PageDocument>
   );
 }

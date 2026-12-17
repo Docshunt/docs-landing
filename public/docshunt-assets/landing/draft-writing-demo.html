@@ -1,0 +1,1943 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>독스헌트 초안 작성 화면</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=1440" />
+    <style>
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 400;
+        src: url(/docshunt-assets/fonts/pyeojin-gothic-regular.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 500;
+        src: url(/docshunt-assets/fonts/pyeojin-gothic-medium.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 600;
+        src: url(/docshunt-assets/fonts/pyeojin-gothic-semibold.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 700;
+        src: url(/docshunt-assets/fonts/pyeojin-gothic-bold.woff2) format("woff2");
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+      }
+      a {
+        color: #191f28;
+        text-decoration: none;
+      }
+      a:hover {
+        color: #191f28;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      style="
+        font-family:
+          &quot;Pretendard&quot;,
+          -apple-system,
+          sans-serif;
+        color: #191f28;
+        letter-spacing: -0.02em;
+        min-height: 100vh;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+      "
+    >
+      <header
+        style="
+          min-height: 64px;
+          padding: 8px 24px;
+          box-sizing: border-box;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 14px;
+          border-bottom: 1px solid #f2f4f6;
+        "
+      >
+        <a
+          href="#"
+          aria-label="사업계획서 쓰기로 돌아가기"
+          style="
+            width: 40px;
+            height: 40px;
+            margin-left: -8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+          "
+          ><svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#333D4B"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m15 6-6 6 6 6"></path></svg
+        ></a>
+        <div style="flex: 1; min-width: 200px">
+          <div style="font-size: 17px; font-weight: 700">CES 2027 서울통합관 참가 신청서</div>
+          <div style="font-size: 13px; color: #1b6ce0; display: none">초안 작성 중</div>
+        </div>
+        <a
+          href="#"
+          style="
+            display: inline-flex;
+            align-items: center;
+            height: 40px;
+            padding: 0 14px;
+            border-radius: 10px;
+            background: #f2f4f6;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333d4b;
+          "
+          >공고 보기</a
+        >
+        <button
+          type="button"
+          disabled=""
+          style="
+            height: 40px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 10px;
+            background: #e5e8eb;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b7684;
+          "
+        >
+          내보내기
+        </button>
+      </header>
+
+      <div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+        <section
+          aria-label="AI와 대화"
+          style="
+            flex: 0 1 500px;
+            min-width: 360px;
+            max-width: 100%;
+            box-sizing: border-box;
+            border-right: 1px solid #f2f4f6;
+            display: flex;
+            flex-direction: column;
+          "
+        >
+          <div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <div style="padding: 18px 20px 12px; border-radius: 16px; background: #f9fafb">
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <span style="font-size: 16px; font-weight: 600">초안 작성 중</span
+                ><span style="font-size: 14px; color: #6b7684">1:12 경과 · 보통 2~4분</span>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: center; margin-top: 14px">
+                <span
+                  style="
+                    flex: none;
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 10px;
+                    background: #1b6ce0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                  ><svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 5 5 9-10"></path></svg></span
+                ><span style="font-size: 15px; color: #6b7684">입력 내용과 참고자료 확인</span>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: flex-start; margin-top: 10px">
+                <span
+                  style="
+                    flex: none;
+                    width: 20px;
+                    height: 20px;
+                    margin-top: 1px;
+                    border-radius: 10px;
+                    box-sizing: border-box;
+                    border: 3px solid #3182f6;
+                    border-right-color: #d6e6fd;
+                  "
+                ></span>
+                <div>
+                  <div style="font-size: 15px; font-weight: 600">초안 작성</div>
+                  <div style="margin-top: 2px; font-size: 14px; line-height: 21px; color: #6b7684">이 화면을 나가도 작성은 계속돼요.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px">
+                <span
+                  style="flex: none; width: 20px; height: 20px; border-radius: 10px; box-sizing: border-box; border: 2px solid #d1d6db"
+                ></span
+                ><span style="font-size: 15px; color: #6b7684">표와 그래프 만들어 넣기</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  padding: 12px 0 2px;
+                  border-top: 1px solid #e5e8eb;
+                  margin-top: 6px;
+                  font-size: 14px;
+                  color: #6b7684;
+                "
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#3182F6"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 5 5 9-10"></path></svg
+                ><span style="flex: 1">답한 4개는 사업 아이템에 저장했어요</span
+                ><a href="#" style="font-weight: 600; color: #1b6ce0">보기</a>
+              </div>
+            </div>
+            <div
+              style="
+                align-self: flex-start;
+                max-width: 88%;
+                padding: 14px 16px;
+                border-radius: 4px 16px 16px 16px;
+                background: #f2f4f6;
+                font-size: 15px;
+                line-height: 23px;
+                color: #333d4b;
+              "
+            >
+              1. 기업소개를 쓰고 있어요. 다 되면 여기서 바로 고칠 수 있어요.
+            </div>
+          </div>
+          <div data-quick="" style="padding: 0 24px 12px; display: none; flex-wrap: wrap; gap: 8px">
+            <a
+              href="#"
+              style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                height: 36px;
+                padding: 0 14px;
+                border: 0;
+                border-radius: 18px;
+                background: #f2f4f6;
+                font: inherit;
+                font-size: 14px;
+                color: #333d4b;
+                cursor: pointer;
+              "
+              >시각자료 만들기</a
+            >
+            <a
+              href="#"
+              style="
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                height: 36px;
+                padding: 0 14px;
+                border: 0;
+                border-radius: 18px;
+                background: #f2f4f6;
+                font: inherit;
+                font-size: 14px;
+                color: #333d4b;
+                cursor: pointer;
+              "
+              >근거자료 찾기</a
+            >
+          </div>
+          <div style="padding: 0 24px 24px">
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                min-height: 56px;
+                padding: 0 8px;
+                border-radius: 14px;
+                background: #f2f4f6;
+              "
+            >
+              <button
+                type="button"
+                aria-label="파일 첨부"
+                style="
+                  flex: none;
+                  width: 40px;
+                  height: 40px;
+                  border: 0;
+                  border-radius: 10px;
+                  background: transparent;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  cursor: pointer;
+                "
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#6B7684"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+              <input
+                type="text"
+                placeholder="초안이 끝나면 대화할 수 있어요"
+                disabled=""
+                aria-label="메시지"
+                style="flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: #191f28"
+              />
+              <button
+                type="button"
+                aria-label="보내기"
+                style="
+                  width: 40px;
+                  height: 40px;
+                  border: 0;
+                  border-radius: 10px;
+                  background: #1b6ce0;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  cursor: pointer;
+                "
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 19V5"></path>
+                  <path d="m5 12 7-7 7 7"></path>
+                </svg>
+              </button>
+            </label>
+          </div>
+        </section>
+
+        <section
+          aria-label="문서"
+          style="
+            position: relative;
+            flex: 999 1 560px;
+            min-width: 0;
+            background: #f2f4f6;
+            padding: 28px 32px 96px;
+            box-sizing: border-box;
+            height: calc(100vh - 64px);
+            overflow: hidden;
+          "
+        >
+          <div
+            role="toolbar"
+            aria-label="서식"
+            style="margin: -28px -32px 24px; padding: 10px 20px; background: #ffffff; border-bottom: 1px solid #f2f4f6"
+          >
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+              <a
+                href="#"
+                style="
+                  height: 36px;
+                  padding: 0 12px;
+                  border: 0;
+                  border-radius: 10px;
+                  background: #f2f4f6;
+                  font: inherit;
+                  font-size: 14px;
+                  font-weight: 600;
+                  color: #333d4b;
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                  cursor: pointer;
+                "
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#333D4B"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 5h14M12 5v14"></path></svg
+                >문서 서식</a
+              ><a
+                href="#"
+                style="
+                  height: 36px;
+                  padding: 0 12px;
+                  border: 0;
+                  border-radius: 10px;
+                  background: #f2f4f6;
+                  font: inherit;
+                  font-size: 14px;
+                  font-weight: 600;
+                  color: #333d4b;
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                  cursor: pointer;
+                "
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#333D4B"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+                  <circle cx="9" cy="10" r="1.5"></circle>
+                  <path d="m20 16-5-5-7 8"></path></svg
+                >이미지 삽입</a
+              ><span aria-hidden="true" style="width: 1px; height: 20px; background: #e5e8eb; margin: 0 6px"></span
+              ><button
+                type="button"
+                aria-label="실행 취소"
+                title="실행 취소"
+                style="
+                  width: 36px;
+                  height: 36px;
+                  border: 0;
+                  border-radius: 10px;
+                  background: transparent;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  cursor: pointer;
+                "
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#4E5968"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 14 4 9l5-5"></path>
+                  <path d="M4 9h10a6 6 0 0 1 0 12h-3"></path>
+                </svg></button
+              ><button
+                type="button"
+                aria-label="다시 실행"
+                title="다시 실행"
+                style="
+                  width: 36px;
+                  height: 36px;
+                  border: 0;
+                  border-radius: 10px;
+                  background: transparent;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  cursor: pointer;
+                "
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#4E5968"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 14 5-5-5-5"></path>
+                  <path d="M20 9H10a6 6 0 0 0 0 12h3"></path>
+                </svg></button
+              ><span style="flex: 1"></span
+              ><a
+                href="#"
+                aria-expanded="false"
+                style="
+                  height: 36px;
+                  padding: 0 8px 0 12px;
+                  border: 0;
+                  border-radius: 10px;
+                  background: transparent;
+                  font: inherit;
+                  font-size: 14px;
+                  font-weight: 400;
+                  color: #4e5968;
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                  cursor: pointer;
+                "
+                >세부 조정<svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#8B95A1"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path></svg
+              ></a>
+            </div>
+          </div>
+          <div
+            style="
+              width: 560px;
+              max-width: 100%;
+              aspect-ratio: 210 / 297;
+              overflow: hidden;
+              margin: 0 auto;
+              background: #ffffff;
+              box-shadow: 0 1px 3px rgba(0, 23, 51, 0.08);
+              padding: 44px 48px;
+              box-sizing: border-box;
+            "
+            aria-busy="true"
+          >
+            <div style="font-size: 17px; font-weight: 700; text-align: center">「CES 2027 서울통합관(SBA관)」전시 참가 신청서</div>
+            <div style="margin-top: 22px; border: 1px solid #191f28; padding: 6px 12px; font-size: 15px; font-weight: 700">1. 기업소개</div>
+            <div style="margin-top: 14px; height: 12px; width: 92%; background: #eef0f3; border-radius: 4px"></div>
+            <div style="margin-top: 10px; height: 12px; width: 86%; background: #eef0f3; border-radius: 4px"></div>
+            <div style="margin-top: 10px; height: 12px; width: 95%; background: #eef0f3; border-radius: 4px"></div>
+            <div style="margin-top: 10px; height: 12px; width: 70%; background: #eef0f3; border-radius: 4px"></div>
+            <div style="margin-top: 28px; border: 1px solid #191f28; padding: 6px 12px; font-size: 15px; font-weight: 700; color: #6b7684">
+              2. 글로벌 역량
+            </div>
+            <div style="margin-top: 14px; height: 12px; width: 88%; background: #f4f5f7; border-radius: 4px"></div>
+            <div style="margin-top: 10px; height: 12px; width: 80%; background: #f4f5f7; border-radius: 4px"></div>
+            <div style="margin-top: 10px; height: 12px; width: 64%; background: #f4f5f7; border-radius: 4px"></div>
+            <div style="margin-top: 28px; border: 1px solid #d1d6db; padding: 6px 12px; font-size: 15px; font-weight: 700; color: #6b7684">
+              3. 참가계획
+            </div>
+            <div style="margin-top: 14px; height: 12px; width: 84%; background: #f4f5f7; border-radius: 4px"></div>
+            <div style="margin-top: 10px; height: 12px; width: 72%; background: #f4f5f7; border-radius: 4px"></div>
+          </div>
+          <div
+            aria-label="다음 쪽"
+            style="
+              width: 560px;
+              max-width: 100%;
+              aspect-ratio: 210 / 297;
+              overflow: hidden;
+              margin: 0 auto;
+              background: #ffffff;
+              box-shadow: 0 1px 3px rgba(0, 23, 51, 0.08);
+              padding: 44px 48px;
+              box-sizing: border-box;
+              margin-top: 24px;
+            "
+          >
+            <div style="border: 1px solid #d1d6db; padding: 6px 12px; font-size: 15px; font-weight: 700; color: #6b7684">
+              4. 출품 제품/기술 소개
+            </div>
+            <div style="margin-top: 14px; height: 12px; width: 86%; background: #f4f5f7; border-radius: 3px"></div>
+            <div style="margin-top: 10px; height: 12px; width: 78%; background: #f4f5f7; border-radius: 3px"></div>
+            <div style="margin-top: 10px; height: 12px; width: 90%; background: #f4f5f7; border-radius: 3px"></div>
+            <div style="margin-top: 10px; height: 12px; width: 60%; background: #f4f5f7; border-radius: 3px"></div>
+          </div>
+          <div
+            aria-label="보기"
+            style="
+              position: absolute;
+              right: 28px;
+              bottom: 24px;
+              display: flex;
+              align-items: center;
+              gap: 2px;
+              padding: 4px;
+              border-radius: 12px;
+              background: #ffffff;
+              box-shadow: 0 2px 8px rgba(0, 23, 51, 0.1);
+            "
+          >
+            <button
+              type="button"
+              style="
+                height: 32px;
+                padding: 0 8px 0 10px;
+                border: 0;
+                border-radius: 8px;
+                background: transparent;
+                font: inherit;
+                font-size: 13px;
+                color: #333d4b;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                cursor: pointer;
+              "
+            >
+              한 페이지<svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#8B95A1"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg></button
+            ><span aria-hidden="true" style="width: 1px; height: 16px; background: #e5e8eb"></span
+            ><button
+              type="button"
+              style="
+                height: 32px;
+                padding: 0 8px 0 10px;
+                border: 0;
+                border-radius: 8px;
+                background: transparent;
+                font: inherit;
+                font-size: 13px;
+                color: #333d4b;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                cursor: pointer;
+              "
+            >
+              자동 맞춤<svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#8B95A1"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const FORM = [
+          { key: "item", label: "사업", value: "AI 신청서 작성 서비스" },
+          { key: "ces", label: "CES 참가 이력", value: "없어요" },
+          { key: "global", label: "해외진출 현황", value: "없어요" },
+          {
+            key: "goal",
+            label: "참가 목적·목표",
+            value: "미국 시장에 AI 신청서 작성 서비스를 처음 선보이고, 현장 시연 300회와 해외 파트너 미팅 20건을 목표로 해요.",
+          },
+          {
+            key: "edge",
+            label: "경쟁사와 다른 점",
+            value: "컨설팅은 비싸고 범용 챗봇은 공고 양식을 몰라요. 독스헌트는 공고문과 한글 양식을 읽어 칸마다 맞게 채워요.",
+          },
+          { key: "market", label: "목표 시장", value: "국내 창업기업 지원사업 신청은 한 해 약 30만 건이에요." },
+          { key: "growth", label: "고객 모으기", value: "창업지원센터 설명회에서 무료 체험을 열고, 마감 2주 전마다 알림을 보내요." },
+        ];
+        const FIGURE =
+          '<div data-ls="" style="box-sizing: border-box; padding: 8px 22px; border: 1px solid #E5E8EB; border-radius: 4px; background: #FFFFFF"><div data-fo="" style="display: flex; flex-direction: column; gap: 3px; word-break: keep-all"><div style="font-size: 14px; line-height: 20px; font-weight: 700; color: #191F28">지원사업 신청 연 30만 건 중 첫해 1만 건을 목표로 해요</div><div style="font-size: 11px; line-height: 15px; color: #6B7684">연간 신청 건수 기준 · 단위 건</div><div data-fb="" style="height: auto; margin-top: 10px; position: relative; display: flex; flex-direction: column"><div style="flex: 1; display: flex; align-items: center; gap: 16px"><div style="position: relative; width: 190px; height: 190px; flex: none"><div data-c="" style="position: absolute; inset: 0; border-radius: 50%; background: #F2F4F6"></div><div data-c="" style="position: absolute; left: 28px; right: 28px; bottom: 6px; top: 50px; border-radius: 50%; background: #D1D6DB"></div><div data-c="" style="position: absolute; left: 62px; right: 62px; bottom: 12px; top: 116px; border-radius: 50%; background: #1B6CE0"></div><div data-l="" style="position: absolute; left: 0; right: 0; top: 14px; text-align: center; line-height: 1.15"><div style="font-size: 9px; font-weight: 700; color: #4E5968">TAM</div><div style="font-size: 12px; font-weight: 700; color: #191F28">30만</div></div><div data-l="" style="position: absolute; left: 0; right: 0; top: 64px; text-align: center; line-height: 1.15"><div style="font-size: 9px; font-weight: 700; color: #4E5968">SAM</div><div style="font-size: 12px; font-weight: 700; color: #191F28">12만</div></div><div data-l="" style="position: absolute; left: 0; right: 0; top: 131px; text-align: center; line-height: 1.15"><div style="font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.85)">SOM</div><div style="font-size: 12px; font-weight: 700; color: #FFFFFF">1만</div></div></div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><div data-r="" style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E8EB;"><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: #F2F4F6; border: 1px solid #D1D6DB"></span><div style="flex: 1; min-width: 0"><div style="font-size: 12px; font-weight: 700; color: #191F28">TAM · 전체 시장</div><div style="font-size: 10px; color: #4E5968">국내 창업기업 지원사업 신청</div></div><span style="font-size: 17px; font-weight: 700; color: #191F28">30만 건</span></div><div data-r="" style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E8EB;"><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: #D1D6DB"></span><div style="flex: 1; min-width: 0"><div style="font-size: 12px; font-weight: 700; color: #191F28">SAM · 진입 가능 시장</div><div style="font-size: 10px; color: #4E5968">예비·초기 창업기업 신청분</div></div><span style="font-size: 17px; font-weight: 700; color: #191F28">12만 건</span></div><div data-r="" style="display: flex; align-items: center; gap: 10px; padding: 10px 0; "><span style="flex: none; width: 12px; height: 12px; border-radius: 50%; background: #1B6CE0"></span><div style="flex: 1; min-width: 0"><div style="font-size: 12px; font-weight: 700; color: #1B6CE0">SOM · 첫해 목표</div><div style="font-size: 10px; color: #4E5968">설명회 · 무료 체험으로 모을 고객</div></div><span style="font-size: 17px; font-weight: 700; color: #1B6CE0">1만 건</span></div></div></div></div></div></div>';
+        const TASKS = [
+          {
+            at: 0,
+            agent: "read",
+            from: "item",
+            chip: "AI 신청서 작성 서비스",
+            section: 0,
+            lines: [
+              "◦ 회사 개요",
+              "- 공고문과 한글 양식을 읽어 칸마다 맞는 초안을 써 주는 AI 신청서 작성 서비스 개발",
+              "- 공고 해석, 초안 작성, 양식 맞추기를 한 흐름으로 이어 신청 준비 부담을 줄임",
+            ],
+          },
+          {
+            at: 900,
+            agent: "write",
+            from: "edge",
+            chip: "경쟁사와 다른 점",
+            section: 0,
+            lines: [
+              "◦ 차별점",
+              "- (범용 챗봇 대비) 공고 양식을 그대로 둔 채 칸마다 맞춰 써서 옮겨 적는 작업이 없음",
+              "- (컨설팅 대비) 적은 비용으로 필요할 때 바로 초안을 만들고 직접 고칠 수 있음",
+            ],
+          },
+          {
+            at: 2200,
+            agent: "research",
+            from: "growth",
+            chip: "설명회 · 무료 체험",
+            section: 0,
+            lines: [
+              "◦ 주요 고객",
+              "- 신청서를 전담할 인력이 없는 국내 예비·초기 창업기업",
+              "- 창업지원센터 설명회에서 무료 체험으로 처음 만나고, 마감 2주 전 알림으로 다시 이용하게 함",
+            ],
+          },
+          {
+            at: 3600,
+            agent: "research",
+            from: "market",
+            chip: "지원사업 신청 연 30만 건",
+            section: 1,
+            lines: [
+              "◦ 목표 시장",
+              "- 국내 지원사업 신청 연 약 30만 건 중 예비·초기 창업기업의 12만 건을 먼저 공략",
+              "- 국내에서 검증한 양식 분석 방식을 해외 공공 지원금 신청으로 넓힘",
+            ],
+          },
+          {
+            at: 4000,
+            agent: "table",
+            from: "market",
+            chip: "지원사업 신청 연 30만 건",
+            section: 1,
+            lines: ["◦ 시장 규모"],
+            figure: FIGURE,
+          },
+          {
+            at: 4500,
+            agent: "read",
+            from: "ces",
+            chip: "CES 참가: 없어요",
+            section: 1,
+            lines: [
+              "◦ CES 참가 이력",
+              "- 이번이 첫 CES 참가로, 서울통합관을 통해 처음 해외 전시에 나섬",
+              "- 현장 시연과 상담 기록을 남겨 다음 해외 전시 참가의 기준으로 활용",
+            ],
+          },
+          {
+            at: 5800,
+            agent: "write",
+            from: "global",
+            chip: "해외진출: 없어요",
+            section: 1,
+            lines: [
+              "◦ 해외 진출 준비",
+              "- 아직 해외 매출은 없으며, CES 참가를 첫 거점으로 삼아 미국 시장 반응을 검증",
+              "- 영문 시연 자료를 먼저 준비하고, 현장 반응을 본 뒤 영문 서비스의 출시 범위를 결정",
+            ],
+          },
+          {
+            at: 7200,
+            agent: "research",
+            from: "goal",
+            chip: "미국 시장",
+            section: 1,
+            lines: [
+              "◦ 해외 시장 조사",
+              "- 미국 공공 지원금도 기관마다 신청 양식이 달라, 같은 불편이 있는지 방문 기업에 직접 확인",
+              "- 현재 작성 방법, 걸리는 시간, 지불할 수 있는 비용을 같은 질문으로 물어 비교",
+            ],
+          },
+          {
+            at: 8600,
+            agent: "write",
+            from: "goal",
+            chip: "참가 목적·목표",
+            section: 2,
+            lines: [
+              "◦ 참가 목적",
+              "- (시장 검증) 미국 시장에 서비스를 처음 선보이고 현지 기업의 수요를 확인",
+              "- (파트너 발굴) 현지에서 함께 고객을 찾을 기관과 기업을 만나 협력 가능성을 논의",
+            ],
+          },
+          {
+            at: 9500,
+            agent: "table",
+            from: "goal",
+            chip: "시연 300회 · 미팅 20건",
+            section: 2,
+            lines: ["◦ 참가 목표"],
+            table: [
+              ["구분", "목표", "확인 방법"],
+              ["현장 시연", "300회", "시연마다 업종과 의견을 기록"],
+              ["해외 파트너 미팅", "20건", "미팅 기록과 후속 일정 확인"],
+            ],
+          },
+          {
+            at: 11400,
+            agent: "research",
+            from: "growth",
+            chip: "설명회 · 마감 알림",
+            section: 2,
+            lines: [
+              "◦ 현장 이후 고객 확보",
+              "- 시연에 참여한 기업을 무료 체험으로 연결하고, 관심 공고의 마감 2주 전에 알림",
+              "- 미팅 기업은 2027년 2월까지 후속 협의를 마치고 시범 이용 여부를 확인",
+            ],
+          },
+          {
+            at: 13000,
+            agent: "table",
+            from: "goal",
+            chip: "참가 일정",
+            section: 2,
+            lines: ["◦ 참가 일정"],
+            table: [
+              ["시기", "할 일", "결과물"],
+              ["2026년 12월", "영문 시연 자료 준비, 미팅 대상 정리", "시연 자료, 미팅 명단"],
+              ["2027년 1월", "CES 현장 시연, 파트너 미팅", "시연·미팅 기록"],
+              ["2027년 2월", "미팅 기업과 후속 협의", "시범 이용 협의안"],
+            ],
+          },
+          {
+            at: 14900,
+            agent: "read",
+            from: "item",
+            chip: "AI 신청서 작성 서비스",
+            section: 3,
+            lines: [
+              "◦ 출품 제품",
+              "- 공고문과 한글 양식을 올리면 칸마다 맞는 초안을 써 주는 AI 신청서 작성 서비스",
+              "- 초안은 문서에서 바로 고치거나 채팅으로 수정을 요청할 수 있고, 한글 파일로 내려받아 제출",
+            ],
+          },
+          {
+            at: 16200,
+            agent: "write",
+            from: "edge",
+            chip: "경쟁사와 다른 점",
+            section: 3,
+            lines: [
+              "◦ 핵심 기술",
+              "- (공고 분석) 공고문에서 지원 자격과 평가 항목을 찾아 장마다 써야 할 내용을 정리",
+              "- (양식 작성) 한글 양식의 표와 칸 구조는 그대로 둔 채 내용만 채움",
+            ],
+          },
+          {
+            at: 17700,
+            agent: "research",
+            from: "market",
+            chip: "목표 시장",
+            section: 3,
+            lines: [
+              "◦ 기대 효과",
+              "- 컨설팅보다 적은 비용으로 신청서 작성 시간을 줄여, 창업자가 제품과 고객에 시간을 더 쓰게 함",
+              "- 전담 인력이 없는 기업도 공고 요건에 맞는 신청서를 스스로 준비",
+            ],
+          },
+          {
+            at: 19100,
+            agent: "write",
+            from: "goal",
+            chip: "현장 시연 300회",
+            section: 3,
+            lines: [
+              "◦ 현장 시연 방법",
+              "- 방문자가 고른 공고로 그 자리에서 초안을 만들어 보는 체험형 시연",
+              "- 한 줄 입력, 초안 확인, 채팅 수정 순서로 짧게 진행하고 마지막에 의견을 받음",
+            ],
+          },
+        ];
+        const SECTIONS = ["1. 기업소개", "2. 글로벌 역량", "3. 참가계획", "4. 출품 제품/기술 소개"];
+        const BUBBLE = "1. 기업소개를 쓰고 있어요. 다 되면 여기서 바로 고칠 수 있어요.";
+        const FREE = null;
+        const REAL = null;
+        const DOC_ONLY = location.hash === "#document";
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const SPEED = 1.25;
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms / SPEED));
+        const MOVE_MS = Math.round(900 / SPEED);
+        const SCROLL_MS = Math.round(800 / SPEED);
+        const ROW_MS = 300; // 표 한 줄을 그리는 간격
+
+        const AGENTS = {
+          read: { name: "공고 분석", color: "#1B6CE0" },
+          write: { name: "문장 쓰기", color: "#00A661" },
+          research: { name: "시장 조사", color: "#0AA5BE" },
+          table: { name: "표 만들기", color: "#FF8A00" },
+          review: { name: "검토", color: "#4E5968" },
+        };
+        const ELAPSED_FROM = 5;
+        const ELAPSED_TO = 172;
+        const DONE_TEXT = { title: "초안 완성", sub: "마지막 저장 방금", placeholder: "메시지를 입력하세요..." };
+
+        function el(tag, style, text) {
+          const n = document.createElement(tag);
+          if (style) n.style.cssText = style;
+          if (text != null) n.textContent = text;
+          return n;
+        }
+        function findByText(root, text) {
+          return Array.from(root.querySelectorAll("div,span")).find((n) => n.children.length === 0 && n.textContent.trim() === text);
+        }
+        const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")} 경과 · 보통 2~4분`;
+        function buildFormCard(card, before) {
+          const add = (n) => (before ? card.insertBefore(n, before) : card.appendChild(n));
+          add(el("div", "height: 1px; margin: 14px 0 6px; background: #E5E8EB"));
+          const rows = {};
+          FORM.forEach((f) => {
+            const row = el(
+              "div",
+              "margin: 4px -10px 0; padding: 6px 10px; border-radius: 10px; transition: background 250ms, box-shadow 250ms",
+            );
+            row.appendChild(el("div", "font-size: 12px; line-height: 18px; color: #6B7684", f.label));
+            row.appendChild(
+              el(
+                "div",
+                "font-size: 14px; line-height: 20px; color: #333D4B; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden",
+                f.value,
+              ),
+            );
+            add(row);
+            rows[f.key] = row;
+          });
+          return rows;
+        }
+
+        function setup() {
+          const chatSection = document.querySelector('section[aria-label="AI와 대화"]');
+          const chat = chatSection && chatSection.firstElementChild;
+          const doc = document.querySelector('section[aria-label="문서"]');
+          const page = doc && doc.querySelector("div[aria-busy]");
+          if (!chat || !page) return null;
+          const bubble = findByText(chat, BUBBLE);
+          if (bubble) bubble.remove();
+          const progressCard = chat.firstElementChild;
+          const saveLine = Array.from(progressCard.children).find((n) => /사업 아이템에 저장|새로 채운 내용은/.test(n.textContent));
+          Array.from(progressCard.children)
+            .slice(1)
+            .forEach((n) => {
+              if (n !== saveLine) n.remove();
+            });
+          const title = progressCard.firstElementChild;
+          const label = title.firstElementChild;
+          const elapsed = title.lastElementChild;
+          label.style.display = "inline-flex";
+          label.style.alignItems = "center";
+          label.style.gap = "8px";
+          const spin = el(
+            "span",
+            "flex: none; width: 14px; height: 14px; border-radius: 7px; box-sizing: border-box; border: 2.5px solid #3182F6; border-right-color: #D6E6FD; animation: dc-spin 900ms linear infinite",
+          );
+          if (!REAL) label.prepend(spin);
+          const check = el(
+            "span",
+            "flex: none; width: 20px; height: 20px; border-radius: 10px; background: #1B6CE0; display: flex; align-items: center; justify-content: center",
+          );
+          check.innerHTML =
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>';
+          const kf = document.createElement("style");
+          kf.textContent = "@keyframes dc-spin{to{transform:rotate(360deg)}}";
+          document.head.appendChild(kf);
+          const rows = buildFormCard(progressCard, saveLine);
+          const header = document.querySelector("header");
+          const sub =
+            header && Array.from(header.querySelectorAll("div")).find((n) => n.children.length === 0 && /초안 작성 중/.test(n.textContent));
+          const exportBtn = header && Array.from(header.querySelectorAll("button")).find((n) => n.textContent.trim() === "내보내기");
+          const input = chatSection.querySelector('input[aria-label="메시지"]');
+          const ui = {
+            label,
+            labelText: Array.from(label.childNodes).find((n) => n.nodeType === 3),
+            spin,
+            check,
+            elapsed,
+            sub,
+            exportBtn,
+            input,
+            quick: document.querySelector("[data-quick]"),
+            guide: document.querySelector('[role="dialog"][aria-label^="처음 안내"]'),
+            orig: {
+              labelText: label.textContent.trim(),
+              sub: sub && { text: sub.textContent, color: sub.style.color },
+              btn: exportBtn && exportBtn.style.cssText,
+              placeholder: input && input.getAttribute("placeholder"),
+            },
+          };
+          const toolbar = doc.querySelector('[role="toolbar"]');
+          if (toolbar) {
+            toolbar.style.position = "relative";
+            toolbar.style.zIndex = "2";
+          }
+          const page2 =
+            page.nextElementSibling && page.nextElementSibling.getAttribute("aria-label") === "다음 쪽" ? page.nextElementSibling : null;
+          const basePages = [page, page2].filter(Boolean);
+          const original = basePages.map((p) => ({ html: p.innerHTML, style: p.style.cssText, busy: p.getAttribute("aria-busy") }));
+          const layer = el(
+            "div",
+            "position: fixed; inset: 0; pointer-events: none; z-index: 50; font-family: 'Pretendard', -apple-system, sans-serif; letter-spacing: -0.02em",
+          );
+          document.body.appendChild(layer);
+          const cursors = {};
+          const names = {};
+          if (REAL)
+            Object.entries(REAL.names).forEach(([k, v]) => {
+              AGENTS[k].name = v;
+            });
+          for (const [key, a] of Object.entries(AGENTS)) {
+            const c = el(
+              "div",
+              `position: absolute; left: 0; top: 0; transition: transform ${MOVE_MS}ms cubic-bezier(.4,0,.2,1), opacity 400ms; opacity: 0; will-change: transform`,
+            );
+            c.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="display:block;filter:drop-shadow(0 1px 2px rgba(0,23,51,.25))"><path d="M4 2.5 20 11l-7 1.8L9.7 20Z" fill="${a.color}" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+            c.appendChild(
+              el(
+                "span",
+                `position: absolute; left: 18px; top: 18px; white-space: nowrap; padding: 3px 8px; border-radius: 8px; background: ${a.color}; font-size: 12px; font-weight: 600; color: #FFFFFF`,
+                a.name,
+              ),
+            );
+            layer.appendChild(c);
+            cursors[key] = c;
+            names[key] = c.lastElementChild;
+          }
+          const ctx = {
+            rows,
+            cursors,
+            names,
+            steps: REAL ? buildSteps(progressCard, rows) : null,
+            doc,
+            toolbar,
+            basePages,
+            original,
+            pages: [],
+            sections: [],
+            ui,
+            busy: {},
+            hidden: {},
+            offset: 0,
+            timer: null,
+          };
+          resetDoc(ctx);
+          return ctx;
+        }
+        const isHeader = (n) => n.dataset.dcHead === "1";
+        function sectionOf(ctx, n) {
+          return ctx.pages.find((p) => p.contains(n));
+        }
+        function docY(ctx, n) {
+          const p = sectionOf(ctx, n) || ctx.pages[0];
+          return p.offsetTop + (n.getBoundingClientRect().top - p.getBoundingClientRect().top);
+        }
+        function viewTop(ctx) {
+          return (ctx.toolbar ? ctx.toolbar.offsetHeight : 0) + 16;
+        }
+        function viewBottom(ctx) {
+          return ctx.doc.clientHeight - 84;
+        }
+        function setOffset(ctx, y, ms = SCROLL_MS) {
+          const last = ctx.pages[ctx.pages.length - 1];
+          const max = Math.max(0, last.offsetTop + last.offsetHeight + 24 - ctx.doc.clientHeight);
+          y = Math.round(Math.max(0, Math.min(max, y)));
+          if (y === ctx.offset) return;
+          ctx.offset = y;
+          ctx.pages.concat(ctx.veils).forEach((p) => {
+            p.style.transition = `transform ${reduce ? 0 : ms}ms cubic-bezier(.4,0,.2,1)`;
+            p.style.transform = y ? `translateY(${-y}px)` : "";
+          });
+        }
+        function boundaryY(ctx) {
+          const sec = ctx.sections[FREE.section];
+          if (!sec || !sec.header) return null;
+          const above =
+            sec.parts.length >= FREE.parts
+              ? sec.parts[FREE.parts - 1]
+              : sec.parts[sec.parts.length - 1] || sec.bars[sec.bars.length - 1] || sec.header;
+          return { page: sectionOf(ctx, above), y: docY(ctx, above) + above.offsetHeight };
+        }
+        function updateVeil(ctx) {
+          if (!FREE) return;
+          const b = boundaryY(ctx);
+          if (!b) return;
+          const from = ctx.pages.indexOf(b.page);
+          ctx.pages.forEach((p, i) => {
+            let v = ctx.veils[i];
+            if (!v) {
+              v = el("div", "position: absolute; pointer-events: none; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px)");
+              v.dataset.dcVeil = "1";
+              v.style.transition = p.style.transition;
+              v.style.transform = p.style.transform;
+              (ctx.veils[i - 1] || ctx.pages[ctx.pages.length - 1]).after(v);
+              ctx.veils[i] = v;
+            }
+            const top = i < from ? p.offsetHeight : i === from ? Math.max(0, Math.min(p.offsetHeight, b.y - p.offsetTop)) : 0;
+            v.style.left = `${p.offsetLeft}px`;
+            v.style.width = `${p.offsetWidth}px`;
+            v.style.top = `${p.offsetTop + top}px`;
+            v.style.height = `${p.offsetHeight - top}px`;
+            v.style.display = top >= p.offsetHeight ? "none" : "";
+          });
+        }
+        function ensureVisible(ctx, node, room = 0) {
+          const top = docY(ctx, node);
+          const bottom = top + node.offsetHeight + room;
+          if (bottom - ctx.offset > viewBottom(ctx)) setOffset(ctx, bottom - viewBottom(ctx));
+          else if (top - ctx.offset < viewTop(ctx)) setOffset(ctx, top - viewTop(ctx));
+        }
+        function docPoint(ctx, node, dx = 0, dy = 0) {
+          const r = node.getBoundingClientRect();
+          const top = ctx.doc.getBoundingClientRect().top + docY(ctx, node) - ctx.offset;
+          return { x: r.left + Math.min(r.width / 2, 160) + dx, y: top + dy };
+        }
+        function fixMargins(page) {
+          Array.from(page.children).forEach((n, i) => {
+            n.style.marginTop = i === 0 ? "0px" : n.dataset.mt;
+          });
+        }
+        function overflows(page) {
+          const last = page.lastElementChild;
+          if (!last || page.children.length < 2) return false;
+          const pad = parseFloat(getComputedStyle(page).paddingBottom) || 0;
+          return last.getBoundingClientRect().bottom > page.getBoundingClientRect().bottom - pad + 0.5;
+        }
+        function reflow(ctx) {
+          reflowPages(ctx);
+          updateVeil(ctx);
+        }
+        function reflowPages(ctx) {
+          for (let k = 0; k < ctx.pages.length; k++) {
+            const page = ctx.pages[k];
+            fixMargins(page);
+            let moved = false;
+            while (overflows(page)) {
+              let next = ctx.pages[k + 1];
+              if (!next) {
+                const tpl = ctx.basePages[ctx.basePages.length - 1];
+                next = tpl.cloneNode(false);
+                next.removeAttribute("aria-busy");
+                next.setAttribute("aria-label", "다음 쪽");
+                next.style.cssText = ctx.original[ctx.original.length - 1].style;
+                next.style.marginTop = "24px";
+                next.style.transition = page.style.transition;
+                next.style.transform = page.style.transform;
+                next.dataset.dcExtra = "1";
+                ctx.pages[ctx.pages.length - 1].after(next);
+                ctx.pages.push(next);
+              }
+              next.prepend(page.lastElementChild);
+              moved = true;
+            }
+            if (moved && page.children.length > 1 && isHeader(page.lastElementChild)) ctx.pages[k + 1].prepend(page.lastElementChild);
+            fixMargins(page);
+          }
+        }
+        function resetDoc(ctx) {
+          (ctx.veils || []).forEach((v) => v.remove());
+          ctx.veils = [];
+          ctx.pages.filter((p) => p.dataset.dcExtra).forEach((p) => p.remove());
+          ctx.basePages.forEach((p, i) => {
+            p.innerHTML = ctx.original[i].html;
+            p.style.cssText = ctx.original[i].style;
+            if (ctx.original[i].busy != null) p.setAttribute("aria-busy", ctx.original[i].busy);
+          });
+          ctx.pages = ctx.basePages.slice();
+          ctx.offset = 0;
+          ctx.pages.forEach((p) =>
+            Array.from(p.children).forEach((n) => {
+              n.dataset.mt = n.style.marginTop || "0px";
+            }),
+          );
+          ctx.sections = SECTIONS.map((t, i) => {
+            const header = ctx.pages.map((p) => findByText(p, t)).find(Boolean);
+            const bars = [];
+            if (header) {
+              header.dataset.dcHead = "1";
+              if (header.dataset.mt === "0px") header.dataset.mt = i === 0 ? "22px" : "28px";
+              let n = header.nextElementSibling;
+              while (n && !/^\d\./.test(n.textContent.trim())) {
+                bars.push(n);
+                n = n.nextElementSibling;
+              }
+            }
+            return { header, bars, parts: [] };
+          });
+          ctx.pages.forEach(fixMargins);
+          updateVeil(ctx);
+        }
+
+        function moveTo(cursor, p) {
+          cursor.style.opacity = "1";
+          cursor.style.transform = `translate(${p.x}px, ${p.y}px)`;
+        }
+        function point(node, dx = 0, dy = 0) {
+          const r = node.getBoundingClientRect();
+          return { x: r.left + Math.min(r.width / 2, 160) + dx, y: r.top + r.height / 2 + dy };
+        }
+        const lastOf = (s) => s.parts[s.parts.length - 1] || s.header;
+
+        function activate(section) {
+          section.bars.forEach((b) => b.remove());
+          section.bars = [];
+          section.header.style.color = "#191F28";
+          section.header.style.borderColor = "#191F28";
+        }
+        function fill(ctx, section, task) {
+          if (!section.parts.length) activate(section);
+          const { part, steps } = makePart(task);
+          part.dataset.mt = section.parts.length ? "5px" : "12px";
+          lastOf(section).after(part);
+          section.parts.push(part);
+          reflow(ctx);
+          requestAnimationFrame(() => {
+            part.style.opacity = "1";
+          });
+          return { part, steps };
+        }
+        function makePart(task) {
+          const part = el(
+            "div",
+            "font-size: 12px; line-height: 20px; word-break: keep-all; color: #191F28; opacity: 0; transition: opacity 400ms",
+          );
+          task.lines.forEach((line) =>
+            part.appendChild(
+              el("div", line.startsWith("◦") ? "font-weight: 700; font-size: 12.5px" : "padding-left: 20px; text-indent: -7px", line),
+            ),
+          );
+          const steps = [];
+          if (task.table) {
+            const t = el("table", "margin: 4px 0 2px; width: 100%; border-collapse: collapse; font-size: 11px; line-height: 16px");
+            task.table.forEach((row, i) => {
+              const tr = el("tr", reduce ? "" : "opacity: 0; transition: opacity 250ms");
+              row.forEach((cell) =>
+                tr.appendChild(
+                  el(
+                    i ? "td" : "th",
+                    `border: 1px solid #D1D6DB; padding: 3px 8px; text-align: left; ${i ? "" : "background: #F2F4F6; font-weight: 600"}`,
+                    cell,
+                  ),
+                ),
+              );
+              t.appendChild(tr);
+              steps.push({
+                target: tr,
+                wait: ROW_MS,
+                show: () => {
+                  tr.style.opacity = "1";
+                },
+              });
+            });
+            part.appendChild(t);
+          }
+          if (task.figure) {
+            const box = el("div", "margin: 6px 0 4px");
+            box.innerHTML = task.figure;
+            part.appendChild(box);
+            const circles = Array.from(box.querySelectorAll("[data-c]"));
+            const labels = Array.from(box.querySelectorAll("[data-l]"));
+            const items = Array.from(box.querySelectorAll("[data-r]"));
+            if (!reduce) {
+              circles.forEach((c) => {
+                c.style.transform = "scale(0)";
+                c.style.transformOrigin = "50% 100%";
+                c.style.transition = "transform 500ms cubic-bezier(.2,.7,.4,1)";
+              });
+              labels.concat(items).forEach((n) => {
+                n.style.opacity = "0";
+                n.style.transition = "opacity 300ms";
+              });
+            }
+            circles.forEach((c, i) =>
+              steps.push({
+                target: c,
+                wait: 420,
+                show: () => {
+                  c.style.transform = "scale(1)";
+                  if (labels[i]) labels[i].style.opacity = "1";
+                },
+              }),
+            );
+            items.forEach((r) =>
+              steps.push({
+                target: r,
+                wait: ROW_MS,
+                show: () => {
+                  r.style.opacity = "1";
+                },
+              }),
+            );
+          }
+          return { part, steps };
+        }
+
+        async function doTask(ctx, task) {
+          await sleep(task.at);
+          const row = ctx.rows[task.from];
+          const section = ctx.sections[task.section];
+          if (!row || !section.header) return;
+          if (reduce) {
+            fill(ctx, section, task);
+            updateVeil(ctx);
+            return;
+          }
+          const cursor = ctx.cursors[task.agent];
+          ctx.busy[task.agent] = true;
+          moveTo(cursor, point(row, 40, 4));
+          ensureVisible(ctx, lastOf(section), task.figure ? 300 : task.table ? 150 : 80);
+          await sleep(900);
+          const color = AGENTS[task.agent].color;
+          row.style.background = "#F3F8FF";
+          row.style.boxShadow = `inset 0 0 0 1.5px ${color}`;
+          const chip = el(
+            "span",
+            `position: absolute; left: 20px; top: -10px; white-space: nowrap; padding: 6px 10px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 4px 12px rgba(0,23,51,.16), inset 0 0 0 1.5px ${color}; font-size: 13px; font-weight: 600; color: #191F28`,
+            task.chip,
+          );
+          cursor.appendChild(chip);
+          await sleep(200);
+          const anchor = lastOf(section);
+          moveTo(cursor, docPoint(ctx, anchor, 40 + Math.random() * 120, anchor.offsetHeight + 16));
+          await sleep(950);
+          chip.style.transition = "opacity 200ms";
+          chip.style.opacity = "0";
+          const { part, steps } = fill(ctx, section, task);
+          if (!ctx.ticking) startClock(ctx);
+          row.style.background = "";
+          row.style.boxShadow = "";
+          ensureVisible(ctx, part, 12);
+          await sleep(250);
+          chip.remove();
+          for (const st of steps) {
+            const w = st.target.getBoundingClientRect().width;
+            moveTo(
+              cursor,
+              docPoint(
+                ctx,
+                st.target,
+                Math.min(w / 2, 40 + Math.random() * 140) - Math.min(w / 2, 160) + 10,
+                Math.min(st.target.offsetHeight, 40) / 2,
+              ),
+            );
+            await sleep(st.wait);
+            st.show();
+          }
+          if (task.figure) ensureVisible(ctx, part, 12);
+          ctx.busy[task.agent] = false;
+          if (!ctx.busy.review) moveTo(ctx.cursors.review, docPoint(ctx, part, 120, 10));
+        }
+
+        function startClock(ctx, totalMs) {
+          const total = totalMs || (Math.max(...TASKS.map((t) => t.at)) + 2600) / SPEED;
+          const t0 = performance.now();
+          ctx.ticking = true;
+          ctx.timer = setInterval(() => {
+            const p = Math.min(1, (performance.now() - t0) / total);
+            ctx.ui.elapsed.textContent = clock(ELAPSED_FROM + p * (ELAPSED_TO - ELAPSED_FROM));
+          }, 250);
+        }
+        function stopClock(ctx) {
+          clearInterval(ctx.timer);
+          ctx.timer = null;
+          ctx.ticking = false;
+        }
+        function setDone(ctx, done) {
+          const u = ctx.ui;
+          if (done) {
+            if (u.spin.isConnected) u.spin.replaceWith(u.check);
+            else u.label.prepend(u.check);
+            u.label.style.gap = "10px";
+            if (u.labelText) u.labelText.nodeValue = DONE_TEXT.title;
+            if (u.sub) {
+              u.sub.textContent = DONE_TEXT.sub;
+              u.sub.style.color = "#6B7684";
+              u.sub.style.display = "";
+            }
+            if (u.quick) u.quick.style.display = "flex";
+            if (u.exportBtn) {
+              u.exportBtn.disabled = false;
+              u.exportBtn.style.background = "#1B6CE0";
+              u.exportBtn.style.color = "#FFFFFF";
+              u.exportBtn.style.cursor = "pointer";
+            }
+            if (u.input) {
+              u.input.disabled = false;
+              u.input.setAttribute("placeholder", DONE_TEXT.placeholder);
+            }
+            u.elapsed.style.display = "none";
+            if (ctx.steps)
+              ctx.steps.forEach((st) => {
+                st.row.style.display = "none";
+              });
+            Object.values(ctx.rows).forEach((r) => {
+              r.dataset.css = r.style.cssText;
+              r.dataset.css0 = r.children[0].style.cssText;
+              r.dataset.css1 = r.children[1].style.cssText;
+              r.style.cssText = "padding: 7px 0";
+              r.children[0].style.cssText = "font-size: 12px; color: #6B7684";
+              r.children[1].style.cssText = "margin-top: 2px; font-size: 14px; line-height: 21px; color: #333D4B";
+            });
+            ctx.basePages[0].setAttribute("aria-busy", "false");
+            if (u.guide) u.guide.style.display = "none";
+          } else {
+            if (REAL) u.check.remove();
+            else u.check.replaceWith(u.spin);
+            u.label.style.gap = "8px";
+            if (u.labelText) u.labelText.nodeValue = u.orig.labelText;
+            if (u.sub) {
+              u.sub.textContent = u.orig.sub.text;
+              u.sub.style.color = u.orig.sub.color;
+              u.sub.style.display = "none";
+            }
+            if (u.quick) u.quick.style.display = "none";
+            if (u.exportBtn) {
+              u.exportBtn.disabled = true;
+              u.exportBtn.style.cssText = u.orig.btn;
+            }
+            if (u.input) {
+              u.input.disabled = true;
+              u.input.setAttribute("placeholder", u.orig.placeholder);
+            }
+            u.elapsed.style.display = "";
+            if (ctx.steps)
+              ctx.steps.forEach((st) => {
+                st.row.style.display = "";
+              });
+            Object.values(ctx.rows).forEach((r) => {
+              if (r.dataset.css == null) return;
+              r.style.cssText = r.dataset.css;
+              r.children[0].style.cssText = r.dataset.css0;
+              r.children[1].style.cssText = r.dataset.css1;
+            });
+            u.elapsed.textContent = clock(ELAPSED_FROM);
+            if (u.guide) u.guide.style.display = "";
+          }
+        }
+        const CONFETTI_COLORS = ["#3182F6", "#3182F6", "#3182F6", "#64A8FF", "#90C2FF", "#D1D6DB", "#E5E8EB", "#FFC342"];
+        function confetti(top) {
+          if (reduce) return;
+          const box = el("div", "position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden");
+          document.body.appendChild(box);
+          const ox = DOC_ONLY ? 970 : window.innerWidth / 2;
+          const oy = Math.max(40, (top || 200) - 30);
+          for (let i = 0; i < 70; i++) {
+            const w = 5 + Math.random() * 4;
+            const round = Math.random() < 0.3;
+            const piece = el(
+              "div",
+              `position: absolute; left: ${ox}px; top: ${oy}px; width: ${w}px; height: ${round ? w : w * 1.7}px; border-radius: ${round ? "50%" : "1.5px"}; background: ${CONFETTI_COLORS[i % CONFETTI_COLORS.length]}`,
+            );
+            box.appendChild(piece);
+            const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.15;
+            const v = 160 + Math.random() * 300;
+            const dx = Math.cos(a) * v * 1.4;
+            const dy = Math.sin(a) * v * 0.8;
+            const r = (Math.random() - 0.5) * 900;
+            piece.animate(
+              [
+                { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+                { transform: `translate(${dx}px, ${dy}px) rotate(${r / 2}deg)`, opacity: 1, offset: 0.35 },
+                { transform: `translate(${dx * 1.2}px, ${dy + 260 + Math.random() * 120}px) rotate(${r}deg)`, opacity: 0 },
+              ],
+              { duration: 1200 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" },
+            );
+          }
+          setTimeout(() => box.remove(), 1900);
+        }
+        function openDoneDialog() {
+          const desc = FREE
+            ? "앞부분은 바로 볼 수 있어요. 전체와 한글 파일은 Pro 플랜부터 받을 수 있어요."
+            : "바꾸고 싶은 곳은 채팅으로 말해 주세요. 바로 고쳐 드려요.";
+          const buttons = FREE
+            ? '<div style="display: flex; gap: 8px; margin-top: 24px"><button type="button" data-close="" style="flex: none; display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 20px; border: 0; border-radius: 14px; background: #F2F4F6; font: inherit; font-size: 16px; font-weight: 600; color: #333D4B; cursor: pointer">앞부분 보기</button><a href="#" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 20px; border-radius: 14px; background: #1B6CE0; font-size: 16px; font-weight: 600; color: #FFFFFF">전체 보기</a></div>'
+            : '<button type="button" data-close="" style="display: flex; width: 100%; align-items: center; justify-content: center; height: 52px; margin-top: 24px; padding: 0 20px; border: 0; border-radius: 14px; background: #1B6CE0; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer">초안 보기</button>';
+          const wrap = el(
+            "div",
+            `position: fixed; inset: ${DOC_ONLY ? "0 auto 0 670px; width: 600px" : "0"}; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; font-family: 'Pretendard', -apple-system, sans-serif; color: #191F28; letter-spacing: -0.02em; opacity: 0; transition: opacity ${reduce ? 0 : 250}ms`,
+          );
+          wrap.innerHTML =
+            '<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(25,31,40,0.45)"></div>' +
+            '<section role="dialog" aria-modal="true" aria-label="초안이 완성됐어요" style="position: relative; transform: scale(0.96); transition: transform 250ms cubic-bezier(.2,.7,.4,1); width: 100%; max-width: 440px; padding: 28px; box-sizing: border-box; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 40px rgba(0,23,51,0.18)">' +
+            '<h2 style="margin: 0; font-size: 22px; line-height: 31px; font-weight: 700; letter-spacing: -0.03em">초안이 완성됐어요</h2>' +
+            `<p style="margin: 8px 0 0; font-size: 16px; line-height: 25px; color: #4E5968; word-break: keep-all">${desc}</p>` +
+            buttons +
+            "</section>";
+          document.body.appendChild(wrap);
+          const card = wrap.querySelector("section");
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              wrap.style.opacity = "1";
+              card.style.transform = "scale(1)";
+            }),
+          );
+          let resolve;
+          const closed = new Promise((r) => {
+            resolve = r;
+          });
+          let done = false;
+          const close = () => {
+            if (done) return;
+            done = true;
+            wrap.style.opacity = "0";
+            setTimeout(() => wrap.remove(), 300);
+            resolve();
+          };
+          wrap.querySelector("[data-close]").addEventListener("click", close);
+          return { closed, close, top: card.getBoundingClientRect().top };
+        }
+        function freeParts(ctx) {
+          if (!FREE) return [];
+          const out = [];
+          ctx.sections.forEach((s, i) => {
+            if (i < FREE.section) return;
+            out.push(...s.parts.slice(i === FREE.section ? FREE.parts : 0));
+          });
+          return out;
+        }
+        function showPreviewCard(ctx, first) {
+          const page = sectionOf(ctx, first);
+          const idx = ctx.pages.indexOf(page);
+          const rest = Math.max(1, ctx.pages.length - idx);
+          const card = el(
+            "div",
+            "position: absolute; left: 40px; right: 40px; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,0.94); box-shadow: 0 8px 24px rgba(0,23,51,0.12); font-family: Pretendard, sans-serif; letter-spacing: -0.02em; word-break: keep-all; opacity: 0; transform: translateY(16px); transition: opacity 400ms, transform 500ms cubic-bezier(.2,.7,.4,1)",
+          );
+          card.dataset.dcCard = "1";
+          card.style.pointerEvents = "auto";
+          card.innerHTML =
+            '<div style="font-size: 18px; line-height: 27px; font-weight: 600">여기까지 미리보기예요</div>' +
+            `<div style="font-size: 15px; line-height: 22px; color: #6B7684; margin-top: 4px">나머지 ${rest}쪽도 완성돼 있어요. Pro 플랜부터 바로 보고 한글 파일로 받을 수 있어요.</div>` +
+            '<a href="#" style="display: inline-flex; align-items: center; height: 44px; margin-top: 14px; padding: 0 18px; border-radius: 12px; background: #1B6CE0; font-size: 15px; font-weight: 600; color: #FFFFFF">전체 보기</a>';
+          const veil = ctx.veils[idx];
+          veil.appendChild(card);
+          const firstTop = first.getBoundingClientRect().top - page.getBoundingClientRect().top;
+          const veilTop = veil.offsetTop - page.offsetTop;
+          card.style.top = `${Math.max(24, Math.min(firstTop + 96, page.clientHeight - card.offsetHeight - 24)) - veilTop}px`;
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              card.style.opacity = "1";
+              card.style.transform = "none";
+            }),
+          );
+        }
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        const CHECK_SVG =
+          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>';
+        function buildSteps(card, rows) {
+          const title = card.firstElementChild;
+          const list = REAL.stages.map((st, i) => {
+            const row = el("div", `display: flex; gap: 10px; align-items: center; margin-top: ${i ? 10 : 14}px`);
+            const icon = el("span");
+            const label = el("span", "font-size: 15px", st.label);
+            row.append(icon, label);
+            return { row, icon, label };
+          });
+          let anchor = title;
+          list.forEach((s) => {
+            anchor.after(s.row);
+            anchor = s.row;
+          });
+          return list;
+        }
+        function setStep(ctx, cur) {
+          ctx.steps.forEach((s, i) => {
+            const state = i < cur ? "done" : i === cur ? "now" : "todo";
+            if (s.state === state) return;
+            s.state = state;
+            if (state === "done") {
+              s.icon.style.cssText =
+                "flex: none; width: 20px; height: 20px; border-radius: 10px; background: #1B6CE0; display: flex; align-items: center; justify-content: center";
+              s.icon.innerHTML = CHECK_SVG;
+              s.label.style.cssText = "font-size: 15px; color: #6B7684";
+            } else if (state === "now") {
+              s.icon.style.cssText =
+                "flex: none; width: 20px; height: 20px; border-radius: 10px; box-sizing: border-box; border: 3px solid #3182F6; border-right-color: #D6E6FD; animation: dc-spin 900ms linear infinite";
+              s.icon.innerHTML = "";
+              s.label.style.cssText = "font-size: 15px; font-weight: 600; color: #191F28";
+            } else {
+              s.icon.style.cssText =
+                "flex: none; width: 20px; height: 20px; border-radius: 10px; box-sizing: border-box; border: 2px solid #D1D6DB";
+              s.icon.innerHTML = "";
+              s.label.style.cssText = "font-size: 15px; color: #6B7684";
+            }
+          });
+        }
+        function bar(w) {
+          const line = el("div", "height: 21px; display: flex; align-items: center");
+          line.appendChild(el("div", `height: 12px; width: ${w}%; background: #EEF0F3; border-radius: 4px; transition: width 600ms`));
+          return line;
+        }
+        function makeGhost(task) {
+          const g = el("div", "opacity: 0; transition: opacity 300ms");
+          g.dataset.ghost = "1";
+          task.lines.forEach((line) => {
+            if (line.startsWith("◦")) g.appendChild(bar(18 + Math.random() * 10));
+            else {
+              g.appendChild(bar(line.length > 36 ? 92 : 55 + Math.random() * 35));
+              if (line.length > 36) g.appendChild(bar(20 + Math.random() * 25));
+            }
+          });
+          if (task.table) {
+            const t = el("div", "margin: 4px 0 2px; border: 1px solid #E5E8EB; border-radius: 2px");
+            task.table.forEach((row, i) => {
+              const r = el(
+                "div",
+                `height: ${i ? 22 : 23}px; display: flex; align-items: center; gap: 16px; padding: 0 8px; ${i ? "border-top: 1px solid #F2F4F6" : "background: #F9FAFB"}`,
+              );
+              row.forEach((_, j) =>
+                r.appendChild(el("div", `height: 8px; width: ${j ? 18 : 26}%; background: #EEF0F3; border-radius: 3px`)),
+              );
+              t.appendChild(r);
+            });
+            g.appendChild(t);
+          }
+          if (task.figure) {
+            const f = el(
+              "div",
+              "margin: 6px 0 4px; box-sizing: border-box; padding: 8px 22px; border: 1px solid #E5E8EB; border-radius: 4px; background: #FFFFFF",
+            );
+            f.appendChild(el("div", "height: 12px; width: 62%; background: #EEF0F3; border-radius: 4px"));
+            f.appendChild(el("div", "margin-top: 8px; height: 8px; width: 28%; background: #F4F5F7; border-radius: 3px"));
+            const body = el("div", "margin-top: 14px; display: flex; align-items: center; gap: 16px");
+            const circle = el(
+              "div",
+              "flex: none; width: 190px; height: 190px; border-radius: 50%; background: #F4F5F7; transform: scale(0.2); transform-origin: 50% 100%; transition: transform 700ms cubic-bezier(.2,.7,.4,1)",
+            );
+            const list = el("div", "flex: 1; display: flex; flex-direction: column; gap: 26px");
+            [70, 64, 58].forEach((w) => list.appendChild(el("div", `height: 10px; width: ${w}%; background: #EEF0F3; border-radius: 3px`)));
+            body.append(circle, list);
+            f.appendChild(body);
+            g.appendChild(f);
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                circle.style.transform = "scale(1)";
+              }),
+            );
+          }
+          return g;
+        }
+        function placeGhost(ctx, task) {
+          const section = ctx.sections[task.section];
+          if (!section.header) return null;
+          if (!section.parts.length) activate(section);
+          const g = makeGhost(task);
+          g.dataset.idx = String(TASKS.indexOf(task));
+          const before = section.parts.filter((p) => Number(p.dataset.idx) < Number(g.dataset.idx));
+          const after = before.length ? before[before.length - 1] : section.header;
+          g.dataset.mt = before.length ? "0px" : "12px";
+          after.after(g);
+          section.parts.splice(before.length, 0, g);
+          section.parts.forEach((p, i) => {
+            p.dataset.mt = i ? "0px" : "12px";
+          });
+          reflow(ctx);
+          requestAnimationFrame(() => {
+            g.style.opacity = "1";
+          });
+          return g;
+        }
+        async function carry(ctx, key, task, ms) {
+          const cursor = ctx.cursors[key];
+          const row = ctx.rows[task.from];
+          const section = ctx.sections[task.section];
+          ctx.busy[key] = true;
+          cursor.style.transitionDuration = `${Math.round(ms * 0.42)}ms, 400ms`;
+          moveTo(cursor, point(row, 40, 4));
+          await wait(ms * 0.42);
+          const color = AGENTS[key].color;
+          row.style.background = "#F3F8FF";
+          row.style.boxShadow = `inset 0 0 0 1.5px ${color}`;
+          const label = FORM.find((f) => f.key === task.from);
+          const chip = el(
+            "span",
+            `position: absolute; left: 20px; top: -10px; white-space: nowrap; padding: 6px 10px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 4px 12px rgba(0,23,51,.16), inset 0 0 0 1.5px ${color}; font-size: 13px; font-weight: 600; color: #191F28`,
+            label ? label.label : task.chip,
+          );
+          cursor.appendChild(chip);
+          ensureVisible(ctx, lastOf(section), 90);
+          await wait(ms * 0.08);
+          const anchor = lastOf(section);
+          moveTo(cursor, docPoint(ctx, anchor, 40 + Math.random() * 120, anchor.offsetHeight + 14));
+          await wait(ms * 0.45);
+          chip.remove();
+          row.style.background = "";
+          row.style.boxShadow = "";
+          const g = placeGhost(ctx, task);
+          if (!ctx.ticking)
+            startClock(
+              ctx,
+              REAL.stages.reduce((a, s) => a + s.ms, 0),
+            );
+          if (g) ensureVisible(ctx, g, 12);
+          await wait(ms * 0.05);
+          cursor.style.transitionDuration = "";
+          ctx.busy[key] = false;
+          return g;
+        }
+        function polish(ctx, key, until) {
+          const cursor = ctx.cursors[key];
+          ctx.busy[key] = true;
+          const tick = () => {
+            if (performance.now() > until) {
+              ctx.busy[key] = false;
+              return;
+            }
+            const bars = ctx.pages
+              .flatMap((p) => Array.from(p.querySelectorAll("[data-ghost] > div > div")))
+              .filter((b) => {
+                const y = docY(ctx, b) - ctx.offset;
+                return y > viewTop(ctx) && y < viewBottom(ctx);
+              });
+            const b = bars[Math.floor(Math.random() * bars.length)];
+            if (b) {
+              moveTo(cursor, docPoint(ctx, b, b.offsetWidth - Math.min(b.getBoundingClientRect().width / 2, 160) - 6, 6));
+              setTimeout(() => {
+                b.style.width = `${Math.max(16, Math.min(95, parseFloat(b.style.width) + (Math.random() - 0.4) * 18))}%`;
+              }, 500);
+            }
+            setTimeout(tick, 900);
+          };
+          tick();
+        }
+
+        async function runReal(ctx) {
+          const S = REAL.stages;
+          const texts = TASKS.filter((t) => !t.table && !t.figure);
+          const lastText = new Set(ctx.sections.map((_, i) => texts.filter((t) => t.section === i).pop()).filter(Boolean));
+          const first = texts.filter((t) => !lastText.has(t));
+          const tables = TASKS.filter((t) => t.table);
+          const figures = TASKS.filter((t) => t.figure);
+          if (reduce) {
+            for (let i = 0; i < S.length; i++) {
+              setStep(ctx, i);
+              await wait(S[i].ms);
+            }
+            TASKS.forEach((t) => placeGhost(ctx, t));
+          } else {
+            setStep(ctx, 0);
+            ctx.busy.read = true;
+            const heads = ctx.sections.filter((s) => s.header);
+            const seen = heads.filter((s) => docY(ctx, s.header) - ctx.offset < viewBottom(ctx) - 20);
+            for (const s of heads) {
+              if (!seen.includes(s)) {
+                s.header.style.borderColor = "#191F28";
+                continue;
+              }
+              moveTo(ctx.cursors.read, docPoint(ctx, s.header, 30, 20));
+              await wait(S[0].ms / seen.length);
+              s.header.style.borderColor = "#191F28";
+            }
+            ctx.busy.read = false;
+            setStep(ctx, 1);
+            polish(ctx, "research", performance.now() + S[1].ms + S[2].ms - 400);
+            const per = S[1].ms / first.length;
+            for (const t of first) await carry(ctx, "write", t, per);
+            setStep(ctx, 2);
+            const tableJob = (async () => {
+              for (const t of tables) await carry(ctx, "table", t, S[2].ms / tables.length);
+            })();
+            const per2 = S[2].ms / Math.max(1, lastText.size);
+            for (const t of lastText) await carry(ctx, "write", t, per2);
+            await tableJob;
+            setStep(ctx, 3);
+            ctx.busy.read = true;
+            for (const s of heads) {
+              ensureVisible(ctx, s.header, 60);
+              moveTo(ctx.cursors.read, docPoint(ctx, s.header, 60 + Math.random() * 140, 18));
+              await wait(S[3].ms / heads.length);
+            }
+            ctx.busy.read = false;
+            setStep(ctx, 4);
+            ctx.names.table.textContent = REAL.figureName;
+            for (const t of figures) await carry(ctx, "table", t, Math.min(2200, S[4].ms * 0.7));
+            await wait(S[4].ms - Math.min(2200, S[4].ms * 0.7) * figures.length);
+          }
+          setStep(ctx, S.length);
+          stopClock(ctx);
+          ctx.ui.elapsed.textContent = clock(ELAPSED_TO);
+          const ghosts = ctx.sections.flatMap((s) => s.parts.slice());
+          const perPart = REAL.replayMs / (ghosts.length + 2);
+          let alt = 0;
+          ["write", "research", "table", "review"].forEach((k) => {
+            ctx.busy[k] = true;
+          });
+          ctx.cursors.table.style.transitionDuration =
+            ctx.cursors.write.style.transitionDuration =
+            ctx.cursors.research.style.transitionDuration =
+            ctx.cursors.review.style.transitionDuration =
+              `${Math.round(perPart * 0.9)}ms, 400ms`;
+          setOffset(ctx, 0, 500);
+          await wait(500);
+          for (const g of ghosts) {
+            const section = ctx.sections.find((s) => s.parts.includes(g));
+            const task = TASKS[Number(g.dataset.idx)];
+            const key = task.table || task.figure ? "table" : alt++ % 2 ? "research" : "write";
+            if (task.table || task.figure) ctx.names.table.textContent = task.figure ? REAL.figureName : AGENTS.table.name;
+            ensureVisible(ctx, g, 20);
+            moveTo(ctx.cursors[key], docPoint(ctx, g, 40 + Math.random() * 120, 8));
+            await wait(perPart * 0.45);
+            const { part, steps } = makePart(task);
+            part.dataset.mt = g.dataset.mt;
+            part.dataset.idx = g.dataset.idx;
+            part.style.transition = "opacity 200ms";
+            g.replaceWith(part);
+            section.parts[section.parts.indexOf(g)] = part;
+            reflow(ctx);
+            requestAnimationFrame(() => {
+              part.style.opacity = "1";
+            });
+            for (const st of steps) {
+              await wait(task.figure ? 150 : 40);
+              st.show();
+            }
+            moveTo(ctx.cursors.review, docPoint(ctx, part, 160 + Math.random() * 100, part.offsetHeight / 2));
+            await wait(perPart * 0.55);
+          }
+          ["read", "write", "research", "table", "review"].forEach((k) => {
+            ctx.cursors[k].style.transitionDuration = "";
+            ctx.hidden[k] = true;
+            ctx.cursors[k].style.opacity = "0";
+            ctx.busy[k] = false;
+          });
+          await wait(600);
+          await finish(ctx);
+        }
+
+        async function run(ctx) {
+          await Promise.all(TASKS.map((t) => doTask(ctx, t)));
+          stopClock(ctx);
+          ctx.ui.elapsed.textContent = clock(ELAPSED_TO);
+          await sleep(500);
+          if (!reduce) {
+            ["read", "write", "research", "table"].forEach((k) => {
+              ctx.hidden[k] = true;
+              ctx.cursors[k].style.opacity = "0";
+            });
+            const review = ctx.cursors.review;
+            ctx.busy.review = true;
+            const stops = [];
+            ctx.sections.forEach((s) => {
+              if (s.header) stops.push(s.header, ...s.parts.filter((_, i) => i % 2 === 1));
+            });
+            for (const n of stops) {
+              ensureVisible(ctx, n, 40);
+              moveTo(review, docPoint(ctx, n, 60 + Math.random() * 160, Math.min(n.offsetHeight, 40) / 2 + 4));
+              await sleep(isHeader(n) ? 700 : 420);
+            }
+            await sleep(300);
+            ctx.hidden.review = true;
+            review.style.opacity = "0";
+            ctx.busy.review = false;
+            await sleep(300);
+          }
+          await finish(ctx);
+        }
+        async function finish(ctx) {
+          setDone(ctx, true);
+          const dialog = openDoneDialog();
+          confetti(dialog.top);
+          const hidden = FREE ? freeParts(ctx) : [];
+          if (FREE && hidden.length) setOffset(ctx, docY(ctx, ctx.sections[FREE.section].header) - viewTop(ctx), 1600);
+          else setOffset(ctx, 0, 1600);
+          await Promise.race([sleep(4400), dialog.closed]);
+          dialog.close();
+          if (FREE && hidden.length) {
+            await sleep(500);
+            showPreviewCard(ctx, hidden[0]);
+            await sleep(7000);
+          } else {
+            await sleep(5600);
+          }
+          setDone(ctx, false);
+          resetDoc(ctx);
+          if (REAL) {
+            setStep(ctx, 0);
+            ctx.names.table.textContent = AGENTS.table.name;
+          }
+          Object.keys(ctx.hidden).forEach((k) => {
+            ctx.hidden[k] = false;
+          });
+          await sleep(800);
+        }
+
+        function wander(ctx) {
+          if (reduce) return;
+          const keys = Object.keys(ctx.cursors);
+          keys.forEach((key, i) => {
+            const tick = () => {
+              if (!ctx.busy[key] && !ctx.hidden[key]) {
+                const top = viewTop(ctx) + 10;
+                const bottom = viewBottom(ctx);
+                const targets = ctx.pages
+                  .flatMap((p) => Array.from(p.querySelectorAll("div")))
+                  .filter((n) => {
+                    if (n.children.length !== 0 || n.offsetHeight === 0) return false;
+                    const y = docY(ctx, n) - ctx.offset;
+                    return y > top && y < bottom;
+                  });
+                const rows = Object.values(ctx.rows);
+                const pool = Math.random() < 0.75 && targets.length ? targets : rows;
+                const t = pool[Math.floor(Math.random() * pool.length)];
+                if (t)
+                  moveTo(
+                    ctx.cursors[key],
+                    pool === rows
+                      ? point(t, (Math.random() - 0.5) * 160, (Math.random() - 0.5) * 10)
+                      : docPoint(ctx, t, (Math.random() - 0.5) * 160, t.offsetHeight / 2 + (Math.random() - 0.5) * 10),
+                  );
+              }
+              setTimeout(tick, (900 + Math.random() * 700) / SPEED);
+            };
+            setTimeout(tick, (i * 250) / SPEED);
+          });
+        }
+
+        async function loop() {
+          const ctx = setup();
+          if (!ctx) return;
+          ctx.ui.elapsed.textContent = clock(ELAPSED_FROM);
+          if (REAL) setStep(ctx, 0);
+          wander(ctx);
+          await sleep(700);
+          for (;;) await (REAL ? runReal(ctx) : run(ctx));
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loop, { once: true });
+        else loop();
+      })();
+    </script>
+  </body>
+</html>

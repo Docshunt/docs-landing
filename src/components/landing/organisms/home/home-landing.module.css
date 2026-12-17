@@ -1,0 +1,326 @@
+.content {
+  display: contents;
+}
+
+.home :global(.site-header:not(.scrolled)) {
+  background: rgb(0 0 0 / 72%);
+}
+
+:global(.landing-page.draft-landing-page) .main > .start:global(.hero) {
+  box-sizing: border-box;
+  min-height: 760px;
+  justify-content: center;
+  padding: 104px 0 40px;
+  background-image: linear-gradient(rgb(0 0 0 / 62%), rgb(0 0 0 / 62%)), url("/docshunt-assets/landing/hero-background-home.webp");
+}
+
+:global(.landing-page.draft-landing-page) .main .start .startCopy {
+  margin-top: 0;
+}
+
+.below {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+  color: rgb(255 255 255 / 62%);
+  font-size: 14px;
+}
+
+.below a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.below a::before {
+  width: 3px;
+  height: 3px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 35%);
+  content: "";
+}
+
+.below svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.4;
+}
+
+.demo {
+  padding: 120px 24px 40px;
+  background: #fff;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.demo h2 {
+  margin: 0;
+  color: #191f28;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.demo h2 + p {
+  margin: 20px 0 0;
+  color: #6b7684;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.window {
+  overflow: hidden;
+  width: 1080px;
+  max-width: 100%;
+  margin: 56px auto 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #e5e8eb,
+    0 24px 60px rgb(0 23 51 / 12%);
+}
+
+.windowBar {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  background: #f2f4f6;
+}
+
+.windowBar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d1d6db;
+}
+
+.view {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1440 / 1000;
+  background: #f2f4f6;
+}
+
+.view iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 1000px;
+  border: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+.main .result {
+  background: #f5f6f8;
+}
+
+.pages {
+  --page-width: clamp(230px, 20.5vw, 330px);
+  --gap: 20px;
+
+  width: 100vw;
+  margin: 44px calc(50% - 50vw) 0;
+}
+
+.pagesViewport {
+  overflow: auto hidden;
+  padding: 10px 0;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.pagesViewport:focus-visible {
+  outline: 2px solid #3182f6;
+  outline-offset: -2px;
+}
+
+.pagesTrack,
+.pagesGroup {
+  display: flex;
+  width: max-content;
+}
+
+.pagesTrack {
+  animation: pages 120s linear infinite;
+}
+
+.pagesViewport:nth-child(2) .pagesTrack {
+  animation-direction: reverse;
+}
+
+.pagesViewport:focus-visible .pagesTrack {
+  animation-play-state: paused;
+}
+
+.pagesGroup {
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+
+.pagesGroup img {
+  display: block;
+  box-sizing: border-box;
+  width: var(--page-width);
+  height: auto;
+  flex: none;
+  border: 1px solid #e0e3e8;
+  aspect-ratio: 800 / 1131;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(23 42 66 / 6%);
+}
+
+.home :global(.reviewed-faq summary) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+}
+
+.home :global(.reviewed-faq summary::-webkit-details-marker) {
+  display: none;
+}
+
+.home :global(.reviewed-faq summary)::after {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  margin: 0 4px 4px 0;
+  border: solid #8b95a1;
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.home :global(.reviewed-faq details[open] summary)::after {
+  transform: translateY(5px) rotate(225deg);
+}
+
+@media (hover: hover) {
+  .pagesViewport:hover .pagesTrack {
+    animation-play-state: paused;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .home :global(.site-header .logo) {
+    width: 112px;
+    height: 17.5px;
+  }
+
+  .home :global(.logo-link) {
+    min-height: 44px;
+  }
+
+  .home :global(.menu-button) {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin-right: -10px;
+  }
+
+  :global(.landing-page.draft-landing-page) .main > .start:global(.hero) {
+    min-height: 0;
+    padding: 112px 0 56px;
+  }
+
+  :global(.landing-page.draft-landing-page) .main > .start:global(.hero):last-child {
+    padding: 88px 0 72px;
+  }
+
+  .below {
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 16px;
+  }
+
+  .below a {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .below a::before {
+    display: none;
+  }
+
+  .demo {
+    padding: 88px 16px 32px;
+  }
+
+  .demo h2 {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .demo h2 + p {
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  .view {
+    aspect-ratio: 1 / 1.22;
+  }
+
+  .pages {
+    --page-width: min(58vw, 240px);
+    --gap: 12px;
+
+    margin-top: 28px;
+  }
+
+  .interviews {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .home :global(.reviewed-faq) {
+    padding-inline: 16px;
+  }
+
+  .home :global(.reviewed-faq summary) {
+    padding: 18px 4px;
+    font-size: 16px;
+  }
+
+  .home :global(.reviewed-faq details p) {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .home :global(.legal-links a) {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagesTrack {
+    animation: none;
+  }
+
+  .pagesGroup[aria-hidden] {
+    display: none;
+  }
+}
+
+@keyframes pages {
+  to {
+    transform: translateX(-50%);
+  }
+}
