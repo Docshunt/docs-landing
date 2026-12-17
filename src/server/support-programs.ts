@@ -24,6 +24,8 @@ export type SupportProgram = {
   region?: string | null | undefined;
   businessFields: string[];
   supportContent: string[];
+  /** 독스헌트가 초안을 채울 수 있는 공고 양식이 있는지. */
+  hasApplicationForm?: boolean | undefined;
   /** 신청 자격 조건(지원 대상·지역·업력 등). 공고에 없는 조건은 뺀다. */
   conditions?: SupportProgramCondition[] | undefined;
   /** 공고 첨부 파일 이름. 내려받기 주소는 만료되는 서명 주소라 쓰지 않는다. */
@@ -133,6 +135,7 @@ function parseSupportProgram(value: unknown): SupportProgram {
     region: optionalString(value.region),
     businessFields: stringArray(value.businessFields),
     supportContent: stringArray(value.supportContent),
+    hasApplicationForm: value.hasApplicationForm === true,
     conditions: parseConditions(value.eligibilityConditions, value.directCheckConditions),
     attachmentNames: parseAttachmentNames(value.attachments),
     announcementSummary: summary,
@@ -181,6 +184,31 @@ export function supportProgramDescription(program: SupportProgram) {
     program.organizingAgency?.trim() ||
     program.title.trim();
   return value.replace(/\s+/g, " ").slice(0, 160);
+}
+
+/** 이 공고 양식으로 초안을 바로 시작할 수 있는지. 마감됐거나 양식이 없으면 앱의 공고 화면으로 보낸다. */
+export function canStartNoticeDraft(program: SupportProgram, closed: boolean) {
+  return !closed && program.hasApplicationForm === true;
+}
+
+/** 공고 상세 버튼이 여는 앱 주소. */
+export function supportProgramAppUrl(program: SupportProgram, closed: boolean) {
+  const id = supportProgramId(program);
+  const url = new URL(canStartNoticeDraft(program, closed) ? "/start" : "/f/template", APP_URL);
+  url.searchParams.set(url.pathname === "/start" ? "notice" : "detailNoticeId", id);
+  return url.toString();
+}
+
+/** 검색 결과에 보일 제목과 설명. 초안을 쓸 수 있는 공고만 사업계획서를 함께 적는다. */
+export function supportProgramSearchText(program: SupportProgram, closed: boolean) {
+  const description = supportProgramDescription(program);
+  if (!canStartNoticeDraft(program, closed)) return { title: `${program.title} | 지원사업 공고 | 독스헌트`, description };
+  const deadline = formatSupportProgramDeadline(program);
+  const tail = `${deadline ? ` ${deadline} 마감.` : ""} 신청 자격과 제출 서류를 확인하고 공고 양식에 맞춘 사업계획서 초안을 만들어 보세요.`;
+  return {
+    title: `${program.title} 신청 자격·사업계획서 작성 | 독스헌트`,
+    description: `${description.slice(0, 160 - tail.length - 1).replace(/[.\s]+$/, "")}.${tail}`,
+  };
 }
 
 const SOURCE_LABELS = new Map([
@@ -251,8 +279,14 @@ export async function fetchSupportProgramListPage(page = 0, cache?: "no-store"):
 
 export const fetchSupportProgramDetail = cache(async (sourceId: string): Promise<SupportProgram> => {
   const url = new URL(`/api/products/business-plans/${encodeURIComponent(sourceId)}`, APP_URL);
-  const data = await fetchApi(url, true);
-  return parseSupportProgram(data.item);
+  const program = parseSupportProgram((await fetchApi(url, true)).item);
+  if (program.announcementSummary?.markdown?.trim()) return program;
+  // 갓 올라온 공고는 요약이 나중에 채워진다. 요약 없는 응답이 하루 동안 남지 않게 한 번 더 바로 읽는다.
+  try {
+    return parseSupportProgram((await fetchApi(url, true, "no-store")).item);
+  } catch {
+    return program;
+  }
 });
 
 async function loadAllSupportPrograms() {

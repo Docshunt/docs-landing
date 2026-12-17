@@ -4,12 +4,14 @@ import { JsonLd } from "@/components/json-ld";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { GuideAppLink } from "@/components/site/molecules/guide/guide-app-link";
 import { SupportProgramGuideLink } from "@/components/site/organisms/support-programs/support-program-guide-link";
-import { APP_URL, breadcrumbJsonLd, webPageJsonLd } from "@/seo/metadata";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/seo/metadata";
 import { isSupportProgramClosed } from "@/seo/support-programs-xml";
 import {
   type SupportProgram,
+  canStartNoticeDraft,
   formatSupportProgramDeadline,
   safePostingUrl,
+  supportProgramAppUrl,
   supportProgramDescription,
   supportProgramId,
   supportProgramPath,
@@ -44,6 +46,8 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
   const sourceLabel = supportProgramSourceLabel(program.source);
   const deadline = formatSupportProgramDeadline(program);
   const closed = isSupportProgramClosed(program, new Date());
+  const appUrl = supportProgramAppUrl(program, closed);
+  const canStart = canStartNoticeDraft(program, closed);
   const conditions = program.conditions ?? [];
   const attachmentNames = program.attachmentNames ?? [];
   const summary = summaryBlocks(program.announcementSummary?.markdown);
@@ -95,6 +99,13 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
             </div>
           ) : null}
         </dl>
+        {canStart ? (
+          <div className="support-program-start">
+            <GuideAppLink appUrl={appUrl} source="support_program" campaign={id}>
+              이 공고 사업계획서 초안 만들기
+            </GuideAppLink>
+          </div>
+        ) : null}
         {supportContent.length ? (
           <section className="support-program-content">
             <h2>지원 내용</h2>
@@ -155,8 +166,8 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
         ) : null}
         <section className="support-program-cta" aria-label="독스헌트 시작하기">
           <p>이 공고에 낼 사업계획서, 공고 양식에 맞춘 초안부터 만들어 보세요.</p>
-          <GuideAppLink appUrl={`${APP_URL}/f/template?detailNoticeId=${encodeURIComponent(id)}`} source="support_program" campaign={id}>
-            독스헌트 무료로 시작하기
+          <GuideAppLink appUrl={appUrl} source="support_program" campaign={id}>
+            {canStart ? "이 공고 사업계획서 초안 만들기" : "독스헌트 무료로 시작하기"}
           </GuideAppLink>
         </section>
       </article>
