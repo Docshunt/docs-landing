@@ -6,10 +6,14 @@ import {
   attributionFromReferrer,
   attributionFromParams,
   ATTRIBUTION_KEYS,
+  campaignSearch,
   currentAttribution,
+  currentCampaign,
   rememberLandingAttribution,
   resolveAttribution,
+  withCampaign,
 } from "../src/components/landing/data/attribution.ts";
+import { buildGuideAppUrl } from "../src/components/site/molecules/guide/guide-app-url.ts";
 
 function replaceGlobal(name: "window" | "document", value: unknown) {
   const original = Object.getOwnPropertyDescriptor(globalThis, name);
@@ -182,4 +186,82 @@ test("each campaign key works on its own in server and browser entry URLs", () =
       },
     );
   }
+});
+
+const ad = { utm_source: "google", utm_medium: "cpc", utm_campaign: "campaign-alpha" };
+const PRICING = "https://app.docshunt.ai/d?pricing=true&pricingCycle=MONTHLY";
+
+/** Opens each address in turn within one visit and returns what the last page sees. */
+function visit<T>(pages: string[], read: () => T, referrer = ""): T {
+  const values = new Map<string, string>();
+  let result!: T;
+  for (const search of pages) {
+    withBrowser(
+      { search, referrer, sessionStorage: { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) } },
+      () => {
+        rememberLandingAttribution();
+        result = read();
+      },
+    );
+  }
+  return result;
+}
+
+test("an ad visit keeps its campaign on app links of later pages", () => {
+  const link = visit([`?${new URLSearchParams(ad)}`, ""], () => withCampaign(PRICING, currentCampaign()), "https://docshunt.ai/");
+  assert.equal(link, `${PRICING}&${new URLSearchParams(ad)}`);
+});
+
+test("a newer campaign wins, but organic and referral values do not replace an ad", () => {
+  const adPage = `?${new URLSearchParams(ad)}`;
+  assert.deepEqual(visit([adPage, "?utm_source=naver&utm_medium=cpc"], currentCampaign), { utm_source: "naver", utm_medium: "cpc" });
+  for (const medium of ["organic", "referral"]) {
+    const unpaid = `?utm_source=naver&utm_medium=${medium}`;
+    assert.deepEqual(visit([adPage, unpaid], currentCampaign), ad);
+    assert.deepEqual(visit([adPage, unpaid, ""], currentCampaign), ad);
+    assert.deepEqual(visit([unpaid, adPage], currentCampaign), ad);
+    assert.deepEqual(visit([unpaid, ""], currentCampaign), { utm_source: "naver", utm_medium: medium });
+  }
+});
+
+test("our organic post with a campaign replaces an ad, and search does not replace the post", () => {
+  const adPage = `?${new URLSearchParams(ad)}`;
+  const post = { utm_source: "threads", utm_medium: "organic", utm_campaign: "newgrowth2027" };
+  const postPage = `?${new URLSearchParams(post)}`;
+  const search = "?utm_source=google&utm_medium=organic";
+  const guide = () => buildGuideAppUrl("https://app.docshunt.ai/f/template", "startup-integrated-notice", campaignSearch());
+  assert.equal(visit([adPage, postPage, ""], guide), `https://app.docshunt.ai/f/template${postPage}`);
+  assert.equal(visit([postPage, search, ""], guide), `https://app.docshunt.ai/f/template${postPage}`);
+  assert.equal(visit([adPage, search, ""], guide), `https://app.docshunt.ai/f/template${adPage}`);
+});
+
+test("medium case does not matter, and our own buttons do not replace a campaign", () => {
+  const adPage = `?${new URLSearchParams(ad)}`;
+  for (const weak of ["utm_medium=ORGANIC", "utm_medium=Referral", "utm_medium=Owned&utm_campaign=startup-integrated-notice"]) {
+    assert.deepEqual(visit([adPage, `?utm_source=x&${weak}`], currentCampaign), ad);
+    assert.deepEqual(visit([`?utm_source=x&${weak}`, adPage], currentCampaign), ad);
+  }
+  const post = { utm_source: "threads", utm_medium: "ORGANIC", utm_campaign: "newgrowth2027" };
+  assert.deepEqual(visit([adPage, `?${new URLSearchParams(post)}`], currentCampaign), post);
+});
+
+test("links that name their own source stay as they are", () => {
+  const blog = "https://app.docshunt.ai/f/template?utm_source=blog&utm_medium=owned";
+  assert.equal(withCampaign(blog, ad), blog);
+  assert.equal(withCampaign(PRICING, {}), PRICING);
+});
+
+test("a search visit without a campaign adds nothing outside the home entry", () => {
+  const google = "https://www.google.com/";
+  assert.equal(
+    visit([""], () => withCampaign(PRICING, currentCampaign()), google),
+    PRICING,
+  );
+  assert.equal(visit([""], campaignSearch, google), "");
+});
+
+test("guide links use the page's own query first, then the campaign of this visit", () => {
+  assert.equal(visit([`?${new URLSearchParams(ad)}`, ""], campaignSearch), new URLSearchParams(ad).toString());
+  assert.equal(visit(["?utm_source=naver&utm_id=42"], campaignSearch), "?utm_source=naver&utm_id=42");
+  assert.equal(visit(["?utm_id=42"], campaignSearch), "?utm_id=42");
 });

@@ -1,5 +1,5 @@
 /**
- * 안내 페이지·공고 상세 버튼의 앱 주소. 들어온 주소의 utm_*·atTrackId는 그대로 넘기고,
+ * 안내 페이지·공고 상세 버튼의 앱 주소. 이번 방문에 들어온 주소의 utm_*·atTrackId는 그대로 넘기고,
  * utm이 하나도 없을 때만 페이지 값(<source>/owned/<campaign>)을 붙인다.
  */
 export function buildGuideAppUrl(appUrl: string, campaign: string, search = "", source = "guide") {

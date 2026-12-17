@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 
+import { AppLinkCampaign } from "@/components/app-link-campaign";
 import { JsonLd } from "@/components/json-ld";
 import {
   DEFAULT_DESCRIPTION,
@@ -34,6 +35,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className="h-full antialiased" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
+        <AppLinkCampaign />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         {POSTHOG_PROJECT_TOKEN && POSTHOG_HOST ? (
