@@ -10929,6 +10929,22 @@ img {
   text-decoration: underline;
 }
 
+.guide-page .guide-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0;
+}
+
+.guide-page .guide-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
 .guide-page .guide-table-scroll {
   overflow-x: auto;
 }

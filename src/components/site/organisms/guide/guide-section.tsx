@@ -60,3 +60,35 @@ export function GuideSection({ section, campaign }: { section: GuideSectionData;
     </section>
   );
 }
+
+const sectionLabels: Record<string, string> = {
+  "growth-fields": "신성장 4개 분야 공고·양식",
+  "plan-or-not": "사업계획서 제출 여부",
+  order: "신청 월",
+  timeline: "공고 일정",
+  choose: "사업 고르기",
+  checklist: "준비할 것",
+  eligibility: "신청 조건",
+  schedule: "모집 일정",
+  form: "사업계획서 양식",
+  psst: "작성 요령",
+  write: "작성 요령",
+  plan: "사업계획서 작성법",
+  documents: "제출서류",
+  "export-record": "수출 실적 증빙",
+  apply: "제출서류·평가",
+};
+
+export function GuideShortcuts({ sections }: { sections: GuideSectionData[] }) {
+  const links = Object.keys(sectionLabels).filter((id) => sections.some((section) => section.id === id));
+  if (!links.length) return null;
+  return (
+    <nav className="guide-shortcuts" aria-label="안내 본문 바로가기">
+      {links.map((id) => (
+        <a key={id} href={`#${id}`}>
+          {sectionLabels[id]}
+        </a>
+      ))}
+    </nav>
+  );
+}

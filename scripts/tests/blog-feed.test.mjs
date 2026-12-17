@@ -96,3 +96,13 @@ test("크롤러용 텍스트는 한글 양식 업로드와 문서 다운로드 �
   assert.ok(body.includes("완성한 문서는 Pro 이상에서 HWPX 파일로 내려받을 수 있습니다."));
   assert.equal(await getAi(new Request("https://docshunt.ai/ai.txt")).text(), body);
 });
+
+test("AI 안내에서 각 사업의 주소와 연도별 적용 범위를 함께 읽을 수 있다", async () => {
+  const lines = (await getLlms(new Request("https://docshunt.ai/llms.txt")).text()).split("\n");
+  assert.ok(GUIDE_PAGES.length > 0);
+  for (const { slug, description } of GUIDE_PAGES) {
+    const links = lines.filter((line) => line.includes(`(https://docshunt.ai/guides/${slug})`));
+    assert.equal(links.length, 1, slug);
+    assert.ok(description && links[0].includes(description), slug);
+  }
+});

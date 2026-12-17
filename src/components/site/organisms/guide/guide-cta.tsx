@@ -5,7 +5,7 @@ import { APP_URL } from "@/seo/metadata";
 
 type StartButton = NonNullable<GuidePage["startButton"]>;
 
-const DEFAULT_START_BUTTON: StartButton = { path: "/business-plan", label: "기본 사업계획서 무료로 시작" };
+const DEFAULT_START_BUTTON: StartButton = { path: "/business-plan", label: "기본 사업계획서 시작하기" };
 
 function GuideStartLink({ campaign, button = DEFAULT_START_BUTTON }: { campaign: string; button: StartButton | undefined }) {
   return (
