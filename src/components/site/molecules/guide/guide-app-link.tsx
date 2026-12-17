@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { campaignSearch } from "@/components/landing/data/attribution";
+
 import { buildGuideAppUrl } from "./guide-app-url";
 
 type GuideAppLinkProps = {
@@ -16,7 +18,7 @@ export function GuideAppLink({ appUrl, campaign, source, className, children }: 
   const [href, setHref] = useState(() => buildGuideAppUrl(appUrl, campaign, "", source));
 
   useEffect(() => {
-    setHref(buildGuideAppUrl(appUrl, campaign, window.location.search, source));
+    setHref(buildGuideAppUrl(appUrl, campaign, campaignSearch(), source));
   }, [appUrl, campaign, source]);
 
   return (

@@ -57,15 +57,20 @@ export function attributionFromReferrer(referrer: string): Attribution {
 
 const hasCampaign = (attribution: Attribution) => ATTRIBUTION_KEYS.some((key) => Boolean(attribution[key]));
 
-/**
- * The link's own campaign wins, then the campaign seen earlier in this visit,
- * then the external referrer. A direct visit adds nothing.
- */
-export function resolveAttribution(input: { search: string; stored: Attribution; referrer: string }): Attribution {
+// Search and referral values never replace a campaign that started the visit.
+const isUnpaidTouch = ({ utm_medium }: Attribution) => utm_medium === "organic" || utm_medium === "referral";
+
+/** The campaign of this visit: the newest tagged address wins over the one seen earlier. */
+export function visitCampaign(input: { search: string; stored: Attribution }): Attribution {
   const fromUrl = attributionFromSearch(input.search);
-  if (hasCampaign(fromUrl)) return fromUrl;
-  if (hasCampaign(input.stored)) return input.stored;
-  return attributionFromReferrer(input.referrer);
+  if (!hasCampaign(fromUrl)) return input.stored;
+  return isUnpaidTouch(fromUrl) && hasCampaign(input.stored) && !isUnpaidTouch(input.stored) ? input.stored : fromUrl;
+}
+
+/** The visit's campaign, then the external referrer. A direct visit adds nothing. */
+export function resolveAttribution(input: { search: string; stored: Attribution; referrer: string }): Attribution {
+  const campaign = visitCampaign(input);
+  return hasCampaign(campaign) ? campaign : attributionFromReferrer(input.referrer);
 }
 
 export function appendAttribution(appUrl: string, attribution: Attribution): string {
@@ -93,16 +98,34 @@ function readStored(): Attribution {
   }
 }
 
+/** The campaign this visit arrived with. Unlike currentAttribution, it never guesses from the referrer. */
+export function currentCampaign(): Attribution {
+  if (typeof window === "undefined") return {};
+  return visitCampaign({ search: window.location.search, stored: readStored() });
+}
+
 /** Keeps a campaign from the entry URL after the visitor moves to another page here. */
 export function rememberLandingAttribution() {
-  if (typeof window === "undefined") return;
-  const fromUrl = attributionFromSearch(window.location.search);
-  if (!hasCampaign(fromUrl)) return;
+  const campaign = currentCampaign();
+  if (!hasCampaign(campaign)) return;
   try {
-    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(fromUrl));
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(campaign));
   } catch {
     // Storage can be blocked; the current URL and referrer still apply.
   }
+}
+
+/** The page's own query, or the campaign seen earlier in this visit when that one decides. */
+export function campaignSearch(): string {
+  const stored = readStored();
+  const { search } = window.location;
+  return hasCampaign(stored) && visitCampaign({ search, stored }) === stored ? new URLSearchParams(stored).toString() : search;
+}
+
+/** Adds the visit's campaign to an app link. A link that names its own source stays as it is. */
+export function withCampaign(appUrl: string, campaign: Attribution): string {
+  const namesSource = [...new URL(appUrl).searchParams.keys()].some((key) => key.startsWith("utm_"));
+  return namesSource || !hasCampaign(campaign) ? appUrl : appendAttribution(appUrl, campaign);
 }
 
 export function currentAttribution(): Attribution {

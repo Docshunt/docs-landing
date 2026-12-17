@@ -6,9 +6,12 @@ import {
   attributionFromReferrer,
   attributionFromParams,
   ATTRIBUTION_KEYS,
+  campaignSearch,
   currentAttribution,
+  currentCampaign,
   rememberLandingAttribution,
   resolveAttribution,
+  withCampaign,
 } from "../src/components/landing/data/attribution.ts";
 
 function replaceGlobal(name: "window" | "document", value: unknown) {
@@ -182,4 +185,61 @@ test("each campaign key works on its own in server and browser entry URLs", () =
       },
     );
   }
+});
+
+const ad = { utm_source: "google", utm_medium: "cpc", utm_campaign: "campaign-alpha" };
+const PRICING = "https://app.docshunt.ai/d?pricing=true&pricingCycle=MONTHLY";
+
+/** Opens each address in turn within one visit and returns what the last page sees. */
+function visit<T>(pages: string[], read: () => T, referrer = ""): T {
+  const values = new Map<string, string>();
+  let result!: T;
+  for (const search of pages) {
+    withBrowser(
+      { search, referrer, sessionStorage: { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) } },
+      () => {
+        rememberLandingAttribution();
+        result = read();
+      },
+    );
+  }
+  return result;
+}
+
+test("an ad visit keeps its campaign on app links of later pages", () => {
+  const link = visit([`?${new URLSearchParams(ad)}`, ""], () => withCampaign(PRICING, currentCampaign()), "https://docshunt.ai/");
+  assert.equal(link, `${PRICING}&${new URLSearchParams(ad)}`);
+});
+
+test("a newer campaign wins, but organic and referral values do not replace an ad", () => {
+  const adPage = `?${new URLSearchParams(ad)}`;
+  assert.deepEqual(visit([adPage, "?utm_source=naver&utm_medium=cpc"], currentCampaign), { utm_source: "naver", utm_medium: "cpc" });
+  for (const medium of ["organic", "referral"]) {
+    const unpaid = `?utm_source=naver&utm_medium=${medium}`;
+    assert.deepEqual(visit([adPage, unpaid], currentCampaign), ad);
+    assert.deepEqual(visit([adPage, unpaid, ""], currentCampaign), ad);
+    assert.deepEqual(visit([unpaid, adPage], currentCampaign), ad);
+    assert.deepEqual(visit([unpaid, ""], currentCampaign), { utm_source: "naver", utm_medium: medium });
+  }
+});
+
+test("links that name their own source stay as they are", () => {
+  const blog = "https://app.docshunt.ai/f/template?utm_source=blog&utm_medium=owned";
+  assert.equal(withCampaign(blog, ad), blog);
+  assert.equal(withCampaign(PRICING, {}), PRICING);
+});
+
+test("a search visit without a campaign adds nothing outside the home entry", () => {
+  const google = "https://www.google.com/";
+  assert.equal(
+    visit([""], () => withCampaign(PRICING, currentCampaign()), google),
+    PRICING,
+  );
+  assert.equal(visit([""], campaignSearch, google), "");
+});
+
+test("guide links use the page's own query first, then the campaign of this visit", () => {
+  assert.equal(visit([`?${new URLSearchParams(ad)}`, ""], campaignSearch), new URLSearchParams(ad).toString());
+  assert.equal(visit(["?utm_source=naver&utm_id=42"], campaignSearch), "?utm_source=naver&utm_id=42");
+  assert.equal(visit(["?utm_id=42"], campaignSearch), "?utm_id=42");
 });

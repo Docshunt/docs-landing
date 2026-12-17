@@ -5,7 +5,6 @@ import Link from "next/link";
 
 import { WebinarStrip } from "@/components/site/molecules/webinar-strip/webinar-strip";
 import { trackLanding } from "../../data/analytics";
-import { rememberLandingAttribution } from "../../data/attribution";
 import { LandingBreak, LandingText } from "../../design-system/atoms";
 import { LandingCopy, LandingMain, LandingSection } from "../../design-system/molecules";
 import updateStyles from "../../templates/draft-landing-updates.module.css";
@@ -54,7 +53,6 @@ export function HomeLanding() {
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
-    rememberLandingAttribution();
     trackLanding("viewed", { placement: "main" });
   }, []);
 
