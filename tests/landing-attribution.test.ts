@@ -13,6 +13,7 @@ import {
   resolveAttribution,
   withCampaign,
 } from "../src/components/landing/data/attribution.ts";
+import { buildGuideAppUrl } from "../src/components/site/molecules/guide/guide-app-url.ts";
 
 function replaceGlobal(name: "window" | "document", value: unknown) {
   const original = Object.getOwnPropertyDescriptor(globalThis, name);
@@ -221,6 +222,27 @@ test("a newer campaign wins, but organic and referral values do not replace an a
     assert.deepEqual(visit([unpaid, adPage], currentCampaign), ad);
     assert.deepEqual(visit([unpaid, ""], currentCampaign), { utm_source: "naver", utm_medium: medium });
   }
+});
+
+test("our organic post with a campaign replaces an ad, and search does not replace the post", () => {
+  const adPage = `?${new URLSearchParams(ad)}`;
+  const post = { utm_source: "threads", utm_medium: "organic", utm_campaign: "newgrowth2027" };
+  const postPage = `?${new URLSearchParams(post)}`;
+  const search = "?utm_source=google&utm_medium=organic";
+  const guide = () => buildGuideAppUrl("https://app.docshunt.ai/f/template", "startup-integrated-notice", campaignSearch());
+  assert.equal(visit([adPage, postPage, ""], guide), `https://app.docshunt.ai/f/template${postPage}`);
+  assert.equal(visit([postPage, search, ""], guide), `https://app.docshunt.ai/f/template${postPage}`);
+  assert.equal(visit([adPage, search, ""], guide), `https://app.docshunt.ai/f/template${adPage}`);
+});
+
+test("medium case does not matter, and our own buttons do not replace a campaign", () => {
+  const adPage = `?${new URLSearchParams(ad)}`;
+  for (const weak of ["utm_medium=ORGANIC", "utm_medium=Referral", "utm_medium=Owned&utm_campaign=startup-integrated-notice"]) {
+    assert.deepEqual(visit([adPage, `?utm_source=x&${weak}`], currentCampaign), ad);
+    assert.deepEqual(visit([`?utm_source=x&${weak}`, adPage], currentCampaign), ad);
+  }
+  const post = { utm_source: "threads", utm_medium: "ORGANIC", utm_campaign: "newgrowth2027" };
+  assert.deepEqual(visit([adPage, `?${new URLSearchParams(post)}`], currentCampaign), post);
 });
 
 test("links that name their own source stay as they are", () => {

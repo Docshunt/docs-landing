@@ -57,14 +57,16 @@ export function attributionFromReferrer(referrer: string): Attribution {
 
 const hasCampaign = (attribution: Attribution) => ATTRIBUTION_KEYS.some((key) => Boolean(attribution[key]));
 
-// Search and referral values never replace a campaign that started the visit.
-const isUnpaidTouch = ({ utm_medium }: Attribution) => utm_medium === "organic" || utm_medium === "referral";
+// Same rule as isWeakTouch in the app (docs-front marketingAttribution.ts): search, other sites and our own
+// buttons never replace a campaign. Our organic posts carry a utm_campaign, so they count as a campaign.
+const isWeakTouch = ({ utm_medium = "", utm_campaign }: Attribution) =>
+  /^owned$/i.test(utm_medium) || (/^(organic|referral)$/i.test(utm_medium) && !utm_campaign);
 
 /** The campaign of this visit: the newest tagged address wins over the one seen earlier. */
 export function visitCampaign(input: { search: string; stored: Attribution }): Attribution {
   const fromUrl = attributionFromSearch(input.search);
   if (!hasCampaign(fromUrl)) return input.stored;
-  return isUnpaidTouch(fromUrl) && hasCampaign(input.stored) && !isUnpaidTouch(input.stored) ? input.stored : fromUrl;
+  return isWeakTouch(fromUrl) && hasCampaign(input.stored) && !isWeakTouch(input.stored) ? input.stored : fromUrl;
 }
 
 /** The visit's campaign, then the external referrer. A direct visit adds nothing. */
