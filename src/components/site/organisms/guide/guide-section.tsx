@@ -1,3 +1,4 @@
+import { GuideProgramComparison } from "@/components/site/molecules/guide/guide-program-comparison";
 import { GuideExample } from "@/components/site/molecules/guide/guide-example";
 import { GuideRichText } from "@/components/site/molecules/guide/guide-rich-text";
 import { GuideTable } from "@/components/site/molecules/guide/guide-table";
@@ -23,6 +24,8 @@ function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: stri
       ));
       return block.ordered ? <ol>{items}</ol> : <ul>{items}</ul>;
     }
+    case "programComparison":
+      return <GuideProgramComparison items={block.items} />;
     case "subheading":
       return <h3>{block.text}</h3>;
     case "example":
@@ -55,7 +58,9 @@ export function GuideBlockList({ blocks, keyPrefix, campaign }: { blocks: GuideB
 export function GuideSection({ section, campaign }: { section: GuideSectionData; campaign: string }) {
   return (
     <section aria-labelledby={section.id}>
-      <h2 id={section.id}>{section.heading}</h2>
+      <h2 id={section.id} style={{ scrollMarginTop: 80 }}>
+        {section.heading}
+      </h2>
       <GuideBlockList blocks={section.blocks} keyPrefix={section.id} campaign={campaign} />
     </section>
   );
@@ -65,12 +70,13 @@ const sectionLabels: Record<string, string> = {
   "growth-fields": "신성장 4개 분야 공고·양식",
   "plan-or-not": "사업계획서 제출 여부",
   order: "신청 월",
-  timeline: "공고 일정",
   choose: "사업 고르기",
+  timeline: "공고 일정",
   checklist: "준비할 것",
   eligibility: "신청 조건",
   schedule: "모집 일정",
   form: "사업계획서 양식",
+  evidence: "양식 작성 예시",
   psst: "작성 요령",
   write: "작성 요령",
   plan: "사업계획서 작성법",

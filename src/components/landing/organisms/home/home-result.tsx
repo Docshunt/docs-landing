@@ -71,6 +71,9 @@ export function HomeResultSection() {
             <LandingBreak />
             초안을 검토하고 보완해 제출을 준비하세요.
           </LandingText>
+          <a className={styles.sampleLink} href="/sample">
+            사업계획서 작성 예시 보기
+          </a>
         </LandingCopy>
         <div className={styles.pages}>
           {rows.map(({ label, pages }) => (

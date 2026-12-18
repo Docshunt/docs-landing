@@ -1,0 +1,26 @@
+.programs > li + li .summary {
+  margin-top: 8px;
+}
+
+.summary {
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #eef5ff;
+  font-size: 15px;
+  white-space: nowrap;
+}

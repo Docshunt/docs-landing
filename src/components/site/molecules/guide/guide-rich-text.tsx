@@ -16,27 +16,32 @@ function assertInternalHref(href: string) {
   if (!exists) throw new Error(`Guide links to a missing page: ${href}`);
 }
 
+export function GuideLink({ href, label, accessibleLabel }: { href: string; label: string; accessibleLabel?: string }) {
+  if (href.startsWith("/")) {
+    assertInternalHref(href);
+    // Native navigation retains the destination fragment across guide pages.
+    const InternalLink = href.includes("#") ? "a" : Link;
+    return (
+      <InternalLink href={href} aria-label={accessibleLabel}>
+        {label}
+      </InternalLink>
+    );
+  }
+  return (
+    <a href={href} aria-label={accessibleLabel} target="_blank" rel="noopener noreferrer">
+      {label}
+    </a>
+  );
+}
+
 /** 문장 안의 `[글자](/주소)`를 링크로 그린다. */
 export function GuideRichText({ text }: { text: string }) {
   const parts: ReactNode[] = [];
   let lastIndex = 0;
   for (const match of text.matchAll(INLINE_LINK)) {
-    const [whole, label, href = ""] = match;
+    const [whole, label = "", href = ""] = match;
     parts.push(text.slice(lastIndex, match.index));
-    if (href.startsWith("/")) {
-      assertInternalHref(href);
-      parts.push(
-        <Link href={href} key={match.index}>
-          {label}
-        </Link>,
-      );
-    } else {
-      parts.push(
-        <a href={href} key={match.index} target="_blank" rel="noopener noreferrer">
-          {label}
-        </a>,
-      );
-    }
+    parts.push(<GuideLink href={href} key={match.index} label={label} />);
     lastIndex = match.index + whole.length;
   }
   parts.push(text.slice(lastIndex));
