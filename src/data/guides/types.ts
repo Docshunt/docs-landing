@@ -12,11 +12,30 @@ export type GuideBlock =
   /** 만든 예시 문장. 화면에는 '예시'와 실제 합격작이 아니라는 안내가 붙는다. */
   | { type: "example"; title: string; before: string; after: string }
   /** 앱에서 공고 양식을 여는 링크 묶음. until(시간대까지 쓴 ISO 8601)이 지나면 배포 없이 사라진다. */
-  | { type: "formLinks"; text: string; until: string; links: { path: `/${string}`; label: string }[] };
+  | { type: "formLinks"; text: string; until: string; links: { path: `/${string}`; label: string }[] }
+  /** 공고 트랙별 2단 CTA 카드(/start?notice=... + /support-programs/...). until이 지나면 작성 CTA만 숨긴다. */
+  | {
+      type: "trackCards";
+      until: string;
+      pcNote?: string;
+      cards: {
+        title: string;
+        badge?: string;
+        summary: string;
+        highlights: string[];
+        caution?: string;
+        noticeId: string;
+        utmContent: string;
+        primaryLabel?: string;
+        secondaryLabel?: string;
+      }[];
+    };
 
 export type GuideSection = {
   id: string;
   heading: string;
+  /** 상단 바로가기 링크 글자. 지정한 섹션이 있으면 공용 기본 맵 대신 이 순서대로 그린다. */
+  shortcutLabel?: string;
   blocks: GuideBlock[];
 };
 
@@ -51,6 +70,13 @@ export type GuidePage = {
   };
   /** 시작 버튼의 앱 안 도착지("/business-plan")와 글자. 없으면 앱 기본 사업계획서 버튼을 쓴다. */
   startButton?: { path: `/${string}`; label: string };
+  /** 상단 기본 시작 버튼을 숨기고 본문 트랙 카드 CTA로 집중할 때 true */
+  hideTopCta?: boolean;
+  /** 상태 상자 아래에 두는 3초 자가 분기 묶음 */
+  quickBranches?: {
+    title: string;
+    items: Extract<GuideBlock, { type: "programComparison" }>["items"];
+  };
   /** 첫 화면에서 보이게 시작 버튼 위에 두는 짧은 요약표 */
   summary?: Extract<GuideBlock, { type: "table" }>;
   lead: string[];
@@ -60,6 +86,8 @@ export type GuidePage = {
   relatedPostSlugs: string[];
   /** 아래 버튼 위 한 줄 */
   ctaText: string;
+  /** 아래 버튼 밑 보조 안내 한 줄 (예: PC 크롬 권장) */
+  ctaNote?: string;
   verification: {
     note: string;
     sources: GuideSource[];

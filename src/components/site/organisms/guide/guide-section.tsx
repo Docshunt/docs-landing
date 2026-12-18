@@ -3,6 +3,7 @@ import { GuideExample } from "@/components/site/molecules/guide/guide-example";
 import { GuideRichText } from "@/components/site/molecules/guide/guide-rich-text";
 import { GuideTable } from "@/components/site/molecules/guide/guide-table";
 import { GuideFormLinks } from "@/components/site/organisms/guide/guide-form-links";
+import { GuideTrackCards } from "@/components/site/organisms/guide/guide-track-cards";
 
 import { hasPassed } from "@/components/site/molecules/guide/has-passed";
 import type { GuideBlock, GuideSection as GuideSectionData } from "@/data/guides/types";
@@ -42,6 +43,8 @@ function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: stri
       return <GuideTable table={block} />;
     case "formLinks":
       return <GuideFormLinks block={block} appOrigin={APP_URL} campaign={campaign} passed={hasPassed(block.until)} />;
+    case "trackCards":
+      return <GuideTrackCards block={block} appOrigin={APP_URL} campaign={campaign} passed={hasPassed(block.until)} />;
   }
 }
 
@@ -86,6 +89,18 @@ const sectionLabels: Record<string, string> = {
 };
 
 export function GuideShortcuts({ sections }: { sections: GuideSectionData[] }) {
+  const custom = sections.filter((section) => section.shortcutLabel);
+  if (custom.length) {
+    return (
+      <nav className="guide-shortcuts" aria-label="안내 본문 바로가기">
+        {custom.map((section) => (
+          <a key={section.id} href={`#${section.id}`}>
+            {section.shortcutLabel}
+          </a>
+        ))}
+      </nav>
+    );
+  }
   const links = Object.keys(sectionLabels).filter((id) => sections.some((section) => section.id === id));
   if (!links.length) return null;
   return (

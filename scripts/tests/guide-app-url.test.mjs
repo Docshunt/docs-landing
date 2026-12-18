@@ -51,6 +51,48 @@ test("공고 상세 버튼은 공고 ID를 두고, utm이 없을 때만 support_
   );
 });
 
+test("트랙 카드 /start?notice 링크는 외부 utm이 없을 때만 기본 guide/owned + utm_content를 붙이고 외부 utm을 우선 보존한다", () => {
+  const noticeId = "d73a8964-4b57-b0bf-0c75-247c007bb1f9";
+  const appUrl = `https://app.docshunt.ai/start?notice=${noticeId}`;
+
+  const defaultUrl = new URL(buildGuideAppUrl(appUrl, "smart-factory-2027", "", "guide", "sf_region_general"));
+  assert.equal(defaultUrl.pathname, "/start");
+  assert.deepEqual(Object.fromEntries(defaultUrl.searchParams), {
+    notice: noticeId,
+    utm_source: "guide",
+    utm_medium: "owned",
+    utm_campaign: "smart-factory-2027",
+    utm_content: "sf_region_general",
+  });
+
+  const withTrackId = new URL(buildGuideAppUrl(appUrl, "smart-factory-2027", "?atTrackId=trk123", "guide", "sf_region_general"));
+  assert.deepEqual(Object.fromEntries(withTrackId.searchParams), {
+    notice: noticeId,
+    atTrackId: "trk123",
+    utm_source: "guide",
+    utm_medium: "owned",
+    utm_campaign: "smart-factory-2027",
+    utm_content: "sf_region_general",
+  });
+
+  const externalUtm = new URL(
+    buildGuideAppUrl(
+      appUrl,
+      "smart-factory-2027",
+      "?utm_source=naver&utm_medium=cpc&utm_campaign=sf2027_ad&utm_term=스마트공장",
+      "guide",
+      "sf_region_general",
+    ),
+  );
+  assert.deepEqual(Object.fromEntries(externalUtm.searchParams), {
+    notice: noticeId,
+    utm_source: "naver",
+    utm_medium: "cpc",
+    utm_campaign: "sf2027_ad",
+    utm_term: "스마트공장",
+  });
+});
+
 const found = (title, agency) => {
   const match = guideForNotice(title, agency);
   return match && [match.guide.slug, match.forOperators];
@@ -124,6 +166,61 @@ test("중소벤처기업부와 운영기관의 수출 사업 공고만 수출 �
   assert.equal(found("2026년 수출바우처사업 참여기업 모집공고"), undefined);
 });
 
+test("스마트공장 7종과 로봇 2종·공정자동화 1종만 각각 제조혁신 가이드로 연결하고 지자체·행사 공고는 제외한다", () => {
+  assert.deepEqual(found("2027년 지역성장(지역전략산업 정부일반형) 스마트공장 구축지원사업", "19개 지역 테크노파크"), [
+    "smart-factory-2027",
+    false,
+  ]);
+  assert.deepEqual(found("2027년 지역성장(지역전략산업 제조AI특화) 스마트공장 구축지원사업", "19개 지역 테크노파크"), [
+    "smart-factory-2027",
+    false,
+  ]);
+  assert.deepEqual(found("2027년 스마트공장 구축지원사업 (자율형공장)", "지역전략산업 19개 TP 및 자율형 운영 업종기관 공통"), [
+    "smart-factory-2027",
+    false,
+  ]);
+  assert.deepEqual(found("2027년 스마트공장 구축지원사업 (상생형 AX선도모델)", "19개 상생 컨소시엄 공통"), ["smart-factory-2027", false]);
+  assert.deepEqual(found("2027년 지역성장(산업단지특화 정부일반형) 스마트공장 구축지원사업", "한국산업단지공단"), [
+    "smart-factory-2027",
+    false,
+  ]);
+  assert.deepEqual(found("2027년 지역성장(산업단지특화 제조AI특화) 스마트공장 구축지원사업", "한국산업단지공단"), [
+    "smart-factory-2027",
+    false,
+  ]);
+  assert.deepEqual(found("2027년 업종특화(경북식품 정부일반형) 스마트공장 구축지원사업", "구미전자정보기술원"), [
+    "smart-factory-2027",
+    false,
+  ]);
+
+  assert.deepEqual(found("2027년 로봇활용 제조혁신 지원사업 (일반 및 노후로봇 교체)", "중소벤처기업부 / 한국로봇산업진흥원(KIRIA)"), [
+    "manufacturing-robot-automation-2027",
+    false,
+  ]);
+  assert.deepEqual(found("2027년 로봇활용 제조혁신 지원사업 (AI 기술 활용)", "중소벤처기업부 / 한국로봇산업진흥원(KIRIA)"), [
+    "manufacturing-robot-automation-2027",
+    false,
+  ]);
+  assert.deepEqual(found("2027년 제조기반기업 공정자동화 구축 지원사업 수정 공고", "중소벤처기업부 / 국가뿌리산업진흥센터"), [
+    "manufacturing-robot-automation-2027",
+    false,
+  ]);
+
+  // 실제 운영 목록에 존재하는 지자체·지역특화형·기초단계·행사 공고는 오매칭되지 않는다.
+  assert.equal(found("[전북] 2027년 전북 지역특화형(농ㆍ식품기업) 스마트공장 구축지원 사업 공고", "중소벤처기업부"), undefined);
+  assert.equal(found("[전남광주] 2026년 3차 지역특화형 스마트공장(식품ㆍ바이오) 구축지원사업(기초) 공고", "전남광주통합특별시"), undefined);
+  assert.equal(
+    found("[경북] 2026년 2차 지역특화형(방산ㆍ모빌리티) 스마트공장 보급확산 사업(기초단계) 참여기업 모집 공고", "경상북도"),
+    undefined,
+  );
+  assert.equal(found("2027년 전북 지역특화형 스마트공장 구축지원사업 공고", "중소벤처기업부"), undefined);
+  assert.equal(found("2027년 스마트공장 구축지원사업(기초) 공고", "19개 지역 테크노파크"), undefined);
+  assert.equal(found("[경남] 2026년 5차 뿌리기업 맞춤형 제조로봇 공정연구 및 보급사업 지원대상기업 모집 공고", "경상남도"), undefined);
+  assert.equal(found("2027년 스마트공장 구축지원사업 설명회 참가자 모집", "중소기업기술정보진흥원"), undefined);
+  assert.equal(found("2027년 로봇활용 제조혁신 지원사업 세미나 참가자 모집", "한국로봇산업진흥원"), undefined);
+  assert.equal(found("2027년 스마트공장 구축지원사업"), undefined);
+});
+
 test("정해진 시각부터 상태 문구를 바꾼다", () => {
   const at = "2026-12-30T18:00:00+09:00";
   assert.equal(hasPassed(undefined), false);
@@ -131,11 +228,21 @@ test("정해진 시각부터 상태 문구를 바꾼다", () => {
   assert.equal(hasPassed(at, Date.parse("2026-12-30T09:00:00Z")), true);
   const growthNotice = GUIDE_PAGES.find(({ slug }) => slug === "export-support-programs");
   assert.equal(Date.parse(growthNotice.status.after.at), Date.parse(at));
-  for (const { slug, status } of GUIDE_PAGES) {
+  for (const { slug, status, sections } of GUIDE_PAGES) {
     if (status.after)
       assert.ok(
         /(?:Z|[+-]\d{2}:\d{2})$/.test(status.after.at) && Date.parse(status.after.at),
         `${slug}: status.after.at needs a time zone`,
       );
+    for (const section of sections) {
+      for (const block of section.blocks) {
+        if (block.type === "trackCards") {
+          assert.ok(
+            /(?:Z|[+-]\d{2}:\d{2})$/.test(block.until) && Date.parse(block.until),
+            `${slug}#${section.id}: trackCards.until needs a time zone`,
+          );
+        }
+      }
+    }
   }
 });

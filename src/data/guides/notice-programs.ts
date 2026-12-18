@@ -33,18 +33,57 @@ const EXPORT_NOTICE_GUIDES: [RegExp, string][] = [
   ],
 ];
 
+/**
+ * 스마트공장·제조로봇·공정자동화 사업은 지자체 지역특화형·기초단계 공고와 이름이 겹쳐
+ * [지역] 머리말, '지역특화형'/'기초' 공고, 지자체 단독 주관기관을 제외하고 공식 주관·추진기관 공고만 잇는다.
+ */
+const LOCAL_GOVERNMENT_AGENCY = /(?:특별시|광역시|특별자치시|특별자치도|(?<!국|제)도|(?<!전)시|군|구)$/;
+const SMART_FACTORY_AGENCY =
+  /(?:중소벤처기업(?:부|장관)|중소기업기술정보진흥원|스마트제조혁신추진단|테크노파크|\bTP\b|한국산업단지공단|상생\s*컨소시엄|구미전자정보기술원)/;
+const SMART_FACTORY_LOCAL_EXCLUSION = /지역\s*특화형|기초\s*단계|\(기초\)/;
+const ROBOT_AUTOMATION_AGENCY = /(?:중소벤처기업(?:부|장관)|한국로봇산업진흥원|KIRIA|국가뿌리산업진흥센터|한국생산기술연구원)/;
+
 /** 신청자가 아니라 운영 기관·공급 기업을 뽑는 공고 */
 const OPERATOR_NOTICE = /(?:(?:주관|운영|수행)\s*(?:기관|기업|단체)|공급\s*기업)\s*(?:및\s*과제\s*)?(?:(?:추가|신규|\d+차)\s*)?모집/;
 
 /** 같은 이름으로 세미나·경진대회도 올라오는 사업은 행사 공고에 안내를 달지 않는다. 행사 이름은 괄호 안에도 온다. */
 const EVENT_NOTICE = /행사|세미나|설명회|특강|캠프|교육생|네트워킹|공유회|경진\s*대회|데이(?!터)|\bday\b/i;
-const GUIDES_WITHOUT_EVENTS = ["startup-central-university", "restart-success-package", "global-corporate-collaboration"];
+const GUIDES_WITHOUT_EVENTS = [
+  "startup-central-university",
+  "restart-success-package",
+  "global-corporate-collaboration",
+  "smart-factory-2027",
+  "manufacturing-robot-automation-2027",
+];
+
+function manufacturingGuideSlug(title: string, name: string, agency?: string | null) {
+  if (/^\s*\[/.test(title)) return undefined;
+  const trimmedAgency = (agency ?? "").trim();
+  if (!trimmedAgency || LOCAL_GOVERNMENT_AGENCY.test(trimmedAgency)) return undefined;
+
+  if (
+    /스마트\s*공장\s*구축\s*지원\s*사업/.test(name) &&
+    !SMART_FACTORY_LOCAL_EXCLUSION.test(title) &&
+    SMART_FACTORY_AGENCY.test(trimmedAgency)
+  ) {
+    return "smart-factory-2027";
+  }
+
+  if (
+    /로봇\s*활용\s*제조\s*혁신\s*지원\s*사업|제조\s*기반\s*기업\s*공정\s*자동화\s*구축\s*지원\s*사업/.test(name) &&
+    ROBOT_AUTOMATION_AGENCY.test(trimmedAgency)
+  ) {
+    return "manufacturing-robot-automation-2027";
+  }
+
+  return undefined;
+}
 
 export function guideForNotice(title: string, agency?: string | null) {
   const name = title.replace(/\([^)]*\)/g, " ");
   const canBeExport = EXPORT_AGENCY.test(agency ?? "") && !/^\s*\[/.test(title);
   const programs = canBeExport ? [...NOTICE_GUIDES, ...EXPORT_NOTICE_GUIDES] : NOTICE_GUIDES;
-  const slug = programs.find(([pattern]) => pattern.test(name))?.[1];
+  const slug = programs.find(([pattern]) => pattern.test(name))?.[1] ?? manufacturingGuideSlug(title, name, agency);
   if (!slug || (GUIDES_WITHOUT_EVENTS.includes(slug) && EVENT_NOTICE.test(title))) return undefined;
   const guide = findGuidePage(slug);
   return guide ? { guide, forOperators: OPERATOR_NOTICE.test(name) } : undefined;
