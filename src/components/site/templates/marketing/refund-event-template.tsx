@@ -8,6 +8,7 @@ const assets = "/docshunt-assets";
 const refundApplicationUrl = "https://tally.so/r/XxkVYj";
 
 const siteNavLinks = [
+  { href: "/companies", label: "지원사업 공고" },
   { href: "/pricing", label: "요금제 / 환급" },
   { href: "/blog_list", label: "블로그" },
   { href: "/refund-event", label: "환급 받기" },

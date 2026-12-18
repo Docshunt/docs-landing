@@ -47,6 +47,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
   const conditions = program.conditions ?? [];
   const attachmentNames = program.attachmentNames ?? [];
   const summary = summaryBlocks(program.announcementSummary?.markdown);
+  const draftAppUrl = `${APP_URL}/f/template?detailNoticeId=${encodeURIComponent(id)}`;
 
   return (
     <BlogPageShell mainClassName="support-program-detail-main" pageClassName="support-programs-page">
@@ -155,11 +156,20 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
         ) : null}
         <section className="support-program-cta" aria-label="독스헌트 시작하기">
           <p>이 공고에 낼 사업계획서, 공고 양식에 맞춘 초안부터 만들어 보세요.</p>
-          <GuideAppLink appUrl={`${APP_URL}/f/template?detailNoticeId=${encodeURIComponent(id)}`} source="support_program" campaign={id}>
-            독스헌트 무료로 시작하기
+          <GuideAppLink appUrl={draftAppUrl} source="support_program" campaign={id}>
+            이 공고로 초안 만들기
           </GuideAppLink>
         </section>
       </article>
+      <aside className="support-program-floating-cta" aria-label="초안 만들기 바로가기">
+        <div className="support-program-floating-copy">
+          <strong>이 공고로 사업계획서 초안 만들기</strong>
+          <span>{deadline ? `${deadline} 마감 · ` : ""}공고 양식 그대로 채워 드려요</span>
+        </div>
+        <GuideAppLink className="support-program-floating-btn" appUrl={draftAppUrl} source="support_program" campaign={id}>
+          초안 만들기
+        </GuideAppLink>
+      </aside>
     </BlogPageShell>
   );
 }
