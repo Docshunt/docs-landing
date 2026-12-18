@@ -34,7 +34,7 @@ function StartSection({ placement }: { placement: "hero" | "final" }) {
         <LandingComposer placement={placement} />
         <div className={styles.below}>
           <span>대표 15,000명이 선택한 독스헌트</span>
-          <Link href="/support-programs">
+          <Link href="/this-week">
             이번 주 마감 공고 보기
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="m9 6 6 6-6 6" />

@@ -7,6 +7,9 @@ import { APP_URL } from "@/seo/metadata";
 
 export function LandingLoginRedirect() {
   useEffect(() => {
+    const stay = new URLSearchParams(window.location.search).get("stay");
+    if (stay !== null && stay !== "0" && stay !== "false") return;
+
     const frame = document.createElement("iframe");
     frame.hidden = true;
     frame.title = "로그인 상태 확인";
