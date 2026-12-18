@@ -26,7 +26,7 @@ import { LandingComposer } from "./landing-composer";
 export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
   const main = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [onLight, setOnLight] = useState(false);
+  const [onLight, setOnLight] = useState(true);
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
@@ -35,12 +35,12 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
 
   useEffect(() => {
     const onScroll = () => {
-      setPastHero(window.scrollY > 520);
+      setPastHero(window.scrollY > 360);
       const under = [...(main.current?.querySelectorAll("main > section") ?? [])].find((section) => {
         const { top, bottom } = section.getBoundingClientRect();
         return top <= 32 && bottom > 32;
       });
-      setOnLight(Boolean(under && !under.matches(".hero, .draft-dark-workflow")));
+      setOnLight(!under || !under.matches(".hero, .draft-dark-workflow"));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -65,13 +65,6 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
-  const heroCtaLabel =
-    data.thisWeekCount > 0
-      ? `이번 주 마감 공고 ${data.thisWeekCount}개 보기`
-      : data.nextWeekCount > 0
-        ? `다음 주 마감 공고 ${data.nextWeekCount}개 보기`
-        : "지원사업 공고 보기";
-
   return (
     <LandingShell draftLanding className={homeStyles.home}>
       <LandingHeader
@@ -92,31 +85,17 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
           className={`draft-landing-main ${updateStyles.main} ${homeStyles.main}`}
           aria-label="독스헌트 기존 창업자용 사업계획서 AI"
         >
-          <LandingSection className={`hero ${companyStyles.coHero}`} labelledBy="draft-hero-title">
-            <div className={`hero-copy ${companyStyles.coCopy}`}>
-              <h1 className="hero-title" id="draft-hero-title">
-                공고만 고르세요,
-                <br /> 사업계획서는 써 드릴게요
-              </h1>
-              <p className={companyStyles.coLead}>
-                몇 가지 질문에 답하면
-                <br /> 공고 양식 그대로 채워 드려요.
-              </p>
-              <a
-                className={companyStyles.coGo}
-                href="#notices"
-                onClick={(event) => {
-                  event.preventDefault();
-                  scrollToNotices();
-                }}
-              >
-                {heroCtaLabel}
-              </a>
-            </div>
-          </LandingSection>
-
           <section id="notices" className={companyStyles.noticesSection} aria-label="이번 주 마감 지원사업">
-            <WeeklyNoticesSection data={data} headingAs="h2" embedded showFreeBanner />
+            <WeeklyNoticesSection
+              data={data}
+              headingAs="h1"
+              showFreeBanner
+              customHeading={{
+                line1: "공고만 고르세요,",
+                line2: "사업계획서는 써 드릴게요",
+                leadSuffix: `${data.thisWeekEndLabel}까지 마감순 · 몇 가지 질문에 답하면 공고 양식 그대로 채워 드려요.`,
+              }}
+            />
           </section>
 
           <HomeDemoSection />

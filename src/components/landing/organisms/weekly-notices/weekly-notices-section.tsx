@@ -22,6 +22,11 @@ type WeeklyNoticesSectionProps = {
   headingAs?: "h1" | "h2";
   embedded?: boolean;
   showFreeBanner?: boolean;
+  customHeading?: {
+    line1: string;
+    line2: string;
+    leadSuffix?: string;
+  };
 };
 
 const AUDIENCE_OPTIONS: readonly { value: "" | AudienceKind; label: string }[] = [
@@ -103,7 +108,13 @@ function NoticeDayGroups({ groups, draftHref }: { groups: WeeklyDayGroup[]; draf
   );
 }
 
-export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false, showFreeBanner = true }: WeeklyNoticesSectionProps) {
+export function WeeklyNoticesSection({
+  data,
+  headingAs = "h1",
+  embedded = false,
+  showFreeBanner = true,
+  customHeading,
+}: WeeklyNoticesSectionProps) {
   const barRef = useRef<HTMLDivElement>(null);
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null);
   const [audience, setAudience] = useState<AudienceKind | null>(null);
@@ -174,11 +185,25 @@ export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false,
   return (
     <div className={`${styles.wk} ${embedded ? styles.wkEmbedded : ""}`}>
       <Heading className={styles.title}>
-        이번 주 마감하는
-        <br />
-        지원사업 <em>{thisWeekCount}개</em>
+        {customHeading ? (
+          <>
+            {customHeading.line1}
+            <br />
+            {customHeading.line2}
+          </>
+        ) : (
+          <>
+            이번 주 마감하는
+            <br />
+            지원사업 <em>{thisWeekCount}개</em>
+          </>
+        )}
       </Heading>
-      <p className={styles.lead}>{data.thisWeekEndLabel}까지, 마감이 가까운 순서예요.</p>
+      <p className={styles.lead}>
+        {customHeading?.leadSuffix
+          ? `${data.thisWeekEndLabel}까지 마감 공고 ${thisWeekCount}개 · ${customHeading.leadSuffix}`
+          : `${data.thisWeekEndLabel}까지, 마감이 가까운 순서예요.`}
+      </p>
 
       <div ref={barRef} className={`${styles.bar} ${openFilter ? styles.barOpen : ""}`} role="group" aria-label="공고 조건 고르기">
         {openFilter ? <div className={styles.backdrop} aria-hidden="true" onClick={() => setOpenFilter(null)} /> : null}
