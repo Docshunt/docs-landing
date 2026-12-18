@@ -15,9 +15,9 @@ export const post63 = {
   slug: "modoo-startup-business-plan-form-difference",
   sourceUrl: "https://docshunt.ai/blog_detail/modoo-startup-business-plan-form-difference",
   title: "모두의 창업 사업계획서 양식, 예창패 한글 파일을 써도 될까요?",
-  titleLines: ["모두의 창업 사업계획서 양식,", "예창패 파일을 써도 될까요?"],
+  titleLines: ["모두의 창업 사업계획서 양식,", "예창패 한글 파일을 써도 될까요?"],
   description:
-    "모두의 창업 사업계획서 양식을 찾는다면 2026년 1기의 플랫폼 도전신청서 직접 입력 방식을 먼저 확인하세요. 예창패 한글 파일 제출 여부와 원고 재사용 범위를 설명합니다.",
+    "[지난 공고] 모두의 창업 사업계획서 양식을 찾는다면 2026년 1기의 플랫폼 도전신청서 직접 입력 방식을 먼저 확인하세요. 예창패 한글 파일 제출 여부와 원고 재사용 범위를 설명합니다.",
   seo: {
     mainKeyword: "모두의 창업 사업계획서 양식",
     supportKeywords: ["모두의 창업 도전 신청서", "모두의 창업 신청", "예비창업패키지 사업계획서"],
@@ -25,10 +25,10 @@ export const post63 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.08.07",
-  modifiedDate: "2026.11.23",
+  modifiedDate: "2026.12.18",
   verification: {
-    date: "2026.11.23",
-    note: "Search Console에서 모두의 창업 사업계획서·사업계획서 양식 검색 수요를 확인했습니다. 2026년 모두의 창업 1기 통합 모집공고는 플랫폼에서 도전신청서를 직접 입력하고 신청서 외 별도 제출서류가 없다고 안내합니다. 2026년 예비창업패키지는 첨부 사업계획서 양식 1부 제출을 요구해 두 절차를 구분했습니다. 2026년 11월 23일 정책브리핑의 2차 모집 안내(2026.8.19)와 1라운드 진출자 선발 보도자료(2026.10.16)로 2차 진행 상황을 추가했습니다.",
+    date: "2026.12.18",
+    note: "2026년 모두의 창업 1기 통합 모집공고는 플랫폼에서 도전신청서를 직접 입력하고 신청서 외 별도 제출서류가 없다고 안내합니다. 2026년 예비창업패키지는 첨부 사업계획서 양식 1부 제출을 요구해 두 절차를 구분했습니다. 참고자료에 2차 모집 안내와 1라운드 진출자 선발 보도자료를 함께 남겼습니다.",
     sources: [
       { label: "중소벤처기업부, 모두의 창업 프로젝트 통합 모집공고", url: MSS_MODOO_NOTICE_URL },
       { label: "중소벤처기업부, 2026년도 예비창업패키지 예비창업자 모집 수정 공고", url: MSS_PRE_STARTUP_URL },
@@ -45,8 +45,8 @@ export const post63 = {
     "예창패 원고가 있다면 고객, 문제, 해결 방식, 검증 근거처럼 확인된 내용을 새 질문에 맞춰 재사용하세요. 실제 제출 전에는 새 모두의 창업 공고의 입력 항목과 첨부 기준이 1기와 같은지 다시 확인해야 합니다.",
   ],
   contentHtml: `<div class="dh-seo-post">
-  <p><strong>모두의 창업 사업계획서 양식</strong>을 찾고 있다면, 먼저 어떤 단계의 문서를 말하는지 구분해야 합니다. 2026년 1기 최초 신청 절차는 공식 플랫폼에서 <strong>도전신청서</strong>를 직접 입력하는 방식이었습니다. 예비창업패키지 한글 파일 업로드와는 다른 흐름입니다.</p>
-  <div class="dh-note"><p><strong>2026년 11월 업데이트</strong><br>이 글은 2026년 1기 공고와 FAQ를 기준으로 썼습니다. 이후 2차 모두의 창업은 2026년 8월 20일부터 9월 17일까지 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">모집</a>했고, 10월 15일 <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">1라운드 진출자 1만 명</a>(일반·기술 8천 명, 로컬 2천 명)을 선발했습니다. 2차 진출자라면 2차 공고와 운영기관 안내를 최종 기준으로 확인하세요.</p></div>
+  <p>2026년 모두의 창업 1기 최초 신청에서는 <strong>공식 플랫폼에 도전신청서를 직접 입력</strong>했습니다. 같은 해 예비창업패키지의 한글 양식은 예창패에 제출하고, 그 원고에 정리한 고객·문제·검증 근거는 도전신청서 질문에 맞춰 다시 쓸 수 있습니다.</p>
+  <div class="dh-note"><p><strong>지난 공고 안내 · 2026년 1기 기준</strong><br>이 글은 접수가 끝난 2026년 1기 공고와 예비창업패키지 수정 공고의 제출 형식을 비교합니다. <a href="/blog_detail/modoo-startup-3-2027-changes"><u>2027년 모두의 창업 참여자 모집과 공고 전 준비</u></a>에서 최신 확인 내용을 보세요.</p></div>
   <p>예비창업패키지 원고를 참고자료로 쓸 수는 있습니다. 다만 그 파일을 그대로 제출하는 것과, 확인된 사업 정보를 새 질문에 맞춰 옮겨 쓰는 것은 다른 일입니다.</p>
 
   <h2>2026년 모두의 창업 1기는 도전신청서를 직접 입력했습니다</h2>
@@ -82,12 +82,12 @@ export const post63 = {
   <p>처음부터 완성된 예창패 문서를 줄여 내는 것보다, 현재 단계가 묻는 내용에 정확히 답하고 다음 단계에서 근거를 보태는 방식이 자연스럽습니다.</p>
 
   <h2>새 모집에서는 제출 화면을 다시 확인하세요</h2>
-  <p>이 글의 제출 방식은 종료된 2026년 1기 통합 모집공고를 기준으로 설명했습니다. 2기나 별도 리그는 접수 플랫폼과 제출 항목이 달라질 수 있습니다. 다음 모집이 열리면 공고 원문, 첨부파일, 실제 입력 화면을 함께 확인해야 합니다.</p>
+  <p>이 글의 제출 방식은 종료된 2026년 1기 통합 모집공고를 기준으로 설명했습니다. 새 모집이나 별도 리그는 접수 플랫폼과 제출 항목이 달라질 수 있습니다. 다음 모집이 열리면 공고 원문, 첨부파일, 실제 입력 화면을 함께 확인해야 합니다.</p>
   <p><strong class="dh-emphasis">기존 사업계획서는 재검토할 자료로 참고하고, 실제 제출 문서는 새 공고의 질문과 형식에 맞춰 구성하세요.</strong></p>
 
   <div class="dh-cta">
-    <p>기존 사업계획서에서 확인된 고객·문제·검증 근거를 정리한 뒤, 선택한 공고의 입력 항목에 맞는 초안으로 바꿔보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-business-plan-form-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 초안 만들기</a>
+    <p>기존 원고에서 다시 쓸 고객·문제·검증 근거를 기본 사업계획서에 정리하세요. 로그인 후 Free 계정당 기본 초안을 최초 1회 만들 수 있습니다. 완성본 전체 열람·편집·HWPX 받기는 Pro부터 가능합니다. 실제 신청은 공고의 접수처와 제출 형식을 따르세요.</p>
+    <a class="dh-cta-button" href="${APP_URL}/business-plan?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-business-plan-form-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">기본 사업계획서 초안 시작하기</a>
   </div>
 
   <section class="dh-sources">

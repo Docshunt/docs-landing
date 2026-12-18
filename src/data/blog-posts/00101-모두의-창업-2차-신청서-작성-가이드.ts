@@ -3,54 +3,54 @@ import { APP_URL } from "@/seo/metadata";
 import type { BlogPost } from "./types";
 
 const MODOO_STARTUP_URL = "https://www.modoo.or.kr/";
+const ROUND2_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070586&cbIdx=310";
 
 export const post101 = {
   page: 1,
   index: 1,
   slug: "modoo-startup-2-application-writing-guide",
   sourceUrl: "https://docshunt.ai/blog_detail/modoo-startup-2-application-writing-guide",
-  title: "모두의 창업 2차 신청서 작성법 | 합격·선정 심사에 필요한 계획과 근거",
+  title: "모두의 창업 신청 준비 질문과 가상 예문 | 2026년 2차 공고 참고",
   description:
-    "모두의 창업 2차 신청서 작성법을 문항별로 정리했습니다. 합격·선정 심사에 대비해 아이디어 한 줄, 고객 문제, 차별점, 수익모델, 사업화 계획과 실행 역량을 계획과 근거로 쓰는 방법을 확인하세요.",
+    "[지난 공고 참고] 2026년 2차 공고에 나온 신청 방식을 바탕으로 모두의 창업 신청 준비 질문과 가상 예문을 정리했습니다. 고객 문제, 기존 대안과의 차이, 수익 구조, 실행 계획을 미리 적어 보고 공식 문항과 글자 수는 해당 모집의 접수 화면에서 확인하세요.",
   seo: {
-    mainKeyword: "모두의 창업 2차 신청서 작성법",
-    supportKeywords: ["모두의 창업 합격", "모두의 창업 선정", "모두의 창업 작성법", "사업계획서 작성법"],
-    searchIntent: "모두의 창업 2차 신청서 작성법으로 합격·선정 심사에 필요한 계획과 근거를 준비하는 방법을 알고 싶다.",
+    mainKeyword: "모두의 창업 신청 준비",
+    supportKeywords: ["모두의 창업 2차", "모두의 창업 도전신청서", "모두의 창업 신청서 작성법", "가상 작성 예문"],
+    searchIntent: "2026년 2차 공고의 신청 방식을 확인하고, 준비 질문과 가상 예문으로 고객 문제와 실행 계획을 미리 정리하고 싶다.",
   },
   author: "독스헌트 마케팅팀",
   date: "2026.08.27",
-  modifiedDate: "2026.08.27",
+  modifiedDate: "2026.12.18",
   verification: {
-    date: "2026.08.27",
-    note: "본문은 사용자가 제공한 Notion 원문의 텍스트와 블록 순서를 정적 HTML로 옮겼습니다. 특정 모집 일정·지원금·자격을 단정하지 않았으며, 프로그램의 최신 안내는 공식 홈페이지를 최종 기준으로 확인해야 합니다.",
-    sources: [{ label: "모두의 창업 공식 홈페이지", url: MODOO_STARTUP_URL }],
+    date: "2026.12.18",
+    note: "2026년 2차 모집공고에서 온라인 입력 방식을 확인했습니다. 본문의 질문과 예문은 공고를 참고해 구성한 연습 자료입니다. 공식 문항·순서·글자 수는 해당 모집의 접수 화면을 확인하세요.",
+    sources: [
+      { label: "중소벤처기업부, 2026년 모두의 창업 2차 통합 모집공고(제2026-511호)", url: ROUND2_NOTICE_URL },
+      { label: "모두의 창업 공식 홈페이지", url: MODOO_STARTUP_URL },
+    ],
   },
   image: "/docshunt-assets/blog-covers/00101-modoo-startup-2-application-writing-guide-list.jpg",
   heroImage: "/docshunt-assets/blog-covers/00101-modoo-startup-2-application-writing-guide-hero.jpg",
   paragraphs: [
-    "아이디어만 있어도 도전할 수 있습니다. 다만, 도전할 수 있다는 것과 선발되는 것은 다릅니다. 심사위원은 결국 누구의 문제인가, 왜 필요한가, 어떻게 해결할 것인가, 그리고 당신이 실행할 수 있는가를 확인합니다.",
-    "이 가이드는 무엇을 써야 하는지 알려드립니다. 내 아이디어를 실제 신청서 문항에 맞춰 초안으로 정리하고 싶다면, 독스헌트에서 바로 작성해보세요.",
-    "창의적인 아이디어는 출발점입니다. 심사에서 설득력을 얻으려면 한 줄의 새로움보다 문제에 대한 근거와 실행 방법이 함께 보여야 합니다.",
-    "모두의 창업에서 필요한 것은 완성된 사업이 아닙니다. 아이디어를 구체화해 가설을 세우고, 고객 반응을 확인하고, 최소 기능 제품을 만들고, 다음 단계로 발전시킬 계획입니다.",
-    "신청서에는 고객의 문제, 기존 대안과의 차별점, 수익 구조, 사업화 순서, 멘토에게 요청할 의사결정, 그리고 신청자의 실행 역량이 구체적으로 드러나야 합니다.",
-    "좋은 신청서는 거창한 계획을 적는 문서가 아닙니다. 문제를 잘 이해하고, 현실적으로 검증하며, 다음 행동을 실행할 수 있다는 점을 보여주는 문서입니다.",
+    "2026년 모두의 창업 2차 공고에서 최초 신청은 공식 플랫폼에 도전신청서를 직접 입력하는 방식이었습니다.",
+    "이 글의 준비 질문과 가상 예문으로 고객 문제, 해결 방법과 검증 계획을 먼저 정리하세요.",
+    "질문 순서와 사례의 수치·경험은 작성 연습용입니다. 공식 문항과 글자 수는 해당 모집의 접수 화면에서 확인하세요.",
   ],
   contentHtml: `<div class="dh-seo-post">
-  <p>모두의 창업 2차 신청서 작성법은 아이디어를 심사자가 판단 가능한 <strong>계획과 근거</strong>로 바꾸는 법입니다.</p>
+  <p>모두의 창업을 준비한다면 <strong>고객의 문제, 해결 방법, 확인할 근거</strong>부터 한 문장씩 적어 보세요. 아래는 2026년 2차 공고를 참고해 만든 준비 질문과 가상 예문입니다.</p>
+  <div class="dh-note"><p><strong>지난 공고 참고 · 2026년 2차</strong><br>질문 순서와 예문 속 수치·경험은 작성 연습용입니다. 실제 문항과 글자 수는 해당 모집의 접수 화면에서 확인하세요. <a href="/blog_detail/modoo-startup-3-2027-changes"><u>2027년 모두의 창업 참여자 모집과 공고 전 준비</u></a>에서 최신 확인 내용을 보세요.</p></div>
 
-  <div class="dh-callout dh-callout--yellow"><p><span class="dh-callout-icon" aria-hidden="true">💡</span><span class="dh-callout-content"><strong>아이디어만 있어도 도전할 수 있습니다.</strong><br>다만, 도전할 수 있다는 것과 선발되는 것은 다릅니다. 심사위원은 결국 “누구의 문제인가, 왜 필요한가, 어떻게 해결할 것인가, 그리고 당신이 실행할 수 있는가”를 확인합니다.</span></p></div>
-
-  <div class="dh-callout"><p><span class="dh-callout-icon" aria-hidden="true">✍️</span><span class="dh-callout-content">이 가이드는 무엇을 써야 하는지 알려드립니다.<br>내 아이디어를 실제 신청서 문항에 맞춰 초안으로 정리하고 싶다면, <a href="https://docshunt.ai/" rel="noopener noreferrer">독스헌트에서 바로 작성해보세요.</a></span></p></div>
+  <p>2026년 2차 일반·기술트랙과 로컬트랙은 최초 신청 때 공식 플랫폼에서 도전신청서를 직접 입력했습니다. 신청 방식의 근거는 <a href="${ROUND2_NOTICE_URL}" target="_blank" rel="noopener noreferrer"><u>2026년 2차 통합 모집공고(제2026-511호)</u></a>입니다.</p>
 
   <hr>
 
-  <h2 id="section-1">모두의 창업 신청서 작성법이 필요한 이유</h2>
+  <h2 id="section-1">먼저 정리할 고객 문제와 실행 계획</h2>
 
   <h3 id="section-1-sub-1">기발한 아이디어만으로는 심사위원을 설득하기 어렵습니다.</h3>
 
   <p>창의적인 아이디어는 출발점입니다. 하지만 심사에서 설득력을 얻으려면 한 줄의 새로움보다 <strong>문제에 대한 근거와 실행 방법</strong>이 함께 보여야 합니다.</p>
 
-  <h3 id="section-1-sub-2">신청서에는 아래 다섯 가지가 보여야 합니다.</h3>
+  <h3 id="section-1-sub-2">준비할 때 답해 볼 다섯 가지</h3>
 
   <ul>
       <li><strong>누가</strong> 문제를 겪는가</li>
@@ -62,21 +62,21 @@ export const post101 = {
 
   <h3 id="section-1-sub-3">아이디어와 계획서는 다릅니다.</h3>
 
-  <blockquote><strong>아이디어</strong><br>“청년을 위한 커뮤니티를 만들겠습니다.”</blockquote>
+  <blockquote><strong>가상 아이디어</strong><br>“청년을 위한 커뮤니티를 만들겠습니다.”</blockquote>
 
-  <blockquote><strong>계획</strong><br>“취업 준비생이 반복해서 겪는 정보 탐색 문제를 발견했고, 3개월 동안 실제 사용자와 함께 첫 서비스를 검증하겠습니다.”</blockquote>
+  <blockquote><strong>가상 실행 계획</strong><br>“취업 준비생이 반복해서 겪는 정보 탐색 문제를 발견했고, 3개월 동안 실제 사용자와 함께 첫 서비스를 검증하겠습니다.”</blockquote>
 
-  <p>모두의 창업에서 필요한 것은 완성된 사업이 아닙니다. 아이디어를 구체화해 가설을 세우고, 고객 반응을 확인하고, 최소 기능 제품을 만들고, 다음 단계로 발전시킬 <strong>계획</strong>입니다.</p>
+  <p>지금 확인한 사실과 앞으로 시험할 가설을 나누세요. 고객 반응을 확인하고 최소 기능 제품을 만들어 볼 <strong>계획</strong>부터 적어 두면 새 공고의 질문에 맞춰 활용할 수 있습니다.</p>
 
   <div class="dh-callout"><p><span class="dh-callout-icon" aria-hidden="true">✅</span><span class="dh-callout-content">이 문서를 읽으며 내 아이디어의 사실과 경험을 먼저 적어보세요. 좋은 문장은 그다음입니다. 근거가 없는 숫자, 성과, 경력은 넣지 않습니다.</span></p></div>
 
   <hr>
 
-  <h2 id="section-2">Q1. 나의 아이디어를 한 줄로 소개해주세요.</h2>
+  <h2 id="section-2">아이디어를 한 줄로 쓰면?</h2>
 
-  <h3 id="section-2-sub-1">이 문항의 핵심</h3>
+  <h3 id="section-2-sub-1">정리할 핵심</h3>
 
-  <p>아이디어의 이름이나 기능을 나열하는 문항이 아닙니다. 혁신성을 과시하는 문항도 아닙니다. 심사자가 <strong>누구의 어떤 문제가 어떤 방식으로 달라지는지</strong> 한눈에 알 수 있도록, 사업의 방향을 한 문장으로 보여주세요.</p>
+  <p>첫 문장에는 서비스 이름보다 고객을 먼저 적어 보세요. 읽는 사람이 <strong>누구의 어떤 문제가 어떤 방식으로 달라지는지</strong> 한눈에 알 수 있도록, 사업의 방향을 한 문장으로 보여주세요.</p>
 
   <h3 id="section-2-sub-2">이렇게 쓰세요</h3>
 
@@ -88,14 +88,14 @@ export const post101 = {
       <li>해결 방식: 내 아이디어는 무엇을 바꿔주는가?</li>
   </ul>
 
-  <h3 id="section-2-sub-3">작성 예시</h3>
+  <h3 id="section-2-sub-3">가상 예문</h3>
 
   <p>“정부지원사업에 도전하는 예비창업자가 복잡한 신청서 작성 과정에서 겪는 시간과 정보의 부담을 줄이는 AI 기반 사업계획서 작성 지원 서비스”</p>
 
   <h3 id="section-2-sub-4">피해야 할 표현</h3>
 
   <ul>
-      <li>“혁신적인 플랫폼입니다.”</li>
+      <li>“기존 서비스보다 더 편리합니다.”</li>
       <li>“누구나 편리하게 사용할 수 있습니다.”</li>
       <li>“AI를 활용한 새로운 서비스입니다.”</li>
   </ul>
@@ -104,9 +104,9 @@ export const post101 = {
 
   <hr>
 
-  <h2 id="section-3">Q2. 아이디어를 떠올린 배경 이야기를 들려주세요.</h2>
+  <h2 id="section-3">어떤 상황에서 문제를 발견했나요?</h2>
 
-  <h3 id="section-3-sub-1">이 문항의 핵심</h3>
+  <h3 id="section-3-sub-1">정리할 핵심</h3>
 
   <p>배경은 감동보다 <strong>문제 발견의 증거</strong>입니다. “왜 이 문제를 내가 발견했는가”를 설명하되, 내가 겪은 한 장면이 다른 사람에게도 반복되는 문제라는 점까지 보여줘야 합니다. 그래야 관심이 아니라 <strong>근거</strong>가 됩니다.</p>
 
@@ -119,7 +119,7 @@ export const post101 = {
       <li><strong>아이디어로 이어진 이유</strong><br>그래서 어떤 해결 방법을 만들고자 했는지</li>
   </ol>
 
-  <h3 id="section-3-sub-3">작성 흐름</h3>
+  <h3 id="section-3-sub-3">가상 예문 · 작성 흐름</h3>
 
   <p>“처음에는 ○○한 상황에서 문제를 경험했습니다. 이후 ○○한 사람들과 대화하며 이 문제가 반복된다는 점을 확인했습니다. 기존에는 ○○한 방식으로 대응했지만, ○○한 한계가 있었습니다. 그래서 ○○을 해결하기 위한 아이디어를 구상했습니다.”</p>
 
@@ -135,11 +135,11 @@ export const post101 = {
 
   <hr>
 
-  <h2 id="section-4">Q3-1. 기존 제품 및 서비스 대비 차별점과 어떤 문제를 해결할 수 있나요?</h2>
+  <h2 id="section-4">지금의 대안에서 무엇을 바꿀 수 있나요?</h2>
 
-  <h3 id="section-4-sub-1">이 문항의 핵심</h3>
+  <h3 id="section-4-sub-1">정리할 핵심</h3>
 
-  <p>이 문항은 “우리 서비스가 좋다”를 말하는 자리가 아닙니다. <strong>고객의 문제 → 기존 대안의 한계 → 나의 해결 방식 → 차별점</strong>이 자연스럽게 이어져야 합니다.</p>
+  <p>현재 고객이 쓰는 방법에서 시작하세요. <strong>고객의 문제 → 기존 대안의 한계 → 나의 해결 방식 → 차별점</strong>이 자연스럽게 이어져야 합니다.</p>
 
   <h3 id="section-4-sub-2">이렇게 쓰세요</h3>
 
@@ -151,7 +151,7 @@ export const post101 = {
       <li><strong>그래서 무엇이 차별적인가</strong><br>기존 대안과 비교했을 때 더 빠른지, 더 정확한지, 더 저렴한지, 더 쉽게 쓸 수 있는지를 구체화합니다.</li>
   </ol>
 
-  <h3 id="section-4-sub-3">문단 구조</h3>
+  <h3 id="section-4-sub-3">가상 예문 · 문단 구조</h3>
 
   <p>“현재 ○○ 고객은 ○○한 상황에서 ○○ 문제를 겪고 있습니다. 기존에는 ○○ 방식으로 해결하지만, ○○한 한계가 남아 있습니다. 본 아이디어는 ○○ 기능을 통해 이 과정을 ○○하게 바꿉니다. 그 결과 고객은 ○○한 효과를 얻을 수 있습니다.”</p>
 
@@ -167,11 +167,11 @@ export const post101 = {
 
   <hr>
 
-  <h2 id="section-5">Q3-2. 어떻게 수익을 창출할 계획인가요?</h2>
+  <h2 id="section-5">누가 무엇에 돈을 낼까요?</h2>
 
-  <h3 id="section-5-sub-1">이 문항의 핵심</h3>
+  <h3 id="section-5-sub-1">정리할 핵심</h3>
 
-  <p>“돈을 벌겠다”가 아니라, <strong>누가 무엇에 얼마를 왜 지불하는가</strong>를 설명하는 문항입니다.</p>
+  <p><strong>누가 무엇에 얼마를 왜 지불하는가</strong>부터 예상해 보세요.</p>
 
   <h3 id="section-5-sub-2">이렇게 쓰세요</h3>
 
@@ -201,11 +201,11 @@ export const post101 = {
 
   <hr>
 
-  <h2 id="section-6">Q4-1. 아이디어를 어떻게 사업화하실 계획인가요?</h2>
+  <h2 id="section-6">무엇을 어떤 순서로 검증할까요?</h2>
 
-  <h3 id="section-6-sub-1">이 문항의 핵심</h3>
+  <h3 id="section-6-sub-1">정리할 핵심</h3>
 
-  <p>아이디어를 실제 사업으로 만들 수 있는지 확인하는 문항입니다. “서비스를 만들고 홍보하겠다”가 아니라, 가설을 확인하는 <strong>다음 3개월의 실행 순서</strong>, 즉 <strong>검증 → 제작 → 판매</strong>를 보여주세요. 불명확한 큰 목표보다 다음 행동이 보이는 계획이 좋습니다.</p>
+  <p>아이디어를 시험할 순서를 써 보세요. 예를 들어 세 달을 잡았다면 <strong>검증 → 제작 → 판매</strong> 가운데 단계마다 확인할 결과를 정해 보세요. 불명확한 큰 목표보다 다음 행동이 보이는 계획이 좋습니다.</p>
 
   <h3 id="section-6-sub-2">이렇게 쓰세요</h3>
 
@@ -235,11 +235,11 @@ export const post101 = {
 
   <h3 id="section-6-sub-6">좋은 계획의 기준</h3>
 
-  <p>각 단계에는 반드시 아래 세 가지가 있어야 합니다.</p>
+  <p>각 단계를 아래 세 가지로 정리해 보세요.</p>
 
   <p><strong>할 일 / 결과물 / 확인 지표</strong></p>
 
-  <p>예시: “예비 고객 20명을 인터뷰한다 → 고객 문제 리스트를 정리한다 → 동일한 문제가 반복되는 비율을 확인한다.”</p>
+  <p>가상 예시: “예비 고객 20명을 인터뷰한다 → 고객 문제 리스트를 정리한다 → 동일한 문제가 반복되는 비율을 확인한다.”</p>
 
   <h3 id="section-6-sub-7">피해야 할 표현</h3>
 
@@ -253,9 +253,9 @@ export const post101 = {
 
   <hr>
 
-  <h2 id="section-7">Q4-2. 책임멘토를 통해 어떤 도움을 받고 싶은가요?</h2>
+  <h2 id="section-7">멘토와 어떤 결정을 논의하고 싶나요?</h2>
 
-  <h3 id="section-7-sub-1">이 문항의 핵심</h3>
+  <h3 id="section-7-sub-1">정리할 핵심</h3>
 
   <p>멘토링은 “무엇이든 알려주세요”라고 묻는 시간이 아닙니다. 무엇을 물어볼지 정하지 않고 만나면 좋은 조언을 들어도 다음 행동으로 이어지기 어렵습니다. 현재 막힌 지점에서 <strong>어떤 의사결정을 도와줄 멘토가 필요한지</strong>를 보여주세요.</p>
 
@@ -268,7 +268,7 @@ export const post101 = {
       <li><strong>멘토링 후 얻고 싶은 결과는 무엇인가</strong><br>조언 자체가 아니라, 검증 방향·우선순위·실행 계획처럼 구체적인 결과물을 제시합니다.</li>
   </ol>
 
-  <h3 id="section-7-sub-3">작성 예시</h3>
+  <h3 id="section-7-sub-3">가상 예문</h3>
 
   <p>“초기 고객의 문제는 확인했지만, 개인 고객부터 공략할지 기관 고객부터 공략할지 판단이 필요한 상황입니다. 고객 인터뷰 결과를 바탕으로 우선 타깃과 초기 판매 채널을 정하는 데 도움을 받고 싶습니다.”</p>
 
@@ -284,11 +284,11 @@ export const post101 = {
 
   <hr>
 
-  <h2 id="section-8">Q8. 아이디어를 사업화 시킬 수 있는 본인의 역량을 알려주세요.</h2>
+  <h2 id="section-8">어떤 경험과 자원으로 실행할 수 있나요?</h2>
 
-  <h3 id="section-8-sub-1">이 문항의 핵심</h3>
+  <h3 id="section-8-sub-1">정리할 핵심</h3>
 
-  <p>심사위원은 이 문항을 통해 다음을 확인합니다.</p>
+  <p>내 경험이 고객 검증이나 제품 제작에 어떻게 쓰일지 생각해 보세요.</p>
 
   <blockquote><strong>“이 지원자는 이 문제를 잘 이해하고, 제품을 만들고, 고객에게 판매하며, 사업을 끝까지 실행할 사람인가?”</strong></blockquote>
 
@@ -309,7 +309,7 @@ export const post101 = {
 
   <p><strong>관련 경험 또는 자원 → 그로 인해 갖춘 실행 역량 → 이번 사업에서의 활용 방식</strong></p>
 
-  <p>예시:</p>
+  <p>가상 예시:</p>
 
   <p>“○○ 분야에서 ○년간 일하며 ○○ 고객의 문제를 직접 확인했습니다. 이후 ○○ 프로젝트에서 기획과 운영을 맡아 고객 요구를 서비스로 구체화한 경험이 있습니다. 현재 보유한 ○○ 역량과 ○○ 네트워크를 바탕으로, 초기 고객 검증과 MVP 제작을 직접 추진할 수 있습니다.”</p>
 
@@ -319,7 +319,7 @@ export const post101 = {
 
   <p><strong>문제 이해 → 제품·서비스 제작 → 고객 접근 → 계속 실행</strong></p>
 
-  <p>직접 경험한 문제, 현재 준비 중인 결과물, 만날 수 있는 초기 고객, 함께할 사람·투입 가능한 시간처럼 지금 바로 움직일 근거를 연결하면 됩니다.</p>
+  <p>직접 경험한 문제, 현재 준비 중인 결과물, 만날 수 있는 초기 고객, 함께할 사람·투입 가능한 시간처럼 곧바로 실행할 수 있다는 근거를 연결하면 됩니다.</p>
 
   <h3 id="section-8-sub-5">강조할 수 있는 근거</h3>
 
@@ -345,7 +345,7 @@ export const post101 = {
 
   <hr>
 
-  <h2 id="section-9">신청서 제출 전 최종 점검</h2>
+  <h2 id="section-9">준비한 초안 점검하기</h2>
 
   <ul>
       <li>아이디어가 아니라 <strong>고객의 문제</strong>에서 출발했는가</li>
@@ -362,14 +362,11 @@ export const post101 = {
 
   <hr>
 
-  <h2 id="section-10">이제, 내 아이디어로 작성해보세요.</h2>
-
-  <p>이 가이드로 심사위원이 확인하는 기준을 살펴봤습니다. 이제 남은 일은 내 아이디어를 고객의 문제, 해결 방식, 수익 구조, 실행 계획으로 구체화하는 것입니다.</p>
-
-  <p><strong>빈 화면에서 막막하게 시작하지 말고, 지금 내 아이디어를 신청서로 옮겨보세요.</strong></p>
+  <h2 id="section-10">내 아이디어로 초안 쓰기</h2>
 
   <div class="dh-cta">
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-application-writing-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 모두의 창업 신청서 작성 시작하기 →</a>
+    <p>고객 문제와 실행 계획을 기본 사업계획서 초안으로 정리하세요. 로그인 후 Free 계정당 기본 초안을 최초 1회 만들 수 있습니다. 완성본 전체 열람·편집·HWPX 받기는 Pro부터 가능합니다. 실제 도전신청서는 해당 모집의 접수 화면에서 작성하세요.</p>
+    <a class="dh-cta-button" href="${APP_URL}/business-plan?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-application-writing-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">기본 사업계획서 초안 시작하기</a>
   </div>
 
 </div>`,
