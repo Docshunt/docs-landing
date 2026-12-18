@@ -25,11 +25,22 @@ export function GuideTopCta({ campaign, button }: { campaign: string; button: St
 }
 
 /** 본문 끝 버튼 상자. 도착지는 안내 데이터의 startButton(없으면 앱 기본 사업계획서)이고, utm 규칙은 GuideAppLink가 맡는다. */
-export function GuideCta({ text, campaign, button }: { text: string; campaign: string; button: StartButton | undefined }) {
+export function GuideCta({
+  text,
+  campaign,
+  button,
+  note,
+}: {
+  text: string;
+  campaign: string;
+  button: StartButton | undefined;
+  note?: string | undefined;
+}) {
   return (
     <div className="dh-cta">
       <p>{text}</p>
       <GuideStartLink campaign={campaign} button={button} />
+      {note ? <p className="guide-cta-note">{note}</p> : null}
     </div>
   );
 }

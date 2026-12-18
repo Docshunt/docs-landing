@@ -24,6 +24,13 @@ export const GUIDE_NAV_GROUPS = [
       { href: "/guides/global-corporate-collaboration", label: "글로벌 기업 협업(창구·엔업) 정리" },
     ],
   },
+  {
+    title: "제조혁신·스마트공장 안내",
+    links: [
+      { href: "/guides/smart-factory-2027", label: "2027 스마트공장 양식·트랙 선택 가이드" },
+      { href: "/guides/manufacturing-robot-automation-2027", label: "2027 로봇활용 제조혁신·공정자동화 가이드" },
+    ],
+  },
 ];
 
 export const GUIDE_NAV = GUIDE_NAV_GROUPS.flatMap(({ links }) => links);

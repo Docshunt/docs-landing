@@ -1,0 +1,164 @@
+.group {
+  margin: 16px 0 32px;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid #dce3ee;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.title {
+  margin: 0 !important;
+  font-size: 19px !important;
+  line-height: 1.4 !important;
+  color: #161b26;
+  word-break: keep-all;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef5ff;
+  color: #1f5bbf;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.summary {
+  margin: 0 0 12px !important;
+  color: #2f3747;
+  font-size: 15px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+.highlights {
+  margin: 0 0 14px !important;
+  padding-left: 20px !important;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #2f3747;
+  word-break: keep-all;
+}
+
+.highlights li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.caution {
+  margin: 0 0 16px !important;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff9e8;
+  border: 1px solid #f0dc9c;
+  color: #4a3b12;
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.caution p {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.attachmentRow {
+  margin-top: 8px !important;
+}
+
+.attachmentLink {
+  color: #1f5bbf !important;
+  font-weight: 700;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: #2c6fd6;
+  color: #ffffff !important;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none !important;
+  flex: 1 1 210px;
+}
+
+.primary:hover {
+  background: #225cb6;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid #c9d5e6;
+  background: #f8fafd;
+  color: #1f3b64 !important;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none !important;
+  flex: 0 1 160px;
+}
+
+.secondary:hover {
+  background: #eef4fc;
+}
+
+.pcNote {
+  margin: 10px 0 0 !important;
+  color: #5b6577;
+  font-size: 13.5px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .primary,
+  .secondary {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+}

@@ -1,28 +1,37 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type SyntheticEvent, useEffect, useSyncExternalStore } from "react";
 
-import { campaignSearch } from "@/components/landing/data/attribution";
+import { campaignSearch, rememberLandingAttribution, subscribeLocationSearch } from "@/components/landing/data/attribution";
 
 import { buildGuideAppUrl } from "./guide-app-url";
 
 type GuideAppLinkProps = {
   appUrl: string;
   campaign: string;
-  source?: string;
-  className?: string;
+  source?: string | undefined;
+  content?: string | undefined;
+  className?: string | undefined;
   children: string;
 };
 
-export function GuideAppLink({ appUrl, campaign, source, className, children }: GuideAppLinkProps) {
-  const [href, setHref] = useState(() => buildGuideAppUrl(appUrl, campaign, "", source));
+const getServerSearch = () => "";
+
+export function GuideAppLink({ appUrl, campaign, source, content, className, children }: GuideAppLinkProps) {
+  const search = useSyncExternalStore(subscribeLocationSearch, campaignSearch, getServerSearch);
+  const href = buildGuideAppUrl(appUrl, campaign, search, source, content);
 
   useEffect(() => {
-    setHref(buildGuideAppUrl(appUrl, campaign, campaignSearch(), source));
-  }, [appUrl, campaign, source]);
+    rememberLandingAttribution();
+  }, [search]);
+
+  const refreshHref = (event: SyntheticEvent<HTMLAnchorElement>) => {
+    rememberLandingAttribution();
+    event.currentTarget.href = buildGuideAppUrl(appUrl, campaign, campaignSearch(), source, content);
+  };
 
   return (
-    <a className={className} href={href}>
+    <a className={className} href={href} onPointerDown={refreshHref} onClick={refreshHref} onFocus={refreshHref}>
       {children}
     </a>
   );

@@ -11,6 +11,7 @@ import {
   currentCampaign,
   rememberLandingAttribution,
   resolveAttribution,
+  subscribeLocationSearch,
   withCampaign,
 } from "../src/components/landing/data/attribution.ts";
 import { buildGuideAppUrl } from "../src/components/site/molecules/guide/guide-app-url.ts";
@@ -264,4 +265,145 @@ test("guide links use the page's own query first, then the campaign of this visi
   assert.equal(visit([`?${new URLSearchParams(ad)}`, ""], campaignSearch), new URLSearchParams(ad).toString());
   assert.equal(visit(["?utm_source=naver&utm_id=42"], campaignSearch), "?utm_source=naver&utm_id=42");
   assert.equal(visit(["?utm_id=42"], campaignSearch), "?utm_id=42");
+});
+
+test("utm_id is preserved across detail-page navigation on both /start and detail CTAs", () => {
+  const noticeId = "d73a8964-4b57-b0bf-0c75-247c007bb1f9";
+  const detailCta = visit(["?utm_source=naver&utm_id=review-42&utm_term=before", ""], () =>
+    buildGuideAppUrl(`https://app.docshunt.ai/f/template?detailNoticeId=${noticeId}`, noticeId, campaignSearch(), "support_program"),
+  );
+  assert.deepEqual(Object.fromEntries(new URL(detailCta).searchParams), {
+    detailNoticeId: noticeId,
+    utm_id: "review-42",
+    utm_source: "naver",
+    utm_term: "before",
+  });
+});
+
+test("extended utm_* tags and duplicate keys stay consistent across direct /start and detail-page navigation", () => {
+  const noticeId = "d73a8964-4b57-b0bf-0c75-247c007bb1f9";
+  const startUrl = `https://app.docshunt.ai/start?notice=${noticeId}`;
+  const detailUrl = `https://app.docshunt.ai/f/template?detailNoticeId=${noticeId}`;
+
+  // 1) ?utm_source_platform=GoogleAds alone must not fall back to guide/owned on either path.
+  const directPlatform = visit(["?utm_source_platform=GoogleAds"], () =>
+    buildGuideAppUrl(startUrl, "smart-factory-2027", campaignSearch(), "guide", "sf_region_general"),
+  );
+  const detailPlatform = visit(["?utm_source_platform=GoogleAds", ""], () =>
+    buildGuideAppUrl(detailUrl, noticeId, campaignSearch(), "support_program"),
+  );
+  assert.deepEqual(Object.fromEntries(new URL(directPlatform).searchParams), {
+    notice: noticeId,
+    utm_source_platform: "GoogleAds",
+  });
+  assert.deepEqual(Object.fromEntries(new URL(detailPlatform).searchParams), {
+    detailNoticeId: noticeId,
+    utm_source_platform: "GoogleAds",
+  });
+
+  // 2) Multiple extended utm_* keys all survive on both paths.
+  const multiQuery = "?utm_source=naver&utm_source_platform=GoogleAds&utm_creative_format=video&notice=wrong&detailNoticeId=wrong";
+  const directMulti = visit([multiQuery], () =>
+    buildGuideAppUrl(startUrl, "smart-factory-2027", campaignSearch(), "guide", "sf_region_general"),
+  );
+  const detailMulti = visit([multiQuery, ""], () => buildGuideAppUrl(detailUrl, noticeId, campaignSearch(), "support_program"));
+  assert.deepEqual(Object.fromEntries(new URL(directMulti).searchParams), {
+    notice: noticeId,
+    utm_source: "naver",
+    utm_source_platform: "GoogleAds",
+    utm_creative_format: "video",
+  });
+  assert.deepEqual(Object.fromEntries(new URL(detailMulti).searchParams), {
+    detailNoticeId: noticeId,
+    utm_source: "naver",
+    utm_source_platform: "GoogleAds",
+    utm_creative_format: "video",
+  });
+
+  // 3) Duplicate keys resolve identically on direct click and detail-page navigation (first non-empty value wins).
+  const dupQuery = "?utm_source=old&utm_source=new&utm_id=old-id&utm_id=new-id";
+  const directDup = visit([dupQuery], () =>
+    buildGuideAppUrl(startUrl, "smart-factory-2027", campaignSearch(), "guide", "sf_region_general"),
+  );
+  const detailDup = visit([dupQuery, ""], () => buildGuideAppUrl(detailUrl, noticeId, campaignSearch(), "support_program"));
+  assert.deepEqual(Object.fromEntries(new URL(directDup).searchParams), {
+    notice: noticeId,
+    utm_source: "old",
+    utm_id: "old-id",
+  });
+  assert.deepEqual(Object.fromEntries(new URL(detailDup).searchParams), {
+    detailNoticeId: noticeId,
+    utm_source: "old",
+    utm_id: "old-id",
+  });
+});
+
+test("same-page query change via history.pushState replaces stale campaign and atTrackId", () => {
+  const values = new Map<string, string>();
+  const listeners = new Map<string, Set<() => void>>();
+  const location = { search: "?utm_content=part%26notice%3Dwrong&atTrackId=first" };
+  const history = {
+    pushState(_data: unknown, _title: string, url?: string | URL | null) {
+      if (typeof url === "string") {
+        const idx = url.indexOf("?");
+        location.search = idx >= 0 ? url.slice(idx) : "";
+      }
+    },
+    replaceState(_data: unknown, _title: string, url?: string | URL | null) {
+      if (typeof url === "string") {
+        const idx = url.indexOf("?");
+        location.search = idx >= 0 ? url.slice(idx) : "";
+      }
+    },
+  };
+  const mockWindow = {
+    location,
+    history,
+    sessionStorage: {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value),
+    },
+    addEventListener(type: string, fn: () => void) {
+      const set = listeners.get(type) ?? new Set();
+      set.add(fn);
+      listeners.set(type, set);
+    },
+    removeEventListener(type: string, fn: () => void) {
+      listeners.get(type)?.delete(fn);
+    },
+    dispatchEvent(event: Event) {
+      for (const fn of listeners.get(event.type) ?? []) fn();
+      return true;
+    },
+  };
+  const restoreWindow = replaceGlobal("window", mockWindow);
+  const restoreDocument = replaceGlobal("document", { referrer: "" });
+  try {
+    rememberLandingAttribution();
+    let notifications = 0;
+    const unsubscribe = subscribeLocationSearch(() => {
+      notifications += 1;
+    });
+    mockWindow.history.pushState(null, "", "/guides/smart-factory-2027?utm_source=next&atTrackId=new");
+    assert.equal(notifications, 1);
+    const noticeId = "d73a8964-4b57-b0bf-0c75-247c007bb1f9";
+    const nextUrl = new URL(
+      buildGuideAppUrl(
+        `https://app.docshunt.ai/start?notice=${noticeId}`,
+        "smart-factory-2027",
+        campaignSearch(),
+        "guide",
+        "sf_region_general",
+      ),
+    );
+    assert.deepEqual(Object.fromEntries(nextUrl.searchParams), {
+      notice: noticeId,
+      utm_source: "next",
+      atTrackId: "new",
+    });
+    unsubscribe();
+  } finally {
+    restoreDocument();
+    restoreWindow();
+  }
 });
