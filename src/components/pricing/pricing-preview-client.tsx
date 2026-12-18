@@ -12,7 +12,7 @@ import { getMasterPlanPhase, monthlyPlanPrices } from "./master-plan-schedule";
 type BillingCycle = "monthly" | "six-month";
 
 type Plan = {
-  name: "Free" | "Pro" | "Max";
+  name: "Pro" | "Max";
   description: string;
   monthlyPrice: string;
   sixMonthMonthlyPrice?: string;
@@ -27,17 +27,11 @@ const pricingAppUrl = `${APP_URL}/d?pricing=true`;
 
 const plans: Plan[] = [
   {
-    name: "Free",
-    description: "부담 없이 시작하기",
-    monthlyPrice: "0원",
-    sixMonthMonthlyPrice: "0원",
-    features: ["기본 사업계획서 최초 1회", "AI 시각자료 자동 생성·배치 1회", "사업 아이템 1개 · 저장공간 500MB"],
-  },
-  {
     name: "Pro",
     description: "사업계획서 작성부터 완성까지",
     monthlyPrice: `${monthlyPlanPrices.Pro.toLocaleString("ko-KR")}원`,
     features: [
+      "고급 AI 모델로 사업계획서 전체 작성",
       "기본·지원사업 사업계획서 작성",
       "양식 직접 업로드 · 한글 내보내기",
       "AI 문서 수정 · 근거자료 찾기",
@@ -154,30 +148,22 @@ function PriceCard({ plan, billingCycle }: { plan: Plan; billingCycle: BillingCy
         <p>{plan.description}</p>
       </div>
       <div className="pricing2026-price-offer">
-        {masterPlan && plan.name !== "Free" ? (
+        {masterPlan ? (
           <>
             <b>{plan.discount}</b>
             <del>{plan.monthlyPrice}</del>
           </>
         ) : null}
       </div>
-      <div
-        className="pricing2026-price"
-        aria-label={plan.name === "Free" ? "무료" : `${plan.name} ${price} ${masterPlan ? "월 환산" : "월 이용료"}`}
-      >
-        {plan.name === "Free" ? <strong>무료</strong> : <AnimatedPrice price={price} />}
-        {plan.name !== "Free" ? <span>{masterPlan ? "/월 환산" : "/월"}</span> : null}
+      <div className="pricing2026-price" aria-label={`${plan.name} ${price} ${masterPlan ? "월 환산" : "월 이용료"}`}>
+        <AnimatedPrice price={price} />
+        <span>{masterPlan ? "/월 환산" : "/월"}</span>
       </div>
       <div className="pricing2026-price-detail" style={masterPlan ? { minHeight: 36 } : undefined}>
-        {plan.name !== "Free" ? (
-          <span>{masterPlan ? <>6개월마다 {plan.sixMonthTotal} 결제 · 최초 결제가로 갱신</> : `매월 ${plan.monthlyPrice} 결제`}</span>
-        ) : null}
+        <span>{masterPlan ? <>6개월마다 {plan.sixMonthTotal} 결제 · 최초 결제가로 갱신</> : `매월 ${plan.monthlyPrice} 결제`}</span>
       </div>
       <div className="pricing2026-card-action">
-        <a
-          className="pricing2026-card-cta is-upgrade"
-          href={plan.name === "Free" ? APP_URL : `${pricingAppUrl}&pricingCycle=${masterPlan ? "SIX_MONTH" : "MONTHLY"}`}
-        >
+        <a className="pricing2026-card-cta is-upgrade" href={`${pricingAppUrl}&pricingCycle=${masterPlan ? "SIX_MONTH" : "MONTHLY"}`}>
           {plan.name} 시작하기
         </a>
       </div>
@@ -204,7 +190,6 @@ export function PricingPreviewClient({ initialNow }: { initialNow: number }) {
   }, [initialNow]);
   const phase = getMasterPlanPhase(now);
   const displayedPlans = plans.map((plan) => {
-    if (plan.name === "Free") return plan;
     const total = plan.name === "Pro" ? phase.pro : phase.max;
     const monthly = monthlyPlanPrices[plan.name];
     return {
