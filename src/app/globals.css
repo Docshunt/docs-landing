@@ -22031,8 +22031,10 @@ img {
 
 .pricing2026-plan-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 780px;
+  margin: 0 auto;
+  gap: 18px;
 }
 
 .pricing2026-card {
