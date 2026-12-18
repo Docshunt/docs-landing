@@ -225,7 +225,7 @@ export const manufacturingRobotAutomation2027Guide: GuidePage = {
   ],
   relatedPostSlugs: ["government-grant-self-funding", "grant-budget-settlement", "business-plan-schedule-budget-alignment", "2026"],
   ctaText:
-    "아직 로봇활용 제조혁신과 공정자동화 중 트랙을 고르기 전이거나 공통 기업·공정 개요를 먼저 정리하고 싶다면 기본 사업계획서로 초안을 준비할 수 있습니다. 확정된 3개 유형의 2027년 지정 양식은 위 트랙별 카드의 '이 양식으로 초안 만들기'에서 바로 시작하세요.",
+    "아직 로봇활용 제조혁신과 공정자동화 중 트랙을 고르기 전이거나 공통 기업·공정 개요를 먼저 정리하고 싶다면 기본 사업계획서로 초안을 준비할 수 있습니다. 각 유형의 접수 기간 중에는 위 트랙별 카드에서 2027년 지정 양식으로 바로 시작할 수 있습니다.",
   ctaNote: PC_CHROME_NOTE,
   verification: {
     note: "접수 마감시각(2027-01-21 17:00 KST), 도입·공급 컨소시엄 자격, 지원 한도, HWP 제출 형식과 별지 5종 요건은 중소벤처기업부 공고 제2026-662호(KIRIA 제2026-20호), 제2026-677호 수정 공고 원문과 운영 반영 3종 확정 공고 자료에서 확인했습니다.",

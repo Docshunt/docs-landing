@@ -119,6 +119,58 @@ test("트랙 카드 /start?notice 링크는 외부 utm이 없을 때만 기본 g
   });
 });
 
+test("확장 utm_* 태그와 중복 키를 보존하고 앱 제어 파라미터는 덮어쓰지 않는다", () => {
+  const noticeId = "d73a8964-4b57-b0bf-0c75-247c007bb1f9";
+  const startAppUrl = `https://app.docshunt.ai/start?notice=${noticeId}`;
+
+  // ?utm_source_platform=GoogleAds 단독 유입 시 기본 guide/owned로 덮어쓰지 않는다.
+  const platformOnly = new URL(
+    buildGuideAppUrl(startAppUrl, "smart-factory-2027", "?utm_source_platform=GoogleAds", "guide", "sf_region_general"),
+  );
+  assert.deepEqual(Object.fromEntries(platformOnly.searchParams), {
+    notice: noticeId,
+    utm_source_platform: "GoogleAds",
+  });
+
+  const exportPlatformOnly = new URL(buildGuideAppUrl(APP, "export-support-programs", "?utm_source_platform=GoogleAds"));
+  assert.deepEqual(Object.fromEntries(exportPlatformOnly.searchParams), {
+    utm_source_platform: "GoogleAds",
+  });
+
+  // 확장 utm_* 3종 동시 유입 시 전부 보존하고 notice/mode 같은 제어 파라미터는 무시한다.
+  const extended = new URL(
+    buildGuideAppUrl(
+      startAppUrl,
+      "smart-factory-2027",
+      "?utm_source=naver&utm_source_platform=GoogleAds&utm_creative_format=video&notice=evil&mode=basic",
+      "guide",
+      "sf_region_general",
+    ),
+  );
+  assert.deepEqual(Object.fromEntries(extended.searchParams), {
+    notice: noticeId,
+    utm_source: "naver",
+    utm_source_platform: "GoogleAds",
+    utm_creative_format: "video",
+  });
+
+  // 중복 키는 첫 번째 비어 있지 않은 값으로 통일된다.
+  const duplicate = new URL(
+    buildGuideAppUrl(
+      startAppUrl,
+      "smart-factory-2027",
+      "?utm_source=old&utm_source=new&utm_id=old-id&utm_id=new-id",
+      "guide",
+      "sf_region_general",
+    ),
+  );
+  assert.deepEqual(Object.fromEntries(duplicate.searchParams), {
+    notice: noticeId,
+    utm_source: "old",
+    utm_id: "old-id",
+  });
+});
+
 const found = (title, agency, noticeId) => {
   const match = guideForNotice(title, agency, noticeId);
   return match && [match.guide.slug, match.forOperators];

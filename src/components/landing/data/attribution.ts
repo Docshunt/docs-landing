@@ -8,7 +8,15 @@ export const ATTRIBUTION_KEYS = ["atTrackId", "utm_id", "utm_source", "utm_mediu
 
 const STORAGE_KEY = "docshunt:landing-attribution";
 
-export type Attribution = Partial<Record<(typeof ATTRIBUTION_KEYS)[number], string>>;
+export type Attribution = Record<string, string>;
+
+export function isAttributionKey(key: string): boolean {
+  return key === "atTrackId" || (key.startsWith("utm_") && key.length > 4);
+}
+
+export function hasUtm(attribution: Attribution): boolean {
+  return Object.keys(attribution).some((key) => key.startsWith("utm_") && Boolean(attribution[key]));
+}
 
 const SEARCH_ENGINES: ReadonlyArray<[RegExp, string]> = [
   [/(^|\.)google\./, "google"],
@@ -21,25 +29,26 @@ const SEARCH_ENGINES: ReadonlyArray<[RegExp, string]> = [
 
 const OWN_HOST = /(^|\.)docshunt\.ai$/;
 
-function readCampaign(read: (key: (typeof ATTRIBUTION_KEYS)[number]) => string | null | undefined): Attribution {
+export function attributionFromParams(params: Record<string, string | string[] | undefined>): Attribution {
   const result: Attribution = {};
-  for (const key of ATTRIBUTION_KEYS) {
-    const value = read(key)?.trim();
+  for (const [key, raw] of Object.entries(params)) {
+    if (!isAttributionKey(key) || Object.hasOwn(result, key)) continue;
+    const candidates = Array.isArray(raw) ? raw : [raw];
+    const value = candidates.map((item) => item?.trim()).find(Boolean);
     if (value) result[key] = value;
   }
   return result;
 }
 
-export function attributionFromParams(params: Record<string, string | string[] | undefined>): Attribution {
-  return readCampaign((key) => {
-    const raw = params[key];
-    return Array.isArray(raw) ? raw[0] : raw;
-  });
-}
-
+/** Collects non-empty utm_* and atTrackId values using a single rule: the first non-empty value wins for duplicate keys. */
 export function attributionFromSearch(search: string): Attribution {
-  const params = new URLSearchParams(search);
-  return readCampaign((key) => params.get(key));
+  const result: Attribution = {};
+  for (const [key, raw] of new URLSearchParams(search)) {
+    if (!isAttributionKey(key) || Object.hasOwn(result, key)) continue;
+    const value = raw.trim();
+    if (value) result[key] = value;
+  }
+  return result;
 }
 
 /** A source for visits without a campaign: search engines count as organic. */
@@ -55,7 +64,8 @@ export function attributionFromReferrer(referrer: string): Attribution {
   return engine ? { utm_source: engine, utm_medium: "organic" } : { utm_source: host.replace(/^www\./, ""), utm_medium: "referral" };
 }
 
-const hasCampaign = (attribution: Attribution) => ATTRIBUTION_KEYS.some((key) => Boolean(attribution[key]));
+const hasCampaign = (attribution: Attribution) =>
+  Object.keys(attribution).some((key) => isAttributionKey(key) && Boolean(attribution[key]));
 
 // Same rule as isWeakTouch in the app (docs-front marketingAttribution.ts): search, other sites and our own
 // buttons never replace a campaign. Our organic posts carry a utm_campaign, so they count as a campaign.
@@ -77,9 +87,8 @@ export function resolveAttribution(input: { search: string; stored: Attribution;
 
 export function appendAttribution(appUrl: string, attribution: Attribution): string {
   const url = new URL(appUrl);
-  for (const key of ATTRIBUTION_KEYS) {
-    const value = attribution[key];
-    if (value && !url.searchParams.has(key)) url.searchParams.set(key, value);
+  for (const [key, value] of Object.entries(attribution)) {
+    if (isAttributionKey(key) && value && !url.searchParams.has(key)) url.searchParams.set(key, value);
   }
   return url.toString();
 }
@@ -89,10 +98,13 @@ function readStored(): Attribution {
     const raw = window.sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
     const result: Attribution = {};
-    for (const key of ATTRIBUTION_KEYS) {
-      const value = parsed[key];
-      if (typeof value === "string" && value) result[key] = value;
+    for (const [key, value] of Object.entries(parsed)) {
+      if (isAttributionKey(key) && typeof value === "string") {
+        const trimmed = value.trim();
+        if (trimmed) result[key] = trimmed;
+      }
     }
     return result;
   } catch {
