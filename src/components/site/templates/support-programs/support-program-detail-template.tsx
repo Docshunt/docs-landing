@@ -65,7 +65,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
         {sourceLabel ? <p className="support-programs-eyebrow">{sourceLabel}</p> : null}
         <h1>{program.title}</h1>
         <p className="support-program-summary">{description}</p>
-        <SupportProgramGuideLink title={program.title} agency={program.organizingAgency} closed={closed} />
+        <SupportProgramGuideLink id={id} title={program.title} agency={program.organizingAgency} closed={closed} />
         <dl className="support-program-facts">
           {program.organizingAgency ? (
             <div>

@@ -1,6 +1,7 @@
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { BlogPostMeta } from "@/components/site/molecules/blog/blog-post-meta";
 import { BlogVerification } from "@/components/site/molecules/blog/blog-verification";
+import { GuideProgramComparison } from "@/components/site/molecules/guide/guide-program-comparison";
 import { GuideTable } from "@/components/site/molecules/guide/guide-table";
 import { GuideCta, GuideTopCta } from "@/components/site/organisms/guide/guide-cta";
 import { GuideFaq } from "@/components/site/organisms/guide/guide-faq";
@@ -34,13 +35,19 @@ export function GuidePageTemplate({ guide }: { guide: GuidePage }) {
           <div className="dh-seo-post guide-content">
             <GuideStatus status={guide.status} passed={hasPassed(guide.status.after?.at)} />
             <GuideShortcuts sections={guide.sections} />
+            {guide.quickBranches ? (
+              <section className="guide-quick-branches" aria-labelledby="quick-branches">
+                <h2 id="quick-branches">{guide.quickBranches.title}</h2>
+                <GuideProgramComparison items={guide.quickBranches.items} />
+              </section>
+            ) : null}
             {guide.summary && <GuideTable table={guide.summary} />}
-            <GuideTopCta campaign={guide.slug} button={guide.startButton} />
+            {!guide.hideTopCta ? <GuideTopCta campaign={guide.slug} button={guide.startButton} /> : null}
             <GuideBlockList blocks={guide.lead.map((text) => ({ type: "paragraph", text }))} keyPrefix="lead" campaign={guide.slug} />
             {guide.sections.map((section) => (
               <GuideSection key={section.id} section={section} campaign={guide.slug} />
             ))}
-            <GuideCta text={guide.ctaText} campaign={guide.slug} button={guide.startButton} />
+            <GuideCta text={guide.ctaText} campaign={guide.slug} button={guide.startButton} note={guide.ctaNote} />
             <GuideFaq faqs={guide.faqs} />
             <GuideRelatedPosts slugs={guide.relatedPostSlugs} />
           </div>

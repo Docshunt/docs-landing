@@ -33,6 +33,36 @@ const EXPORT_NOTICE_GUIDES: [RegExp, string][] = [
   ],
 ];
 
+/**
+ * 2027 스마트공장(7종)·로봇(2종)·공정자동화(1종) 안내는 제목·기관이 겹치는 전년도·중복·2차 대기·주관기관 모집 공고
+ * 오매칭을 원천 차단하기 위해 운영 확정 public_id 10종 화이트리스트로만 연결한다.
+ */
+const NOTICE_ID_GUIDES = new Map<string, string>([
+  // 2027 스마트공장 구축지원사업 운영 확정 7종
+  ["d73a8964-4b57-b0bf-0c75-247c007bb1f9", "smart-factory-2027"],
+  ["472c2ba4-12e3-9d9f-2d9c-c4f79836b929", "smart-factory-2027"],
+  ["c103897d-4821-edf4-6f1d-ad6ee81d140b", "smart-factory-2027"],
+  ["8664a41b-4dfe-3658-6ca5-5de753a5d579", "smart-factory-2027"],
+  ["6a2da9a2-0bca-0934-b5fe-7a0661ced6db", "smart-factory-2027"],
+  ["7551f428-a307-7612-d17c-5553e1087e12", "smart-factory-2027"],
+  ["8592d91b-cf9f-8f1c-5f24-5580338d8097", "smart-factory-2027"],
+  // 2027 로봇활용 제조혁신 2종 · 제조기반기업 공정자동화 1종 운영 확정 3종
+  ["c7bb53b9-e060-a49b-b023-e9b434e4935a", "manufacturing-robot-automation-2027"],
+  ["f5b39316-b439-30fc-6b95-52f2a182738d", "manufacturing-robot-automation-2027"],
+  ["63cbdb79-d01b-2a92-a97a-5d2ceb87062e", "manufacturing-robot-automation-2027"],
+]);
+
+function normalizeNoticeId(noticeId?: string | null) {
+  const trimmed = noticeId?.trim();
+  if (!trimmed) return undefined;
+  return (
+    trimmed
+      .replace(/^notice:/i, "")
+      .trim()
+      .toLowerCase() || undefined
+  );
+}
+
 /** 신청자가 아니라 운영 기관·공급 기업을 뽑는 공고 */
 const OPERATOR_NOTICE = /(?:(?:주관|운영|수행)\s*(?:기관|기업|단체)|공급\s*기업)\s*(?:및\s*과제\s*)?(?:(?:추가|신규|\d+차)\s*)?모집/;
 
@@ -40,7 +70,14 @@ const OPERATOR_NOTICE = /(?:(?:주관|운영|수행)\s*(?:기관|기업|단체)|
 const EVENT_NOTICE = /행사|세미나|설명회|특강|캠프|교육생|네트워킹|공유회|경진\s*대회|데이(?!터)|\bday\b/i;
 const GUIDES_WITHOUT_EVENTS = ["startup-central-university", "restart-success-package", "global-corporate-collaboration"];
 
-export function guideForNotice(title: string, agency?: string | null) {
+export function guideForNotice(title: string, agency?: string | null, noticeId?: string | null) {
+  const normalizedId = normalizeNoticeId(noticeId);
+  const idGuideSlug = normalizedId ? NOTICE_ID_GUIDES.get(normalizedId) : undefined;
+  if (idGuideSlug) {
+    const guide = findGuidePage(idGuideSlug);
+    return guide ? { guide, forOperators: false } : undefined;
+  }
+
   const name = title.replace(/\([^)]*\)/g, " ");
   const canBeExport = EXPORT_AGENCY.test(agency ?? "") && !/^\s*\[/.test(title);
   const programs = canBeExport ? [...NOTICE_GUIDES, ...EXPORT_NOTICE_GUIDES] : NOTICE_GUIDES;

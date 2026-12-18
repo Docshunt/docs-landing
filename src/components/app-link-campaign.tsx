@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { currentCampaign, rememberLandingAttribution, withCampaign } from "@/components/landing/data/attribution";
+import { currentCampaign, rememberLandingAttribution, subscribeLocationSearch, withCampaign } from "@/components/landing/data/attribution";
 import { APP_URL } from "@/seo/metadata";
 
 /**
@@ -12,7 +12,9 @@ import { APP_URL } from "@/seo/metadata";
 export function AppLinkCampaign() {
   useEffect(() => {
     rememberLandingAttribution();
+    const unsubscribe = subscribeLocationSearch(() => rememberLandingAttribution());
     const onPress = (event: Event) => {
+      rememberLandingAttribution();
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
       if (link?.origin === APP_URL) link.href = withCampaign(link.href, currentCampaign());
     };
@@ -20,6 +22,7 @@ export function AppLinkCampaign() {
     document.addEventListener("pointerdown", onPress, true);
     document.addEventListener("click", onPress, true);
     return () => {
+      unsubscribe();
       document.removeEventListener("pointerdown", onPress, true);
       document.removeEventListener("click", onPress, true);
     };

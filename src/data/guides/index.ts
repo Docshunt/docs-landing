@@ -3,8 +3,10 @@ import { exportSupportProgramsGuide } from "./export-support-programs";
 import { exportVoucherGuide } from "./export-voucher";
 import { globalCorporateCollaborationGuide } from "./global-corporate-collaboration";
 import { globalStrongSmesGuide } from "./global-strong-smes";
+import { manufacturingRobotAutomation2027Guide } from "./manufacturing-robot-automation-2027";
 import { regionalStartupPackageGuide } from "./regional-startup-package";
 import { restartSuccessPackageGuide } from "./restart-success-package";
+import { smartFactory2027Guide } from "./smart-factory-2027";
 import { startupCentralUniversityGuide } from "./startup-central-university";
 import { startupIntegratedNoticeGuide } from "./startup-integrated-notice";
 import { startupLeapPackageGuide } from "./startup-leap-package";
@@ -23,6 +25,8 @@ export const GUIDE_PAGES: GuidePage[] = [
   exportVoucherGuide,
   globalStrongSmesGuide,
   globalCorporateCollaborationGuide,
+  smartFactory2027Guide,
+  manufacturingRobotAutomation2027Guide,
 ];
 
 export function guidePath(slug: string) {
