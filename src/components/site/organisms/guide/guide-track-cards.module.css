@@ -78,6 +78,22 @@
   word-break: keep-all;
 }
 
+.caution p {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.attachmentRow {
+  margin-top: 8px !important;
+}
+
+.attachmentLink {
+  color: #1f5bbf !important;
+  font-weight: 700;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

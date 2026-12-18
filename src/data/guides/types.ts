@@ -24,10 +24,10 @@ export type GuideBlock =
         summary: string;
         highlights: string[];
         caution?: string;
+        /** 앱 공고 상세(/f/template?detailNoticeId=notice:{UUID})의 첨부 파일 탭으로 바로 여는 링크 문구 */
+        attachmentLinkLabel?: string;
         noticeId: string;
         utmContent: string;
-        primaryLabel?: string;
-        secondaryLabel?: string;
       }[];
     };
 

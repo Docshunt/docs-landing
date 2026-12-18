@@ -4,7 +4,7 @@
 // helpers carry the campaign (or, without one, the external referrer) into the
 // app link.
 
-export const ATTRIBUTION_KEYS = ["atTrackId", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
+export const ATTRIBUTION_KEYS = ["atTrackId", "utm_id", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
 
 const STORAGE_KEY = "docshunt:landing-attribution";
 
@@ -122,6 +122,42 @@ export function campaignSearch(): string {
   const stored = readStored();
   const { search } = window.location;
   return hasCampaign(stored) && visitCampaign({ search, stored }) === stored ? new URLSearchParams(stored).toString() : search;
+}
+
+const LOCATION_CHANGE_EVENT = "docshunt:location-change";
+let historyPatched = false;
+
+function patchHistoryEvents() {
+  if (typeof window === "undefined" || historyPatched || !window.history) return;
+  historyPatched = true;
+  for (const method of ["pushState", "replaceState"] as const) {
+    const original = window.history[method];
+    if (typeof original !== "function") continue;
+    window.history[method] = function patchedHistoryMethod(...args) {
+      const result = original.apply(this, args);
+      window.dispatchEvent(new Event(LOCATION_CHANGE_EVENT));
+      return result;
+    };
+  }
+}
+
+/** Re-syncs session attribution and notifies listeners whenever location.search changes on the same page. */
+export function subscribeLocationSearch(onChange: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  patchHistoryEvents();
+  let lastSearch = window.location.search;
+  const handleLocationChange = () => {
+    if (window.location.search === lastSearch) return;
+    lastSearch = window.location.search;
+    rememberLandingAttribution();
+    onChange();
+  };
+  window.addEventListener("popstate", handleLocationChange);
+  window.addEventListener(LOCATION_CHANGE_EVENT, handleLocationChange);
+  return () => {
+    window.removeEventListener("popstate", handleLocationChange);
+    window.removeEventListener(LOCATION_CHANGE_EVENT, handleLocationChange);
+  };
 }
 
 /** Adds the visit's campaign to an app link. A link that names its own source stays as it is. */

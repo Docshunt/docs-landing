@@ -8,6 +8,7 @@ import { GuideTrackCards } from "@/components/site/organisms/guide/guide-track-c
 import { hasPassed } from "@/components/site/molecules/guide/has-passed";
 import type { GuideBlock, GuideSection as GuideSectionData } from "@/data/guides/types";
 import { APP_URL } from "@/seo/metadata";
+import { supportProgramPath } from "@/server/support-programs";
 
 function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: string }) {
   switch (block.type) {
@@ -44,7 +45,16 @@ function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: stri
     case "formLinks":
       return <GuideFormLinks block={block} appOrigin={APP_URL} campaign={campaign} passed={hasPassed(block.until)} />;
     case "trackCards":
-      return <GuideTrackCards block={block} appOrigin={APP_URL} campaign={campaign} passed={hasPassed(block.until)} />;
+      return (
+        <GuideTrackCards
+          cards={block.cards.map((card) => ({ ...card, detailHref: supportProgramPath(card.noticeId) }))}
+          until={block.until}
+          pcNote={block.pcNote}
+          appOrigin={APP_URL}
+          campaign={campaign}
+          passed={hasPassed(block.until)}
+        />
+      );
   }
 }
 
