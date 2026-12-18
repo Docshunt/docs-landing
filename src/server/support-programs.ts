@@ -28,6 +28,8 @@ export type SupportProgram = {
   conditions?: SupportProgramCondition[] | undefined;
   /** 공고 첨부 파일 이름. 내려받기 주소는 만료되는 서명 주소라 쓰지 않는다. */
   attachmentNames?: string[] | undefined;
+  /** 신청서(사업계획서) 양식이 있어 바로 초안을 만들 수 있는지 여부. */
+  hasApplicationForm?: boolean | undefined;
   announcementSummary?:
     | {
         oneLine?: string | null | undefined;
@@ -135,6 +137,7 @@ function parseSupportProgram(value: unknown): SupportProgram {
     supportContent: stringArray(value.supportContent),
     conditions: parseConditions(value.eligibilityConditions, value.directCheckConditions),
     attachmentNames: parseAttachmentNames(value.attachments),
+    hasApplicationForm: typeof value.hasApplicationForm === "boolean" ? value.hasApplicationForm : undefined,
     announcementSummary: summary,
   };
 }
