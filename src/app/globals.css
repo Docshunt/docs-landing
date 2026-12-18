@@ -346,10 +346,42 @@ a {
 
 .support-program-cta a {
   display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border-radius: 10px;
   padding: 12px 18px;
   background: #17191f;
   color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .support-program-cta {
+    padding: 20px;
+  }
+
+  .support-program-cta a {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+  }
+}
+
+.support-program-start {
+  margin-top: 24px;
+}
+
+.support-program-start a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-radius: 14px;
+  padding: 0 24px;
+  background: #1e6df6;
+  color: #ffffff;
+  font-size: 17px;
   font-weight: 700;
   text-decoration: none;
 }

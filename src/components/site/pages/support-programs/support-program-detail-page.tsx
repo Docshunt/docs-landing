@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 import { SupportProgramDetailTemplate } from "@/components/site/templates/support-programs/support-program-detail-template";
 import { SupportProgramErrorTemplate } from "@/components/site/templates/support-programs/support-program-error-template";
 import { buildPageMetadata } from "@/seo/metadata";
+import { isSupportProgramClosed } from "@/seo/support-programs-xml";
 import {
   SupportProgramNotFoundError,
   fetchSupportProgramDetail,
-  supportProgramDescription,
   supportProgramId,
   supportProgramPath,
+  supportProgramSearchText,
 } from "@/server/support-programs";
 
 type SupportProgramDetailPageProps = {
@@ -38,8 +39,7 @@ export async function generateMetadata({ params }: SupportProgramDetailPageProps
     });
   }
   return buildPageMetadata({
-    title: `${program.title} | 지원사업 공고 | 독스헌트`,
-    description: supportProgramDescription(program),
+    ...supportProgramSearchText(program, isSupportProgramClosed(program, new Date())),
     path: supportProgramPath(supportProgramId(program)),
     rssPath: "/rss.xml",
   });

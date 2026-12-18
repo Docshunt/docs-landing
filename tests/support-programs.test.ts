@@ -14,8 +14,10 @@ const {
   fetchSupportProgramDetail,
   fetchSupportProgramListPage,
   safePostingUrl,
+  supportProgramAppUrl,
   supportProgramDescription,
   supportProgramPath,
+  supportProgramSearchText,
 } = require("../src/server/support-programs.ts") as typeof SupportProgramsModule;
 const { buildSupportProgramsRss, supportProgramSitemapUrls } =
   require("../src/seo/support-programs-xml.ts") as typeof SupportProgramsXmlModule;
@@ -220,4 +222,39 @@ test("builds escaped RSS and sitemap links to canonical detail pages", () => {
     { loc: "/support-programs/notice%3A178097", lastmod: "2026-09-09", priority: "0.7", changefreq: "daily" },
     { loc: "/support-programs/no-date", priority: "0.7", changefreq: "daily" },
   ]);
+});
+
+test("opens the notice draft only for an open notice with a form", () => {
+  const start = new URL(supportProgramAppUrl(program(), false));
+  assert.equal(start.pathname, "/start");
+  assert.equal(start.searchParams.get("notice"), "notice:178097");
+  for (const url of [supportProgramAppUrl(program(), true), supportProgramAppUrl(program({ hasApplicationForm: false }), false)]) {
+    assert.equal(new URL(url).pathname, "/f/template");
+    assert.equal(new URL(url).searchParams.get("detailNoticeId"), "notice:178097");
+  }
+});
+
+test("names the business plan in search text only when a draft can start", () => {
+  const open = supportProgramSearchText(program({ announcementSummary: { oneLine: "가".repeat(200) } }), false);
+  assert.match(open.title, /사업계획서 작성/);
+  assert.match(open.description, /2026년 9월 30일\(수\) 18:00 마감/);
+  assert.ok(open.description.length <= 160);
+  assert.doesNotMatch(supportProgramSearchText(program(), true).title, /사업계획서/);
+});
+
+test("reads a notice again without cache while its summary is missing", async () => {
+  const caches: (RequestCache | undefined)[] = [];
+  const items = [program({ announcementSummary: null }), program()];
+  globalThis.fetch = async (_input, init) => {
+    caches.push(init?.cache);
+    return apiResponse({ item: items[caches.length - 1] });
+  };
+  assert.equal((await fetchSupportProgramDetail("notice:fresh")).announcementSummary?.markdown, "# 지원 내용");
+  assert.deepEqual(caches, [undefined, "no-store"]);
+
+  globalThis.fetch = async (_input, init) => {
+    if (init?.cache === "no-store") throw new Error("offline");
+    return apiResponse({ item: program({ announcementSummary: null }) });
+  };
+  assert.equal((await fetchSupportProgramDetail("notice:still-empty")).title, program().title);
 });
