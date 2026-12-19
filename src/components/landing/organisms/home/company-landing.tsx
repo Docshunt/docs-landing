@@ -89,11 +89,9 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
             <WeeklyNoticesSection
               data={data}
               headingAs="h1"
-              showFreeBanner
               customHeading={{
                 line1: "공고만 고르세요,",
                 line2: "사업계획서는 써 드릴게요",
-                leadSuffix: `${data.thisWeekEndLabel}까지 마감순 · 몇 가지 질문에 답하면 공고 양식 그대로 채워 드려요.`,
               }}
             />
           </section>

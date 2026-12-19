@@ -22,7 +22,7 @@ export default async function ThisWeekPage() {
 
   return (
     <BlogPageShell mainClassName="this-week-main" pageClassName="this-week-page">
-      <WeeklyNoticesSection data={data} headingAs="h1" showFreeBanner />
+      <WeeklyNoticesSection data={data} headingAs="h1" />
     </BlogPageShell>
   );
 }

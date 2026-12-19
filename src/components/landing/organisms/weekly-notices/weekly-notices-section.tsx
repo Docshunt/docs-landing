@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { APP_URL } from "@/seo/metadata";
 import {
   WEEKLY_REGIONS,
   WEEKLY_SUPPORT_TYPES,
@@ -12,7 +11,6 @@ import {
   type WeeklyNoticeItem,
   type WeeklyNoticesData,
 } from "@/server/weekly-support-programs-model";
-import { appendAttribution, attributionFromSearch, currentAttribution } from "../../data/attribution";
 import styles from "./weekly-notices-section.module.css";
 
 type FilterKey = "w" | "r" | "t";
@@ -21,7 +19,6 @@ type WeeklyNoticesSectionProps = {
   data: WeeklyNoticesData;
   headingAs?: "h1" | "h2";
   embedded?: boolean;
-  showFreeBanner?: boolean;
   customHeading?: {
     line1: string;
     line2: string;
@@ -34,14 +31,6 @@ const AUDIENCE_OPTIONS: readonly { value: "" | AudienceKind; label: string }[] =
   { value: "pre", label: "예비창업자" },
   { value: "biz", label: "이미 사업 중" },
 ];
-
-function subscribeToLocation(onChange: () => void) {
-  window.addEventListener("popstate", onChange);
-  return () => window.removeEventListener("popstate", onChange);
-}
-
-const browserAttribution = () => new URLSearchParams(currentAttribution()).toString();
-const serverAttribution = () => "";
 
 function matchesFilters(item: WeeklyNoticeItem, audience: AudienceKind | null, regions: string[], types: string[]) {
   if (audience && !item.audience.includes(audience)) return false;
@@ -63,7 +52,7 @@ function filterGroups(groups: WeeklyDayGroup[], audience: AudienceKind | null, r
     .filter((group) => group.items.length > 0);
 }
 
-function NoticeDayGroups({ groups, draftHref }: { groups: WeeklyDayGroup[]; draftHref: (id: string) => string }) {
+function NoticeDayGroups({ groups }: { groups: WeeklyDayGroup[] }) {
   return (
     <>
       {groups.map((group) => (
@@ -89,15 +78,9 @@ function NoticeDayGroups({ groups, draftHref }: { groups: WeeklyDayGroup[]; draf
                     {item.supportAmount ? <b>{item.supportAmount}</b> : null}
                     {item.timeLabel ? <span>{item.timeLabel}</span> : null}
                   </div>
-                  {item.hasApplicationForm ? (
-                    <a className={styles.make} href={draftHref(item.id)} aria-label={`${item.title} 초안 만들기`}>
-                      초안 만들기
-                    </a>
-                  ) : (
-                    <Link className={`${styles.make} ${styles.makeView}`} href={item.detailPath} aria-label={`${item.title} 공고 보기`}>
-                      공고 보기
-                    </Link>
-                  )}
+                  <Link className={styles.make} href={item.detailPath} aria-label={`${item.title} 공고 보기`}>
+                    공고 보기
+                  </Link>
                 </li>
               );
             })}
@@ -108,33 +91,20 @@ function NoticeDayGroups({ groups, draftHref }: { groups: WeeklyDayGroup[]; draf
   );
 }
 
-export function WeeklyNoticesSection({
-  data,
-  headingAs = "h1",
-  embedded = false,
-  showFreeBanner = true,
-  customHeading,
-}: WeeklyNoticesSectionProps) {
+export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false, customHeading }: WeeklyNoticesSectionProps) {
   const barRef = useRef<HTMLDivElement>(null);
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null);
   const [audience, setAudience] = useState<AudienceKind | null>(null);
   const [regions, setRegions] = useState<string[]>([]);
   const [types, setTypes] = useState<string[]>([]);
-  const [nextOpen, setNextOpen] = useState(data.thisWeekCount === 0);
-
-  const attribution = attributionFromSearch(useSyncExternalStore(subscribeToLocation, browserAttribution, serverAttribution));
-
-  const draftHref = (id: string) => {
-    const url = new URL("/start", APP_URL);
-    url.searchParams.set("notice", id);
-    return appendAttribution(url.toString(), attribution);
-  };
 
   const filteredThisWeek = useMemo(() => filterGroups(data.thisWeek, audience, regions, types), [data.thisWeek, audience, regions, types]);
   const filteredNextWeek = useMemo(() => filterGroups(data.nextWeek, audience, regions, types), [data.nextWeek, audience, regions, types]);
+  const allGroups = useMemo(() => [...filteredThisWeek, ...filteredNextWeek], [filteredThisWeek, filteredNextWeek]);
 
   const thisWeekCount = useMemo(() => filteredThisWeek.reduce((sum, g) => sum + g.items.length, 0), [filteredThisWeek]);
   const nextWeekCount = useMemo(() => filteredNextWeek.reduce((sum, g) => sum + g.items.length, 0), [filteredNextWeek]);
+  const totalCount = thisWeekCount + nextWeekCount;
 
   const hasFilters = Boolean(audience || regions.length || types.length);
 
@@ -170,11 +140,7 @@ export function WeeklyNoticesSection({
     setOpenFilter(null);
   };
 
-  const okLabel = thisWeekCount
-    ? `이번 주 공고 ${thisWeekCount}개 보기`
-    : nextWeekCount
-      ? `다음 주 공고 ${nextWeekCount}개 보기`
-      : "맞는 공고가 없어요";
+  const okLabel = totalCount ? `공고 ${totalCount}개 보기` : "맞는 공고가 없어요";
 
   const audienceLabel = audience === "pre" ? "예비창업자" : audience === "biz" ? "이미 사업 중" : "신청 대상";
   const regionLabel = regions.length === 0 ? "지역" : regions.length === 1 ? regions[0]! : `${regions[0]} 외 ${regions.length - 1}`;
@@ -199,11 +165,11 @@ export function WeeklyNoticesSection({
           </>
         )}
       </Heading>
-      <p className={styles.lead}>
-        {customHeading?.leadSuffix
-          ? `${data.thisWeekEndLabel}까지 마감 공고 ${thisWeekCount}개 · ${customHeading.leadSuffix}`
-          : `${data.thisWeekEndLabel}까지, 마감이 가까운 순서예요.`}
-      </p>
+      {!customHeading ? (
+        <p className={styles.lead}>{`${data.thisWeekEndLabel}까지, 마감이 가까운 순서예요.`}</p>
+      ) : customHeading.leadSuffix ? (
+        <p className={styles.lead}>{customHeading.leadSuffix}</p>
+      ) : null}
 
       <div ref={barRef} className={`${styles.bar} ${openFilter ? styles.barOpen : ""}`} role="group" aria-label="공고 조건 고르기">
         {openFilter ? <div className={styles.backdrop} aria-hidden="true" onClick={() => setOpenFilter(null)} /> : null}
@@ -317,46 +283,15 @@ export function WeeklyNoticesSection({
         ) : null}
       </div>
 
-      {thisWeekCount > 0 ? (
-        <NoticeDayGroups groups={filteredThisWeek} draftHref={draftHref} />
+      {totalCount > 0 ? (
+        <NoticeDayGroups groups={allGroups} />
       ) : (
         <div className={styles.empty}>
-          {nextWeekCount > 0 ? (
-            <>
-              고른 조건에 맞는 공고가 이번 주에는 없어요.
-              <br />
-              다음 주 마감 공고를 먼저 보여 드릴게요.
-            </>
-          ) : (
-            <>
-              고른 조건에 맞는 공고가 없어요.
-              <br />
-              조건을 하나 빼고 다시 찾아보세요.
-            </>
-          )}
+          고른 조건에 맞는 공고가 없어요.
+          <br />
+          조건을 하나 빼고 다시 찾아보세요.
         </div>
       )}
-
-      {nextWeekCount > 0 ? (
-        <details className={styles.next} open={thisWeekCount === 0 || nextOpen} onToggle={(event) => setNextOpen(event.currentTarget.open)}>
-          <summary className={styles.nextSummary}>
-            다음 주 마감 공고 <b>{nextWeekCount}개</b>
-          </summary>
-          <NoticeDayGroups groups={filteredNextWeek} draftHref={draftHref} />
-        </details>
-      ) : null}
-
-      {showFreeBanner ? (
-        <div className={styles.freeBanner}>
-          <div>
-            <b>맞는 공고가 없나요?</b>
-            <span>사업을 한 줄만 적으면 기본 사업계획서 초안을 무료로 써 드려요.</span>
-          </div>
-          <Link className={styles.freeBannerLink} href="/">
-            무료로 초안 만들기
-          </Link>
-        </div>
-      ) : null}
     </div>
   );
 }
