@@ -40,6 +40,8 @@ export function llmsTxt(origin: string) {
 - HWP를 HWPX로 변환하는 방법: ${siteUrl("/how_to_convert_hwpx")}
 - 독스헌트 사용자 후기: ${siteUrl("/review")}
 - 사업계획서·지원사업 가이드: ${siteUrl("/blog_list")}
+- 이번 주 마감 지원사업 공고: ${siteUrl("/this-week")}
+- 기존 창업자용 지원사업 공고 찾기: ${siteUrl("/companies")}
 - 최신 지원사업 공고: ${siteUrl("/support-programs")}
 ${GUIDE_PAGES.map(({ heading, slug, description }) => `- [${heading}](${siteUrl(guidePath(slug))}) — ${description}`).join("\n")}
 - 블로그 카테고리 허브:
