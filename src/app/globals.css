@@ -340,31 +340,6 @@ a {
   line-height: 1.6;
 }
 
-.support-program-cta {
-  margin-top: 48px;
-  border-radius: 16px;
-  padding: 28px;
-  background: #f7f8fa;
-}
-
-.support-program-cta p {
-  margin: 0 0 16px;
-  color: #17191f;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.support-program-cta a {
-  display: inline-flex;
-  border-radius: 10px;
-  padding: 12px 18px;
-  background: #17191f;
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
 .support-program-floating-cta {
   position: fixed;
   left: 50%;
