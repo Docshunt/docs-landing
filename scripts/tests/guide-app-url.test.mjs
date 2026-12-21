@@ -285,8 +285,8 @@ test("스마트공장 7종과 로봇 2종·공정자동화 1종은 운영 확정
   }
   const id = smartFactory7[0][0];
   const listings = "https://www.smart-factory.kr/usr/bg/ba/ma/bsnsPbanc";
-  assert.deepEqual(smartFactoryLinks(id, notice), { notice, portal: listings });
-  assert.deepEqual(smartFactoryLinks(id, listings), { notice, portal: listings });
+  assert.deepEqual(smartFactoryLinks(id, notice), { notice, portal });
+  assert.deepEqual(smartFactoryLinks(id, listings), { notice, portal });
   for (const other of [null, undefined, "javascript:alert(1)", portal + "?revision=2", notice + "&revision=2"]) {
     assert.equal(smartFactoryLinks(id, other), undefined);
   }
