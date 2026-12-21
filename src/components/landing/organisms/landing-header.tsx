@@ -2,6 +2,7 @@
 
 import type { MouseEventHandler } from "react";
 
+import { useLandingLoginStatus } from "@/components/landing-login-status";
 import { APP_URL } from "@/seo/metadata";
 import { LandingBox, LandingButton, LandingImage, LandingLink, LandingText } from "../design-system/atoms";
 
@@ -16,6 +17,7 @@ type LandingHeaderProps = {
 };
 
 export function LandingHeader({ mobileMenuOpen, onLogoClick, onStart, onToggleMenu, scrolled }: LandingHeaderProps) {
+  const loggedIn = useLandingLoginStatus();
   return (
     <LandingBox as="header" className={`site-header ${scrolled ? "scrolled" : ""}`} aria-label="독스헌트 사이트 내비게이션">
       <LandingLink className="logo-link" href="/" aria-label="독스헌트 홈" onClick={onLogoClick}>
@@ -42,9 +44,9 @@ export function LandingHeader({ mobileMenuOpen, onLogoClick, onStart, onToggleMe
         </LandingLink>
       </LandingBox>
       <LandingBox className="header-actions">
-        <LandingLink className="header-button primary" href={APP_URL} onClick={onStart}>
+        <LandingLink className="header-button primary" href={APP_URL} onClick={loggedIn ? undefined : onStart}>
           <LandingText as="span" className="desktop-label">
-            무료로 시작하기
+            {loggedIn ? "앱으로 가기" : "무료로 시작하기"}
           </LandingText>
         </LandingLink>
         <LandingButton

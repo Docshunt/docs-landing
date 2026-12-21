@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 import { AccessibleMobileMenu } from "@/components/accessible-mobile-menu";
+import { HeaderPrimaryCta } from "@/components/header-primary-cta";
 import { FooterGuideLinks } from "@/components/site/molecules/guide-links/guide-nav-links";
-import { APP_URL } from "@/seo/metadata";
 
 const assets = "/docshunt-assets";
 const siteNavLinks = [
@@ -26,9 +26,7 @@ export function BlogHeader() {
         ))}
       </nav>
       <div className="header-actions">
-        <a className="header-button primary" href={APP_URL}>
-          무료로 시작하기
-        </a>
+        <HeaderPrimaryCta />
         <AccessibleMobileMenu className="blog-header-mobile-menu" summaryClassName="menu-button">
           <nav className="mobile-menu" aria-label="모바일 메뉴">
             {siteNavLinks.map((link) => (
