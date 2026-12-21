@@ -1,7 +1,7 @@
 import type { GuidePage } from "./types";
 
-const MSS_SMART_FACTORY_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072666&parentSeq=1072666";
-const SMART_FACTORY_PORTAL = "https://www.smart-factory.kr/usr/bg/ba/ma/bsnsPbanc";
+export const MSS_SMART_FACTORY_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072666&parentSeq=1072666";
+export const SMART_FACTORY_PORTAL = "https://www.smart-factory.kr/";
 
 /** 2027년 스마트공장 구축지원사업 접수 마감(KST). 상태 상자와 트랙 카드 작성 CTA가 이 시각에 함께 바뀐다. */
 const SMART_FACTORY_DEADLINE = "2027-01-06T17:00:00+09:00";
@@ -370,7 +370,7 @@ export const smartFactory2027Guide: GuidePage = {
     note: "접수 마감시각(2027-01-06 17:00 KST), 지원 자격, 지원 한도, AAS 첨부 기준과 주관기관별 요건은 중소벤처기업부 공고 제2026-637호 원문과 별첨1-1·1-2·1-3·2, 운영 반영 7종 확정 공고 자료에서 확인했습니다.",
     sources: [
       { label: "중소벤처기업부, 2027년 스마트공장 구축지원사업 모집공고(제2026-637호)", url: MSS_SMART_FACTORY_2027 },
-      { label: "스마트공장 사업관리시스템 사업공고 (smart-factory.kr)", url: SMART_FACTORY_PORTAL },
+      { label: "스마트공장 사업관리시스템 (smart-factory.kr)", url: SMART_FACTORY_PORTAL },
     ],
   },
 };

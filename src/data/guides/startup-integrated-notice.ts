@@ -1,6 +1,7 @@
 import type { GuidePage } from "./types";
 
 const K_STARTUP_NOTICE = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=";
+const OPEN_NOTICES = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do";
 const INTEGRATED_NOTICE_2026 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1064197&parentSeq=1064197";
 
 /**
@@ -29,8 +30,13 @@ export const startupIntegratedNoticeGuide: GuidePage = {
   sections: [
     {
       id: "choose",
+      shortcutLabel: "사업별 양식·예시",
       heading: "내 창업 단계에 맞는 6개 사업 비교 (2026 기준)",
       blocks: [
+        {
+          type: "paragraph",
+          text: "아래 2026년 공고는 접수가 끝났습니다. 양식과 예시는 연습에 쓰고, 새 접수 일정과 제출 서식은 [2027 공고 확인](/guides/startup-integrated-notice#checklist)에서 구분해 보세요.",
+        },
         { type: "subheading", text: "예비창업과 새 업종 창업" },
         {
           type: "programComparison",
@@ -65,7 +71,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
               links: [
                 { label: "상세 안내", href: "/guides/early-startup-package" },
                 { label: "양식 문항", href: "/guides/early-startup-package#form" },
-                { label: "작성 예시", href: "/guides/early-startup-package#evidence" },
+                { label: "사업비 예시", href: "/guides/early-startup-package#evidence" },
               ],
             },
             {
@@ -75,7 +81,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
               links: [
                 { label: "상세 안내", href: "/guides/youth-startup-academy" },
                 { label: "신청서 문항", href: "/guides/youth-startup-academy#form" },
-                { label: "작성 예시", href: "/guides/youth-startup-academy#evidence" },
+                { label: "판매 실적 예시", href: "/guides/youth-startup-academy#evidence" },
               ],
             },
           ],
@@ -220,6 +226,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
     },
     {
       id: "timeline",
+      shortcutLabel: "2026 공고 일정",
       heading: "2026년엔 어떤 순서로 사업별 공고가 나왔나요",
       blocks: [
         {
@@ -322,6 +329,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
     },
     {
       id: "checklist",
+      shortcutLabel: "2027 공고 확인",
       heading: "통합공고가 나오면 먼저 볼 세 가지",
       blocks: [
         {
@@ -330,7 +338,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
           items: [
             "'사업별 주요 내용' 표에 내가 낼 사업 이름이 있는지 봅니다. 표에 없다고 바로 없어진 것은 아닙니다. 모두의 창업은 2026 통합공고에 없었지만 추경으로 운영됐습니다.",
             "같은 줄의 예산과 '사업 공고일'(예정 월)을 2026 값과 비교합니다. 예산이 크게 줄거나 늘면 선정 규모도 달라질 수 있습니다.",
-            "'지원대상' 칸의 업력·나이 기준이 내 상황과 맞는지 봅니다. 그다음 K-Startup '사업공고'에서 그 사업의 모집공고를 기다립니다.",
+            `[K-Startup 모집중 공고](${OPEN_NOTICES})에서 사업명으로 검색하세요. 신청자 대상이 예비창업자·창업기업·입교생·참여자인지, 모집 연도·트랙·마감 시각이 맞는지 확인하고 해당 공고의 양식이나 온라인 입력 안내를 쓰세요. 운영기관·주관기관·멘토기관 모집은 참여자 접수와 별개입니다.`,
           ],
         },
       ],

@@ -111,6 +111,22 @@ test("requests the public latest list API and parses its envelope", async () => 
   await assert.rejects(fetchSupportProgramListPage(0), SupportProgramUpstreamError);
 });
 
+test("recognizes only known Bizinfo cutoff conditions and preserves a separate deadline", async () => {
+  for (const [source, applicationPeriodCondition, expected] of [
+    ["bizinfo", "until_budget_exhausted", "예산 소진 시까지"],
+    ["bizinfo", "until_recruitment_filled", "모집 완료 시까지"],
+    ["bizinfo", undefined, undefined],
+    ["bizinfo", "임의의 원문", undefined],
+    ["kstartup", "until_recruitment_filled", undefined],
+  ] as const) {
+    const item = program({ source, applicationPeriodCondition });
+    globalThis.fetch = async () => apiResponse({ item });
+    const detail = await fetchSupportProgramDetail(item.productFileId);
+    assert.equal(detail.applicationPeriodLabel, expected);
+    assert.equal(detail.deadline, item.deadline);
+  }
+});
+
 test("distinguishes a missing detail from an upstream failure", async () => {
   globalThis.fetch = async () => new Response("not found", { status: 404 });
   await assert.rejects(fetchSupportProgramDetail("missing-id"), SupportProgramNotFoundError);

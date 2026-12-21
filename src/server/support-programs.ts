@@ -14,6 +14,7 @@ export type SupportProgram = {
   source?: string | null | undefined;
   title: string;
   organizingAgency?: string | null | undefined;
+  applicationPeriodLabel?: string | undefined;
   deadline?: string | null | undefined;
   deadlineDateOnly?: boolean | undefined;
   createdAt?: string | null | undefined;
@@ -99,6 +100,13 @@ function parseAttachmentNames(value: unknown) {
   return [...new Set(names)];
 }
 
+function applicationPeriodLabel(item: JsonObject) {
+  if (item.source !== "bizinfo") return undefined;
+  if (item.applicationPeriodCondition === "until_budget_exhausted") return "예산 소진 시까지";
+  if (item.applicationPeriodCondition === "until_recruitment_filled") return "모집 완료 시까지";
+  return undefined;
+}
+
 function parseSupportProgram(value: unknown): SupportProgram {
   if (
     !isObject(value) ||
@@ -125,6 +133,7 @@ function parseSupportProgram(value: unknown): SupportProgram {
     source: optionalString(value.source),
     title: value.title,
     organizingAgency: optionalString(value.organizingAgency),
+    applicationPeriodLabel: applicationPeriodLabel(value),
     deadline: optionalString(value.deadline),
     deadlineDateOnly: typeof value.deadlineDateOnly === "boolean" ? value.deadlineDateOnly : undefined,
     createdAt: optionalString(value.createdAt),

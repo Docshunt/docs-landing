@@ -10,7 +10,13 @@ export type GuideBlock =
   | { type: "subheading"; text: string }
   | { type: "programComparison"; items: { name: string; summary: string; links: { label: string; href: string }[] }[] }
   /** 만든 예시 문장. 화면에는 '예시'와 실제 합격작이 아니라는 안내가 붙는다. */
-  | { type: "example"; title: string; before: string; after: string }
+  | {
+      type: "example";
+      title: string;
+      before: string;
+      after: string;
+      writingNotes?: { evidence: string; formLocation: string };
+    }
   /** 앱에서 공고 양식을 여는 링크 묶음. until(시간대까지 쓴 ISO 8601)이 지나면 배포 없이 사라진다. */
   | { type: "formLinks"; text: string; until: string; links: { path: `/${string}`; label: string }[] }
   /** 공고 트랙별 2단 CTA 카드(/start?notice=... + /support-programs/...). until이 지나면 작성 CTA만 숨긴다. */

@@ -294,8 +294,15 @@ a {
   white-space: pre-wrap;
 }
 
-.support-program-original {
+.support-program-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 32px;
+}
+
+.support-program-sources .support-program-original {
+  margin-top: 0;
 }
 
 .support-program-closed {

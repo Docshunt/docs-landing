@@ -1,4 +1,5 @@
 import { findGuidePage } from "./index";
+import { MSS_SMART_FACTORY_2027, SMART_FACTORY_PORTAL } from "./smart-factory-2027";
 
 /**
  * 공고 제목 → 그 사업의 안내 페이지. 위에서부터 처음 맞는 줄을 쓴다.
@@ -61,6 +62,18 @@ function normalizeNoticeId(noticeId?: string | null) {
       .trim()
       .toLowerCase() || undefined
   );
+}
+
+const LEGACY_SMART_FACTORY_LIST = "https://www.smart-factory.kr/usr/bg/ba/ma/bsnsPbanc";
+
+/** 대상 7종의 공식 원문과 신청처를 구분한다. 새 정정 공고 주소가 들어오면 그 값을 우선한다. */
+export function smartFactoryLinks(id: string, postingUrl: string | null | undefined) {
+  const key = normalizeNoticeId(id);
+  if (!key || NOTICE_ID_GUIDES.get(key) !== "smart-factory-2027") return undefined;
+  if (postingUrl === MSS_SMART_FACTORY_2027 || postingUrl === SMART_FACTORY_PORTAL || postingUrl === LEGACY_SMART_FACTORY_LIST) {
+    return { notice: MSS_SMART_FACTORY_2027, portal: SMART_FACTORY_PORTAL };
+  }
+  return undefined;
 }
 
 /** 신청자가 아니라 운영 기관·공급 기업을 뽑는 공고 */
