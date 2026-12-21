@@ -141,6 +141,7 @@ import { post140 } from "./00140-1인-창조기업-혼자-창업하면-다-해�
 import { post141 } from "./00141-청년창업지원금-받는-돈과-갚는-돈부터-나눠야-신청할-곳이-보입니다";
 import { post142 } from "./00142-손익분기점-계산-사업계획서에-월-판매량과-버틸-자금까지-쓰는-법";
 import { post143 } from "./00143-시제품-제작-비용-지원금으로-내려면-업체-계약-전에-볼-것";
+import { post144 } from "./00144-2027년-5극3특-성장엔진-사업화-지원사업-신청요건-7개-권역-RFP-서식1-작성-가이드";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -151,6 +152,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "5geuk3teuk-growth-engine-2027": { category: "support-programs" },
   "prototype-cost-startup-grant": { category: "support-programs" },
   "break-even-point-business-plan": { category: "business-plan-writing" },
   "youth-startup-grant-types": { category: "support-programs" },
@@ -333,6 +335,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post144,
   post143,
   post142,
   post141,
