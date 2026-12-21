@@ -28,6 +28,9 @@ export function HwpxGuidePageTemplate() {
             보관하세요.
           </p>
           <p>
+            <Link href="#docshunt-formats">독스헌트에 올리거나 내려받을 때 지원하는 형식</Link>
+          </p>
+          <p>
             <Link href="/">독스헌트 홈으로 돌아가기</Link>
           </p>
         </header>
@@ -58,9 +61,11 @@ export function HwpxGuidePageTemplate() {
             <li>제출처가 요구하는 확장자를 확인하세요. 파일 이름의 .hwp만 .hwpx로 바꾸면 문서 형식은 그대로입니다.</li>
           </ul>
         </section>
-        <section>
+        <section id="docshunt-formats" style={{ scrollMarginTop: 80 }}>
           <h2>독스헌트에서 사업계획서를 쓸 때도 변환해야 하나요?</h2>
-          <p>독스헌트 Pro 이상에서는 HWP와 HWPX 양식을 그대로 올릴 수 있습니다. 완성한 문서는 HWPX로 내려받습니다.</p>
+          <p>
+            양식을 먼저 변환할 필요는 없습니다. Pro 이상에서는 HWP와 HWPX 양식을 그대로 올릴 수 있고, 완성한 문서는 HWPX로 내려받습니다.
+          </p>
           <p>
             양식에 어떤 내용을 채울지 고민된다면{" "}
             <Link href="/sample#sample-forms">초기창업패키지 일정표와 청년창업사관학교 매출 목표 작성 예시</Link>를 확인하세요.

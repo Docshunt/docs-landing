@@ -1,3 +1,4 @@
+import { GuideRichText } from "@/components/site/molecules/guide/guide-rich-text";
 import type { GuideBlock } from "@/data/guides/types";
 
 type GuideExampleProps = {
@@ -14,6 +15,18 @@ export function GuideExample({ example }: GuideExampleProps) {
         <dd>{example.before}</dd>
         <dt>고친 뒤</dt>
         <dd>{example.after}</dd>
+        {example.writingNotes && (
+          <>
+            <dt>근거로 준비할 자료</dt>
+            <dd>
+              <GuideRichText text={example.writingNotes.evidence} />
+            </dd>
+            <dt>공식 양식에서 찾기</dt>
+            <dd>
+              <GuideRichText text={example.writingNotes.formLocation} />
+            </dd>
+          </>
+        )}
       </dl>
       <p className="guide-example-disclaimer">설명을 위해 만든 문장입니다. 실제 합격 사업계획서가 아니며 숫자도 가상입니다.</p>
     </div>

@@ -13,6 +13,7 @@ import {
   resolveAttribution,
   subscribeLocationSearch,
   withCampaign,
+  withBlogCtaCampaign,
 } from "../src/components/landing/data/attribution.ts";
 import { buildGuideAppUrl } from "../src/components/site/molecules/guide/guide-app-url.ts";
 
@@ -250,6 +251,48 @@ test("links that name their own source stay as they are", () => {
   const blog = "https://app.docshunt.ai/f/template?utm_source=blog&utm_medium=owned";
   assert.equal(withCampaign(blog, ad), blog);
   assert.equal(withCampaign(PRICING, {}), PRICING);
+});
+
+const blogSlug = "article-a";
+const blogNoticeId = "d73a8964-4b57-b0bf-0c75-247c007bb1f9";
+const blogDefaults = { utm_source: "blog", utm_medium: "owned", utm_campaign: blogSlug, utm_content: "blog_cta" };
+const blogCta = `https://app.docshunt.ai/f/template?detailNoticeId=${blogNoticeId}&${new URLSearchParams(blogDefaults)}`;
+const blogParams = (searches: string[]) => {
+  const href = visit(searches, () => withBlogCtaCampaign(blogCta, blogSlug, currentCampaign()));
+  assert.ok(href);
+  return Object.fromEntries(new URL(href).searchParams);
+};
+
+test("an authored blog fallback follows the visit across articles and keeps the fixed notice ID", () => {
+  const query =
+    "?utm_source=naver_blog&utm_medium=organic&utm_campaign=example&utm_id=42&atTrackId=track&detailNoticeId=wrong&input=ignored";
+  assert.deepEqual(blogParams([query, "", "?utm_medium=owned&utm_campaign=another-article", "?utm_source=%20"]), {
+    detailNoticeId: blogNoticeId,
+    utm_source: "naver_blog",
+    utm_medium: "organic",
+    utm_campaign: "example",
+    utm_id: "42",
+    atTrackId: "track",
+  });
+});
+
+test("direct or blank tags keep blog defaults, and a tracking ID alone adds to them", () => {
+  assert.deepEqual(blogParams([""]), { detailNoticeId: blogNoticeId, ...blogDefaults });
+  assert.deepEqual(blogParams(["?utm_source=%20&utm_medium=&input=ignored"]), { detailNoticeId: blogNoticeId, ...blogDefaults });
+  assert.deepEqual(blogParams(["?atTrackId=track"]), { detailNoticeId: blogNoticeId, ...blogDefaults, atTrackId: "track" });
+});
+
+test("an explicit campaign or guide CTA is not treated as a blog fallback", () => {
+  for (const href of [
+    blogCta.replace("utm_campaign=article-a", "utm_campaign=editorial"),
+    blogCta.replace("utm_content=blog_cta", "utm_content=special-cta"),
+    blogCta.replace("utm_source=blog", "utm_source=guide"),
+    blogCta + "&utm_id=explicit",
+  ]) {
+    assert.equal(withBlogCtaCampaign(href, blogSlug, ad), undefined);
+    assert.equal(withCampaign(href, ad), href);
+  }
+  assert.equal(withBlogCtaCampaign(blogCta, "article-b", ad), undefined);
 });
 
 test("a search visit without a campaign adds nothing outside the home entry", () => {

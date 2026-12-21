@@ -106,6 +106,24 @@ test("each comparison row renders its summary before separately named links", as
   assert.equal(expected.size, 0);
 });
 
+test("priority examples keep their proof and official form together in server HTML", async () => {
+  for (const [slug, noticeId, proof] of [
+    ["early-startup-package", "176019", "기판 설계 견적서"],
+    ["youth-startup-academy", "176107", "팝업 정산서"],
+  ]) {
+    const html = await page(`/guides/${slug}`);
+    const shortcuts = html.match(/<nav class="guide-shortcuts"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.ok(shortcuts, slug);
+    assert.equal(anchorHrefs(shortcuts[1])[0], "#evidence", slug);
+    const definitionList = section(html, "evidence").match(/<dl>([\s\S]*?)<\/dl>/);
+    assert.ok(definitionList, slug);
+    const entries = [...definitionList[1].matchAll(/<dt>[^<]+<\/dt><dd>([\s\S]*?)<\/dd>/g)].map(([, value]) => value);
+    assert.equal(entries.length, 4, slug);
+    assert.ok(entries[2].includes(proof), slug);
+    assert.deepEqual(anchorHrefs(entries[3]), [noticeUrl(noticeId)], slug);
+  }
+});
+
 test("the existing search URLs and visible Article and FAQ data agree in the server HTML", async () => {
   for (const path of [hubPath, ...guides.map(([slug]) => `/guides/${slug}`)]) {
     const html = await page(path);

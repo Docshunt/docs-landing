@@ -1,7 +1,7 @@
 import type { GuidePage } from "./types";
 
-const MSS_SMART_FACTORY_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072666&parentSeq=1072666";
-const SMART_FACTORY_PORTAL = "https://www.smart-factory.kr/usr/bg/ba/ma/bsnsPbanc";
+export const MSS_SMART_FACTORY_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072666&parentSeq=1072666";
+export const SMART_FACTORY_PORTAL = "https://www.smart-factory.kr/usr/bg/ba/ma/bsnsPbanc";
 
 /** 2027년 스마트공장 구축지원사업 접수 마감(KST). 상태 상자와 트랙 카드 작성 CTA가 이 시각에 함께 바뀐다. */
 const SMART_FACTORY_DEADLINE = "2027-01-06T17:00:00+09:00";

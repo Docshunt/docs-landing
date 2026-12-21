@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { GuideAppLink } from "@/components/site/molecules/guide/guide-app-link";
 import { SupportProgramGuideLink } from "@/components/site/organisms/support-programs/support-program-guide-link";
+import { smartFactoryLinks } from "@/data/guides/notice-programs";
 import { APP_URL, breadcrumbJsonLd, webPageJsonLd } from "@/seo/metadata";
 import { isSupportProgramClosed } from "@/seo/support-programs-xml";
 import {
@@ -39,7 +40,8 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
   const id = supportProgramId(program);
   const path = supportProgramPath(id);
   const description = supportProgramDescription(program);
-  const postingUrl = safePostingUrl(program.postingUrl);
+  const factory = smartFactoryLinks(id, program.postingUrl);
+  const postingUrl = safePostingUrl(factory?.notice ?? program.postingUrl);
   const supportContent = program.supportContent;
   const sourceLabel = supportProgramSourceLabel(program.source);
   const deadline = formatSupportProgramDeadline(program);
@@ -81,6 +83,12 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
                 {deadline}
                 {closed ? <span className="support-program-closed">접수 마감</span> : null}
               </dd>
+            </div>
+          ) : null}
+          {!closed && program.applicationPeriodLabel ? (
+            <div>
+              <dt>접수 조건</dt>
+              <dd>{program.applicationPeriodLabel} · 현재 접수 여부는 수행기관에 확인하세요.</dd>
             </div>
           ) : null}
           {program.supportAmount ? (
@@ -150,9 +158,16 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
           독스헌트가 공고문을 요약한 내용입니다. 신청 전에 원문 공고에서 자격과 마감 시간을 꼭 다시 확인하세요.
         </p>
         {postingUrl ? (
-          <a className="support-program-original" href={postingUrl} target="_blank" rel="noreferrer">
-            원문 공고 보기
-          </a>
+          <div className="support-program-sources">
+            <a className="support-program-original" href={postingUrl} target="_blank" rel="noreferrer">
+              {factory ? "중기부 원문 공고 보기" : "원문 공고 보기"}
+            </a>
+            {factory ? (
+              <a className="support-program-original" href={factory.portal} target="_blank" rel="noreferrer">
+                {closed ? "스마트공장 사업관리시스템" : "스마트공장 신청 포털"}
+              </a>
+            ) : null}
+          </div>
         ) : null}
       </article>
       <aside className="support-program-floating-cta" aria-label="초안 만들기 바로가기">

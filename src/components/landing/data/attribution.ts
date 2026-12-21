@@ -178,6 +178,29 @@ export function withCampaign(appUrl: string, campaign: Attribution): string {
   return namesSource || !hasCampaign(campaign) ? appUrl : appendAttribution(appUrl, campaign);
 }
 
+/** Replaces only a blog post's own default tags. Explicit link campaigns and non-UTM parameters keep their meaning. */
+export function withBlogCtaCampaign(appUrl: string, slug: string, campaign: Attribution): string | undefined {
+  const url = new URL(appUrl);
+  const defaults = {
+    utm_source: "blog",
+    utm_medium: "owned",
+    utm_campaign: slug,
+    utm_content: "blog_cta",
+  };
+  const tags = [...url.searchParams.keys()].filter(isAttributionKey);
+  if (
+    tags.length !== Object.keys(defaults).length ||
+    !Object.entries(defaults).every(([key, value]) => url.searchParams.get(key) === value)
+  ) {
+    return undefined;
+  }
+
+  if (hasUtm(campaign)) {
+    for (const key of Object.keys(defaults)) url.searchParams.delete(key);
+  }
+  return appendAttribution(url.href, campaign);
+}
+
 export function currentAttribution(): Attribution {
   if (typeof window === "undefined") return {};
   return resolveAttribution({

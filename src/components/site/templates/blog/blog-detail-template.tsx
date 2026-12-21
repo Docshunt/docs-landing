@@ -114,7 +114,7 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
         ) : (
           <img className="blog-detail-hero" src={post.heroImage} alt={`${post.title} 대표 이미지`} />
         )}
-        <div className="blog-detail-body">
+        <div className="blog-detail-body" data-blog-cta-slug={post.slug}>
           {contentHtml ? (
             <div dangerouslySetInnerHTML={{ __html: contentHtml }} />
           ) : (
