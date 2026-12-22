@@ -11,12 +11,11 @@ Use Notion as an editorial reference through the Codex connector and the reposit
 
 1. Read `AGENTS.md` and these repository skills:
    - `.agents/skills/blog-writing/SKILL.md`
-   - `.agents/skills/landing-change/SKILL.md`
    - `.agents/skills/seo-geo-guard/SKILL.md`
    - `.agents/skills/submit-pr/SKILL.md` when publishing
 2. Inspect `git status -sb`, the current branch, staged changes, unstaged changes, and untracked files.
 3. Keep a stable existing slug unless the user explicitly requests a URL change.
-4. Do not overwrite or stage unrelated work. Do not push directly to `main`, force-push, or merge a PR.
+4. Do not overwrite or stage unrelated work. Do not push directly to `main` or force-push. Merge only when the maintainer asks for that PR in this conversation, with `gh pr merge`.
 
 ## 2. Fetch the latest Notion article
 

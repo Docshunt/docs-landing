@@ -1,6 +1,6 @@
 ---
 name: submit-pr
-description: Docs Landing 변경사항에 대해 precommit/build/Aside MCP E2E/SEO smoke 검증 → 리뷰 → P0/P1 자동수정 가능 항목 처리 → P2 사용자확인 → 한글 커밋/PR 생성과 리뷰 대응까지 수행합니다. "PR 올려줘", "PR 생성", "submit pr", "코드 제출", "PR 만들어줘" 요청 시 호출.
+description: Docs Landing 변경사항에 대해 precommit/build/ego-browser E2E/SEO smoke 검증 → 리뷰 → P0/P1 자동수정 가능 항목 처리 → P2 사용자확인 → 한글 커밋/PR 생성과 리뷰 대응까지 수행합니다. "PR 올려줘", "PR 생성", "submit pr", "코드 제출", "PR 만들어줘" 요청 시 호출.
 ---
 
 # Submit PR Skill
@@ -53,7 +53,7 @@ description: Docs Landing 변경사항에 대해 precommit/build/Aside MCP E2E/S
 2. 변경 파일이 없고 unpushed commit도 없으면 즉시 중단하고 사용자에게 알립니다.
 3. 변경 범위를 분류합니다.
    - 랜딩/UI: `src/app/page.tsx`, `src/app/globals.css`, shared component
-   - 블로그: `src/app/blog_*`, `src/data/docshunt-blog*`, blog shell/client
+   - 블로그: `src/app/(blog)/**`, `src/data/blog-posts/**`, `src/data/docshunt-blog*`, blog shell/client
    - SEO/GEO: `src/seo/**`, `robots`, `sitemap`, `llms.txt`, `ai.txt`, metadata
    - 정적 자산: `public/docshunt-assets/**`
    - Agent/Workflow: `AGENTS.md`, `CLAUDE.md`, `.agents/**`, `.codex/**`, `.githooks/**`, `.github/**`, scripts
@@ -84,8 +84,7 @@ npm run build
 변경 유형별 추가 검증:
 
 - 랜딩/블로그/디자인/정적 자산 변경:
-  - `.agents/skills/landing-change/SKILL.md`의 Aside MCP responsive E2E QA를 실행합니다.
-  - mobile `390x844`, tablet `768x1024`, desktop `1440x1000`에서 `/`, `/blog_list`, 대표 `/blog_detail/[slug]`를 확인합니다.
+  - `AGENTS.md` Required Verification의 ego-browser responsive E2E QA를 실행합니다.
 - SEO/GEO 변경:
   - `next start` 또는 standalone 서버를 띄워 `/robots.txt`, `/sitemap.xml`, `/sitemap-blog_detail.xml`, `/llms.txt`, `/ai.txt`의 HTTP 200과 응답 내용을 확인합니다.
   - `curl`이 없으면 Node `fetch` 등 동등한 HTTP smoke로 대체하고 PR에 명시합니다.
@@ -103,7 +102,6 @@ npm run build
 1. 변경된 파일을 실제로 읽고, PR 본문에 적을 사용자 영향과 QA 진입점을 확인합니다.
 2. 코드리뷰 관점으로 아래 리스크를 점검합니다.
    - canonical/OG URL이 상대 경로나 localhost로 바뀌는 SEO 회귀
-   - blog page가 Next local page 대신 Bubble mirror HTML로 돌아가는 회귀
    - sitemap URL 누락, Naver verification 누락, `/llms.txt`와 `/ai.txt` 불일치
    - mobile/tablet/desktop overflow, 텍스트 겹침, blank image
    - stale asset filename 또는 broken local asset URL
@@ -113,7 +111,7 @@ npm run build
 3. 결과 처리:
    - `P0`/`P1` 발견 → 자동 수정 가능한 범위만 수정하고 재검증
    - `P2` 발견 → 사용자에게 목록과 수정 제안을 보여주고 선택된 항목만 수정
-   - `P3`만 존재 → PR 본문 Notes/Known Issues에 기록할지 판단하고 진행
+   - `P3`만 존재 → PR 본문 `검증`에 기록할지 판단하고 진행
 
 ### Phase 4: 커밋 & 푸시
 
@@ -189,68 +187,32 @@ npm run build
    ```markdown
    ## 변경 사항
 
-   [사용자/QA 관점에서 화면, 검색 노출, crawler endpoint, agent workflow가 어떻게 바뀌는지 서술]
+   [무엇이 왜 바뀌었는지, 화면·검색 노출·agent workflow에서 달라지는 점]
 
-   - **핵심 변경 1**: 실제 동작 결과를 설명
-   - **핵심 변경 2**: 실제 동작 결과를 설명
+   ## QA
 
-   ---
+   [진입 경로와 preview URL, 확인한 화면 크기]
 
-   ## QA 안내
+   - [ ] [정상: 대표 경로 접속] → [기대 결과]
+   - [ ] [예외: 없는 blog slug, 이미지 누락 등 해당되는 것] → [기대 동작]
+   - [ ] [회귀: 기존 CTA/헤더/푸터, 블로그 목록/상세] → [기존과 같음]
 
-   | 항목             | 내용                                                                                 |
-   | ---------------- | ------------------------------------------------------------------------------------ |
-   | 테스트 환경      | 로컬 `http://localhost:<port>` 또는 배포 환경                                        |
-   | 배포 브랜치      | `<현재 브랜치명>`                                                                    |
-   | 변경 기능 진입점 | `/`, `/blog_list`, `/blog_detail/[slug]`, `/robots.txt`, `/sitemap.xml` 등 실제 경로 |
-   | 사전 조건        | 필요한 계정/데이터/환경이 있으면 기재, 없으면 `없음`                                 |
+   ## 검증
 
-   ---
+   - 실행한 명령과 결과: `security:scan`, `precommit`, `build`, ego-browser E2E, SEO/GEO smoke
+   - 리뷰한 사람과 결과
+   - 하지 않은 검증과 이유, 남은 문제. 없으면 `없음`
 
-   ## QA 체크리스트
+   ## 배포·롤백
 
-   ### ✅ 정상 케이스
-
-   - [ ] [대표 경로 접속] → [기대 결과]
-   - [ ] [SEO/GEO endpoint 확인] → [기대 결과]
-
-   ### ⚠️ 비정상 / 엣지 케이스
-
-   - [ ] [없는 blog slug 또는 proxy fallback] → [기대 동작]
-   - [ ] [이미지/정적 자산 누락 상황] → [기대 동작]
-
-   ### 🔁 회귀 테스트
-
-   - [ ] [기존 랜딩 CTA/헤더/푸터]가 기존과 동일하게 동작하는지 확인
-   - [ ] [기존 블로그 목록/상세]가 기존과 동일하게 읽히는지 확인
-
-   ---
-
-   ## 코드 리뷰 결과
-
-   - ✅ `npm run security:scan` 통과
-   - ✅ `npm run precommit` 통과
-   - ✅ `npm run build` 통과
-   - ✅ Aside MCP 반응형 E2E QA 통과
-   - ✅ SEO/GEO smoke 통과
-   - ⚠️ Known Issues: [없으면 `없음`, 있으면 정확히 기재]
-
-   ## 변경된 파일
-
-   - `파일1` - 설명
-   - `파일2` - 설명
-
-   ## 리스크 및 후속 작업
-
-   - [배포 후 Search Console/Naver 제출 등]
-   - [public repo 전환 시 남은 법무/자산/운영 리스크]
+   [릴리스가 필요한지, 되돌리는 방법, 배포 후 할 일. 없으면 `없음`]
    ```
 
-6. QA 체크리스트 작성 원칙:
+6. QA 작성 원칙:
    - 실제 route/component/data 파일을 읽고 경로와 문구를 확인합니다.
    - 비개발자 QA도 따라 할 수 있게 "무엇을 해서 어떤 결과가 나와야 하는지"로 씁니다.
    - 구현 세부 용어는 필요한 만큼만 사용합니다.
-   - 실행하지 않은 검증은 통과했다고 쓰지 말고 Known Issues 또는 미검증 항목에 남깁니다.
+   - 실행하지 않은 검증은 통과했다고 쓰지 말고 `검증`에 남깁니다.
 
 ### Phase 6: PR 링크, 배포본, 리뷰 대응
 
@@ -258,14 +220,14 @@ npm run build
    - PR URL
    - Vercel preview deployment URL
    - preview의 실제 변경 경로와 핵심 문구/CTA가 의도대로 렌더링되는지
-   - PR 본문이 현재 변경 범위, QA 방법, Known Issues를 직관적으로 설명하는지
+   - PR 본문이 현재 변경 범위, QA 방법, 남은 문제를 직관적으로 설명하는지
 2. PR 본문에는 preview URL과 비개발자가 바로 확인할 수 있는 변경 진입점을 반드시 넣습니다.
-3. PR 생성 후 즉시 리뷰 스레드를 확인하고, 5분 뒤 한 번 더 확인합니다. 두 번째 확인 뒤에는 Phase 7 handoff로 진행합니다. PR을 다시 갱신하거나 사용자가 추가 모니터링을 요청하면 새 확인 주기를 시작합니다. 새 리뷰가 있으면 각 항목을 현재 diff와 실제 동작 기준으로 검증합니다.
+3. PR을 올리거나 갱신한 직후 리뷰 스레드와 체크를 한 번 확인하고 Phase 7 handoff로 진행합니다. 반복해서 지켜보지 않고, 더 지켜볼 일은 PR URL과 함께 코디네이터나 사용자에게 넘깁니다. 리뷰가 있으면 각 항목을 현재 diff와 실제 동작 기준으로 검증합니다.
    - 유효한 P0/P1은 최소 범위로 수정하고, 필요한 검증을 다시 실행한 뒤 reply와 resolve를 진행합니다.
    - P2 또는 제품 결정을 바꾸는 제안은 사용자 확인 없이 적용하지 않습니다.
    - 현재 diff와 무관하거나 이미 해소된 항목은 수정하지 않고, 근거를 짧게 reply한 뒤 resolve합니다.
    - 모든 reply/resolve 결과와 남은 미해결 항목을 사용자에게 명확히 알립니다.
-4. E2E 시각 검증은 Aside MCP를 사용합니다. Aside MCP가 현재 환경에 없으면 그 사실을 PR Known Issues에 남기고, Playwright 테스트 파일을 새로 추가하거나 수정해 시각 QA를 대체하지 않습니다.
+4. E2E 시각 검증은 ego-browser(ego-lite)를 사용합니다. ego-browser가 현재 환경에 없으면 그 사실을 PR `검증`에 남기고, Playwright 테스트 파일을 새로 추가하거나 수정해 시각 QA를 대체하지 않습니다.
 
 ### Phase 7: 병합 handoff
 
@@ -276,8 +238,8 @@ Agent는 여기서 멈춥니다. 다음 내용만 사용자에게 전달합니�
 - CI/check 상태
 - unresolved conversation 여부
 - preview deployment 확인 여부
-- 남은 Known Issues
-- `main` 병합은 GitHub 웹 UI에서 maintainer가 직접 해야 한다는 안내
+- 남은 문제
+- `main` 병합은 maintainer가 이 대화에서 이 PR의 병합을 요청해야 한다는 안내(위 "main 병합" 규칙)
 
 ## 자동 수정 범위
 
@@ -296,7 +258,6 @@ Agent는 여기서 멈춥니다. 다음 내용만 사용자에게 전달합니�
 - 디자인 레이아웃 또는 CTA 문구 변경
 - 공개 전환 시 license를 MIT에서 proprietary로 바꾸는 결정
 - asset 삭제 또는 재촬영/교체
-- Bubble mirror proxy 범위 변경
 - analytics/pixel ID 제거 또는 교체
 
 ### 자동 수정 X
@@ -309,7 +270,7 @@ Agent는 여기서 멈춥니다. 다음 내용만 사용자에게 전달합니�
 ## 주의사항
 
 - `main` 직접 push 금지
-- `main` 병합 금지: agent는 CLI/API/local git으로 PR을 병합하지 않는다
+- maintainer가 이 대화에서 요청했을 때만 `gh pr merge`로 병합(자동 발행 예외는 위 "main 병합"). local git 병합·auto-merge 금지
 - required check 실패 또는 unresolved comment/thread가 있으면 병합 금지
 - force-push 금지
 - `git add -A` 금지
@@ -321,10 +282,8 @@ Agent는 여기서 멈춥니다. 다음 내용만 사용자에게 전달합니�
 
 ## Gotchas
 
-> Codex가 이 스킬 실행 시 자주 빠지는 함정 목록.
-> 실수를 발견할 때마다 여기에 한 줄씩 추가한다.
+> 이 스킬을 쓸 때 반복해서 생긴 함정. 같은 실수가 두 번 이상 나왔을 때만 추가하고, 스크립트로 막을 수 있으면 스크립트를 먼저 고친다.
 
 - PR 본문을 영어 `Summary / Verification / QA Notes` 템플릿으로 작성하지 말 것. Docshunt 한글 QA 포맷을 사용한다.
 - `gh pr edit`가 Projects classic GraphQL deprecation 오류로 실패하면 REST API PATCH로 제목/본문을 갱신한다.
 - `curl`이 없는 로컬 환경이 있을 수 있다. 이때 Node `fetch` smoke로 대체하고 PR 본문에 대체 사실을 적는다.
-- 시각 E2E 검증은 Aside MCP에서 수행하고, 사용한 경로와 viewport, preview URL을 PR 본문에 기록한다. Playwright 기반 반응형 스크린샷은 추가하지 않는다.

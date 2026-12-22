@@ -165,7 +165,7 @@ npm run blog:check-copy -- --backlog
 node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 ```
 
-If blog UI, images, or content length changes materially, run Playwright responsive screenshots for:
+If blog UI, images, or content length changes materially, check these at the three viewports in `AGENTS.md` with ego-browser (no new Playwright specs):
 
 - `/blog_list`
 - the changed `/blog_detail/[slug]`

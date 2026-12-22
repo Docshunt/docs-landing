@@ -20,7 +20,8 @@ Build visible UI through four layers:
    shells without duplicating primitive markup.
 
 Use the existing feature directory when one exists. Landing components belong
-under `src/components/landing/design-system/{atoms,molecules,organisms,templates}`.
+under `src/components/landing/design-system/{atoms,molecules}` and
+`src/components/landing/{organisms,templates}`.
 Site-wide page composition belongs under `src/components/site/{layout,pages,templates}`.
 
 Route files under `src/app/**/page.tsx` and `src/app/**/not-found.tsx` are
@@ -69,7 +70,7 @@ npm run build
 node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 ```
 
-For visual or responsive changes, verify `/`, `/blog_list`, and a blog detail
-at 390x844, 768x1024, and 1440x1000, and smoke-test changed crawler endpoints.
+For visual or responsive changes, run the visual E2E in `AGENTS.md` Required
+Verification, and smoke-test changed crawler endpoints.
 If a check fails, fix the underlying shared boundary rather than adding a
 page-specific exception.

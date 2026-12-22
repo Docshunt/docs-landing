@@ -13,11 +13,10 @@ Read [references/editorial-style.md](references/editorial-style.md) before draft
 
 1. Read the repository `AGENTS.md` and these complementary skills:
    - `.agents/skills/blog-writing/SKILL.md` for post files and data integration
-   - `.agents/skills/landing-change/SKILL.md` for UI and responsive QA
    - `.agents/skills/seo-geo-guard/SKILL.md` for crawler-facing checks
    - `.agents/skills/submit-pr/SKILL.md` only when the user requests a commit, push, or PR
 2. Inspect `git status -sb`, the current branch, recent accepted posts, and the user's newest wording. Preserve unrelated changes.
-3. Use `origin/main` as the base for new publishable work. Never push directly to `main` or merge a PR.
+3. Use `origin/main` as the base for new publishable work. Never push directly to `main`. Merge only when the maintainer asks for that PR in this conversation, with `gh pr merge`.
 4. Scaffold new posts with `.agents/skills/blog-writing/scripts/create-blog-post.mjs`.
 5. Store one post per file under `src/data/blog-posts/` and register it through `src/data/blog-posts/index.ts`.
 6. Treat the actual Next.js route as the final preview. Old Bubble pages and standalone draft HTML are reference material only.
