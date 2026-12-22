@@ -2,7 +2,7 @@
 
 공통 Docshunt 정책(승인, 배포, PR 템플릿, 작업 기록)은 `Docshunt/docs-local-template`의 `AGENTS.md`에 있다. 이 세션에 그 파일이 읽히지 않았으면(이 저장소의 `.git`에서 탐색을 멈추는 도구 포함) PR·병합·배포·workflow 실행·유료 호출 전에 읽는다: `gh api repos/Docshunt/docs-local-template/contents/AGENTS.md -H 'Accept: application/vnd.github.raw'`. 읽을 수 없으면 그 작업을 멈추고 알린다. 두 지침이 다르면 더 엄격한 쪽을 따른다. 예외는 아래 Git and PR Rules에 적힌 블로그 자동 발행뿐이다.
 
-이 레포는 Docshunt public landing/blog mirror를 운영하는 Next.js 앱이다. 검색엔진, AI 검색/GEO, 공유 미리보기, 정적 자산 이름, 반응형 화면 품질이 제품 표면이다.
+이 레포는 Docshunt public landing/blog를 운영하는 Next.js 앱이다. 검색엔진, AI 검색/GEO, 공유 미리보기, 정적 자산 이름, 반응형 화면 품질이 제품 표면이다.
 
 ## Scope
 

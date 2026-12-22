@@ -206,10 +206,12 @@ Run every command from the repository root. All must pass.
    - Decide first, so that a release never puts older code over a newer one:
 
      ```bash
-     git fetch origin main --tags
      merge_sha=$(gh pr view <number> --json mergeCommit --jq .mergeCommit.oid)
      latest=$(gh release list --exclude-drafts --exclude-pre-releases -L 1 --json tagName --jq '.[0].tagName')
-     if git merge-base --is-ancestor "$merge_sha" "$latest"; then
+     git fetch origin main --tags
+     if ! git cat-file -e "$merge_sha^{commit}" || ! git cat-file -e "$latest^{commit}"; then
+       echo lookup_failed
+     elif git merge-base --is-ancestor "$merge_sha" "$latest"; then
        echo included
      elif git merge-base --is-ancestor "$latest" "$merge_sha"; then
        echo release
@@ -220,16 +222,24 @@ Run every command from the repository root. All must pass.
 
    - `release`: bump the patch number of `$latest`, for example `v5.1.8` → `v5.1.9`, and run `gh release create <tag> --target "$merge_sha" --title <tag> --generate-notes`. If the tag already exists because another session released, run the decision again.
    - `included`: another session already released this post. Create no release and use `$latest` as the tag below.
-   - `diverged`: create no release. Treat it as a failed deploy with the reason `릴리스 갈라짐`.
+   - `lookup_failed` or `diverged`: create no release. Treat it as a failed deploy with the reason `릴리스 조회 실패` or `릴리스 갈라짐` and `-` as the tag.
    - Watch the `Vercel` workflow run for that tag until it finishes, up to 20 minutes. If it fails, never re-run it and do not create another release in this run.
-   - After a failed deploy the post stays in `main` in the state `배포 대기`; it has passed every check, so do not revert it. Append `DEPLOY_FAILED | <태그> | <슬러그> | <이유>` to `history.md`, run `notify_slack.py skipped "<태그> 배포 실패: <이유>. 글은 다음 배포 때 올라갑니다"`, clean up, and stop.
-   - The next run works as usual, and its release carries the waiting post too. Once a waiting post is live, finish steps 6–10 for it as well.
-   - Start every run by reading `history.md`. If the last two entries other than `WEEKLY` and `SKIP` are `DEPLOY_FAILED` and those posts are still not live, write nothing: notify Slack that the maintainer must look at the deploy, and stop.
+   - A post, new or refreshed, is deployed only when the newest successful production release contains its merge commit. An HTTP 200 does not prove it, because a refreshed page existed before:
+
+     ```bash
+     live=$(gh run list --workflow Vercel --event release --status success -L 1 --json headSha --jq '.[0].headSha')
+     git fetch origin main --tags
+     git merge-base --is-ancestor "$merge_sha" "$live" && echo deployed
+     ```
+
+   - After a failed deploy the post stays in `main` in the state `배포 대기`; it has passed every check, so do not revert it. Append `DEPLOY_FAILED | <태그> | <슬러그> | <PR 번호> | <이유>` to `history.md`, run `notify_slack.py skipped "<태그> 배포 실패: <이유>. 글은 다음 배포 때 올라갑니다"`, clean up, and stop.
+   - Start every run by checking each `DEPLOY_FAILED` post in `history.md` that has no later line for the same post. If it is deployed, finish steps 6–10 for it first. Then, if the last two entries other than `WEEKLY` and `SKIP` are still `DEPLOY_FAILED`, write nothing: notify Slack that the maintainer must look at the deploy, and stop.
+   - Otherwise the run works as usual. Its release carries the waiting post too, so finish steps 6–10 for both once they are deployed.
    - If the maintainer wants the waiting post removed instead, follow Pulling a Post.
 6. Live check:
    - `https://docshunt.ai/blog_detail/<slug>` returns 200 with the new title.
    - The URL appears in `https://docshunt.ai/sitemap-blog_detail.xml`.
-7. Search engine notice: the release workflow's `Notify IndexNow of changed blog posts` step sends every changed post and `/blog_list` to IndexNow, which forwards to Naver and Bing. Check that step's log; only if it failed or was skipped, run `npm run indexnow:submit -- /blog_detail/<slug> /blog_list`. Google reads the sitemap.
+7. Search engine notice: the release workflow's `Notify IndexNow of changed blog posts` step sends every changed post and `/blog_list` to IndexNow, which forwards to Naver and Bing. Check that step's log; only if it failed or was skipped, run `npm run indexnow:submit -- /blog_detail/<slug> /blog_list`. Always run it for a post that waited after a failed deploy, because the step only compares with the previous tag. Google reads the sitemap.
 8. Optional Google request:
    - Only if the ego-browser profile "독스헌트 업무" is signed in to Search Console, run URL inspection for the new URL and click 색인 생성 요청.
    - Stop at any CAPTCHA or quota message.
