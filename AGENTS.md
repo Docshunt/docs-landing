@@ -69,15 +69,13 @@ Codex-compatible skill discovery is exposed through `.codex/skills` when the sym
 
 For any PR that changes landing, blog, SEO/GEO, styles, or public assets:
 
-1. `npm run security:scan`
-2. `npm run precommit`
-3. `npm run build`
-4. `node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs` when pages, routes, metadata, redirects, blog data, or crawler endpoints change; `npm run blog:check-copy` (also part of `precommit`) when blog posts change
-5. Visual E2E with the `ego-browser` skill (ego-lite). The changed pages, `/`, `/blog_list`, and one `/blog_detail/[slug]` must render readable content with no horizontal overflow or text overlap, and referenced local assets must return 200. Do not commit screenshots. Viewports:
+1. `npm run check` (runs `security:scan`, `precommit`, and `build` once each)
+2. `node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs` when pages, routes, metadata, redirects, blog data, or crawler endpoints change; `npm run blog:check-copy` (also part of `precommit`) when blog posts change
+3. Visual E2E with the `ego-browser` skill (ego-lite). The changed pages, `/`, `/blog_list`, and one `/blog_detail/[slug]` must render readable content with no horizontal overflow or text overlap, and referenced local assets must return 200. Do not commit screenshots. Viewports:
    - mobile: `390x844`
    - tablet: `768x1024`
    - desktop: `1440x1000`
-6. Curl smoke for SEO/GEO endpoints when changed:
+4. Curl smoke for SEO/GEO endpoints when changed:
    - `/robots.txt`
    - `/sitemap.xml`
    - `/sitemap-blog_detail.xml`
