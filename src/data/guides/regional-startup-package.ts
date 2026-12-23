@@ -3,6 +3,7 @@ import type { GuidePage } from "./types";
 const K_STARTUP_NOTICE = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=";
 const CITY_NOTICE_2026 = `${K_STARTUP_NOTICE}178194`;
 const NEW_CITY_NOTICE = "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127435";
+const INTEGRATED_NOTICE_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556&parentSeq=1073556";
 
 /**
  * 지역창업패키지 안내 페이지(`/guides/regional-startup-package`).
@@ -12,17 +13,17 @@ const NEW_CITY_NOTICE = "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.
  */
 export const regionalStartupPackageGuide: GuidePage = {
   slug: "regional-startup-package",
-  title: "지역창업패키지 신청 자격과 사업계획서 작성법 | 2027 공고 전 2026 기준",
+  title: "지역창업패키지 신청 자격과 사업계획서 작성법 | 2027년 2월 공고 예정",
   heading: "지역창업패키지 자격과 사업계획서 작성법",
   description:
-    "2027 지역창업패키지 공고는 아직 발표 전입니다. 2026 창업도시 공고와 양식을 기준으로 지역성장·지역이전 트랙 차이, 최대 4억 원 지원금과 자부담, 평가 배점, 지역 안착 계획 쓰는 법을 정리했습니다.",
+    "2027 지역창업패키지는 2월 공고 예정입니다. 2026 창업도시 공고와 양식을 기준으로 지역성장·지역이전 트랙 차이, 최대 4억 원 지원금과 자부담, 평가 배점, 지역 안착 계획 쓰는 법을 정리했습니다.",
   keywords: ["지역창업패키지", "지역창업패키지 사업계획서", "2027 지역창업패키지", "창업도시", "창업도시 조성 프로젝트"],
   datePublished: "2026.12.16",
-  dateModified: "2026.12.16",
+  dateModified: "2026.12.23",
   status: {
-    title: "2027 지역창업패키지 공고 발표 전입니다",
-    text: "아래 내용은 2026년 6월 공고 기준입니다. 2027년 공고 시기와 사업계획서 제출 여부는 아직 발표되지 않았습니다. 창업도시는 2027년 1월에 6곳을 더 뽑을 예정입니다.",
-    checkedAt: "2026-12-16",
+    title: "2027 지역창업패키지는 2월 공고 예정입니다",
+    text: "2027 창업지원사업 통합공고(제2026-693호)에 적힌 예정 월입니다. 창업기업 모집공고는 아직 나오지 않았고, 아래 내용은 2026년 6월 공고 기준입니다. 창업도시는 2027년 1월에 6곳을 더 뽑을 예정입니다.",
+    checkedAt: "2026-12-23",
   },
   startButton: {
     path: "/f/template?detailNoticeId=1a3e5506-ad68-6020-690c-1b716a2be678",
@@ -33,7 +34,7 @@ export const regionalStartupPackageGuide: GuidePage = {
     caption: "지역창업패키지 요약 (2026 기준)",
     columns: ["항목", "내용"],
     rows: [
-      ["언제", "6월 22일 ~ 7월 7일 15시 (K-Startup)"],
+      ["언제", "2026년 6월 22일 ~ 7월 7일 15시 (K-Startup). 2027년은 2월 공고 예정"],
       ["누가", "광주(나주 포함)·대구·대전·울산에 본사가 있거나 법인을 새로 세울 창업 7년(신산업 10년) 이내 기업"],
       ["얼마", "최대 2억 5,000만 원, 신산업 최대 4억 원. 자부담 30% 이상"],
       [
@@ -326,6 +327,10 @@ export const regionalStartupPackageGuide: GuidePage = {
         },
         {
           type: "paragraph",
+          text: `[2027 창업지원사업 통합공고(제2026-693호)](${INTEGRATED_NOTICE_2027})는 '창업도시 조성 프로젝트(지역창업패키지)' 창업기업 모집공고를 2027년 2월로 안내했습니다. 지원 대상은 창업도시에 있거나 이전을 희망하는 업력 7년(신산업 10년) 이내 창업기업입니다. 공고예산은 1,225억 원, 전체 사업예산은 1,700억 원입니다. 공고 월은 예정이라 실제 공고일은 달라질 수 있습니다.`,
+        },
+        {
+          type: "paragraph",
           text: "다른 창업 지원사업의 예산과 공고 순서는 [창업지원사업 통합공고 정리](/guides/startup-integrated-notice)에서 볼 수 있습니다. 도시, 자격, 제출서류는 2027년 공고에서 바뀔 수 있습니다.",
         },
         {
@@ -339,7 +344,7 @@ export const regionalStartupPackageGuide: GuidePage = {
     {
       question: "예비창업자도 지역창업패키지에 신청할 수 있나요?",
       answer:
-        "2026년에는 신청할 수 없었습니다. 사업자등록을 마친 창업기업의 대표자만 대상이었습니다. 2027년에 예비창업자를 받는지는 2026년 12월 16일 기준으로 발표되지 않았습니다.",
+        "2026년에는 신청할 수 없었습니다. 사업자등록을 마친 창업기업의 대표자만 대상이었습니다. 2027 통합공고의 지원 대상도 업력 7년(신산업 10년) 이내 창업기업으로 적혀 있습니다. 자세한 자격은 모집공고에서 확인하세요.",
     },
     {
       question: "서울에 있는 회사도 신청할 수 있나요?",
@@ -358,7 +363,8 @@ export const regionalStartupPackageGuide: GuidePage = {
     },
     {
       question: "2027년 지역창업패키지는 언제 신청하나요?",
-      answer: "2026년 12월 16일 기준으로 발표되지 않았습니다. 2026년에는 6월 22일에 공고가 나와 7월 7일 15시에 마감했습니다.",
+      answer:
+        "2027 통합공고의 예정 월은 2027년 2월입니다. 접수 기간은 모집공고에 나옵니다. 2026년에는 6월 22일에 공고가 나와 7월 7일 15시에 마감했습니다.",
     },
   ],
   relatedPostSlugs: [
@@ -369,10 +375,11 @@ export const regionalStartupPackageGuide: GuidePage = {
     "2027-support-program-budget-growth-path",
   ],
   ctaText:
-    "독스헌트에서 지난 2026년 공고의 지역창업패키지 양식을 열어 지역 안착 계획부터 먼저 정리해 보세요. 2027년 양식은 달라질 수 있으니 공고가 나오면 새 양식으로 다시 확인합니다.",
+    "독스헌트에서 지난 2026년 공고의 지역창업패키지 양식을 열어 지역 안착 계획부터 먼저 정리해 보세요. 2027년 양식은 달라질 수 있으니 공고가 나오면 새 양식으로 다시 확인합니다. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
   verification: {
-    note: "자격, 금액, 일정, 배점, 가점, 양식 구조는 2026년 「창업도시 조성 프로젝트」 창업기업 모집 통합공고와 첨부된 지역창업패키지 사업계획서 양식 원문에서 확인했습니다. 2027년에 창업도시를 더 뽑는 계획과 그 지원금은 창업도시 모집공고 원문에서 확인했습니다. 예시의 회사와 숫자는 설명을 위한 가상 사례입니다.",
+    note: "자격, 금액, 일정, 배점, 가점, 양식 구조는 2026년 「창업도시 조성 프로젝트」 창업기업 모집 통합공고와 첨부된 지역창업패키지 사업계획서 양식 원문에서 확인했습니다. 2027년에 창업도시를 더 뽑는 계획과 그 지원금은 창업도시 모집공고 원문에서, 2027년 예산과 지원 대상, 공고 예정 월은 2027 통합공고 원문 19쪽에서 확인했습니다. 예시의 회사와 숫자는 설명을 위한 가상 사례입니다.",
     sources: [
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_NOTICE_2027 },
       {
         label: "K-Startup, 2026년 「창업도시 조성 프로젝트」 창업기업 모집 통합공고(제2026-403호)와 첨부 양식",
         url: CITY_NOTICE_2026,
