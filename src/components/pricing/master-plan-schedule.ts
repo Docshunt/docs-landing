@@ -1,6 +1,6 @@
 export const monthlyPlanPrices = { Pro: 149000, Max: 190000 } as const;
 
-const secondPhaseStartsAt = "2027-01-01T00:00:00+09:00";
+const secondPhaseStartsAt = "2027-01-20T00:00:00+09:00";
 const thirdPhaseStartsAt = "2027-02-16T00:00:00+09:00";
 
 export const masterPlanPhases = [
