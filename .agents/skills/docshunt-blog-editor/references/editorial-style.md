@@ -24,7 +24,7 @@ The Juicero article works because it opens with a specific product, price, techn
 
 ### Sentence-repair article
 
-The TAM·SAM·SOM article works because it begins with the weak sentence `국내 시장은 10조 원 규모입니다`, names what is missing, calculates a clearly labeled hypothetical example, and shows the revised sentence.
+The first TAM·SAM·SOM article worked because it began with the weak sentence `국내 시장은 10조 원 규모입니다`, named what was missing, calculated a labeled hypothetical example, and showed the revised sentence.
 
 1. Quote the sentence the reader is likely to have written.
 2. Point to the missing customer, price, period, or evidence.

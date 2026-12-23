@@ -1,17 +1,17 @@
 ---
 name: blog-auto-publish
-description: Daily unattended DocsHunt blog run. Finds one timely topic from official notices, news, and content that is already performing, writes an original Korean article with the editor and writing skills, passes every check, merges its own PR, releases to production, notifies search engines and Slack, and records the run. Use only for the scheduled auto-publish task or when the maintainer asks for an automatic blog run or to pull an auto-published post.
+description: Unattended DocsHunt blog run. Finds one timely topic from official notices, news, and content that is already performing, writes an original Korean article with the editor and writing skills, passes every check, merges its own PR, releases to production, notifies search engines and Slack, and records the run. Use only for the scheduled auto-publish task or when the maintainer asks for an automatic blog run or to pull an auto-published post.
 ---
 
 # Blog Auto Publish
 
-The maintainer asked on 2026-11-22 for the blog to publish automatically, the same way the content factory posts shorts and card news: find news, authoritative information, and content that took off, then rework it into our own article. A daily scheduled run follows this skill from start to finish without asking anyone.
+The maintainer asked on 2026-11-22 for the blog to publish automatically: find news, authoritative information, and content that took off, then rework it into our own article. A scheduled run (twice a day as of December 2026) follows this skill from start to finish without asking anyone.
 
 This skill is the only place where an agent may merge its own PR and create a release without a request in the conversation (see `AGENTS.md`). Everything else in the repository rules still applies.
 
 ## Run Limits
 
-- Publish at most **one** post per run. Quality beats volume; Google treats mass-produced, unreviewed pages as spam.
+- Publish at most **one** post per run. Google treats mass-produced, unreviewed pages as spam.
 - Do not publish anything you could not verify. Stopping is always allowed. A skipped day costs nothing; a wrong date or amount on a grant post costs trust.
 - Stop and skip the day when:
   - no topic passes the topic gate;
@@ -27,7 +27,7 @@ The run keeps private material outside this public repository.
 
 - Run log and topic history: `/Users/laude/docshunt/blog-auto/history.md`
 - Slack notifier: `/Users/laude/docshunt/blog-auto/notify_slack.py`. It reads the factory bot token and never prints it.
-- Working copy: create a fresh worktree from `origin/main` at `/Users/laude/docshunt/docs-landing-blog-<YYYYMMDD>` on the branch `blog/auto-<YYYYMMDD>-<short-slug>`. Symlink `node_modules` from `/Users/laude/docshunt/docs-landing/node_modules`, or run `npm ci` if that folder is missing.
+- Working copy: create a fresh worktree from `origin/main` at `/Users/laude/docshunt/docs-landing-blog-<YYYYMMDD-HHMM>` on the branch `blog/auto-<YYYYMMDD>-<short-slug>`. Symlink `node_modules` from `/Users/laude/docshunt/docs-landing/node_modules`, or run `npm ci` if that folder is missing.
 
 ## 1. Find the Topic
 
@@ -128,12 +128,12 @@ Pick one candidate that passes all of these:
   - When the volume lookup worked, the main keyword should have a Naver monthly volume (PC + mobile) of **at least 100**.
   - Among candidates that pass every other gate, prefer the one with more volume.
   - A keyword under 100 can still win when Search Console shows us already earning impressions for it, or when it is a precise long-tail form of a larger keyword. Write down the reason.
-  - `광고 경쟁` is how hard advertisers bid on the keyword. It is not organic difficulty, so treat it only as a hint.
+  - `광고 경쟁` is how hard advertisers bid on the keyword. Treat it only as a hint.
   - Also look up near-variants that ask the **same question**, and compare only those. For example, `업종코드` (about 2,150 a month) vs `사업자등록 업종코드` (about 180), or `개인사업자 법인전환` (about 900) vs `법인전환` (about 380). Put the variant with more volume in `seo.mainKeyword` and at the start of the title, and use the others as `supportKeywords`. Never swap in a keyword about a different question just because it has more volume.
 - **Search fit:** we can rank for it. A query answered only by one organization's own site, such as a single program's brand name, is a poor target.
 - **Lifetime:** the page is still useful six months from now, or it is one of the large programs listed above.
 - **Facts:** an official or first-party page confirms every date, amount, rule, and eligibility condition the post will state.
-- **No collision:** the main keyword does not collide with an existing post. If it does, improve that post instead.
+- **No collision:** the main keyword does not collide with an existing post or a `src/data/guides/` page. If a post collides, improve it instead; if a guide does, drop the candidate.
 - **Fit:** DocsHunt can help naturally, for example by finding notices, writing or reviewing a business plan, or preparing documents.
 - **Safe:** it is not about stock or crypto picks, legal or tax advice to an individual, politics, or a private person. General rules from 국세청 or a law text are fine; say where an accountant or the agency must be asked.
 
@@ -169,7 +169,7 @@ Follow `.agents/skills/docshunt-blog-editor/SKILL.md` in full, then `.agents/ski
   - Then use only the parts the question needs, for example a decision table, step-by-step order, cost or timeline numbers, a worked example, common mistakes, or a short Q&A at the end with the follow-up questions people actually ask.
   - Skip the standard `확인 기준` box, `고치기 전/고친 뒤` quotes, and `맞지 않는 경우` section unless this topic really needs them.
 - **Usefulness test.** Before checks, answer in the PR notes: what can a 예비창업자 or a founder within three years do after reading this that they could not do before? If the answer is "know that a notice exists", rewrite the post or pick another topic.
-- **Exactly one DocsHunt CTA,** after the useful part.
+- **Exactly one DocsHunt CTA,** after the useful part. Never call full view, AI editing, or HWPX export free.
 - **External review.** If `GEMINI_API_KEY` or `GOOGLE_API_KEY` is set, run the independent review script; otherwise do the same checklist manually and note it in the PR.
 
 ## 3. Check
@@ -177,7 +177,7 @@ Follow `.agents/skills/docshunt-blog-editor/SKILL.md` in full, then `.agents/ski
 Run every command from the repository root. All must pass.
 
 1. `npm run security:scan`
-2. `npm run precommit`. It includes `blog:check-copy`; the new post is strict because its `verification.date` is today.
+2. `npm run precommit`. It includes `blog:check-copy`; a post is strict when its `modifiedDate` (or `date`) is today.
 3. `node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs` with ERROR 0
 4. `npm run build`
 5. Start `npm run start -- -p 3011` in the background, then:
@@ -246,13 +246,13 @@ Run every command from the repository root. All must pass.
 9. Notify Slack: `python3 /Users/laude/docshunt/blog-auto/notify_slack.py published "<제목>" "<주소>" "<한 줄 요약>"`
 10. Append one line to `history.md`:
     `YYYY-MM-DD | 제목 | 핵심 검색어 | 주제 출처 | PR 번호 | 태그 | 주소`
-11. Remove the run's worktree with `git worktree remove`. Keep nothing else.
+11. Remove the run's worktree with `git worktree remove`.
 
 If the run is skipped at any point, run `notify_slack.py skipped "<이유>"`, append a `SKIP` line with the reason to `history.md`, and clean up. If a post is still `배포 대기`, name its slug, PR, and failed tag in the Slack message.
 
 ## Weekly Report (Mondays)
 
-The maintainer asked on 2026-12-07 for a weekly report of how the blog, and especially the auto-published posts, are doing. On a run that starts on a Monday (KST), send the report first, then continue with the normal run. The report never replaces the day's post.
+The maintainer asked on 2026-12-07 for a weekly report of how the blog, and especially the auto-published posts, are doing. On the first run of a Monday (KST; no `WEEKLY` line for today in `history.md`), send the report, then continue with the normal run.
 
 1. Open Search Console, `sc-domain:docshunt.ai`, on the ego-browser profile "독스헌트 업무": 실적 → 검색결과 → 페이지, last 28 days, filtered to `/blog_detail/`, 500 rows per page. Read only.
 2. Save every row as `slug<TAB>clicks<TAB>impressions<TAB>CTR<TAB>position` to `/Users/laude/docshunt/blog-auto/weekly/<YYYY-MM-DD>.tsv`. Compare it with the most recent earlier file in that folder. If there is none, this is the first report: save the snapshot and write `비교 없음 (첫 보고)` instead of each change. If that file is not from 5 to 9 days ago, for example because last week's report was skipped, name the real period in each change, such as `2주 전 대비`.

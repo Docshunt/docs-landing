@@ -20,10 +20,10 @@ LAN에서 확인하려면 `npm run dev:host`를 사용합니다.
 ## 주요 명령
 
 ```bash
-npm run validate       # ESLint + TypeScript
+npm run validate       # 블로그 검사 + lint + type-check
 npm run build          # production build
 npm run security:scan  # 민감정보 검사
-npm run precommit      # type-check + lint + format
+npm run precommit      # test + 블로그 검사 + type-check + lint + format
 npm run check          # security:scan + precommit + build
 ```
 
@@ -33,6 +33,7 @@ npm run check          # security:scan + precommit + build
 - `/blog_list`: 블로그 목록
 - `/blog_detail/[slug]`: 블로그 상세
 - `/pricing`, `/refund-event`: 요금제와 환급 안내
+- `/support-programs`, `/guides/[slug]`: 공고와 사업별 안내
 - `/robots.txt`, `/sitemap*.xml`, `/llms.txt`, `/ai.txt`: SEO/GEO 엔드포인트
 
 ## 블로그 작업
@@ -60,6 +61,6 @@ npm run check          # security:scan + precommit + build
 - Production은 `main` 기준 `v*` GitHub Release에서 배포합니다.
 - `main`은 `precommit-and-build` 상태 검사와 conversation resolution을 요구합니다.
 - 관리자 계정은 보호 규칙을 우회할 수 있지만, force push는 계속 금지합니다.
-- Codex와 coding agent는 `main`에 직접 push하거나 PR을 merge하지 않습니다.
+- Codex와 coding agent는 `main`에 직접 push하지 않습니다. merge 조건은 `AGENTS.md`를 따릅니다.
 
 PR 전에는 `npm run check`를 실행하고, 변경 범위·QA 결과·남은 리스크를 PR 본문에 기록합니다.

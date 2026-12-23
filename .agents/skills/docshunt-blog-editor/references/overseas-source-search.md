@@ -177,7 +177,7 @@ site:sba.gov <topic> <market research or startup costs>
 15. [thoughtbot Playbook](https://thoughtbot.com/playbook/customer-discovery) — 고객 발견 체크리스트
 16. [Techstars Toolkit](https://toolkit.techstars.com/) — KPI·피치·공동창업자·Lean Canvas
 17. [Founder Institute](https://fi.co/startup-idea-validation) — 예비창업자 아이디어 검증
-18. [Sequoia Articles](https://www.sequoiacap.com/articles/) — 창업자·시장·제품 서사
+18. [Sequoia Stories](https://sequoiacap.com/stories/) — 창업자·시장·제품 서사
 19. [Andreessen Horowitz](https://a16z.com/) — AI·소비자·B2B 투자 테제
 20. [Stripe Atlas Guides](https://stripe.com/guides/atlas-guides) — 글로벌 SaaS·가격·초기 운영
 
@@ -185,8 +185,8 @@ site:sba.gov <topic> <market research or startup costs>
 
 21. [Bessemer Atlas](https://www.bvp.com/atlas) — AI·클라우드·SaaS PMF·성장
 22. [SaaStr](https://www.saastr.com/) — B2B SaaS 매출·세일즈·GTM
-23. [OpenView](https://openviewpartners.com/product-led-growth/) — PLG·리텐션·셀프서브
-24. [Reforge](https://www.reforge.com/blog) — 성장 루프·리텐션
+23. OpenView — 자료가 내려가 검색하지 않음
+24. [Reforge](https://www.reforge.com/guides) — 성장 루프·리텐션
 25. [Lenny’s Newsletter](https://www.lennysnewsletter.com/) — 제품·PMF·포지셔닝·초기 고객
 26. [MKT1](https://www.mkt1.co/) — 초기 B2B 마케팅·창업자 주도 GTM
 27. [NFX](https://www.nfx.com/) — 네트워크 효과·마켓플레이스·Founder-Market Fit

@@ -85,7 +85,7 @@ When Bing SEO Reports flags a URL, inspect the rendered route and its source dat
 Keep crawler ownership explicit across the two public domains:
 
 - `https://docshunt.ai/` is the indexable landing/blog surface and owns the public sitemap, `llms.txt`, and `ai.txt`
-- `https://app.docshunt.ai/` is the authenticated product SPA; keep `noindex, nofollow, noarchive` in its HTML and production `robots.txt` at `Disallow: /`, without the landing sitemap
+- `https://app.docshunt.ai/` is the product SPA; it sends an `X-Robots-Tag: noindex` header. Its `robots.txt` must not block crawling, or crawlers never see that header
 - `make.docshunt.ai` is out of scope unless the task explicitly includes it
 
 ## Phase 3: Discovery Surface Checklist
@@ -144,13 +144,12 @@ Smoke key pages/endpoints. If `curl` is unavailable, use Node `fetch`.
 Required for SEO/GEO changes:
 
 - `/`
-- `/blog_list`
-- `/blog_list?page=2` when more than one blog page exists
+- `/blog_list`, `/blog_list?page=2`
 - at least one representative `/blog_detail/[slug]`
-- `/about`
+- `/about`, `/pricing`, `/support-programs`, one `/guides/[slug]`
 - `/robots.txt`
 - `/sitemap.xml`
-- `/sitemap-blog_detail.xml`
+- `/sitemap-blog_detail.xml`, `/sitemap-support-programs.xml`
 - `/llms.txt`
 - `/ai.txt`
 
@@ -160,10 +159,10 @@ Check the live app policy during every SEO audit, because the landing repository
 
 ```bash
 curl -s https://app.docshunt.ai/robots.txt
-curl -s https://app.docshunt.ai/ | grep -io '<meta name="robots"[^>]*>'
+curl -sI https://app.docshunt.ai/ | grep -i '^x-robots-tag'
 ```
 
-Expected: `Disallow: /` without the landing sitemap, and a `noindex, nofollow, noarchive` robots meta. If either is missing, report it as a `docs-front` follow-up in the PR notes instead of changing this repository.
+Expected: no `Disallow: /`, and `X-Robots-Tag: noindex`. If either differs, report it as a `docs-front` follow-up in the PR notes instead of changing this repository.
 
 For a site-wide blog audit, also run `npm run blog:check-copy -- --backlog` and `npm run blog:check-copy -- --all-strict` to count legacy posts that would fail the current editorial rules.
 

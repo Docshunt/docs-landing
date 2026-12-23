@@ -64,9 +64,7 @@ After page, component, layout, route, or SEO/GEO changes, run the smallest
 relevant checks and then the full repository checks before handoff:
 
 ```bash
-npm run security:scan
-npm run precommit
-npm run build
+npm run check
 node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 ```
 

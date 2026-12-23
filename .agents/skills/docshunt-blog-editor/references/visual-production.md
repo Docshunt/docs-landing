@@ -47,7 +47,6 @@ From the repository root, generate both outputs with one command:
 node .agents/skills/docshunt-blog-editor/scripts/compose-blog-cover.mjs \
   --background test-results/generated-background.png \
   --title-lines "첫 장부터 회사 소개?|순서부터 바꾸세요" \
-  --accent-line 2 \
   --hero-output public/docshunt-assets/blog-covers/<slug>-hero.jpg \
   --list-output public/docshunt-assets/blog-covers/<slug>-list.jpg
 ```
@@ -56,7 +55,7 @@ Rules:
 
 - Separate deliberate line breaks with `|`.
 - Use two or three lines only.
-- Use `--accent-line` to color at most one line.
+- The title is white. `--accent-line` works only with `--accent`.
 - The compositor uses the repository Pyeojin Gothic font.
 - It crops the source visual with `object-fit: cover`; it never changes the source aspect ratio.
 - It reduces type size only when required to keep every line inside the text-safe region.

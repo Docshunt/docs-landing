@@ -60,16 +60,13 @@ Use Notion as an editorial reference through the Codex connector and the reposit
 Run the repository-required checks:
 
 ```bash
-npm run security:scan
-npm run precommit
+npm run check
 node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
-npm run build
 ```
 
-If validating the standalone build locally, prepare assets and start it on the established local port:
+To run the standalone build locally:
 
 ```bash
-node scripts/prepare-standalone-assets.mjs
 PORT=3001 HOSTNAME=127.0.0.1 node .next/standalone/server.js
 ```
 
@@ -94,7 +91,7 @@ Save screenshots under a gitignored test-results path and record their paths for
 5. Use a concise Korean Conventional Commit message.
 6. Push the current non-default branch with tracking.
 7. Prefer the connected GitHub app to find an existing PR and create or update a draft PR. Do not create a duplicate PR for the same branch.
-8. Use the Korean PR format required by `submit-pr`, including changes, QA, checks, changed files, risks, and follow-up work.
+8. Use the Korean PR format required by `submit-pr`.
 9. Report the branch, commit SHA, PR URL, checks, article slug, author, image-order verification, and any remaining manual review.
 
 ## Guardrails

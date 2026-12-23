@@ -13,8 +13,10 @@
 - Landing: `/`
 - Blog list: `/blog_list`
 - Blog detail: `/blog_detail/[slug]`
-- SEO/GEO endpoints: `/robots.txt`, `/sitemap.xml`, `/sitemap-index.xml`, `/sitemap-blog_list.xml`, `/sitemap-blog_detail.xml`, `/llms.txt`, `/ai.txt`
-- Static assets: `public/docshunt-assets/**`, `public/docshunt-assets/blog-inline/**`
+- SEO/GEO endpoints: `/robots.txt`, `/sitemap.xml`, `/sitemap-index.xml`, `/sitemap-blog_list.xml`, `/sitemap-blog_detail.xml`, `/sitemap-support-programs.xml`, `/llms.txt`, `/ai.txt`
+- 요금: `/pricing`. 가격·전환 시각을 바꿀 때는 `src/components/pricing/master-plan-schedule.ts`와 docs-front 안내, backend 청구 금액을 함께 맞춘다.
+- 공고·안내: `/support-programs`, `/guides/[slug]`
+- Static assets: `public/docshunt-assets/**`
 
 ## Repository Commands
 
@@ -75,12 +77,7 @@ For any PR that changes landing, blog, SEO/GEO, styles, or public assets:
    - mobile: `390x844`
    - tablet: `768x1024`
    - desktop: `1440x1000`
-4. Curl smoke for SEO/GEO endpoints when changed:
-   - `/robots.txt`
-   - `/sitemap.xml`
-   - `/sitemap-blog_detail.xml`
-   - `/llms.txt`
-   - `/ai.txt`
+4. Curl smoke for the changed SEO/GEO endpoints listed in Product Surfaces.
 
 PR notes must include which checks ran, the verified routes/viewports, and the preview deployment URL. If ego-browser is unavailable in the active environment, record the visual E2E as unverified rather than adding or modifying a Playwright spec as a substitute.
 
@@ -88,7 +85,7 @@ PR notes must include which checks ran, the verified routes/viewports, and the p
 
 - `.githooks/pre-commit` runs `npm run precommit`.
 - `npm run precommit` must run type-check, lint, and format check.
-- `npm run check` must include `npm run security:scan` because this repository is intended to be public.
+- `npm run check` must include `npm run security:scan`.
 - CI must test the pre-commit hook itself before build.
 - If a file is intentionally excluded from Prettier, record the reason in `.prettierignore`.
 

@@ -116,7 +116,7 @@ Run three checks:
 - Link factual claims about dates, money, eligibility, organizations, or performance to the exact primary source.
 - Put the source list at the bottom and keep `verification.sources` aligned with visible citations.
 - Mark fabricated teaching examples as hypothetical and never mix them with product claims.
-- Mention DocsHunt only after the article has delivered useful information. Use exactly one primary CTA.
+- Mention DocsHunt only after the useful part, with exactly one primary CTA. A Free account can draft one notice form and read its opening; full view, AI editing, and HWPX need Pro.
 
 ## Independent Review
 
@@ -135,7 +135,7 @@ The flag confirms that the editor has removed personal, customer, and confidenti
 ## Visual Production
 
 - Use a 1200×750 hero and a 384×240 list image.
-- Keep only the DocsHunt brand, title, and one relevant visual subject on the cover.
+- Keep only the title and one relevant visual subject on the cover; no logo or brand.
 - Generate text-free visual material, then add Korean copy with the deterministic cover compositor. Do not rely on image generation to spell Korean correctly.
 - Never stretch a source image. Crop it with `object-fit: cover` behavior.
 - Prefer real screenshots, document excerpts, sentence comparisons, or simple explanatory diagrams when they prove the article.
