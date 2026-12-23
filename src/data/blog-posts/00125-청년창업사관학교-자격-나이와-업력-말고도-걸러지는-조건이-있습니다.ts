@@ -3,6 +3,8 @@ import { APP_URL } from "@/seo/metadata";
 import type { BlogPost } from "./types";
 
 const ACADEMY_2026_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176107";
+const STARTUP_DECREE_URL =
+  "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EC%B0%BD%EC%97%85%EC%A7%80%EC%9B%90%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9";
 const KSTARTUP_ONGOING_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do";
 const STARTUP_CERT_URL = "https://cert.k-startup.go.kr";
 const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
@@ -34,6 +36,7 @@ export const post125 = {
         label: "K-Startup, 2026년 창업성공패키지 청년창업사관학교 기본과정 입교생 모집 공고(공고 제2026-60호)",
         url: ACADEMY_2026_NOTICE_URL,
       },
+      { label: "국가법령정보센터, 중소기업창업 지원법 시행령 제2조", url: STARTUP_DECREE_URL },
       { label: "K-Startup, 사업공고 모집중", url: KSTARTUP_ONGOING_URL },
       { label: "창업기업확인시스템", url: STARTUP_CERT_URL },
       { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
@@ -149,7 +152,7 @@ export const post125 = {
 
   <h2>자주 묻는 것</h2>
   <p><strong>예비창업자도 신청할 수 있나요?</strong> 됩니다. 공고일 현재 본인 명의 사업자등록이 없으면 예비창업자이고, 최종 합격 뒤 협약일 전까지 사업자등록을 마쳐야 합니다. 예전에 사업자등록을 한 적이 있다면 공고문의 창업 여부 기준표로 창업에 해당하는지 따로 판단합니다.</p>
-  <p><strong>폐업한 적이 있으면 불리한가요?</strong> 폐업 이력이 있으면 경험창업자(재창업)로 신청할 수 있고, 이때는 업력 7년 이내까지 됩니다. 다만 같은 업종으로 다시 창업했다면 폐업 후 3년이 지나야 창업으로 인정되는 등 기준표 조건을 함께 봐야 합니다.</p>
+  <p><strong>폐업한 적이 있으면 불리한가요?</strong> 폐업 이력이 있으면 경험창업자(재창업)로 신청할 수 있고, 이때는 업력 7년 이내까지 됩니다. 다만 개인사업자를 폐업하고 같은 업종으로 다시 창업했다면, <a href="${STARTUP_DECREE_URL}" target="_blank" rel="noopener noreferrer">현행 시행령</a>(2026년 9월 1일 시행)은 폐업한 날부터 1년 이상 지난 뒤에 시작한 경우를 창업으로 봅니다. 2026년 공고의 창업 여부 기준표는 당시 기준인 3년(부도·파산은 2년)이었으니, 다음 공고의 기준표를 확인하세요. 예외와 업력 계산은 <a href="/blog_detail/startup-business-age-criteria">창업 업력 기준 글</a>에 정리했습니다.</p>
   <p><strong>선정되면 다른 일을 같이 해도 되나요?</strong> 공고문은 최종 합격자가 전업으로 운영되는 과정을 충실히 이행해야 하고, 사업화 진도와 교육·코칭 참여가 부실하면 중도퇴교될 수 있다고 적고 있습니다. 직장을 다니면서 병행할 생각이라면 지원 전에 해당 사관학교에 확인하세요.</p>
 
   <div class="dh-cta">
@@ -161,6 +164,7 @@ export const post125 = {
     <h2>참고자료</h2>
     <ul>
       <li><a href="${ACADEMY_2026_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 창업성공패키지 청년창업사관학교 기본과정 입교생 모집 공고(중소벤처기업부 공고 제2026-60호, 2026.1.30 공고, 첨부 공고문 포함, 2026.12.2 확인)</a></li>
+      <li><a href="${STARTUP_DECREE_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 중소기업창업 지원법 시행령 제2조 (2026.9.1 시행, 2026.12.23 확인)</a></li>
       <li><a href="${KSTARTUP_ONGOING_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 사업공고 모집중 (2027년 입교생 공고 미게시 확인, 2026.12.2)</a></li>
       <li><a href="${STARTUP_CERT_URL}" target="_blank" rel="noopener noreferrer">창업기업확인시스템 (2026.12.2 확인)</a></li>
       <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)(2026.12.23 확인)</a></li>
