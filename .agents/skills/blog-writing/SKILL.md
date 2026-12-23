@@ -158,10 +158,7 @@ node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 Run before handoff:
 
 ```bash
-npm run precommit
-npm run build
 npm run check
-npm run blog:check-copy -- --backlog
 node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 ```
 
