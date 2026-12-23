@@ -6,6 +6,7 @@ const MSS_PRE_STARTUP_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcId
 const BUDGET_BRIEFING_URL = "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156775671";
 const BUDGET_FINAL_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148977261";
 const K_STARTUP_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post64 = {
   page: 1,
@@ -23,15 +24,16 @@ export const post64 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.08.08",
-  modifiedDate: "2026.12.08",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.12.08",
-    note: "Search Console에서 이 글로 들어온 검색어(예비창업패키지 후기, 예비창업패키지 경쟁률 등)를 확인했습니다. 선정 규모, 서류평가 2배수, 70점 기준, 사업화 자금, 신청 제외 대상, 표절·대필 제재, 이의신청 기한은 중소벤처기업부 공고 제2026-207호 첨부 공고문 원문에서 2026년 12월 8일 다시 확인했습니다. 예비창업 사업 일원화 계획은 2026년 8월 27일 정책브리핑, 2027년 모두의 창업 예산과 규모는 12월 4일 정책브리핑 기사(12월 2일 국회 본회의 확정)에서 확인했습니다. 신청자 수와 경쟁률은 공고에 없어 쓰지 않았고, 2027년 예비창업자 모집의 이름·일정·양식은 새 공고가 나와야 확정됩니다.",
+    date: "2026.12.23",
+    note: "Search Console에서 이 글로 들어온 검색어(예비창업패키지 후기, 예비창업패키지 경쟁률 등)를 확인했습니다. 선정 규모, 서류평가 2배수, 70점 기준, 사업화 자금, 신청 제외 대상, 표절·대필 제재, 이의신청 기한은 중소벤처기업부 공고 제2026-207호 첨부 공고문 원문에서 2026년 12월 8일 다시 확인했습니다. 예비창업 사업 일원화 계획은 2026년 8월 27일 정책브리핑, 2027년 모두의 창업 예산과 규모는 12월 4일 정책브리핑 기사(12월 2일 국회 본회의 확정)에서 확인했습니다. 신청자 수와 경쟁률은 공고에 없어 쓰지 않았고, 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없는 것은 2026년 12월 23일 확인했습니다.",
     sources: [
       { label: "중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차) 제2026-207호", url: MSS_PRE_STARTUP_URL },
       { label: "정책브리핑, 2027년 예산안 재정운용전략협의회 안건 사전 브리핑(2026.8.27)", url: BUDGET_BRIEFING_URL },
       { label: "정책브리핑, 내년 중기부 예산 18조 2869억 원 확정(2026.12.4)", url: BUDGET_FINAL_URL },
       { label: "K-Startup 사업공고", url: K_STARTUP_NOTICE_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00064-pre-startup-package-review-competition-2027-list.jpg",
@@ -46,7 +48,7 @@ export const post64 = {
   <p>아래는 2026년 공고 원문과 12월 초 확정된 2027년 예산을 기준으로, 후기에서 믿어도 되는 것과 다시 확인해야 하는 것을 가른 내용입니다.</p>
 
   <div class="dh-note">
-    <p><strong>지난 공고 안내</strong><br>이 글이 기준으로 삼은 2026년 예비창업패키지 모집(접수 3월 6일~26일)은 끝났습니다(2026년 12월 8일 확인). 2027년 예비창업자 지원이 어떤 이름과 양식으로 모집될지는 새 공고가 나와야 확정되니, 다음 공고는 <a href="${K_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup 사업공고</a>에서 확인하세요.</p>
+    <p><strong>지난 공고 안내</strong><br>이 글이 기준으로 삼은 2026년 예비창업패키지 모집(접수 3월 6일~26일)은 끝났습니다(2026년 12월 8일 확인). 중소벤처기업부의 예비창업패키지는 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 없고, 모두의 창업 프로젝트는 2027년 2월 또는 3월 공고 예정입니다. 새 모집공고는 <a href="${K_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup 사업공고</a>에서 확인하세요.</p>
   </div>
 
   <h2>경쟁률 대신 공고에 적힌 숫자</h2>
@@ -133,7 +135,7 @@ export const post64 = {
 
   <h2>2027년에는 무엇이 달라질 수 있나</h2>
   <p>2026년 8월 27일 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">2027년 예산안 사전 브리핑</a>에서 정부는 도전 K-스타트업, 예비창업패키지 등 여러 예비창업 사업을 모두의 창업 지원사업으로 일원화해 운영비 등 764억 원을 절감할 계획이라고 밝혔습니다. 그리고 12월 2일 국회 본회의에서 확정된 <a href="${BUDGET_FINAL_URL}" target="_blank" rel="noopener noreferrer">2027년 중소벤처기업부 예산</a>에서 모두의 창업은 연 2회, 총 2만 명 규모로 늘고 4411억 원이 배정됐습니다.</p>
-  <p>예비창업패키지라는 이름의 공고가 2027년에도 따로 나올지는 아직 공식 공고로 확인되지 않았습니다. 다만 준비 방향은 분명해졌습니다. 예창패 한글 양식을 기준으로 짠 후기보다, 짧은 문항에 옮겨 담을 수 있는 고객 문제·검증 기록·실행 일정이 더 쓸모 있을 가능성이 큽니다. 두 사업의 관계는 <a href="/blog_detail/modoo-startup-2-pre-startup-package-status">모두의 창업 2기와 예비창업패키지 글</a>, 양식 차이는 <a href="/blog_detail/modoo-startup-business-plan-form-difference">모두의 창업 사업계획서 양식 글</a>에서 이어서 볼 수 있습니다.</p>
+  <p>12월에 나온 2027년 통합공고에 중소벤처기업부의 예비창업패키지는 없습니다. 다만 준비 방향은 분명해졌습니다. 예창패 한글 양식을 기준으로 짠 후기보다, 짧은 문항에 옮겨 담을 수 있는 고객 문제·검증 기록·실행 일정이 더 쓸모 있을 가능성이 큽니다. 두 사업의 관계는 <a href="/blog_detail/modoo-startup-2-pre-startup-package-status">모두의 창업 2기와 예비창업패키지 글</a>, 양식 차이는 <a href="/blog_detail/modoo-startup-business-plan-form-difference">모두의 창업 사업계획서 양식 글</a>에서 이어서 볼 수 있습니다.</p>
 
   <h2>자주 묻는 것</h2>
   <p><strong>예전에 예비창업패키지에 선정됐는데 다시 신청할 수 있나요?</strong><br>2026년 공고 기준으로는 어렵습니다. 예비창업패키지·초기창업패키지·창업중심대학 등 붙임 2의 사업에 선정돼 협약한 이력이 있으면(중단·중도포기 포함) 연도와 관계없이 신청 제외였습니다. 2019년 이후 예비창업패키지 수혜자 가운데 ‘최우수’ 성과평가를 받았고 공고일 기준 만 39세 이하인 경우만 예외였습니다.</p>
@@ -152,6 +154,7 @@ export const post64 = {
       <li><a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 2027년 예산안 재정운용전략협의회 안건 사전 브리핑(2026.8.27)</a></li>
       <li><a href="${BUDGET_FINAL_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 내년 중기부 예산 18조 2869억 원 확정(2026.12.4)</a></li>
       <li><a href="${K_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup 사업공고</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,

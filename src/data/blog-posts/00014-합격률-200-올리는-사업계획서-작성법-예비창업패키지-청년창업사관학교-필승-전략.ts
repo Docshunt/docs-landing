@@ -5,6 +5,7 @@ import type { BlogPost } from "./types";
 const PRE_STARTUP_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066579&cbIdx=310";
 const YOUTH_ACADEMY_URL = "https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI035M0.do";
 const BUDGET_BRIEFING_URL = "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156775671";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post14 = {
   page: 2,
@@ -21,14 +22,15 @@ export const post14 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.02.04",
-  modifiedDate: "2026.11.20",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.11.20",
-    note: "평가항목, 70점 기준, 선정 규모와 평균 지원금은 2026년 예비창업패키지 수정 공고(2차, 제2026-207호) 첨부 공고문에서 확인했습니다. 2026년 접수(3월 6일~3월 26일)는 끝난 지난 공고입니다. 2027년 예비창업 사업을 모두의 창업으로 일원화하는 내용은 정부 예산안 단계의 계획이라 확정이 아닙니다. 본문의 문장 예시는 설명을 위한 가상 예시입니다.",
+    date: "2026.12.23",
+    note: "평가항목, 70점 기준, 선정 규모와 평균 지원금은 2026년 예비창업패키지 수정 공고(2차, 제2026-207호) 첨부 공고문에서 확인했습니다. 2026년 접수(3월 6일~3월 26일)는 끝난 지난 공고입니다. 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없는 것은 2026년 12월 23일 확인했습니다. 본문의 문장 예시는 설명을 위한 가상 예시입니다.",
     sources: [
       { label: "중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)", url: PRE_STARTUP_NOTICE_URL },
       { label: "중소벤처기업진흥공단, 청년창업사관학교 안내", url: YOUTH_ACADEMY_URL },
       { label: "정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑", url: BUDGET_BRIEFING_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00014-business-plan-evidence-strategy-list.png",
@@ -37,7 +39,7 @@ export const post14 = {
     "예비창업패키지 사업계획서에서 '앱을 개발하겠습니다'는 계획일 뿐 근거가 아닙니다. 2026년 공고는 문제인식, 실현가능성, 성장전략, 팀 구성 네 항목으로 서류와 발표를 평가했습니다.",
     "실현가능성 항목은 문제를 해결하기 위한 개발 방법과 경쟁력 확보 방안을 봅니다. 이미 만든 화면, 테스트 기록, 고객 반응처럼 확인할 수 있는 자료를 계획 옆에 붙여야 합니다.",
     "2026년 공고는 서류평가와 발표평가 각 단계에서 70점 미만이면 선정 대상에서 제외한다고 밝혔습니다. 한 항목만 길게 쓰기보다 네 항목이 같은 고객과 숫자를 말하는지 먼저 맞추세요.",
-    "2027년에는 예비창업패키지를 모두의 창업으로 일원화하는 계획이 정부 예산안에 담겼습니다. 아직 확정이 아니므로 새 공고의 평가표를 다시 확인해야 합니다.",
+    "중소벤처기업부의 예비창업패키지는 2027년 통합공고에 없습니다. 지원할 사업의 모집공고가 나오면 그 평가표를 다시 확인해야 합니다.",
   ],
   contentHtml: `<div class="dh-seo-post">
   <p><strong>예비창업패키지 사업계획서에서 "앱을 개발하겠습니다"는 계획일 뿐, 심사위원이 확인할 수 있는 근거가 아닙니다.</strong> 같은 계획이라도 이미 만든 화면, 직접 받은 고객 반응, 숫자의 출처가 옆에 있어야 실현가능성 항목에서 설명이 됩니다.</p>
@@ -97,8 +99,8 @@ export const post14 = {
   <h2>청년창업사관학교를 함께 준비한다면</h2>
   <p>청년창업사관학교는 중소벤처기업진흥공단이 운영하며, 모집 대상과 평가 방식이 예비창업패키지와 다릅니다. 같은 사업계획서를 그대로 내기보다 <a href="${YOUTH_ACADEMY_URL}" target="_blank" rel="noopener noreferrer">공식 안내</a>와 해당 연도 공고문의 양식을 확인하고, 위에서 정리한 근거 자료를 그 양식의 문항에 맞춰 다시 배치하세요.</p>
 
-  <h2>2027년 공고는 아직 확정이 아닙니다</h2>
-  <p>중소벤처기업부는 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">2027년 정부 예산안 브리핑</a>에서 예비창업패키지, 도전! K-스타트업 등 여러 예비창업 사업을 '모두의 창업'으로 일원화할 계획이라고 밝혔습니다. 국회 심의 전 계획이므로 사업 이름, 평가항목, 지원 금액은 새 공고가 나온 뒤 다시 확인해야 합니다. 다만 고객 기록과 시제품 같은 근거는 어떤 양식으로 바뀌어도 그대로 쓸 수 있습니다.</p>
+  <h2>2027년 통합공고에는 중기부 예비창업패키지가 없습니다</h2>
+  <p>중소벤처기업부는 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">2027년 정부 예산안 브리핑</a>에서 예비창업패키지, 도전! K-스타트업 등 여러 예비창업 사업을 '모두의 창업'으로 일원화할 계획이라고 밝혔습니다. 12월에 나온 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 중소벤처기업부의 예비창업패키지는 없습니다. 예비창업자가 지원 대상에 들어 있는 모두의 창업 프로젝트는 2027년 2월 또는 3월 공고 예정이며, 평가항목과 지원 금액은 그 모집공고에서 확인해야 합니다. 다만 고객 기록과 시제품 같은 근거는 어떤 양식으로 바뀌어도 그대로 쓸 수 있습니다.</p>
 
   <div class="dh-cta">
     <p>평가항목별 근거를 모았다면 독스헌트에서 공고 양식에 맞춰 초안을 만들고, 항목끼리 숫자가 어긋나지 않는지 점검해 보세요.</p>
@@ -111,6 +113,7 @@ export const post14 = {
       <li><a href="${PRE_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)</a></li>
       <li><a href="${YOUTH_ACADEMY_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업진흥공단, 청년창업사관학교 안내</a></li>
       <li><a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,

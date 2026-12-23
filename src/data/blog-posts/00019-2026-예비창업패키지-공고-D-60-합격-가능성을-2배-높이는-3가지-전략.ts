@@ -6,6 +6,7 @@ const PRE_STARTUP_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?b
 const BUDGET_BRIEFING_URL = "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156775671";
 const K_STARTUP_URL = "https://www.k-startup.go.kr/";
 const EVIDENCE_GUIDE_PATH = "/blog_detail/200-1";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post19 = {
   page: 2,
@@ -22,13 +23,14 @@ export const post19 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2025.12.18",
-  modifiedDate: "2026.11.20",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.11.20",
-    note: "공고일, 접수 기간, 평가 일정(안), 단계별 사업화 자금, 평가항목은 2026년 예비창업패키지 수정 공고(2차, 제2026-207호) 첨부 공고문에서 확인했습니다. 2026년 접수는 3월 26일에 끝난 지난 공고입니다. 2027년 예비창업 사업 일원화는 정부 예산안 단계의 계획이라 확정이 아닙니다. 본문의 준비 일정표는 가상 예시이며, 이전 글의 작성자 개인 합격 경험담과 근거 없는 평가 기준 설명은 확인할 수 없어 삭제했습니다.",
+    date: "2026.12.23",
+    note: "공고일, 접수 기간, 평가 일정(안), 단계별 사업화 자금, 평가항목은 2026년 예비창업패키지 수정 공고(2차, 제2026-207호) 첨부 공고문에서 확인했습니다. 2026년 접수는 3월 26일에 끝난 지난 공고입니다. 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없는 것은 2026년 12월 23일 확인했습니다. 본문의 준비 일정표는 가상 예시이며, 이전 글의 작성자 개인 합격 경험담과 근거 없는 평가 기준 설명은 확인할 수 없어 삭제했습니다.",
     sources: [
       { label: "중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)", url: PRE_STARTUP_NOTICE_URL },
       { label: "정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑", url: BUDGET_BRIEFING_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00019-pre-startup-package-preparation-timeline-list.jpg",
@@ -37,11 +39,11 @@ export const post19 = {
     "이 글은 지난 공고를 다룹니다. 2026년 예비창업패키지는 2월 27일에 공고됐고, 접수는 3월 6일부터 3월 26일 18시까지였습니다. 공고를 보고 시작했다면 마감까지 4주 남짓이었습니다.",
     "4주 안에 사업계획서는 쓸 수 있어도, 시제품 화면이나 고객 인터뷰 기록을 새로 만들기는 빠듯합니다. 공고문은 실현가능성 항목에서 개발(개선) 방법과 경쟁력 확보 방안을 봤습니다.",
     "2026년 예비창업패키지는 1단계에 시장조사와 MVP 제작 등 사업화 준비 자금 2천만 원을 지원하고, 협약 중간에 진척도를 평가해 50% 내외를 골라 추가로 지원했습니다. 사업계획서에 1단계에 무엇을 만들지 구체적으로 적어야 하는 이유입니다.",
-    "2027년에는 예비창업 사업을 모두의 창업으로 일원화하는 계획이 정부 예산안에 담겼습니다. 사업 이름은 바뀔 수 있지만 고객 기록과 시제품 같은 근거는 그대로 쓸 수 있습니다.",
+    "중소벤처기업부의 예비창업패키지는 2027년 통합공고에 없습니다. 다른 사업에 지원하더라도 고객 기록과 시제품 같은 근거는 그대로 쓸 수 있습니다.",
   ],
   contentHtml: `<div class="dh-seo-post">
   <div class="dh-note">
-    <p><strong>지난 공고 안내</strong><br>이 글이 다루는 2026년 예비창업패키지 접수는 2026년 3월 26일 18시에 끝났습니다. 2027년 공고 일정과 조건은 아직 발표되지 않았으니, 새 공고가 나오면 <a href="${K_STARTUP_URL}" target="_blank" rel="noopener noreferrer">K-Startup</a>에서 다시 확인하세요.</p>
+    <p><strong>지난 공고 안내</strong><br>이 글이 다루는 2026년 예비창업패키지 접수는 2026년 3월 26일 18시에 끝났습니다. 중소벤처기업부의 예비창업패키지는 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 없습니다. 예비창업자가 지원 대상에 들어 있는 모두의 창업 프로젝트는 2027년 2월 또는 3월 공고 예정이니, 모집공고가 나오면 <a href="${K_STARTUP_URL}" target="_blank" rel="noopener noreferrer">K-Startup</a>에서 접수일과 조건을 확인하세요.</p>
   </div>
 
   <p><strong>2026년 예비창업패키지는 2월 27일에 공고됐고, 3월 26일 18시에 접수가 끝났습니다.</strong> 공고를 보고 준비를 시작했다면 사업계획서를 쓰고 낼 시간이 4주 남짓이었다는 뜻입니다. 글은 4주 안에 쓸 수 있습니다. 하지만 시제품 화면, 고객 인터뷰 기록, 테스트 결과처럼 사업계획서 옆에 붙일 근거는 4주 안에 새로 만들기 어렵습니다.</p>
@@ -100,8 +102,8 @@ export const post19 = {
   <h2>시제품을 미리 만들기 어려운 분야라면</h2>
   <p>바이오·의료, 소재, 하드웨어처럼 공고 전에 시제품을 만들기 어려운 분야도 있습니다. 이때 화면 하나를 억지로 만들 필요는 없습니다. 대신 실험 설계, 협력할 연구실이나 제조사와 나눈 대화 기록, 1단계 자금으로 확인할 항목과 기준을 표로 적어 두세요. 무엇을 아직 모르는지 솔직하게 적는 편이 막연한 출시 약속보다 설명하기 쉽습니다.</p>
 
-  <h2>2027년 공고는 아직 확정이 아닙니다</h2>
-  <p>중소벤처기업부는 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">2027년 정부 예산안 브리핑</a>에서 예비창업패키지, 도전! K-스타트업 등을 '모두의 창업'으로 일원화할 계획이라고 밝혔습니다. 국회 심의 전 계획이라 사업 이름, 일정, 지원 금액은 새 공고를 봐야 알 수 있습니다. 위의 세 가지 준비물은 어떤 공고에도 그대로 쓸 수 있습니다.</p>
+  <h2>2027년 통합공고에는 중기부 예비창업패키지가 없습니다</h2>
+  <p>중소벤처기업부는 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">2027년 정부 예산안 브리핑</a>에서 예비창업패키지, 도전! K-스타트업 등을 '모두의 창업'으로 일원화할 계획이라고 밝혔습니다. 12월에 나온 2027년 통합공고에는 모두의 창업 프로젝트가 2027년 2월 또는 3월 공고 예정으로 실렸고, 접수일과 지원 금액은 모집공고를 봐야 알 수 있습니다. 위의 세 가지 준비물은 어떤 공고에도 그대로 쓸 수 있습니다.</p>
 
   <div class="dh-cta">
     <p>고객 기록과 화면 캡처를 모았다면 독스헌트에서 평가항목에 맞춘 초안을 미리 만들어 두고, 공고가 나오면 그 양식에 맞춰 옮겨 보세요.</p>
@@ -113,6 +115,7 @@ export const post19 = {
     <ul>
       <li><a href="${PRE_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)</a></li>
       <li><a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,

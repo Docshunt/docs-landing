@@ -10,6 +10,7 @@ const BUDGET_BRIEFING_URL = "https://www.korea.kr/briefing/policyBriefingView.do
 const K_STARTUP_URL = "https://www.k-startup.go.kr/";
 const COMPETITION_GUIDE_PATH = "/blog_detail/pre-startup-package-competition-managing-institution";
 const BONUS_GUIDE_PATH = "/blog_detail/pre-startup-package-bonus-evidence-submission";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post21 = {
   page: 3,
@@ -26,14 +27,15 @@ export const post21 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2025.12.11",
-  modifiedDate: "2026.11.23",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.11.23",
-    note: "신청 자격 기준일, 폐업 이력 기준, 신청 제외 대상, 분야별 선정 규모, 제출서류, 가점, 서류평가 2배수 내외와 70점 기준은 2026년 예비창업패키지 수정 공고(2차, 제2026-207호) 첨부 공고문에서 확인했습니다. 2026년 접수(3월 6일~3월 26일)는 끝난 지난 공고입니다. 공고문에 경쟁률이 없어 경쟁률 숫자는 싣지 않았고, 이전 글의 평가 기준과 가산점 대상 목록은 공고문과 달라 삭제했습니다. 2026년 11월 23일 국가법령정보센터의 현행 「중소기업창업 지원법 시행령」(2026.9.1. 시행)으로 같은 업종 재창업 기준이 1년으로 바뀐 점을 추가했습니다.",
+    date: "2026.12.23",
+    note: "신청 자격 기준일, 폐업 이력 기준, 신청 제외 대상, 분야별 선정 규모, 제출서류, 가점, 서류평가 2배수 내외와 70점 기준은 2026년 예비창업패키지 수정 공고(2차, 제2026-207호) 첨부 공고문에서 확인했습니다. 2026년 접수(3월 6일~3월 26일)는 끝난 지난 공고입니다. 공고문에 경쟁률이 없어 경쟁률 숫자는 싣지 않았고, 이전 글의 평가 기준과 가산점 대상 목록은 공고문과 달라 삭제했습니다. 2026년 11월 23일 국가법령정보센터의 현행 「중소기업창업 지원법 시행령」(2026.9.1. 시행)으로 같은 업종 재창업 기준이 1년으로 바뀐 점을 추가했습니다. 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없는 것은 2026년 12월 23일 확인했습니다.",
     sources: [
       { label: "중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)", url: PRE_STARTUP_NOTICE_URL },
       { label: "정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑", url: BUDGET_BRIEFING_URL },
       { label: "국가법령정보센터, 중소기업창업 지원법 시행령", url: STARTUP_DECREE_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00021-pre-startup-package-eligibility-qa-list.jpg",
@@ -137,7 +139,7 @@ export const post21 = {
   <p>전체 목록은 13가지였으니, 해당될 것 같은 항목이 있다면 공고문 원문을 직접 확인하세요.</p>
 
   <h2>Q8. 2027년에도 같은 조건일까요?</h2>
-  <p>알 수 없습니다. 중소벤처기업부는 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">2027년 정부 예산안 브리핑</a>에서 예비창업패키지 등 예비창업 사업을 '모두의 창업'으로 일원화할 계획이라고 밝혔습니다. 국회 심의 전 계획이라 자격 기준일, 분야, 가점은 새 공고를 확인해야 합니다.</p>
+  <p>2026년 예비창업패키지 조건을 그대로 쓸 수는 없습니다. 중소벤처기업부는 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">2027년 정부 예산안 브리핑</a>에서 예비창업패키지 등 예비창업 사업을 '모두의 창업'으로 일원화할 계획이라고 밝혔습니다. 12월에 나온 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 중소벤처기업부의 예비창업패키지는 없습니다. 모두의 창업 프로젝트는 예비창업자와 이종 창업을 희망하는 기창업자가 대상이고 2027년 2월 또는 3월 공고 예정이며, 자격 기준일과 분야, 가점은 그 모집공고에서 확인해야 합니다.</p>
 
   <div class="dh-cta">
     <p>신청 자격을 확인했다면 독스헌트에서 공고와 양식을 고르고, 질문에 답하며 평가항목별 사업계획서 초안을 만들어 보세요.</p>
@@ -150,6 +152,7 @@ export const post21 = {
       <li><a href="${PRE_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)</a></li>
       <li><a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑</a></li>
       <li><a href="${STARTUP_DECREE_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 중소기업창업 지원법 시행령 (2026.9.1. 시행, 2026.11.23 확인)</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,
