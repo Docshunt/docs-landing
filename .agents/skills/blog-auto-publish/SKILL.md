@@ -248,7 +248,7 @@ Run every command from the repository root. All must pass.
     `YYYY-MM-DD | 제목 | 핵심 검색어 | 주제 출처 | PR 번호 | 태그 | 주소`
 11. Remove the run's worktree with `git worktree remove`. Keep nothing else.
 
-If the run is skipped at any point, run `notify_slack.py skipped "<이유>"`, append a `SKIP` line with the reason to `history.md`, and clean up.
+If the run is skipped at any point, run `notify_slack.py skipped "<이유>"`, append a `SKIP` line with the reason to `history.md`, and clean up. If a post is still `배포 대기`, name its slug, PR, and failed tag in the Slack message.
 
 ## Weekly Report (Mondays)
 
