@@ -6,6 +6,7 @@ const INTEGRATED_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bc
 const PRE_STARTUP_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066579&cbIdx=310";
 const BUDGET_BRIEFING_URL = "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156775671";
 const K_STARTUP_URL = "https://www.k-startup.go.kr/";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post18 = {
   page: 2,
@@ -23,14 +24,15 @@ export const post18 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2025.12.23",
-  modifiedDate: "2026.11.20",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.11.20",
-    note: "기관 수, 사업 수, 유형별 예산은 중소벤처기업부가 2025년 12월 19일 배포한 2026년 창업지원사업 통합공고 보도자료 첨부 파일에서 확인했습니다. 중복 수행 제한과 협약체결확약서 규정은 2026년 예비창업패키지 수정 공고(2차, 제2026-207호)에서 확인했습니다. 2027년 예비창업 사업 일원화는 정부 예산안 단계의 계획이라 확정이 아닙니다. 이전 글의 마스터 플랜 기능과 환급 비율 안내는 현재 조건과 달라 삭제했습니다.",
+    date: "2026.12.23",
+    note: "기관 수, 사업 수, 유형별 예산은 중소벤처기업부가 2025년 12월 19일 배포한 2026년 창업지원사업 통합공고 보도자료 첨부 파일에서 확인했습니다. 중복 수행 제한과 협약체결확약서 규정은 2026년 예비창업패키지 수정 공고(2차, 제2026-207호)에서 확인했습니다. 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없는 것은 2026년 12월 23일 확인했습니다. 이전 글의 마스터 플랜 기능과 환급 비율 안내는 현재 조건과 달라 삭제했습니다.",
     sources: [
       { label: "중소벤처기업부, 정부·지자체 2026년 창업지원에 3조 4,645억원 투입(보도자료)", url: INTEGRATED_NOTICE_URL },
       { label: "중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)", url: PRE_STARTUP_NOTICE_URL },
       { label: "정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑", url: BUDGET_BRIEFING_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00018-startup-support-integrated-notice-list.jpg",
@@ -122,7 +124,7 @@ export const post18 = {
   <p>떨어진 이유를 알 수 있다면 그 부분부터 고치세요. 사업마다 평가 기준이 달라서, 한 사업의 결과만으로 아이템 전체를 판단하기는 어렵습니다.</p>
 
   <h2>2027년에는 사업 이름이 바뀔 수 있습니다</h2>
-  <p>중소벤처기업부는 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">2027년 정부 예산안 브리핑</a>에서 예비창업패키지, 도전! K-스타트업 등 예비창업 사업을 '모두의 창업'으로 일원화할 계획이라고 밝혔습니다. 국회 심의 전의 계획이라 확정은 아닙니다. 2027년 통합공고가 나오면 사업 이름과 중복 제한을 다시 확인하세요.</p>
+  <p>중소벤처기업부는 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">2027년 정부 예산안 브리핑</a>에서 예비창업패키지, 도전! K-스타트업 등 예비창업 사업을 '모두의 창업'으로 일원화할 계획이라고 밝혔습니다. 12월에 나온 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 중소벤처기업부의 예비창업패키지는 없습니다. 중복 제한은 지원할 사업의 모집공고에서 다시 확인하세요.</p>
 
   <div class="dh-cta">
     <p>독스헌트는 아이템·고객·핵심 근거를 사업 메모리에 모아 두고, K-Startup·기업마당 공고나 직접 올린 양식에 맞춰 새 초안을 만듭니다. 다음 공고를 고르면 거기서 시작해 보세요.</p>
@@ -135,6 +137,7 @@ export const post18 = {
       <li><a href="${INTEGRATED_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 정부·지자체 2026년 창업지원에 3조 4,645억원 투입(보도자료)</a></li>
       <li><a href="${PRE_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)</a></li>
       <li><a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,

@@ -8,6 +8,7 @@ const ACADEMY_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-de
 const KOSMES_DETAIL_URL = "https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI004M0.do";
 const KOSMES_TARGET_URL = "https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI002M0.do";
 const KSTARTUP_ONGOING_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post141 = {
   page: 1,
@@ -25,10 +26,10 @@ export const post141 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.12.15",
-  modifiedDate: "2026.12.15",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.12.15",
-    note: "예비창업패키지의 신청자격(사업자등록 기준일), 사업화 자금 평균, 자기부담 없음, 접수 기간, 청년 서류평가 면제, 협약체결확약서 규칙은 2026년 12월 15일 중소벤처기업부 누리집의 「2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)」(제2026-207호) 첨부 공고문(PDF)으로 확인했습니다. 초기창업패키지의 신청자격과 업력 기준일, 사업화 자금, 소재지별 자기부담 비율, 접수 기간, 협약체결확약서 규칙은 같은 날 「2026년 초기창업패키지(일반형) 창업기업 모집공고」(제2026-38호) 첨부 공고문(HWPX)으로 확인했습니다. 청년창업사관학교의 나이·업력 기준일, 예비창업자 조건, 사업화 자금과 자기부담 구성, 접수 기간은 같은 날 K-Startup의 「2026년 창업성공패키지 청년창업사관학교 기본과정 입교생 모집 공고」(제2026-60호) 본문과 첨부 공고문(PDF)으로 확인했습니다. 청년전용창업자금의 대상, 한도, 기간, 금리와 소상공인 제한은 같은 날 중소벤처기업진흥공단 누리집의 정책자금 세부사업, 융자대상 및 제한기업 페이지로 확인했습니다. 같은 날 K-Startup 모집중 공고 목록에서 2027년 예비·초기창업패키지와 청년창업사관학교 창업자 모집 공고는 찾지 못했습니다. 상황별 추천 순서와 34세 예시는 독스헌트의 정리와 가상 예시입니다.",
+    date: "2026.12.23",
+    note: "예비창업패키지의 신청자격(사업자등록 기준일), 사업화 자금 평균, 자기부담 없음, 접수 기간, 청년 서류평가 면제, 협약체결확약서 규칙은 2026년 12월 15일 중소벤처기업부 누리집의 「2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)」(제2026-207호) 첨부 공고문(PDF)으로 확인했습니다. 초기창업패키지의 신청자격과 업력 기준일, 사업화 자금, 소재지별 자기부담 비율, 접수 기간, 협약체결확약서 규칙은 같은 날 「2026년 초기창업패키지(일반형) 창업기업 모집공고」(제2026-38호) 첨부 공고문(HWPX)으로 확인했습니다. 청년창업사관학교의 나이·업력 기준일, 예비창업자 조건, 사업화 자금과 자기부담 구성, 접수 기간은 같은 날 K-Startup의 「2026년 창업성공패키지 청년창업사관학교 기본과정 입교생 모집 공고」(제2026-60호) 본문과 첨부 공고문(PDF)으로 확인했습니다. 청년전용창업자금의 대상, 한도, 기간, 금리와 소상공인 제한은 같은 날 중소벤처기업진흥공단 누리집의 정책자금 세부사업, 융자대상 및 제한기업 페이지로 확인했습니다. 같은 날 K-Startup 모집중 공고 목록에서 2027년 예비·초기창업패키지와 청년창업사관학교 창업자 모집 공고는 찾지 못했습니다. 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없고 초기창업패키지가 1월, 청년창업사관학교가 3월 공고 예정인 것은 2026년 12월 23일 확인했습니다. 상황별 추천 순서와 34세 예시는 독스헌트의 정리와 가상 예시입니다.",
     sources: [
       {
         label: "중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)(제2026-207호)",
@@ -45,6 +46,7 @@ export const post141 = {
       { label: "중소벤처기업진흥공단, 정책자금융자 세부사업(혁신창업사업화 자금)", url: KOSMES_DETAIL_URL },
       { label: "중소벤처기업진흥공단, 정책자금융자 융자대상 및 제한기업", url: KOSMES_TARGET_URL },
       { label: "K-Startup, 사업공고 모집중", url: KSTARTUP_ONGOING_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00141-youth-startup-grant-types-list.jpg",
@@ -164,8 +166,8 @@ export const post141 = {
   <p>이 대표라면 초기창업패키지와 청년창업사관학교 중 어느 쪽을 우선할지 먼저 정하고, 두 사업이 같이 요구하는 사업계획서를 한 번에 준비하는 편이 시간을 아낍니다. 업력을 세는 기준이 헷갈린다면 <a href="/blog_detail/startup-business-age-criteria">창업 업력 기준</a> 글에서 개업일과 법인 전환 계산법을 확인하세요.</p>
 
   <div class="dh-note">
-    <p><strong>2027년 공고 확인 상황(2026년 12월 15일)</strong></p>
-    <p>이날 <a href="${KSTARTUP_ONGOING_URL}" target="_blank" rel="noopener noreferrer">K-Startup 모집중 공고</a>에서 2027년 예비창업패키지, 초기창업패키지, 청년창업사관학교 창업자 모집 공고는 찾지 못했습니다. 위 나이·업력 기준일과 금액은 2026년 공고 기준이며, 2027년 조건은 새 공고문으로 다시 확인해야 합니다.</p>
+    <p><strong>2027년 공고 확인 상황(2026년 12월 23일)</strong></p>
+    <p><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 중소벤처기업부의 예비창업패키지는 없습니다. 모집공고는 초기창업패키지가 2027년 1월, 청년창업사관학교가 3월에 나올 예정이고, 공고가 나오면 <a href="${KSTARTUP_ONGOING_URL}" target="_blank" rel="noopener noreferrer">K-Startup 모집중 공고</a>에서 볼 수 있습니다. 위 나이·업력 기준일과 금액은 2026년 공고 기준이며, 2027년 조건은 새 공고문으로 다시 확인해야 합니다.</p>
   </div>
 
   <div class="dh-cta">
@@ -182,6 +184,7 @@ export const post141 = {
       <li><a href="${KOSMES_DETAIL_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업진흥공단, 정책자금융자 세부사업(혁신창업사업화 자금)(2026.12.15 확인)</a></li>
       <li><a href="${KOSMES_TARGET_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업진흥공단, 정책자금융자 융자대상 및 제한기업(2026.12.15 확인)</a></li>
       <li><a href="${KSTARTUP_ONGOING_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 사업공고 모집중(2026.12.15 확인)</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)(2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,

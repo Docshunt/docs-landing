@@ -6,6 +6,7 @@ const PRE_STARTUP_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpban
 const KOSIS_INTRO_URL = "https://kosis.kr/serviceInfo/kosisIntroduce.do";
 const SBIZ365_PRESS_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1055566";
 const DATA_GO_KR_INTRO_URL = "https://www.data.go.kr/ugs/selectPortalInfoView.do";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post139 = {
   page: 1,
@@ -25,10 +26,10 @@ export const post139 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.12.13",
-  modifiedDate: "2026.12.13",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.12.13",
-    note: "양식 항목과 평가지표는 K-Startup에 올라온 2026년 예비창업패키지 수정 공고(제2026-207호) 공고문과 [별첨 1] 사업계획서 양식에서, 국가통계포털·소상공인365·공공데이터포털의 설명은 각 기관 누리집과 중소벤처기업부 보도자료에서 2026년 12월 13일 확인했습니다. 아이템별로 먼저 열 곳과 출처 적는 형식은 독스헌트의 정리이며, 문장 예시의 숫자 자리는 일부러 비워 둔 가상 예시입니다.",
+    date: "2026.12.23",
+    note: "양식 항목과 평가지표는 K-Startup에 올라온 2026년 예비창업패키지 수정 공고(제2026-207호) 공고문과 [별첨 1] 사업계획서 양식에서, 국가통계포털·소상공인365·공공데이터포털의 설명은 각 기관 누리집과 중소벤처기업부 보도자료에서 2026년 12월 13일 확인했습니다. 아이템별로 먼저 열 곳과 출처 적는 형식은 독스헌트의 정리이며, 문장 예시의 숫자 자리는 일부러 비워 둔 가상 예시입니다. 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없는 것은 2026년 12월 23일 확인했습니다.",
     sources: [
       {
         label: "K-Startup, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)(제2026-207호) 공고문·[별첨 1] 사업계획서 양식",
@@ -40,6 +41,7 @@ export const post139 = {
         url: SBIZ365_PRESS_URL,
       },
       { label: "공공데이터포털, 포털 소개", url: DATA_GO_KR_INTRO_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00139-market-research-public-statistics-business-plan-list.jpg",
@@ -164,7 +166,7 @@ export const post139 = {
   <h2>자주 묻는 것</h2>
   <p><strong>유료 시장 보고서를 사야 하나요?</strong><br />공공 통계로 고객 수와 경쟁 점포 수를 먼저 채워 보고, 그래도 비는 숫자가 있을 때 검토해도 늦지 않습니다. 참고로 2026년 예비창업패키지 공고문은 1단계 지원 내용을 "BM 구체화를 위한 시장조사 및 최소기능 제품(MVP) 제작 등 사업화 준비"로 적었습니다. 다만 선정 뒤 어떤 비목으로 어디까지 집행할 수 있는지는 협약 때 주관기관 기준을 확인해야 합니다.</p>
   <p><strong>통계 표를 그대로 캡처해 넣어도 되나요?</strong><br />2026년 예비창업패키지 사업계획서는 목차 1페이지를 빼고 10페이지 이내입니다. 큰 표를 통째로 넣기보다 필요한 숫자 두세 개만 뽑아 작은 표로 만들고 출처 한 줄을 다는 편이 분량을 덜 씁니다.</p>
-  <p><strong>2027년 양식에도 같은 칸이 있을까요?</strong><br />이 글을 확인한 2026년 12월 13일에는 2027년 예비창업패키지 공고와 양식이 나오지 않았습니다. 새 공고가 나오면 1장과 3장 세부항목 이름부터 다시 확인하세요.</p>
+  <p><strong>2027년 양식에도 같은 칸이 있을까요?</strong><br />중소벤처기업부의 예비창업패키지는 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 없습니다. 2027년에 지원할 다른 사업의 양식은 모집공고가 나오면 문항과 세부항목 이름부터 다시 확인하세요.</p>
 
   <div class="dh-cta">
     <p>찾은 숫자와 출처를 양식 칸에 맞춰 문장으로 옮기기 어렵다면, 독스헌트에 아이템 정보와 지원할 공고를 넣어 양식 순서대로 된 사업계획서 초안을 먼저 받아 보세요. 초안의 시장 현황 문단에 찾은 통계와 출처 한 줄을 끼워 넣으면 됩니다.</p>
@@ -178,6 +180,7 @@ export const post139 = {
       <li><a href="${KOSIS_INTRO_URL}" target="_blank" rel="noopener noreferrer">국가통계포털(KOSIS), 국가통계포털 소개(2026.12.13 확인)</a></li>
       <li><a href="${SBIZ365_PRESS_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부 보도자료, 데이터 기반 소상공인 경영지원 플랫폼 '소상공인 365' 정식서비스 런칭(2024.12.31, 2026.12.13 확인)</a></li>
       <li><a href="${DATA_GO_KR_INTRO_URL}" target="_blank" rel="noopener noreferrer">공공데이터포털, 포털 소개(2026.12.13 확인)</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)(2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,

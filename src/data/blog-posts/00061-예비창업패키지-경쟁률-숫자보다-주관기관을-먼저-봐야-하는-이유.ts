@@ -5,6 +5,7 @@ import type { BlogPost } from "./types";
 const MSS_PRE_STARTUP_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066579&cbIdx=310";
 const KISED_INSTITUTIONS_URL = "https://www.kised.or.kr/prePubDetail/index.es?mid=a10103020000&prePubId=26";
 const K_STARTUP_NOTICE_URL = "https://www.k-startup.go.kr/user/board/webNOTICE_MATR_list_notice_matr.do";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post61 = {
   page: 1,
@@ -23,14 +24,15 @@ export const post61 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.08.07",
-  modifiedDate: "2026.12.14",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.12.14",
-    note: "Search Console에서 '예비창업패키지 경쟁률', '예창패 경쟁률' 검색 노출을 확인했습니다. 중소벤처기업부 2026년 예비창업패키지 수정 모집공고(2차)(제2026-207호) 첨부 공고문에서 접수 기간(3.6.~3.26. 18시), 분야별 선정 규모, 서류평가 2배수 내외, 단계별 70점 미만 제외, 1단계 2천만 원과 2단계 50% 내외 추가 지원, 주관기관 26곳과 1곳 선택 규칙을 다시 확인했습니다. 2026년 전국 경쟁률은 공식 자료에서 찾지 못해 싣지 않았고, 이전 글의 접수 마감 시각(3월 24일 16시)은 2차 수정 공고 기준으로 고쳤습니다.",
+    date: "2026.12.23",
+    note: "Search Console에서 '예비창업패키지 경쟁률', '예창패 경쟁률' 검색 노출을 확인했습니다. 중소벤처기업부 2026년 예비창업패키지 수정 모집공고(2차)(제2026-207호) 첨부 공고문에서 접수 기간(3.6.~3.26. 18시), 분야별 선정 규모, 서류평가 2배수 내외, 단계별 70점 미만 제외, 1단계 2천만 원과 2단계 50% 내외 추가 지원, 주관기관 26곳과 1곳 선택 규칙을 다시 확인했습니다. 2026년 전국 경쟁률은 공식 자료에서 찾지 못해 싣지 않았고, 이전 글의 접수 마감 시각(3월 24일 16시)은 2차 수정 공고 기준으로 고쳤습니다. 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없는 것은 2026년 12월 23일 확인했습니다.",
     sources: [
       { label: "중소벤처기업부, 2026년 예비창업패키지 예비창업자 수정 모집공고(2차)(제2026-207호)", url: MSS_PRE_STARTUP_URL },
       { label: "창업진흥원, 예비창업패키지 주관기관 현황(사전정보공표)", url: KISED_INSTITUTIONS_URL },
       { label: "K-Startup 사업공고", url: K_STARTUP_NOTICE_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00061-pre-startup-package-competition-three-gates-list.jpg",
@@ -45,7 +47,7 @@ export const post61 = {
   <p>그래서 "몇 대 몇이냐"보다 <strong class="dh-emphasis">내 분야의 정원이 몇 명이고, 어느 관문에서 몇 명이 남는가</strong>를 보는 편이 준비에 쓸모가 있습니다.</p>
   <div class="dh-note">
     <p><strong>지난 공고 안내</strong></p>
-    <p>이 글은 중소벤처기업부 <a href="${MSS_PRE_STARTUP_URL}" target="_blank" rel="noopener noreferrer">2026년 예비창업패키지 수정 모집공고(2차)(제2026-207호)</a>를 기준으로 합니다. 접수는 2026년 3월 6일부터 3월 26일 18시까지였고 이미 끝났습니다. 2027년 공고의 일정과 구성은 아직 나오지 않았으니 <a href="${K_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup 사업공고</a>에서 새 공고를 확인하세요.</p>
+    <p>이 글은 중소벤처기업부 <a href="${MSS_PRE_STARTUP_URL}" target="_blank" rel="noopener noreferrer">2026년 예비창업패키지 수정 모집공고(2차)(제2026-207호)</a>를 기준으로 합니다. 접수는 2026년 3월 6일부터 3월 26일 18시까지였고 이미 끝났습니다. 중소벤처기업부의 예비창업패키지는 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 없으니, 2027년에 지원할 사업의 모집공고는 <a href="${K_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup 사업공고</a>에서 확인하세요.</p>
   </div>
 
   <h2>정원은 300명 하나가 아니라 분야별로 나뉩니다</h2>
@@ -113,7 +115,7 @@ export const post61 = {
   <p>이렇게 나눠 보면 준비 방향이 보입니다. 서류 단계에서는 사업계획서의 문제 인식과 실현 가능성 근거가, 발표 단계에서는 시장진입 전략과 팀 역량을 말로 설명하는 힘이 갈림길이 됩니다.</p>
 
   <h2>2027년 공고 전에 해 둘 것</h2>
-  <p>2027년 예비 창업 지원이 어떤 이름과 구성으로 나올지는 아직 공고되지 않았습니다. 지금 알려진 내용은 <a href="/blog_detail/modoo-startup-3-2027-changes">모두의 창업 3기 글</a>에 정리했습니다. 공고 형식이 바뀌어도 아래 준비는 그대로 쓸 수 있습니다.</p>
+  <p>예비창업자가 지원 대상에 들어 있는 모두의 창업 프로젝트는 2027년 2월 또는 3월 공고 예정입니다. 지금까지 알려진 내용은 <a href="/blog_detail/modoo-startup-3-2027-changes">모두의 창업 3기 글</a>에 정리했습니다. 공고 형식이 바뀌어도 아래 준비는 그대로 쓸 수 있습니다.</p>
   <ul>
     <li>내 아이템이 일반분야인지 특화분야 조건에 맞는지 미리 판단해 두기</li>
     <li>후보 주관기관 두세 곳의 프로그램과 위치를 비교해 두기</li>
@@ -132,6 +134,7 @@ export const post61 = {
       <li><a href="${MSS_PRE_STARTUP_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 예비창업패키지 예비창업자 수정 모집공고(2차)(제2026-207호)</a></li>
       <li><a href="${KISED_INSTITUTIONS_URL}" target="_blank" rel="noopener noreferrer">창업진흥원, 예비창업패키지 주관기관 현황(사전정보공표)</a></li>
       <li><a href="${K_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup 사업공고</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,
