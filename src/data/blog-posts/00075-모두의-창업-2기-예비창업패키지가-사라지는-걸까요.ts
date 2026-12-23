@@ -53,7 +53,7 @@ export const post75 = {
   ],
   contentHtml: `<div class="dh-seo-post">
   <p><strong>정부는 2027년 예산안에서 예비창업패키지를 포함한 예비창업 사업을 모두의 창업으로 일원화할 계획을 밝혔습니다.</strong> 12월에 나온 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 중소벤처기업부의 예비창업패키지는 없습니다. 예비창업자와 이종 창업을 희망하는 기창업자가 대상인 모두의 창업 프로젝트는 2027년 2월 또는 3월 공고 예정입니다.</p>
-  <div class="dh-note"><p><strong>2026년 11월 업데이트</strong><br>이 글은 2026년 8월 11일에 처음 썼고, 그 뒤 두 가지가 바뀌었습니다. 첫째, 8월 27일 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">재정운용전략협의회 안건 사전 브리핑</a>에서 일원화 계획이 발표됐습니다. 둘째, 2차 모두의 창업이 8월 20일부터 9월 17일까지 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">모집</a>을 마치고 10월 15일 <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">1라운드 진출자 1만 명</a>을 선발했습니다. 아래 8월 기준 내용은 당시 상황으로 읽어 주세요.</p></div>
+  <div class="dh-note"><p><strong>2026년 12월 23일 업데이트</strong><br>이 글은 2026년 8월 11일에 처음 썼고, 그 뒤 세 가지가 바뀌었습니다. 첫째, 8월 27일 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">재정운용전략협의회 안건 사전 브리핑</a>에서 일원화 계획이 발표됐습니다. 둘째, 2차 모두의 창업이 8월 20일부터 9월 17일까지 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">모집</a>을 마치고 10월 15일 <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">1라운드 진출자 1만 명</a>을 선발했습니다. 셋째, 12월 23일 중소벤처기업부 누리집에 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>가 올라왔고, 중소벤처기업부의 예비창업패키지는 그 공고에 없습니다. 아래 8월 기준 내용은 당시 상황으로 읽어 주세요.</p></div>
 
   <h2>8월 27일 브리핑: 예비창업 사업을 모두의 창업으로 일원화할 계획</h2>
   <p><a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">브리핑</a>에서 정부는 지원 목적과 대상이 같은 사업을 일원화하겠다며, 그 예로 중기부가 도전 K-스타트업, 예비창업패키지 등 여러 예비창업 사업을 모두의 창업 지원사업으로 일원화해 운영비 등 764억 원을 절감할 계획이라고 밝혔습니다.</p>
@@ -93,8 +93,8 @@ export const post75 = {
   <p>8월 11일에는 2기 모집공고가 아직 없었고, 이후 2차 모집은 8월 20일에 시작했습니다.</p>
 
   <div class="dh-note">
-    <p><strong>11월 현재 확인된 것</strong><br>2027년 정부 예산안의 예비창업 사업 일원화 계획, 2차 모두의 창업 모집과 1라운드 선발 결과입니다.</p>
-    <p><strong>아직 확정되지 않은 것</strong><br>12월 23일 기준으로 2027년 모두의 창업 모집공고의 접수일, 세부 자격, 양식입니다.</p>
+    <p><strong>12월 23일 현재 확인된 것</strong><br>8월에 발표된 예비창업 사업 일원화 계획, 2차 모두의 창업 모집과 1라운드 선발 결과입니다. 2027년 통합공고에 중소벤처기업부의 예비창업패키지가 없다는 것과 모두의 창업 모집공고가 2027년 2월 또는 3월 예정이라는 것도 확인됐습니다.</p>
+    <p><strong>아직 확정되지 않은 것</strong><br>2027년 모두의 창업 모집공고의 접수일, 세부 자격, 양식입니다.</p>
   </div>
 
   <h2>1기 공고와 2기 예상 조건을 섞지 마세요</h2>
