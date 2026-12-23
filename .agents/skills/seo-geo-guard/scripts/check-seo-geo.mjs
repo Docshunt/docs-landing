@@ -176,10 +176,9 @@ for (const file of pageFiles) {
   const hasMetadata = /export\s+(const\s+metadata|async\s+function\s+generateMetadata|function\s+generateMetadata)/.test(source);
   const isRoot = route === "/";
   const isBlogDetail = route.includes("/blog_detail/");
-  const isMirror = route.includes("/mirror/");
   const isRedirect = /\bredirect\s*\(/.test(source);
 
-  if (!hasMetadata && !isRoot && !isBlogDetail && !isMirror && !isRedirect) {
+  if (!hasMetadata && !isRoot && !isBlogDetail && !isRedirect) {
     warnings.push(`${file} (${route}) has no page-level metadata export; verify inherited metadata is intentional.`);
   }
   if (/canonical\s*:\s*["'`]\//.test(source) || /openGraph:[\s\S]*url\s*:\s*["'`]\//.test(source)) {
@@ -187,13 +186,6 @@ for (const file of pageFiles) {
   }
   if (/localhost|127\.0\.0\.1|192\.168\./.test(source)) {
     errors.push(`Localhost/LAN URL detected in public page source ${file}.`);
-  }
-}
-
-if (exists("src/proxy.ts")) {
-  const proxy = read("src/proxy.ts");
-  if (/blog_list|blog_detail/.test(proxy)) {
-    warnings.push("src/proxy.ts references blog_list/blog_detail; verify local blog pages are not being mirrored.");
   }
 }
 

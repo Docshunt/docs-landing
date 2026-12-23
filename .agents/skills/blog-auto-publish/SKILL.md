@@ -93,7 +93,7 @@ Publish a refresh the same way as a new post, with these differences:
 - Stage only the changed post files and any new cover.
 - Commit as `fix: 블로그 <짧은 제목> 글 개선`.
 - In `history.md`, start the line with `REFRESH` and add the post's 28-day clicks, impressions, CTR, and position before the change, so the weekly report can compare later.
-- Write those before-change numbers down before the release. If the deploy fails, add them to the `DEPLOY_FAILED` line as `REFRESH <클릭>/<노출>/<CTR>/<순위>`. The recovery run then writes the final line as `REFRESH` with those numbers, not as a new post.
+- Write those before-change numbers down before the release. If the deploy fails, add them to the `DEPLOY_FAILED` line as `REFRESH <클릭>/<노출>/<CTR>/<순위>`. The run that finishes the post then writes the final line as `REFRESH` with those numbers, not as a new post.
 
 Do not write a standalone post about a program that most of our readers cannot apply to: corporation-only investment or accelerator programs, programs limited to one gender, age band, region, or industry, or rounds selecting about ten companies or fewer. Such a program may appear as one example inside a broader post.
 
@@ -203,18 +203,43 @@ Run every command from the repository root. All must pass.
    - If a check fails, fix it at most twice; otherwise skip the day.
 4. When every required check is green and no thread is unresolved, merge with `gh pr merge <number> --merge --delete-branch`.
 5. Release:
-   - Take the latest tag from `gh release list -L 1` and bump the patch number, for example `v5.1.8` → `v5.1.9`.
-   - Run `gh release create <tag> --target main --title <tag> --generate-notes`.
-   - If the tag already exists because another session released, bump again.
-   - Watch the `Vercel` workflow run for that release until it finishes, up to 20 minutes. If the release deploy fails, do not create another release in this run.
-   - The post is already in `main` and has passed every check, so it stays there in the state `배포 대기`. Do not revert it.
-   - Append `DEPLOY_FAILED | <태그> | <슬러그> | <이유>` to `history.md`, run `notify_slack.py skipped "<태그> 배포 실패: <이유>. 글은 다음 배포 때 올라갑니다"`, clean up, and stop.
-   - The next run starts by reading `history.md`. If the last entry other than a `WEEKLY` line is `DEPLOY_FAILED`, it re-runs that release's failed workflow once with `gh run rerun <run-id> --failed`, then finishes steps 6–10 for that post instead of writing a new one. If the rerun fails again, it notifies Slack that the maintainer must look at the deploy, and writes nothing that day.
+   - Decide first, so that a release never puts older code over a newer one:
+
+     ```bash
+     merge_sha=$(gh pr view <number> --json mergeCommit --jq .mergeCommit.oid)
+     latest=$(gh release list --exclude-drafts --exclude-pre-releases -L 1 --json tagName --jq '.[0].tagName')
+     git fetch origin main --tags
+     if ! git cat-file -e "$merge_sha^{commit}" || ! git cat-file -e "$latest^{commit}"; then
+       echo lookup_failed
+     elif git merge-base --is-ancestor "$merge_sha" "$latest"; then
+       echo included
+     elif git merge-base --is-ancestor "$latest" "$merge_sha"; then
+       echo release
+     else
+       echo diverged
+     fi
+     ```
+
+   - `release`: bump the patch number of `$latest`, for example `v5.1.8` → `v5.1.9`, and run `gh release create <tag> --target "$merge_sha" --title <tag> --generate-notes`. If the tag already exists because another session released, run the decision again.
+   - `included`: another session already released this post. Create no release and use `$latest` as the tag below.
+   - `lookup_failed` or `diverged`: create no release. Treat it as a failed deploy with the reason `릴리스 조회 실패` or `릴리스 갈라짐` and `-` as the tag.
+   - Watch the `Vercel` workflow run for that tag until it finishes, up to 20 minutes. If it fails, never re-run it and do not create another release in this run.
+   - A post, new or refreshed, is deployed only when the newest successful production release contains its merge commit. An HTTP 200 does not prove it, because a refreshed page existed before:
+
+     ```bash
+     live=$(gh run list --workflow Vercel --event release --status success -L 1 --json headSha --jq '.[0].headSha')
+     git fetch origin main --tags
+     git merge-base --is-ancestor "$merge_sha" "$live" && echo deployed
+     ```
+
+   - After a failed deploy the post stays in `main` in the state `배포 대기`; it has passed every check, so do not revert it. Append `DEPLOY_FAILED | <태그> | <슬러그> | <PR 번호> | <이유>` to `history.md`, run `notify_slack.py skipped "<태그> 배포 실패: <이유>. 글은 다음 배포 때 올라갑니다"`, clean up, and stop.
+   - Start every run by checking each `DEPLOY_FAILED` post in `history.md` that has no later line for the same post. If it is deployed, finish steps 6–10 for it first. Then, if the last two entries other than `WEEKLY` and `SKIP` are still `DEPLOY_FAILED`, write nothing: notify Slack that the maintainer must look at the deploy, and stop.
+   - Otherwise the run works as usual. Its release carries the waiting post too, so finish steps 6–10 for both once they are deployed.
    - If the maintainer wants the waiting post removed instead, follow Pulling a Post.
 6. Live check:
    - `https://docshunt.ai/blog_detail/<slug>` returns 200 with the new title.
    - The URL appears in `https://docshunt.ai/sitemap-blog_detail.xml`.
-7. Search engine notice: the release workflow's `Notify IndexNow of changed blog posts` step sends every changed post and `/blog_list` to IndexNow, which forwards to Naver and Bing. Check that step's log; only if it failed or was skipped, run `npm run indexnow:submit -- /blog_detail/<slug> /blog_list`. Google reads the sitemap.
+7. Search engine notice: the release workflow's `Notify IndexNow of changed blog posts` step sends every changed post and `/blog_list` to IndexNow, which forwards to Naver and Bing. Check that step's log; only if it failed or was skipped, run `npm run indexnow:submit -- /blog_detail/<slug> /blog_list`. Always run it for a post that waited after a failed deploy, because the step only compares with the previous tag. Google reads the sitemap.
 8. Optional Google request:
    - Only if the ego-browser profile "독스헌트 업무" is signed in to Search Console, run URL inspection for the new URL and click 색인 생성 요청.
    - Stop at any CAPTCHA or quota message.
@@ -223,7 +248,7 @@ Run every command from the repository root. All must pass.
     `YYYY-MM-DD | 제목 | 핵심 검색어 | 주제 출처 | PR 번호 | 태그 | 주소`
 11. Remove the run's worktree with `git worktree remove`. Keep nothing else.
 
-If the run is skipped at any point, run `notify_slack.py skipped "<이유>"`, append a `SKIP` line with the reason to `history.md`, and clean up.
+If the run is skipped at any point, run `notify_slack.py skipped "<이유>"`, append a `SKIP` line with the reason to `history.md`, and clean up. If a post is still `배포 대기`, name its slug, PR, and failed tag in the Slack message.
 
 ## Weekly Report (Mondays)
 

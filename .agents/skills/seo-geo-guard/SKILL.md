@@ -1,6 +1,6 @@
 ---
 name: seo-geo-guard
-description: Use whenever a docs-landing page, route, blog data, metadata, sitemap, robots, llms.txt, ai.txt, proxy behavior, public crawler-facing asset, or Bing/Google video indexing report finding changes. Detects SEO/GEO impact for new pages and existing page edits.
+description: Use whenever a docs-landing page, route, blog data, metadata, sitemap, robots, llms.txt, ai.txt, redirect, public crawler-facing asset, or Bing/Google video indexing report finding changes. Detects SEO/GEO impact for new pages and existing page edits.
 ---
 
 # SEO/GEO Guard Skill
@@ -10,12 +10,12 @@ Use this skill before and after changing any public route or crawler-facing beha
 Trigger examples:
 
 - new page under `src/app/**/page.tsx`
-- edits to `src/app/page.tsx`, `src/app/blog_*`, `src/app/layout.tsx`
+- edits to `src/app/page.tsx`, `src/app/(blog)/**`, `src/app/layout.tsx`
 - edits to `src/seo/**`
 - edits to `robots`, `sitemap`, `llms.txt`, `ai.txt`
 - edits to `src/data/blog-posts/*.ts`
 - edits to `src/data/docshunt-blog*`
-- proxy or mirror behavior changes
+- redirect changes in `next.config.ts`
 - public asset rename affecting OG/social/blog images
 
 ## Phase 1: Scope Detection
@@ -39,7 +39,6 @@ Classify impact:
 - `src/app/**/route.ts`: crawler endpoint or dynamic content
 - `src/seo/**`: shared SEO/GEO contract
 - `src/data/blog-posts/*.ts`, `src/data/docshunt-blog*`: blog slug/title/description/image/date/sitemap contract
-- `src/proxy.ts`, `src/app/mirror/**`: local page vs Bubble mirror behavior
 - `public/docshunt-assets/**`: OG/social/blog/static image behavior
 
 If any public page route is added or changed, continue through every phase below.
@@ -56,7 +55,6 @@ For each new or edited page, verify:
 - page language remains Korean-facing where applicable
 - JSON-LD is present for landing, blog list, blog detail, or structured content pages
 - visible authorship matches JSON-LD author and links to a crawlable editorial-policy page
-- page is not accidentally served through Bubble mirror when local metadata is required
 
 Preferred pattern:
 
@@ -99,7 +97,7 @@ When a route is added, renamed, deleted, or made indexable:
 - verify `/sitemap-blog_detail.xml` still matches blog slugs when blog data changes
 - update `/llms.txt` and `/ai.txt` together when AI-search guidance changes
 - update `robots.txt` only when crawl allow/disallow or sitemap location changes
-- verify redirects/proxy do not hide the local Next page from crawlers
+- verify redirects do not hide the local Next page from crawlers
 - verify duplicate draft or preview routes redirect to the canonical public route or use `noindex`
 - verify paginated blog content uses crawlable `<a href>` URLs; JavaScript-only buttons are not sufficient discovery links
 
@@ -118,7 +116,6 @@ The script performs repository-level static checks for common drift:
 - route files under `src/app`
 - SEO/GEO endpoint presence
 - shared SEO helper presence
-- blog route and proxy collision risk
 - `llms.txt` and `ai.txt` route parity
 - obvious relative or localhost canonical/OG values
 
@@ -194,7 +191,6 @@ Do not write "SEO unaffected" unless the changed route, metadata, sitemap, and c
 ## Gotchas
 
 - Adding a `page.tsx` without metadata can still be indexable through inherited layout metadata, causing duplicate or misleading snippets.
-- Moving a blog page back behind the Bubble mirror sacrifices local metadata and JSON-LD.
 - Updating `/llms.txt` without `/ai.txt` creates AI-search guidance drift.
 - Using `localhost`, relative canonical URLs, or preview deployment URLs in metadata is a release blocker.
 - Image renames can break OG/social previews even when the visible page still renders.
