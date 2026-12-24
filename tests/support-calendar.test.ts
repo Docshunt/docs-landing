@@ -37,7 +37,7 @@ const item = (patch: Partial<CalendarItem>): CalendarItem => ({
   regions: [],
   regionNote: null,
   direct: true,
-  applicant: "창업기업·예비창업자",
+  applicantNote: null,
   isLoan: false,
   hasGuarantee: false,
   page: 5,
@@ -260,6 +260,8 @@ test("자료와 버튼·공고 표의 id가 맞고 안내 주소가 실제로 �
   assert.match(calendarAction("early-startup-package")?.form?.path ?? "", /^\/f\/template\?detailNoticeId=8a7e3c98/);
   assert.equal(calendarAction("modoo-startup")?.form, null);
   assert.equal(calendarAction("unicorn-bridge"), null);
+  // 직접 신청하지 않는 사업에는 무엇을 뽑는 공고인지 빠짐없이 적는다.
+  for (const { id, direct, applicantNote } of calendarItems()) assert.equal(applicantNote === null, direct, id);
   const fields = FIELD_OPTIONS.map(({ label }) => label);
   for (const { id, field, months, monthLabel } of calendarItems()) {
     assert.ok(fields.includes(field), `${id}: 분야 거르기에 없는 분류 ${field}`);

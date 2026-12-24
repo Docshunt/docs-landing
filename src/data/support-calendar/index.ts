@@ -79,6 +79,14 @@ function closesLabel({ closesAt, closesText }: CalendarNotice) {
   return `${kstText(closesAt, { hour: "numeric", minute: "2-digit", hourCycle: "h23" })} 마감`;
 }
 
+/** 창업기업·예비창업자가 직접 신청하지 않는 사업에 붙이는 말. 신청하는 쪽이 "기타"인 사업은 공고 성격을 id로 적는다. */
+const APPLICANT_NOTES: Record<string, string> = {
+  주관기관: "주관기관 모집",
+  "학생·교육생": "학생·교육생 모집",
+  "comeup-2027": "행사 참가",
+  "university-startup-fund": "펀드 출자 공고",
+};
+
 /** 원문 대상을 보면 신청할 수 없는 단계. 유니콘브릿지는 누적 투자유치 50억원 이상 기업이 대상이다. */
 const EXCLUDED_STAGES: Record<string, string[]> = { "unicorn-bridge": ["예비"] };
 
@@ -119,7 +127,7 @@ export function calendarItems(now = Date.now()): CalendarItem[] {
       regions: regionsFromText(program.regionLimit),
       regionNote: regionNote(program),
       direct: program.applicant === "창업기업·예비창업자",
-      applicant: program.applicant,
+      applicantNote: APPLICANT_NOTES[program.id] ?? APPLICANT_NOTES[program.applicant] ?? null,
       isLoan: program.isLoan,
       hasGuarantee: program.hasGuarantee,
       page: program.page,

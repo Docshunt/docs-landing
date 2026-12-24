@@ -52,7 +52,7 @@ export type CalendarFilters = {
   age: string;
   region: string;
   field: string;
-  /** 주관기관·교육생 모집까지 볼지 */
+  /** 창업기업이 직접 신청하지 않는 공고(주관기관·교육생·행사·펀드)까지 볼지 */
   all: boolean;
   view: "month" | "list";
 };

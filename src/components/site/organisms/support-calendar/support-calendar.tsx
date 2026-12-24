@@ -36,6 +36,14 @@ type SupportCalendarProps = {
 /** 재창업 화면에서 업력으로 다시 보게 잇는 단계 */
 const YEAR_STAGES: string[] = ["y3", "y7", "y7plus"];
 
+/** 월로 옮겨 간다. 누를 때마다 방문 기록이 쌓이면 뒤로 가기로 나갈 수 없어, 주소만 바꾸고 기록은 늘리지 않는다. */
+function goToMonth(month: string) {
+  const section = document.getElementById(month);
+  window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${month}`);
+  section?.scrollIntoView();
+  section?.querySelector("button")?.focus({ preventScroll: true });
+}
+
 const readSearch = () => window.location.search;
 
 /** 화면에 보이는 달을 월 줄에 표시하고, 그 단추가 보이도록 줄을 옆으로 민다. 맨 위에서는 처음 펴 둔 묶음(first)을 고른 것으로 둔다. */
@@ -115,7 +123,7 @@ export function SupportCalendar({ items, initialSearch, startMonth, appOrigin, c
         <CalendarSelect label="지역" value={filters.region} options={REGION_OPTIONS} onChange={(region) => update({ region })} />
         <CalendarSelect label="분야" value={filters.field} options={FIELD_OPTIONS} onChange={(field) => update({ field })} />
         <button type="button" className={styles.chip} aria-pressed={filters.all} onClick={() => update({ all: !filters.all })}>
-          주관기관·교육생 모집 포함
+          주관기관·교육생·행사·펀드 포함
         </button>
         {filtered ? (
           <button type="button" className={styles.reset} onClick={() => update({ stage: "", age: "", region: "", field: "", all: false })}>
@@ -143,7 +151,12 @@ export function SupportCalendar({ items, initialSearch, startMonth, appOrigin, c
               key={month}
               href={`#${month}`}
               aria-current={active === month}
-              onClick={() => setToggled((value) => ({ ...value, [month]: true }))}
+              onClick={(event) => {
+                setToggled((value) => ({ ...value, [month]: true }));
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                goToMonth(month);
+              }}
             >
               {shortTitle}
               <span>{monthItems.length}</span>

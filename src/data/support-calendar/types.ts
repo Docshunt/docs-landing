@@ -69,7 +69,8 @@ export type CalendarItem = {
   regionNote: string | null;
   /** 창업기업·예비창업자가 직접 신청하는 사업인지 */
   direct: boolean;
-  applicant: string;
+  /** 직접 신청하는 사업이 아닐 때 무엇을 뽑는 공고인지 */
+  applicantNote: string | null;
   isLoan: boolean;
   hasGuarantee: boolean;
   page: number;
