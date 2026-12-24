@@ -1,0 +1,139 @@
+import type { CalendarItem } from "./types";
+
+type Option = { value: string; label: string };
+
+export const STAGE_OPTIONS = [
+  { value: "pre", label: "예비창업자", stage: "예비" },
+  { value: "y3", label: "3년 이내", stage: "3년 이내" },
+  { value: "y7", label: "3~7년", stage: "3~7년" },
+  { value: "y7plus", label: "7년 초과", stage: "7년 초과" },
+  { value: "restart", label: "재창업", stage: "재창업" },
+] as const;
+
+export const AGE_OPTIONS: Option[] = [
+  { value: "youth", label: "청년 대상만" },
+  { value: "40plus", label: "40세 이상 가능" },
+];
+
+export const REGION_OPTIONS: Option[] = [
+  ["seoul", "서울"],
+  ["gyeonggi", "경기"],
+  ["incheon", "인천"],
+  ["gangwon", "강원"],
+  ["chungbuk", "충북"],
+  ["chungnam", "충남"],
+  ["sejong", "세종"],
+  ["daejeon", "대전"],
+  ["gyeongbuk", "경북"],
+  ["gyeongnam", "경남"],
+  ["daegu", "대구"],
+  ["busan", "부산"],
+  ["ulsan", "울산"],
+  ["jeonbuk", "전북"],
+  ["jeonnam", "전남"],
+  ["gwangju", "광주"],
+  ["jeju", "제주"],
+].map(([value, label]) => ({ value: value!, label: label! }));
+
+/** 원문 분류 그대로 쓰고, 주소에는 짧은 영문 값을 남긴다. */
+export const FIELD_OPTIONS: Option[] = [
+  { value: "biz", label: "사업화" },
+  { value: "rnd", label: "기술개발(R&D)" },
+  { value: "space", label: "시설·공간·보육" },
+  { value: "edu", label: "멘토링·컨설팅·교육" },
+  { value: "event", label: "행사·네트워크" },
+  { value: "global", label: "글로벌" },
+  { value: "people", label: "인력" },
+  { value: "loan", label: "융자·보증" },
+];
+
+export type CalendarFilters = {
+  stage: string;
+  age: string;
+  region: string;
+  field: string;
+  /** 주관기관·교육생 모집까지 볼지 */
+  all: boolean;
+  view: "month" | "list";
+};
+
+const pick = (options: readonly { value: string }[], value: string | null) =>
+  options.some((option) => option.value === value) ? (value as string) : "";
+
+/** 주소에서 거른 상태를 읽는다. 모르는 값은 없는 것으로 본다. */
+export function readCalendarFilters(search: string): CalendarFilters {
+  const params = new URLSearchParams(search);
+  return {
+    stage: pick(STAGE_OPTIONS, params.get("stage")),
+    age: pick(AGE_OPTIONS, params.get("age")),
+    region: pick(REGION_OPTIONS, params.get("region")),
+    field: pick(FIELD_OPTIONS, params.get("field")),
+    all: params.get("all") === "1",
+    view: params.get("view") === "list" ? "list" : "month",
+  };
+}
+
+/** 거른 상태만 바꾸고 utm을 비롯한 나머지 값은 그대로 둔다. */
+export function writeCalendarFilters(search: string, patch: Partial<CalendarFilters>) {
+  const params = new URLSearchParams(search);
+  for (const [key, value] of Object.entries(patch)) {
+    const text = value === true ? "1" : value === false || value === "month" ? "" : value;
+    if (text) params.set(key, text);
+    else params.delete(key);
+  }
+  const next = params.toString();
+  return next ? `?${next}` : "";
+}
+
+const labelOf = (options: readonly Option[], value: string) => options.find((option) => option.value === value)?.label;
+
+function matchesWithoutStage(item: CalendarItem, filters: CalendarFilters) {
+  if (!filters.all && !item.direct) return false;
+  if (filters.age === "youth" && !item.youthOnly) return false;
+  if (filters.age === "40plus" && item.youthOnly) return false;
+  const region = labelOf(REGION_OPTIONS, filters.region);
+  if (region && item.regions.length > 0 && !item.regions.includes(region)) return false;
+  const field = labelOf(FIELD_OPTIONS, filters.field);
+  return !field || item.field === field;
+}
+
+/** 고른 단계가 원문에 있는 사업(matched)을 앞에 두고, 원문만으로 알 수 없는 사업(unsure)은 숨기지 않고 뒤에 잇는다. */
+export function filterCalendar(items: CalendarItem[], filters: CalendarFilters) {
+  const candidates = items.filter((item) => matchesWithoutStage(item, filters));
+  const stage = STAGE_OPTIONS.find((option) => option.value === filters.stage)?.stage;
+  if (!stage) return { matched: candidates, unsure: [] };
+  const isMatch = ({ stages }: CalendarItem) => stages.includes(stage) || stages.includes("제한 없음");
+  return {
+    matched: candidates.filter(isMatch),
+    unsure: candidates.filter((item) => !isMatch(item) && (item.stagesUnsure || item.stages.length === 0)),
+  };
+}
+
+/** "2027-02" → "2월", "2026-12" → "2026년 12월" */
+export function monthTitle(month: string) {
+  const [year, number] = month.split("-");
+  return `${year === "2027" ? "" : `${year}년 `}${Number(number)}월`;
+}
+
+const ALWAYS = "always";
+const UNDATED = "undated";
+const UNDATED_TITLES: Record<string, string> = { [ALWAYS]: "상시·수시", [UNDATED]: "예정 월 미정" };
+
+/** 월마다 묶는다. 예정 월이 두 달에 걸친 사업은 두 달 모두에 넣는다. 이번 달부터 놓고, 상시·수시, 미정, 지난 달을 뒤에 둔다. */
+export function groupByMonth(items: CalendarItem[], currentMonth: string) {
+  const groups = new Map<string, CalendarItem[]>();
+  for (const item of items) {
+    for (const month of item.months.length ? item.months : [item.alwaysOpen ? ALWAYS : UNDATED]) {
+      groups.set(month, [...(groups.get(month) ?? []), item]);
+    }
+  }
+  const rank = (month: string) => (month === ALWAYS ? 1 : month === UNDATED ? 2 : month < currentMonth ? 3 : 0);
+  return [...groups]
+    .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
+    .map(([month, monthItems]) => ({
+      month,
+      title: UNDATED_TITLES[month] ?? monthTitle(month),
+      shortTitle: UNDATED_TITLES[month] ?? monthTitle(month).replace(/^20/, ""),
+      items: monthItems,
+    }));
+}

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { BlogPostMeta } from "@/components/site/molecules/blog/blog-post-meta";
 import { BlogVerification } from "@/components/site/molecules/blog/blog-verification";
@@ -43,6 +45,11 @@ export function GuidePageTemplate({ guide }: { guide: GuidePage }) {
             ) : null}
             {guide.summary && <GuideTable table={guide.summary} />}
             {!guide.hideTopCta ? <GuideTopCta campaign={guide.slug} button={guide.startButton} /> : null}
+            {guide.companionLink ? (
+              <p className="guide-post-link">
+                {guide.companionLink.text} <Link href={guide.companionLink.href}>{guide.companionLink.label}</Link>
+              </p>
+            ) : null}
             <GuideBlockList blocks={guide.lead.map((text) => ({ type: "paragraph", text }))} keyPrefix="lead" campaign={guide.slug} />
             {guide.sections.map((section) => (
               <GuideSection key={section.id} section={section} campaign={guide.slug} />

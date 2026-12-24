@@ -1,0 +1,177 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+
+import { subscribeLocationSearch } from "@/components/landing/data/attribution";
+import { CalendarSelect } from "@/components/site/molecules/support-calendar/calendar-select";
+import {
+  AGE_OPTIONS,
+  FIELD_OPTIONS,
+  REGION_OPTIONS,
+  STAGE_OPTIONS,
+  filterCalendar,
+  groupByMonth,
+  readCalendarFilters,
+  writeCalendarFilters,
+  type CalendarFilters,
+} from "@/data/support-calendar/filters";
+import type { CalendarItem } from "@/data/support-calendar/types";
+
+import { CalendarTable } from "./calendar-list-view";
+import { CalendarMonth } from "./calendar-month-view";
+import styles from "./support-calendar.module.css";
+
+type SupportCalendarProps = {
+  items: CalendarItem[];
+  /** 서버가 받은 주소의 물음표 뒤. 링크로 들어온 사람에게 처음부터 거른 화면을 보여 준다. */
+  initialSearch: string;
+  /** "2026-12" 형식의 이번 달(한국 시각) */
+  currentMonth: string;
+  appOrigin: string;
+  campaign: string;
+};
+
+const readSearch = () => window.location.search;
+
+/** 화면에 보이는 달을 월 줄에 표시하고, 그 단추가 보이도록 줄을 옆으로 민다. */
+function useActiveMonth(months: string) {
+  const barRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const sections = months.split(" ").flatMap((month) => document.getElementById(month) ?? []);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entered = entries.find(({ isIntersecting }) => isIntersecting);
+        if (entered) setActive(entered.target.id);
+      },
+      { rootMargin: "-140px 0px -70% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [months]);
+
+  useEffect(() => {
+    const bar = barRef.current;
+    const link = bar?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (bar && link) bar.scrollTo({ left: link.offsetLeft - 16, behavior: "smooth" });
+  }, [active]);
+
+  return { barRef, active };
+}
+
+function summaryText(matched: CalendarItem[], unsureCount: number, stageLabel: string | undefined, currentMonth: string) {
+  if (!matched.length && !unsureCount) return "맞는 사업이 없어요.";
+  const count = `${stageLabel ? `${stageLabel} 대상` : "사업"} ${matched.length}개`;
+  const open = matched.filter(({ status }) => status === "open").length;
+  if (open) return `${count}, 지금 모집 중 ${open}개`;
+  const first = matched
+    .flatMap(({ months }) => months)
+    .filter((month) => month >= currentMonth)
+    .sort()[0];
+  return first ? `${count}, 첫 공고 ${Number(first.slice(5))}월 예정` : count;
+}
+
+export function SupportCalendar({ items, initialSearch, currentMonth, appOrigin, campaign }: SupportCalendarProps) {
+  const search = useSyncExternalStore(
+    subscribeLocationSearch,
+    readSearch,
+    useCallback(() => initialSearch, [initialSearch]),
+  );
+  const filters = useMemo(() => readCalendarFilters(search), [search]);
+  const { matched, unsure } = useMemo(() => filterCalendar(items, filters), [items, filters]);
+  const shown = useMemo(() => [...matched, ...unsure], [matched, unsure]);
+  const unsureIds = useMemo(() => new Set(unsure.map(({ id }) => id)), [unsure]);
+  const groups = useMemo(() => groupByMonth(shown, currentMonth), [shown, currentMonth]);
+  /** 직접 펴거나 접은 달. 손대지 않은 달은 앞의 두 달만 펴 둔다. */
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
+  const { barRef, active } = useActiveMonth(filters.view === "month" ? groups.map(({ month }) => month).join(" ") : "");
+
+  const stageLabel = STAGE_OPTIONS.find(({ value }) => value === filters.stage)?.label;
+  const filtered = Boolean(filters.stage || filters.age || filters.region || filters.field || filters.all);
+  const update = (patch: Partial<CalendarFilters>) => {
+    window.history.replaceState(null, "", `${window.location.pathname}${writeCalendarFilters(window.location.search, patch)}`);
+  };
+
+  return (
+    <div className={styles.calendar}>
+      <div className={styles.filters} role="group" aria-label="창업 단계 고르기">
+        {[{ value: "", label: "전체" }, ...STAGE_OPTIONS].map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            className={styles.chip}
+            aria-pressed={filters.stage === value}
+            onClick={() => update({ stage: value })}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className={styles.filters} role="group" aria-label="나이·지역·분야로 거르기">
+        <CalendarSelect label="나이" value={filters.age} options={AGE_OPTIONS} onChange={(age) => update({ age })} />
+        <CalendarSelect label="지역" value={filters.region} options={REGION_OPTIONS} onChange={(region) => update({ region })} />
+        <CalendarSelect label="분야" value={filters.field} options={FIELD_OPTIONS} onChange={(field) => update({ field })} />
+        <button type="button" className={styles.chip} aria-pressed={filters.all} onClick={() => update({ all: !filters.all })}>
+          주관기관·교육생 모집 포함
+        </button>
+        {filtered ? (
+          <button type="button" className={styles.reset} onClick={() => update({ stage: "", age: "", region: "", field: "", all: false })}>
+            초기화
+          </button>
+        ) : null}
+      </div>
+
+      <div className={styles.summary}>
+        <p aria-live="polite">{summaryText(matched, unsure.length, stageLabel, currentMonth)}</p>
+        <div className={styles.views} role="group" aria-label="보기 방식">
+          <button type="button" aria-pressed={filters.view === "month"} onClick={() => update({ view: "month" })}>
+            월별
+          </button>
+          <button type="button" aria-pressed={filters.view === "list"} onClick={() => update({ view: "list" })}>
+            목록
+          </button>
+        </div>
+      </div>
+
+      {filters.view === "month" && groups.length ? (
+        <nav className={styles.months} aria-label="월로 가기" ref={barRef}>
+          {groups.map(({ month, shortTitle, items: monthItems }) => (
+            <a
+              key={month}
+              href={`#${month}`}
+              aria-current={active === month}
+              onClick={() => setToggled((value) => ({ ...value, [month]: true }))}
+            >
+              {shortTitle}
+              <span>{monthItems.length}</span>
+            </a>
+          ))}
+        </nav>
+      ) : null}
+
+      {unsure.length ? (
+        <p className={styles.unsure}>
+          ‘대상은 원문 확인’으로 적은 {unsure.length}개는 {stageLabel}도 되는지 통합공고만으로 알 수 없는 사업이에요.
+        </p>
+      ) : null}
+      {!shown.length ? <p className={styles.empty}>고른 조건에 맞는 사업이 없어요. 조건을 하나 빼고 다시 찾아보세요.</p> : null}
+      {filters.view === "month"
+        ? groups.map((group, index) => {
+            const open = toggled[group.month] ?? index < 2;
+            return (
+              <CalendarMonth
+                key={group.month}
+                group={group}
+                unsureIds={unsureIds}
+                open={open}
+                onToggle={() => setToggled((value) => ({ ...value, [group.month]: !open }))}
+                appOrigin={appOrigin}
+                campaign={campaign}
+              />
+            );
+          })
+        : shown.length > 0 && <CalendarTable groups={groups} unsureIds={unsureIds} appOrigin={appOrigin} campaign={campaign} />}
+    </div>
+  );
+}

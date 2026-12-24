@@ -1,0 +1,527 @@
+.calendar {
+  color: #191f28;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chip,
+.reset,
+.more,
+.views button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chip {
+  flex: none;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  background: #f2f4f6;
+  color: #333d4b;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip[aria-pressed="true"] {
+  background: #191f28;
+  color: #ffffff;
+}
+
+.reset {
+  flex: none;
+  height: 44px;
+  padding: 0 8px;
+  background: none;
+  color: #6b7684;
+  font-size: 15px;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.summary p {
+  margin: 0;
+  color: #333d4b;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.views {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 12px;
+  background: #f2f4f6;
+}
+
+.views button {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: none;
+  color: #6b7684;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.views button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #191f28;
+}
+
+.months {
+  position: sticky;
+  top: 64px;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  overflow-x: auto;
+  border-bottom: 1px solid #e5e8eb;
+  background: #ffffff;
+  scrollbar-width: none;
+}
+
+.months::-webkit-scrollbar {
+  display: none;
+}
+
+.months a {
+  flex: none;
+  padding: 11px 10px 10px;
+  border-bottom: 2px solid transparent;
+  color: #4e5968;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.months a span {
+  margin-left: 4px;
+  color: #6b7684;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.months a[aria-current="true"] {
+  border-bottom-color: #191f28;
+  color: #191f28;
+}
+
+.month {
+  margin-top: 32px;
+  scroll-margin-top: 112px;
+}
+
+.months + .month {
+  margin-top: 12px;
+}
+
+.monthTitle {
+  margin: 0;
+  border-bottom: 1px solid #191f28;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.monthTitle button {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 4px 10px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.monthTitle button::after {
+  content: "";
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0 auto;
+  border: solid #6b7684;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.monthTitle button[aria-expanded="true"]::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.monthTitle:has(button[aria-expanded="false"]) {
+  border-bottom: 0;
+}
+
+.monthTitle button[aria-expanded="false"] {
+  padding-bottom: 2px;
+}
+
+.preview {
+  margin: 0;
+  padding: 0 32px 12px 0;
+  overflow: hidden;
+  border-bottom: 1px solid #e5e8eb;
+  color: #4e5968;
+  font-size: 15px;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.month:has(.monthTitle button[aria-expanded="false"]) + .month:has(.monthTitle button[aria-expanded="false"]) {
+  margin-top: 0;
+}
+
+.unsure {
+  margin: 12px 0 0;
+  color: #6b7684;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.cellCaution {
+  display: block;
+  color: #4e5968;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.monthTitle span {
+  color: #6b7684;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #e5e8eb;
+}
+
+.row[hidden] {
+  display: none;
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  margin: 0;
+}
+
+.when b {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.what {
+  min-width: 0;
+}
+
+.what h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.noticeName {
+  display: block;
+  margin: 2px 0 0;
+  color: #6b7684;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.target {
+  margin: 4px 0 0;
+  color: #333d4b;
+  font-size: 15px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #e8f1ff;
+  color: #1b5fd0;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.action:hover {
+  background: #d5e5ff;
+}
+
+.more {
+  width: 100%;
+  height: 48px;
+  border-bottom: 1px solid #e5e8eb;
+  background: none;
+  color: #4e5968;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.more:hover {
+  background: #f7f8fa;
+}
+
+.empty {
+  margin: 24px 0 0;
+  padding: 32px 20px;
+  border-radius: 16px;
+  background: #f7f8fa;
+  color: #4e5968;
+  font-size: 16px;
+  line-height: 26px;
+  text-align: center;
+}
+
+.table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid #e5e8eb;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  padding-bottom: 8px;
+  border-bottom-color: #191f28;
+  color: #6b7684;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table .cellMonth {
+  width: 112px;
+  font-weight: 600;
+}
+
+.table .cellName {
+  width: 300px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.table .cellTarget {
+  color: #333d4b;
+}
+
+.table .cellMinistry {
+  width: 140px;
+  color: #6b7684;
+}
+
+.table .cellStatus {
+  width: 92px;
+  padding-right: 0;
+}
+
+.cellAction {
+  display: block;
+  color: #1b5fd0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.calendar button:focus-visible,
+.calendar a:focus-visible {
+  outline: 2px solid #1e6df6;
+  outline-offset: 2px;
+}
+
+.months a:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 760px) {
+  .filters {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-right: -16px;
+    margin-left: -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .summary {
+    margin-top: 14px;
+  }
+
+  .summary p {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .views button {
+    padding: 0 11px;
+  }
+
+  .months {
+    margin: 6px -16px 0;
+    padding: 0 8px;
+  }
+
+  .month {
+    margin-top: 24px;
+  }
+
+  .months + .month {
+    margin-top: 4px;
+  }
+
+  .row {
+    display: block;
+    padding: 16px 0;
+  }
+
+  .when {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .when b {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .what h3 {
+    margin-top: 2px;
+    font-size: 17px;
+    line-height: 25px;
+  }
+
+  .target {
+    margin-top: 2px;
+  }
+
+  .action {
+    margin-top: 12px;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr:not([hidden]) {
+    display: grid;
+    grid-template-columns: 76px auto minmax(0, 1fr);
+    gap: 2px 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e8eb;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    grid-column: 2 / -1;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .table tbody .cellMonth {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    width: auto;
+    font-size: 14px;
+  }
+
+  .table tbody .cellName {
+    width: auto;
+  }
+
+  .table tbody .cellTarget,
+  .table tbody .cellMinistry {
+    width: auto;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .table tbody .cellMinistry {
+    grid-column: 2;
+  }
+
+  .table tbody .cellStatus {
+    grid-column: 3;
+    width: auto;
+  }
+
+  .cellAction {
+    padding: 8px 0;
+  }
+}
