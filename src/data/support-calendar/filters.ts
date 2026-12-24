@@ -116,9 +116,10 @@ export function monthTitle(month: string) {
   return `${year === "2027" ? "" : `${year}년 `}${Number(number)}월`;
 }
 
+const OPEN = "open";
 const ALWAYS = "always";
 const UNDATED = "undated";
-const UNDATED_TITLES: Record<string, string> = { [ALWAYS]: "상시·수시", [UNDATED]: "예정 월 미정" };
+const GROUP_TITLES: Record<string, string> = { [OPEN]: "지금 모집 중", [ALWAYS]: "상시·수시", [UNDATED]: "예정 월 미정" };
 
 /** "2027-01" → "2026-12" */
 function monthBefore(month: string) {
@@ -128,24 +129,28 @@ function monthBefore(month: string) {
 
 /**
  * 월마다 묶는다. 예정 월이 두 달에 걸친 사업은 두 달 모두에 넣는다.
+ * 지금 모집 중인 사업은 몇 월이든 맨 위 묶음으로 옮기고 월 묶음에는 다시 넣지 않는다.
  * 시작하는 달의 바로 앞 달을 맨 위에 접어 두고(isLastMonth), 시작하는 달부터 놓는다. 상시·수시, 미정, 더 지난 달은 뒤에 둔다.
  */
 export function groupByMonth(items: CalendarItem[], startMonth: string) {
   const lastMonth = monthBefore(startMonth);
   const groups = new Map<string, CalendarItem[]>();
   for (const item of items) {
-    for (const month of item.months.length ? item.months : [item.alwaysOpen ? ALWAYS : UNDATED]) {
+    const months = item.months.length ? item.months : [item.alwaysOpen ? ALWAYS : UNDATED];
+    for (const month of item.status === "open" ? [OPEN] : months) {
       groups.set(month, [...(groups.get(month) ?? []), item]);
     }
   }
-  const rank = (month: string) => (month === lastMonth ? 0 : month === ALWAYS ? 2 : month === UNDATED ? 3 : month < startMonth ? 4 : 1);
+  const rank = (month: string) =>
+    month === OPEN ? -1 : month === lastMonth ? 0 : month === ALWAYS ? 2 : month === UNDATED ? 3 : month < startMonth ? 4 : 1;
   return [...groups]
     .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
     .map(([month, monthItems]) => ({
       month,
-      title: UNDATED_TITLES[month] ?? monthTitle(month),
-      shortTitle: UNDATED_TITLES[month] ?? monthTitle(month).replace(/^20/, ""),
+      title: GROUP_TITLES[month] ?? monthTitle(month),
+      shortTitle: GROUP_TITLES[month] ?? monthTitle(month).replace(/^20/, ""),
       items: monthItems,
       isLastMonth: month === lastMonth,
+      isOpenNow: month === OPEN,
     }));
 }

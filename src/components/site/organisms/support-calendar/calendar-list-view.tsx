@@ -29,7 +29,7 @@ export function CalendarTable({ groups, unsureIds, appOrigin, campaign }: Calend
   return (
     <>
       <table className={styles.table}>
-        <caption className={styles.srOnly}>예정 월이 빠른 순서의 지원사업 목록</caption>
+        <caption className={styles.srOnly}>지금 모집 중인 사업부터 예정 월이 빠른 순서로 놓은 지원사업 목록</caption>
         <thead>
           <tr>
             <th scope="col">예정 월</th>

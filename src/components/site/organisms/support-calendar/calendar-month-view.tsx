@@ -20,11 +20,10 @@ type CalendarMonthProps = {
   campaign: string;
 };
 
-/** 한 달 묶음. 접힌 달과 여섯 개를 넘는 사업도 HTML에는 있어 검색 로봇이 읽는다. */
+/** 한 달 묶음(또는 지금 모집 중, 상시·수시, 미정 묶음). 접힌 달과 여섯 개를 넘는 사업도 HTML에는 있어 검색 로봇이 읽는다. */
 export function CalendarMonth({ group, unsureIds, open, onToggle, appOrigin, campaign }: CalendarMonthProps) {
   const [showAll, setShowAll] = useState(false);
   const rest = group.items.length - FIRST_ROWS;
-  const openCount = group.items.filter(({ status }) => status === "open").length;
   const listId = `${group.month}-list`;
 
   return (
@@ -32,7 +31,7 @@ export function CalendarMonth({ group, unsureIds, open, onToggle, appOrigin, cam
       <h2 className={styles.monthTitle} id={`${group.month}-title`}>
         <button type="button" aria-expanded={open} aria-controls={listId} onClick={onToggle}>
           {group.title}
-          <span>{`${group.items.length}개${openCount ? `, 모집 중 ${openCount}개` : ""}`}</span>
+          <span>{group.items.length}개</span>
         </button>
       </h2>
       {open ? null : (

@@ -33,7 +33,7 @@ type SupportCalendarProps = {
 
 const readSearch = () => window.location.search;
 
-/** 화면에 보이는 달을 월 줄에 표시하고, 그 단추가 보이도록 줄을 옆으로 민다. 내려가기 전에는 처음 펴 둔 달(first)을 고른 것으로 둔다. */
+/** 화면에 보이는 달을 월 줄에 표시하고, 그 단추가 보이도록 줄을 옆으로 민다. 맨 위에서는 처음 펴 둔 묶음(first)을 고른 것으로 둔다. */
 function useActiveMonth(months: string, first: string | undefined) {
   const barRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState("");
@@ -43,19 +43,26 @@ function useActiveMonth(months: string, first: string | undefined) {
     const observer = new IntersectionObserver(
       (entries) => {
         const entered = entries.find(({ isIntersecting }) => isIntersecting);
-        // 맨 위에서는 화면이 커서 앞 달이 걸려도 처음 펴 둔 달을 고른 것으로 둔다.
         if (entered) setActive(window.scrollY > 0 ? entered.target.id : "");
       },
       { rootMargin: "-140px 0px -70% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    // 맨 위로 돌아오면 마지막에 지나온 달이 아니라 처음 상태로 되돌린다.
+    const resetAtTop = () => {
+      if (window.scrollY <= 0) setActive("");
+    };
+    window.addEventListener("scroll", resetAtTop, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", resetAtTop);
+    };
   }, [months]);
 
   useEffect(() => {
     const bar = barRef.current;
     const link = bar?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (active && bar && link) bar.scrollTo({ left: link.offsetLeft - 16, behavior: "smooth" });
+    bar?.scrollTo({ left: active && link ? link.offsetLeft - 16 : 0, behavior: "smooth" });
   }, [active]);
 
   return { barRef, active: active && months.split(" ").includes(active) ? active : first };
@@ -85,10 +92,10 @@ export function SupportCalendar({ items, initialSearch, startMonth, appOrigin, c
   const shown = useMemo(() => [...matched, ...unsure], [matched, unsure]);
   const unsureIds = useMemo(() => new Set(unsure.map(({ id }) => id)), [unsure]);
   const groups = useMemo(() => groupByMonth(shown, startMonth), [shown, startMonth]);
-  /** 처음에 펴 두는 두 달. 지난달 묶음은 그것밖에 없을 때만 편다. */
+  /** 처음에 펴 두는 묶음: 지금 모집 중과 앞의 두 달. 지난달 묶음은 그것밖에 없을 때만 편다. */
   const firstOpen = useMemo(() => {
     const rest = groups.filter(({ isLastMonth }) => !isLastMonth);
-    return (rest.length ? rest : groups).slice(0, 2).map(({ month }) => month);
+    return (rest.length ? rest : groups).slice(0, rest[0]?.isOpenNow ? 3 : 2).map(({ month }) => month);
   }, [groups]);
   /** 직접 펴거나 접은 달 */
   const [toggled, setToggled] = useState<Record<string, boolean>>({});

@@ -105,6 +105,20 @@ test("바로 앞 달을 맨 위에 두고 시작하는 달부터 놓는다. 상�
   assert.deepEqual(order("2027-01"), [december, january, february, ...undated]);
   assert.deepEqual(order("2027-02"), [january, february, ...undated, december]);
   assert.deepEqual(order("2027-03"), [february, ...undated, december, january]);
+  // 모집 중인 사업은 지난 달이나 두 달에 걸친 사업이라도 맨 위에 한 번만 나온다.
+  const open = groupByMonth(
+    [
+      ...items,
+      item({ id: "old", months: ["2026-12"], status: "open" }),
+      item({ id: "two", months: ["2027-02", "2027-03"], status: "open" }),
+    ],
+    "2027-02",
+  );
+  assert.deepEqual([open[0]?.title, ids(open[0]?.items ?? [])], ["지금 모집 중", ["old", "two"]]);
+  assert.deepEqual(
+    open.slice(1).map(({ month }) => month),
+    ["2027-01", "2027-02", "always", "undated", "2026-12"],
+  );
   assert.equal(startMonth(Date.parse("2026-12-24T00:00:00Z")), "2027-01");
   assert.equal(startMonth(Date.parse("2027-01-31T15:00:00Z")), "2027-02");
 });
