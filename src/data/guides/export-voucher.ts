@@ -241,7 +241,7 @@ export const exportVoucherGuide: GuidePage = {
         },
         {
           type: "paragraph",
-          text: "온라인 판매, 해외인증, 해외 전시회 같은 다른 사업의 신청 월은 [2027년 수출지원사업 통합공고 정리](/guides/export-support-programs)에 있습니다. 지금 모집 중인 공고는 [지원사업 공고 목록](/support-programs)에서 찾을 수 있습니다. 창업 초기 기업이라면 사업화 자금을 주는 예비·초기·도약 사업도 [2027 창업지원사업 통합공고 정리](/guides/startup-integrated-notice)에서 함께 확인해 보세요.",
+          text: "온라인 판매, 해외인증, 해외 전시회 같은 다른 사업의 신청 월은 [2027년 수출지원사업 통합공고 정리](/guides/export-support-programs)에 있습니다. 지금 모집 중인 공고는 [지원사업 공고 목록](/support-programs)에서 찾을 수 있습니다. 창업 초기 기업이라면 사업화 자금을 주는 초기·도약 사업도 [2027 창업지원사업 통합공고 정리](/guides/startup-integrated-notice)에서 함께 확인해 보세요.",
         },
       ],
     },

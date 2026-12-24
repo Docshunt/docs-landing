@@ -5,6 +5,7 @@ import type { BlogPost } from "./types";
 const EARLY_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1065015&cbIdx=310";
 const LEAP_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1065016&cbIdx=310&parentSeq=1065016";
 const K_STARTUP_URL = "https://www.k-startup.go.kr/";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post16 = {
   page: 2,
@@ -21,13 +22,14 @@ export const post16 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.01.26",
-  modifiedDate: "2026.11.20",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.11.20",
-    note: "공고번호, 접수 기간, 지원 대상, 선정 규모, 사업화 자금, 평가항목은 중소벤처기업부의 2026년 초기창업패키지(일반형, 제2026-38호)와 창업도약패키지(일반형, 제2026-39호) 공고 첨부 공고문에서 확인했습니다. 두 공고의 접수는 2026년 2월 13일 16시에 끝난 지난 공고이며, 2027년 공고 일정과 조건은 아직 발표되지 않았습니다.",
+    date: "2026.12.23",
+    note: "공고번호, 접수 기간, 지원 대상, 선정 규모, 사업화 자금, 평가항목은 중소벤처기업부의 2026년 초기창업패키지(일반형, 제2026-38호)와 창업도약패키지(일반형, 제2026-39호) 공고 첨부 공고문에서 확인했습니다. 두 공고의 접수는 2026년 2월 13일 16시에 끝난 지난 공고입니다. 두 사업의 2027년 모집공고가 1월 예정인 것은 2027년 창업지원사업 통합공고(제2026-693호)에서 2026년 12월 23일 확인했습니다.",
     sources: [
       { label: "중소벤처기업부, 2026년 초기창업패키지(일반형) 창업기업 모집공고", url: EARLY_NOTICE_URL },
       { label: "중소벤처기업부, 2026년 창업도약패키지(일반형) 창업기업 모집공고", url: LEAP_NOTICE_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00016-early-leap-startup-package-past-notice-list.jpg",
@@ -40,7 +42,7 @@ export const post16 = {
   ],
   contentHtml: `<div class="dh-seo-post">
   <div class="dh-note">
-    <p><strong>지난 공고 안내</strong><br>이 글이 다루는 2026년 초기창업패키지·창업도약패키지(일반형) 접수는 2026년 2월 13일 16시에 끝났습니다. 2027년 공고 일정과 조건은 아직 발표되지 않았으니, 새 공고가 나오면 <a href="${K_STARTUP_URL}" target="_blank" rel="noopener noreferrer">K-Startup</a>에서 다시 확인하세요.</p>
+    <p><strong>지난 공고 안내</strong><br>이 글이 다루는 2026년 초기창업패키지·창업도약패키지(일반형) 접수는 2026년 2월 13일 16시에 끝났습니다. <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에는 두 사업의 모집공고가 2027년 1월 예정으로 실렸으니, 접수일과 조건은 모집공고가 나오면 <a href="${K_STARTUP_URL}" target="_blank" rel="noopener noreferrer">K-Startup</a>에서 다시 확인하세요.</p>
   </div>
 
   <p><strong>초기창업패키지 공고는 1월 말에 올라와 3주 만에 접수가 끝났습니다.</strong> 공고를 보고 나서 사업계획서를 시작하면 업력 확인, 가점 증빙, 주관기관 선택까지 한꺼번에 처리해야 합니다. 지난 공고의 조건을 미리 알아두면 다음 모집에서 무엇을 먼저 챙길지 정할 수 있습니다.</p>
@@ -113,6 +115,7 @@ export const post16 = {
     <ul>
       <li><a href="${EARLY_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 초기창업패키지(일반형) 창업기업 모집공고</a></li>
       <li><a href="${LEAP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 창업도약패키지(일반형) 창업기업 모집공고</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,

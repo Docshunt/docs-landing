@@ -348,7 +348,7 @@ export const exportSupportProgramsGuide: GuidePage = {
         },
         {
           type: "paragraph",
-          text: "창업 업력이 짧다면 수출사업만 보지 말고 사업화 자금을 주는 창업지원사업도 같이 보세요. [2027 창업지원사업 통합공고 정리](/guides/startup-integrated-notice)에 예비·초기·도약 사업의 2026년 일정이 있습니다. 지금 모집 중인 공고는 [지원사업 공고 목록](/support-programs)에서 찾을 수 있습니다.",
+          text: "창업 업력이 짧다면 수출사업만 보지 말고 사업화 자금을 주는 창업지원사업도 같이 보세요. [2027 창업지원사업 통합공고 정리](/guides/startup-integrated-notice)에 초기·도약 사업과 모두의 창업의 2027년 공고 예정 월이 있습니다. 지금 모집 중인 공고는 [지원사업 공고 목록](/support-programs)에서 찾을 수 있습니다.",
         },
       ],
     },

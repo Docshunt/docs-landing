@@ -8,6 +8,7 @@ const PRE_STARTUP_PDF_URL =
 const K_STARTUP_PRE_STARTUP_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176458";
 const K_STARTUP_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do";
 const BUDGET_FINAL_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148977261";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post82 = {
   page: 1,
@@ -26,10 +27,10 @@ export const post82 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.08.13",
-  modifiedDate: "2026.12.10",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.12.10",
-    note: "가점 항목·점수·상한, 서류평가 면제와 우선선정 대상, 가점 증빙 미제출 시 불인정 규정, 접수 기간은 중소벤처기업부 공고 제2026-207호(2026 예비창업패키지 예비창업자 수정 모집공고(2차)) 첨부 공고문 원문에서 2026년 12월 10일 다시 확인했습니다. 항목별 제출서류와 수상 인정 기간 표기는 K-Startup 같은 공고의 [별첨 2] 증빙서류 제출목록 안내, 마감일까지 내지 않으면 가점이 인정되지 않는다는 답변은 [별첨 4] 주요 질의응답(수정)에서 확인했습니다. 2027년 모두의 창업 규모는 2026년 12월 4일 정책브리핑 기사(12월 2일 국회 본회의 확정)에서 확인했습니다. 2027년 예비창업자 모집의 가점 항목과 점수는 새 공고가 나와야 확정됩니다.",
+    date: "2026.12.23",
+    note: "가점 항목·점수·상한, 서류평가 면제와 우선선정 대상, 가점 증빙 미제출 시 불인정 규정, 접수 기간은 중소벤처기업부 공고 제2026-207호(2026 예비창업패키지 예비창업자 수정 모집공고(2차)) 첨부 공고문 원문에서 2026년 12월 10일 다시 확인했습니다. 항목별 제출서류와 수상 인정 기간 표기는 K-Startup 같은 공고의 [별첨 2] 증빙서류 제출목록 안내, 마감일까지 내지 않으면 가점이 인정되지 않는다는 답변은 [별첨 4] 주요 질의응답(수정)에서 확인했습니다. 2027년 모두의 창업 규모는 2026년 12월 4일 정책브리핑 기사(12월 2일 국회 본회의 확정)에서 확인했습니다. 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없는 것은 2026년 12월 23일 확인했습니다. 2027년 다른 모집의 가점 항목과 점수는 모집공고가 나와야 확정됩니다.",
     sources: [
       {
         label: "중소벤처기업부, 2026 예비창업패키지 예비창업자 수정 모집공고(2차)(제2026-207호)",
@@ -42,6 +43,7 @@ export const post82 = {
       },
       { label: "정책브리핑, 2027년 중소벤처기업부 예산 확정 기사(2026.12.4)", url: BUDGET_FINAL_URL },
       { label: "K-Startup 사업공고(모집중)", url: K_STARTUP_NOTICE_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00082-pre-startup-package-bonus-points-max-3-list.jpg",
@@ -50,14 +52,14 @@ export const post82 = {
     "2026년 예비창업패키지 가점은 서류평가에만 붙고, 합계는 최대 3점이었습니다. 항목은 인공지능(융합혁신) 대학원 졸업 2점, 최근 2년 안의 중앙정부 주관 전국 규모 창업경진대회 장관급 이상 수상 1점, 기후테크 분야 창업 예정 1점 세 가지입니다.",
     "대학원과 수상은 졸업증명서나 상장 사본을 신청할 때 파일로 붙이고, 기후테크는 따로 낼 서류 없이 사업계획서 내용으로 확인합니다. 공고와 질의응답은 마감일까지 가점 증빙을 내지 않으면 가점을 인정하지 않는다고 적었습니다.",
     "세 항목에 모두 해당해도 4점이 아니라 3점이고, 수상을 여러 건 내도 수상 가점은 1점입니다. 도전! K-스타트업 왕중왕전 진출, 성실경영 심층평가 통과 같은 항목은 가점이 아니라 서류평가 면제나 우선선정이라 따로 봐야 합니다.",
-    "2027년에는 모두의 창업이 연 2회, 총 2만 명 규모로 늘어나는 예산이 확정됐습니다. 예비창업자 모집의 이름과 가점 항목은 새 공고가 나와야 알 수 있으니, 졸업증명서와 상장 사본은 지금 PDF로 만들어 두고 새 공고의 가점 표와 다시 대조하세요.",
+    "2027년에는 모두의 창업이 연 2회, 총 2만 명 규모로 늘어나는 예산이 확정됐습니다. 중소벤처기업부의 예비창업패키지는 2027년 통합공고에 없고 다른 모집의 가점 항목은 모집공고가 나와야 알 수 있으니, 졸업증명서와 상장 사본은 지금 PDF로 만들어 두고 새 공고의 가점 표와 다시 대조하세요.",
   ],
   contentHtml: `<div class="dh-seo-post">
   <p><strong>2026년 예비창업패키지 가점은 최대 3점이었습니다.</strong> 인공지능(융합혁신) 대학원 졸업 2점, 장관급 이상 창업경진대회 수상 1점, 기후테크 분야 창업 예정 1점, 이렇게 세 항목뿐입니다. 대학원과 수상은 신청할 때 증빙 파일을 함께 올려야 하고, 마감일까지 올리지 않으면 가점이 인정되지 않습니다.</p>
   <p>가점은 서류평가 점수에만 더해집니다. 서류평가 면제, 우선선정처럼 비슷해 보이는 혜택은 점수가 아니라 평가 단계를 건너뛰는 제도라 대상과 서류가 다릅니다. 아래는 공고문, 증빙서류 목록, 질의응답 세 문서를 맞춰 본 내용입니다.</p>
 
   <div class="dh-note">
-    <p><strong>지난 공고 안내</strong><br>이 글이 기준으로 삼은 2026년 예비창업패키지 모집(접수 3월 6일~26일 18시)은 끝났습니다(2026년 12월 10일 확인). 2027년 예비창업자 모집의 이름, 가점 항목, 점수는 새 공고가 나와야 확정되니 <a href="${K_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup 사업공고</a>에서 확인하세요.</p>
+    <p><strong>지난 공고 안내</strong><br>이 글이 기준으로 삼은 2026년 예비창업패키지 모집(접수 3월 6일~26일 18시)은 끝났습니다(2026년 12월 10일 확인). 중소벤처기업부의 예비창업패키지는 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 없습니다. 2027년에 지원할 다른 사업의 가점 항목과 점수는 모집공고가 나와야 확정되니 <a href="${K_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup 사업공고</a>에서 확인하세요.</p>
   </div>
 
   <h2>가점 세 항목과 내야 할 증빙</h2>
@@ -152,7 +154,7 @@ export const post82 = {
   <p>공고에 작성 방법이 따로 있지는 않습니다. 다만 아이템 소개 첫 문단에 어느 세부유형인지와 줄이는 탄소·폐기물이 무엇인지를 한 문장으로 적어 두면, 평가위원이 계획서 전체를 뒤져 판단할 필요가 줄어듭니다. 예를 들어 “커피 찌꺼기를 수거해 화분으로 만드는 업사이클링(에코테크) 사업”처럼 쓰는 식입니다.</p>
 
   <h2>2027년을 준비한다면 지금 할 일</h2>
-  <p>2026년 12월 2일 국회에서 확정된 <a href="${BUDGET_FINAL_URL}" target="_blank" rel="noopener noreferrer">2027년 중소벤처기업부 예산</a>에서 모두의 창업은 연 2회, 총 2만 명 규모로 늘었습니다. 예비창업자 지원이 어떤 이름으로 모집될지, 가점 항목과 점수가 그대로일지는 아직 공고로 확인되지 않았습니다. 두 사업의 관계는 <a href="/blog_detail/pre-startup-package-review-reading-checklist">예비창업패키지 후기·경쟁률 글</a>에서 따로 정리했습니다.</p>
+  <p>2026년 12월 2일 국회에서 확정된 <a href="${BUDGET_FINAL_URL}" target="_blank" rel="noopener noreferrer">2027년 중소벤처기업부 예산</a>에서 모두의 창업은 연 2회, 총 2만 명 규모로 늘었습니다. 모집공고는 2027년 2월 또는 3월에 나올 예정이고, 가점 항목과 점수는 그 공고에서 확인해야 합니다. 두 사업의 관계는 <a href="/blog_detail/pre-startup-package-review-reading-checklist">예비창업패키지 후기·경쟁률 글</a>에서 따로 정리했습니다.</p>
   <ol>
     <li>대학원 졸업증명서, 상장 사본이나 입상실적 증명원을 지금 발급받아 PDF 한 파일로 만들어 둡니다.</li>
     <li>상장마다 주최 기관, 훈격, 수상일을 적은 표를 만들어 둡니다. 새 공고의 인정 기간이 나오면 바로 대조할 수 있습니다.</li>
@@ -173,6 +175,7 @@ export const post82 = {
       <li><a href="${K_STARTUP_PRE_STARTUP_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 같은 공고의 [별첨 2] 증빙서류 제출목록 안내·[별첨 4] 주요 질의응답(수정)</a></li>
       <li><a href="${BUDGET_FINAL_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 2027년 중소벤처기업부 예산 확정 기사(2026.12.4)</a></li>
       <li><a href="${K_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup 사업공고(모집중)</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,

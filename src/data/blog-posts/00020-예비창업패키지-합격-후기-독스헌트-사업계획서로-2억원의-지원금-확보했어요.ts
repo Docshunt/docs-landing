@@ -5,6 +5,7 @@ import type { BlogPost } from "./types";
 const INTERVIEW_VIDEO_URL = "https://www.youtube.com/watch?v=34KtW8uyPrU";
 const PRE_STARTUP_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066579&cbIdx=310";
 const BUDGET_BRIEFING_URL = "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156775671";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post20 = {
   page: 2,
@@ -21,14 +22,15 @@ export const post20 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2025.12.17",
-  modifiedDate: "2026.11.20",
+  modifiedDate: "2026.12.23",
   verification: {
-    date: "2026.11.20",
-    note: "인터뷰 내용은 독스헌트 유튜브 채널에 공개된 정승연 대표 인터뷰와 2025년 12월 게시 당시 정리한 인터뷰 원문을 기준으로 했습니다. 합격한 사업과 지원금 규모(2~3억 원 내외)는 인터뷰이의 발언이며, 독스헌트 사용과 선정 결과의 인과관계나 일반적인 결과로 해석하지 않았습니다. 예비창업패키지 평가항목과 70점 기준은 2026년 수정 공고(제2026-207호) 첨부 공고문에서 확인했고, 2027년 '모두의 창업' 일원화는 정부 예산안 단계의 계획입니다.",
+    date: "2026.12.23",
+    note: "인터뷰 내용은 독스헌트 유튜브 채널에 공개된 정승연 대표 인터뷰와 2025년 12월 게시 당시 정리한 인터뷰 원문을 기준으로 했습니다. 합격한 사업과 지원금 규모(2~3억 원 내외)는 인터뷰이의 발언이며, 독스헌트 사용과 선정 결과의 인과관계나 일반적인 결과로 해석하지 않았습니다. 예비창업패키지 평가항목과 70점 기준은 2026년 수정 공고(제2026-207호) 첨부 공고문에서 확인했습니다. 2027년 창업지원사업 통합공고(제2026-693호)에 중소벤처기업부의 예비창업패키지가 없는 것은 2026년 12월 23일 확인했습니다.",
     sources: [
       { label: "독스헌트AI 유튜브, 쿼카 온어 트립 정승연 대표 인터뷰", url: INTERVIEW_VIDEO_URL },
       { label: "중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)", url: PRE_STARTUP_NOTICE_URL },
       { label: "정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑", url: BUDGET_BRIEFING_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00020-pre-startup-package-second-attempt-interview-list.jpg",
@@ -88,7 +90,7 @@ export const post20 = {
     <li><strong>형식 점검표 만들기:</strong> 정 대표가 지적받은 네 가지(글씨체, 제목 폰트, 기호·간격, 표 구성)를 제출 전 마지막 점검 항목으로 두면 팀원이 여럿이어도 문서가 한 사람이 쓴 것처럼 정리됩니다.</li>
     <li><strong>처음 쓰는 팀원에게 빈 문서를 주지 않기:</strong> 항목별 틀과 예시 문장이 있는 초안을 먼저 나눠 주고, 각자 맡은 항목의 사실과 숫자를 채우게 하는 편이 빠릅니다.</li>
   </ol>
-  <p>2027년에는 예비창업패키지를 포함한 예비창업 사업을 '모두의 창업'으로 일원화하는 계획이 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">정부 예산안 브리핑</a>에 담겼습니다. 국회 심의 전 계획이라 확정은 아니니, 새 공고의 평가표와 양식을 다시 확인하세요.</p>
+  <p>2027년에는 예비창업패키지를 포함한 예비창업 사업을 '모두의 창업'으로 일원화하는 계획이 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">정부 예산안 브리핑</a>에 담겼습니다. 12월에 나온 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 중소벤처기업부의 예비창업패키지는 없으니, 지원할 사업의 모집공고가 나오면 평가표와 양식을 다시 확인하세요.</p>
 
   <div class="dh-cta">
     <p>지난 사업계획서가 있다면 독스헌트에 올려 새 공고 양식에 맞춘 초안으로 다시 정리해 보세요.</p>
@@ -101,6 +103,7 @@ export const post20 = {
       <li><a href="${INTERVIEW_VIDEO_URL}" target="_blank" rel="noopener noreferrer">독스헌트AI 유튜브, 쿼카 온어 트립 정승연 대표 인터뷰</a></li>
       <li><a href="${PRE_STARTUP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)</a></li>
       <li><a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 중소벤처기업부 재정운용전략 사전 브리핑</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.23 확인)</a></li>
     </ul>
   </section>
 </div>`,
