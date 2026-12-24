@@ -1,9 +1,11 @@
 .status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
   color: #4e5968;
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  white-space: nowrap;
 }
 
 .status[data-status="open"] {
@@ -15,7 +17,6 @@
 }
 
 .closes {
-  margin-left: 6px;
   font-weight: 500;
 }
 

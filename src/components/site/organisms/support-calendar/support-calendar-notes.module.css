@@ -21,6 +21,45 @@
   text-underline-offset: 3px;
 }
 
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin-top: 40px;
+  color: #333d4b;
+  font-size: 16px;
+  line-height: 25px;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.start p {
+  margin: 0;
+}
+
+.startButton {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #e8f1ff;
+  color: #1b5fd0;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.startButton:hover {
+  background: #d5e5ff;
+}
+
+.startButton:focus-visible {
+  outline: 2px solid #1e6df6;
+  outline-offset: 2px;
+}
+
 .notes {
   margin-top: 64px;
   color: #4e5968;
@@ -69,6 +108,10 @@
     margin: 4px 0 12px;
     font-size: 15px;
     line-height: 22px;
+  }
+
+  .start {
+    margin-top: 28px;
   }
 
   .notes {

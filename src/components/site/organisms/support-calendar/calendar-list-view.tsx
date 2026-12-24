@@ -46,7 +46,14 @@ export function CalendarTable({ groups, unsureIds, appOrigin, campaign }: Calend
               <th scope="row" className={styles.cellName}>
                 {item.name}
                 {item.noticeName ? <span className={styles.noticeName}>공고 이름: {item.noticeName}</span> : null}
-                <CalendarProgramAction item={item} appOrigin={appOrigin} campaign={campaign} className={styles.cellAction} />
+                <CalendarProgramAction
+                  item={item}
+                  appOrigin={appOrigin}
+                  campaign={campaign}
+                  className={styles.cellActions}
+                  buttonClassName={styles.cellAction}
+                  linkClassName={styles.cellAction}
+                />
               </th>
               <td className={styles.cellTarget}>
                 {item.target ?? "-"}
@@ -61,7 +68,7 @@ export function CalendarTable({ groups, unsureIds, appOrigin, campaign }: Calend
                 <CalendarStatusLabel item={item} />
                 {item.noticeUrl ? (
                   <a className={styles.cellAction} href={item.noticeUrl} target="_blank" rel="noreferrer">
-                    모집공고 원문
+                    공고 보기
                   </a>
                 ) : null}
               </td>

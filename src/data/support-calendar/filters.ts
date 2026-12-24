@@ -99,10 +99,11 @@ function matchesWithoutStage(item: CalendarItem, filters: CalendarFilters) {
 
 /** 고른 단계가 원문에 있는 사업(matched)을 앞에 두고, 원문만으로 알 수 없는 사업(unsure)은 숨기지 않고 뒤에 잇는다. */
 export function filterCalendar(items: CalendarItem[], filters: CalendarFilters) {
-  const candidates = items.filter((item) => matchesWithoutStage(item, filters));
   const stage = STAGE_OPTIONS.find((option) => option.value === filters.stage)?.stage;
+  const candidates = items.filter((item) => matchesWithoutStage(item, filters) && !(stage && item.excludedStages.includes(stage)));
   if (!stage) return { matched: candidates, unsure: [] };
-  const isMatch = ({ stages }: CalendarItem) => stages.includes(stage) || stages.includes("제한 없음");
+  // 부문마다 대상이 다른 사업은 "제한 없음"이 있어도 고른 단계가 적혀 있을 때만 맞는 것으로 본다.
+  const isMatch = ({ stages, stagesUnsure }: CalendarItem) => stages.includes(stage) || (stages.includes("제한 없음") && !stagesUnsure);
   return {
     matched: candidates.filter(isMatch),
     unsure: candidates.filter((item) => !isMatch(item) && (item.stagesUnsure || item.stages.length === 0)),
@@ -119,15 +120,25 @@ const ALWAYS = "always";
 const UNDATED = "undated";
 const UNDATED_TITLES: Record<string, string> = { [ALWAYS]: "상시·수시", [UNDATED]: "예정 월 미정" };
 
-/** 월마다 묶는다. 예정 월이 두 달에 걸친 사업은 두 달 모두에 넣는다. 이번 달부터 놓고, 상시·수시, 미정, 지난 달을 뒤에 둔다. */
-export function groupByMonth(items: CalendarItem[], currentMonth: string) {
+/** "2027-01" → "2026-12" */
+function monthBefore(month: string) {
+  const [year, number] = month.split("-").map(Number) as [number, number];
+  return number === 1 ? `${year - 1}-12` : `${year}-${String(number - 1).padStart(2, "0")}`;
+}
+
+/**
+ * 월마다 묶는다. 예정 월이 두 달에 걸친 사업은 두 달 모두에 넣는다.
+ * 시작하는 달의 바로 앞 달을 맨 위에 접어 두고(isLastMonth), 시작하는 달부터 놓는다. 상시·수시, 미정, 더 지난 달은 뒤에 둔다.
+ */
+export function groupByMonth(items: CalendarItem[], startMonth: string) {
+  const lastMonth = monthBefore(startMonth);
   const groups = new Map<string, CalendarItem[]>();
   for (const item of items) {
     for (const month of item.months.length ? item.months : [item.alwaysOpen ? ALWAYS : UNDATED]) {
       groups.set(month, [...(groups.get(month) ?? []), item]);
     }
   }
-  const rank = (month: string) => (month === ALWAYS ? 1 : month === UNDATED ? 2 : month < currentMonth ? 3 : 0);
+  const rank = (month: string) => (month === lastMonth ? 0 : month === ALWAYS ? 2 : month === UNDATED ? 3 : month < startMonth ? 4 : 1);
   return [...groups]
     .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
     .map(([month, monthItems]) => ({
@@ -135,5 +146,6 @@ export function groupByMonth(items: CalendarItem[], currentMonth: string) {
       title: UNDATED_TITLES[month] ?? monthTitle(month),
       shortTitle: UNDATED_TITLES[month] ?? monthTitle(month).replace(/^20/, ""),
       items: monthItems,
+      isLastMonth: month === lastMonth,
     }));
 }

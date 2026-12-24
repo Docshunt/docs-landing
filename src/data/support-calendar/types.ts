@@ -25,14 +25,21 @@ export type CalendarProgram = {
   page: number;
 };
 
-export type CalendarStatus = "planned" | "open" | "closed";
+/**
+ * planned 공고 예정 · checking 예정 월이 지났는데 공고를 확인하지 못함 · announced 공고는 나왔고 신청 날짜는 따로 안내
+ * · scheduled 접수 시작 전 · open 모집 중 · closed 마감
+ */
+export type CalendarStatus = "planned" | "checking" | "announced" | "scheduled" | "open" | "closed";
 
 /**
- * status.json 한 줄. 줄이 없으면 '공고 예정'이다. 사업 id로 한 줄을 더하면 상태와 원문 링크가 바뀐다.
+ * status.json 한 줄. 확인한 공고만 적고, 줄이 없으면 '공고 예정'이다. 화면의 상태는 noticeStatus가 시각에 맞춰 정한다.
  * 예: "early-startup-package": { "status": "open", "url": "https://...", "closesAt": "2027-02-13T16:00:00+09:00" }
- * closesAt(시간대까지 쓴 ISO 8601)이 지나면 저절로 '마감'이 된다. 참여 기업을 뽑는 공고만 적고, 주관기관 모집공고는 적지 않는다.
+ * opensAt이 있으면 그 전에는 접수 시작일, 그 뒤에는 '모집 중'이 되고, closesAt이 지나면 '마감'이 된다. 둘 다 시간대까지 쓴 ISO 8601이다.
+ * url만 있고 opensAt이 없는 planned는 공고는 나왔지만 신청 날짜를 따로 안내하는 사업이다.
+ * closesText는 날짜로 끝나지 않는 마감("예산 소진 시까지")이다.
+ * 초기창업패키지처럼 기업을 뽑는 사업에 주관기관 모집공고를 적지 않는다.
  */
-export type CalendarNotice = { status: string; url?: string; closesAt?: string };
+export type CalendarNotice = { status: string; url?: string; opensAt?: string; closesAt?: string; closesText?: string };
 
 /** 화면에 내려보내는 한 줄 */
 export type CalendarItem = {
@@ -49,6 +56,8 @@ export type CalendarItem = {
   alwaysOpen: boolean;
   stages: string[];
   stagesUnsure: boolean;
+  /** 원문 대상을 보면 신청할 수 없는 단계 */
+  excludedStages: string[];
   /** 청년만 신청하는 사업 */
   youthOnly: boolean;
   /** 신청할 수 있는 지역. 비어 있으면 지역 제한 없음 */
@@ -62,6 +71,9 @@ export type CalendarItem = {
   page: number;
   status: CalendarStatus;
   noticeUrl: string | null;
+  /** "12월 29일부터 접수" */
+  opensLabel: string | null;
+  /** "1월 13일 16:00 마감" 또는 "예산 소진 시까지" */
   closesLabel: string | null;
   action: CalendarAction | null;
 };

@@ -305,6 +305,21 @@
   white-space: nowrap;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.actionLink {
+  color: #4e5968;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 .action:hover {
   background: #d5e5ff;
 }
@@ -380,7 +395,7 @@
 }
 
 .table .cellStatus {
-  width: 92px;
+  width: 120px;
   padding-right: 0;
 }
 
@@ -450,9 +465,9 @@
   }
 
   .when {
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: baseline;
-    gap: 8px;
+    gap: 0 8px;
   }
 
   .when b {
@@ -470,8 +485,12 @@
     margin-top: 2px;
   }
 
-  .action {
+  .actions {
     margin-top: 12px;
+  }
+
+  .actionLink {
+    padding: 11px 0;
   }
 
   .table thead {
@@ -521,7 +540,20 @@
     width: auto;
   }
 
+  .cellActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+
   .cellAction {
     padding: 8px 0;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  .actions {
+    flex-direction: column;
+    gap: 8px;
   }
 }

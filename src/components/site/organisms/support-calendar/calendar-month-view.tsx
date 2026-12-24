@@ -24,6 +24,7 @@ type CalendarMonthProps = {
 export function CalendarMonth({ group, unsureIds, open, onToggle, appOrigin, campaign }: CalendarMonthProps) {
   const [showAll, setShowAll] = useState(false);
   const rest = group.items.length - FIRST_ROWS;
+  const openCount = group.items.filter(({ status }) => status === "open").length;
   const listId = `${group.month}-list`;
 
   return (
@@ -31,7 +32,7 @@ export function CalendarMonth({ group, unsureIds, open, onToggle, appOrigin, cam
       <h2 className={styles.monthTitle} id={`${group.month}-title`}>
         <button type="button" aria-expanded={open} aria-controls={listId} onClick={onToggle}>
           {group.title}
-          <span>{group.items.length}개</span>
+          <span>{`${group.items.length}개${openCount ? `, 모집 중 ${openCount}개` : ""}`}</span>
         </button>
       </h2>
       {open ? null : (
@@ -56,7 +57,14 @@ export function CalendarMonth({ group, unsureIds, open, onToggle, appOrigin, cam
                 {item.target ? <p className={styles.target}>{item.target}</p> : null}
                 <CalendarProgramFacts item={item} unsure={unsureIds.has(item.id)} />
               </div>
-              <CalendarProgramAction item={item} appOrigin={appOrigin} campaign={campaign} className={styles.action} />
+              <CalendarProgramAction
+                item={item}
+                appOrigin={appOrigin}
+                campaign={campaign}
+                className={styles.actions}
+                buttonClassName={styles.action}
+                linkClassName={styles.actionLink}
+              />
             </li>
           ))}
         </ul>

@@ -14,7 +14,7 @@ export function calendarCautions(item: CalendarItem, unsure: boolean) {
   ].filter((text) => text !== null);
 }
 
-/** 부처·분야·주의할 조건·원문 쪽. 실제 공고가 나왔으면 원문 쪽 대신 그 공고로 잇는다. */
+/** 부처·분야·주의할 조건·원문 쪽. 공고문이 나왔으면 통합공고 쪽 대신 그 공고로 잇는다. */
 export function CalendarProgramFacts({ item, unsure }: { item: CalendarItem; unsure: boolean }) {
   return (
     <p className={styles.facts}>
@@ -25,7 +25,7 @@ export function CalendarProgramFacts({ item, unsure }: { item: CalendarItem; uns
       ))}
       {item.noticeUrl ? (
         <a href={item.noticeUrl} target="_blank" rel="noreferrer">
-          모집공고 원문
+          공고 보기
         </a>
       ) : (
         <span>통합공고 {item.page}쪽</span>

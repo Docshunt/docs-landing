@@ -5,9 +5,9 @@ import test from "node:test";
 import type { CalendarItem } from "../src/data/support-calendar/types.ts";
 
 register("../scripts/tests/src-alias-loader.mjs", import.meta.url);
-const { CALENDAR_NOTICES, CALENDAR_PROGRAMS, calendarItems, noticeStatus, plannedMonthLabel, regionsFromText } =
+const { CALENDAR_NOTICES, CALENDAR_PROGRAMS, calendarItems, noticeStatus, plannedMonthLabel, regionsFromText, startMonth } =
   await import("../src/data/support-calendar/index.ts");
-const { CALENDAR_ACTIONS } = await import("../src/data/support-calendar/actions.ts");
+const { CALENDAR_GUIDES, calendarAction } = await import("../src/data/support-calendar/actions.ts");
 const { FIELD_OPTIONS, filterCalendar, groupByMonth, readCalendarFilters, writeCalendarFilters } =
   await import("../src/data/support-calendar/filters.ts");
 const { GUIDE_PAGES } = await import("../src/data/guides/index.ts");
@@ -24,6 +24,7 @@ const item = (patch: Partial<CalendarItem>): CalendarItem => ({
   alwaysOpen: false,
   stages: ["예비"],
   stagesUnsure: false,
+  excludedStages: [],
   youthOnly: false,
   regions: [],
   regionNote: null,
@@ -33,6 +34,7 @@ const item = (patch: Partial<CalendarItem>): CalendarItem => ({
   page: 5,
   status: "planned",
   noticeUrl: null,
+  opensLabel: null,
   closesLabel: null,
   action: null,
   ...patch,
@@ -66,6 +68,12 @@ test("단계로 거르면 제한 없음은 넣고, 단계를 알 수 없는 사�
       ["unknown", "pre-or-more"],
     ],
   );
+  const mixed = [
+    item({ id: "by-part", stages: ["3년 이내", "제한 없음"], stagesUnsure: true }),
+    item({ id: "never-pre", stages: [], excludedStages: ["예비"] }),
+  ];
+  const pre = filterCalendar(mixed, readCalendarFilters("?stage=pre"));
+  assert.deepEqual([ids(pre.matched), ids(pre.unsure)], [[], ["by-part"]]);
   assert.equal(filterCalendar(items, readCalendarFilters("")).matched.length, 5);
   assert.equal(filterCalendar(items, readCalendarFilters("?all=1")).matched.length, 6);
 });
@@ -79,7 +87,7 @@ test("지역을 고르면 지역 제한이 없는 사업과 그 지역 사업만
   assert.deepEqual(regionsFromText(null), []);
 });
 
-test("이번 달부터 놓고 상시, 미정, 지난 달을 뒤에 둔다. 두 달에 걸친 사업은 두 달 모두에 넣는다", () => {
+test("바로 앞 달을 맨 위에 두고 시작하는 달부터 놓는다. 상시, 미정, 더 지난 달은 뒤에 둔다. 두 달에 걸친 사업은 두 달 모두에 넣는다", () => {
   const items = [
     item({ id: "none", months: [] }),
     item({ id: "always", months: [], alwaysOpen: true }),
@@ -94,8 +102,11 @@ test("이번 달부터 놓고 상시, 미정, 지난 달을 뒤에 둔다. 두 �
     ["undated", "예정 월 미정", "none"],
   ];
   const december = ["2026-12", "2026년 12월", "dec"];
-  assert.deepEqual(order("2026-12"), [december, january, february, ...undated]);
-  assert.deepEqual(order("2027-01"), [january, february, ...undated, december]);
+  assert.deepEqual(order("2027-01"), [december, january, february, ...undated]);
+  assert.deepEqual(order("2027-02"), [january, february, ...undated, december]);
+  assert.deepEqual(order("2027-03"), [february, ...undated, december, january]);
+  assert.equal(startMonth(Date.parse("2026-12-24T00:00:00Z")), "2027-01");
+  assert.equal(startMonth(Date.parse("2027-01-31T15:00:00Z")), "2027-02");
 });
 
 test("예정 월은 원문 표기에서 연도 표시만 덜어 낸다", () => {
@@ -109,31 +120,68 @@ test("예정 월은 원문 표기에서 연도 표시만 덜어 낸다", () => {
   assert.equal(label("①(사전기획) ’27.5월 ②(성장연계) ’27.3월", ["2027-03", "2027-05"]), "3월, 5월");
 });
 
-test("공고 한 줄로 상태가 바뀌고 마감 시각이 지나면 저절로 마감이 된다", () => {
+test("접수 시작, 마감, 지난 예정 월에 맞춰 상태가 저절로 바뀐다", () => {
+  const at = (text: string) => Date.parse(text);
   const notice = { status: "open", url: "https://www.k-startup.go.kr/", closesAt: "2027-02-13T16:00:00+09:00" };
-  assert.equal(noticeStatus(undefined), "planned");
-  assert.equal(noticeStatus(notice, Date.parse("2027-02-13T06:59:59Z")), "open");
-  assert.equal(noticeStatus(notice, Date.parse("2027-02-13T07:00:00Z")), "closed");
-  assert.equal(noticeStatus({ status: "open", url: notice.url }), "open");
-  assert.equal(noticeStatus({ status: "closed" }), "closed");
+  assert.equal(noticeStatus(notice, [], at("2027-02-13T06:59:59Z")), "open");
+  assert.equal(noticeStatus(notice, [], at("2027-02-13T07:00:00Z")), "closed");
+  assert.equal(noticeStatus({ status: "open", url: notice.url }, []), "open");
+  assert.equal(noticeStatus({ status: "closed" }, []), "closed");
+  assert.equal(noticeStatus({ status: "planned", url: notice.url }, ["2026-12"], at("2027-03-01T00:00:00Z")), "announced");
+  const dated = { status: "planned", url: notice.url, opensAt: "2026-12-29T00:00:00+09:00", closesAt: "2027-01-13T16:00:00+09:00" };
+  assert.equal(noticeStatus(dated, [], at("2026-12-28T14:59:59Z")), "scheduled");
+  assert.equal(noticeStatus(dated, [], at("2026-12-28T15:00:00Z")), "open");
+  assert.equal(noticeStatus(dated, [], at("2027-01-13T07:00:00Z")), "closed");
+  // 두 달에 걸친 사업은 뒤의 달까지 지나야 확인 중이 된다.
+  assert.equal(noticeStatus(undefined, ["2027-01", "2027-02"], at("2027-02-28T14:59:59Z")), "planned");
+  assert.equal(noticeStatus(undefined, ["2027-01", "2027-02"], at("2027-02-28T15:00:00Z")), "checking");
+  assert.equal(noticeStatus(undefined, [], at("2027-12-31T00:00:00Z")), "planned");
+});
+
+test("확인한 공고는 날짜와 원문 주소가 화면에 나온다", () => {
+  const loan = (now: string) => calendarItems(Date.parse(now)).find(({ id }) => id === "startup-fund-loan");
+  assert.deepEqual(
+    ["2026-12-24T00:00:00Z", "2027-01-04T00:00:00Z"].map((now) => [loan(now)?.status, loan(now)?.opensLabel, loan(now)?.closesLabel]),
+    [
+      ["scheduled", "1월 4일부터 접수", "예산 소진 시까지"],
+      ["open", "1월 4일부터 접수", "예산 소진 시까지"],
+    ],
+  );
+  assert.ok(loan("2026-12-24T00:00:00Z")?.noticeUrl?.startsWith("https://www.mss.go.kr/"));
 });
 
 test("자료와 버튼·공고 표의 id가 맞고 안내 주소가 실제로 있다", () => {
   const known = new Set(CALENDAR_PROGRAMS.map(({ id }) => id));
   assert.equal(known.size, CALENDAR_PROGRAMS.length);
-  for (const id of [...Object.keys(CALENDAR_ACTIONS), ...Object.keys(CALENDAR_NOTICES)]) assert.ok(known.has(id), `모르는 id: ${id}`);
-  for (const [id, { status, url, closesAt }] of Object.entries(CALENDAR_NOTICES)) {
-    assert.ok(["open", "closed"].includes(status), `${id}: 모르는 상태 ${status}`);
-    assert.ok(status !== "open" || url?.startsWith("https://"), `${id}: 모집 중이면 공고 주소가 있어야 한다`);
-    assert.ok(!closesAt || (/[+-]\d{2}:\d{2}$/.test(closesAt) && Date.parse(closesAt)), `${id}: closesAt에 시간대가 없다`);
+  for (const id of [...Object.keys(CALENDAR_GUIDES), ...Object.keys(CALENDAR_NOTICES)]) assert.ok(known.has(id), `모르는 id: ${id}`);
+  for (const [id, notice] of Object.entries(CALENDAR_NOTICES)) {
+    const { status, url, opensAt, closesAt } = notice;
+    assert.ok(["planned", "open", "closed"].includes(status), `${id}: 모르는 상태 ${status}`);
+    assert.ok(status === "closed" || url?.startsWith("https://"), `${id}: 공고 주소가 있어야 한다`);
+    for (const time of [opensAt, closesAt]) {
+      assert.ok(!time || (/[+-]\d{2}:\d{2}$/.test(time) && Date.parse(time)), `${id}: 시각에 시간대가 없다`);
+    }
+    // 내부 기록(note)이 공개 저장소에 들어오지 않게 한다.
+    const allowed = ["status", "url", "opensAt", "closesAt", "closesText"];
+    assert.deepEqual(
+      Object.keys(notice).filter((key) => !allowed.includes(key)),
+      [],
+    );
   }
-  for (const action of Object.values(CALENDAR_ACTIONS)) {
-    if (!("href" in action)) continue;
-    const [path, hash] = action.href.split("#");
+  for (const href of Object.values(CALENDAR_GUIDES)) {
+    const [path, hash] = href.split("#");
     const guide = GUIDE_PAGES.find(({ slug }) => path === `/guides/${slug}`);
-    assert.ok(guide, `없는 안내: ${action.href}`);
-    if (hash) assert.ok(guide.sections.some((section) => section.id === hash) || hash === "", `없는 위치: ${action.href}`);
+    assert.ok(guide, `없는 안내: ${href}`);
+    if (hash)
+      assert.ok(
+        guide.sections.some((section) => section.id === hash),
+        `없는 위치: ${href}`,
+      );
   }
+  // 양식 링크는 안내 페이지의 시작 버튼과 같다. 양식이 없는 모두의 창업에는 넣지 않는다.
+  assert.match(calendarAction("early-startup-package")?.form?.path ?? "", /^\/f\/template\?detailNoticeId=8a7e3c98/);
+  assert.equal(calendarAction("modoo-startup")?.form, null);
+  assert.equal(calendarAction("unicorn-bridge"), null);
   const fields = FIELD_OPTIONS.map(({ label }) => label);
   for (const { id, field, months, monthLabel } of calendarItems()) {
     assert.ok(fields.includes(field), `${id}: 분야 거르기에 없는 분류 ${field}`);

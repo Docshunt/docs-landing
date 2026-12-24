@@ -25,16 +25,16 @@ type SupportCalendarProps = {
   items: CalendarItem[];
   /** 서버가 받은 주소의 물음표 뒤. 링크로 들어온 사람에게 처음부터 거른 화면을 보여 준다. */
   initialSearch: string;
-  /** "2026-12" 형식의 이번 달(한국 시각) */
-  currentMonth: string;
+  /** "2027-01" 형식의 시작하는 달. 이 달과 그다음 달을 펴 둔다. */
+  startMonth: string;
   appOrigin: string;
   campaign: string;
 };
 
 const readSearch = () => window.location.search;
 
-/** 화면에 보이는 달을 월 줄에 표시하고, 그 단추가 보이도록 줄을 옆으로 민다. */
-function useActiveMonth(months: string) {
+/** 화면에 보이는 달을 월 줄에 표시하고, 그 단추가 보이도록 줄을 옆으로 민다. 내려가기 전에는 처음 펴 둔 달(first)을 고른 것으로 둔다. */
+function useActiveMonth(months: string, first: string | undefined) {
   const barRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState("");
 
@@ -43,7 +43,8 @@ function useActiveMonth(months: string) {
     const observer = new IntersectionObserver(
       (entries) => {
         const entered = entries.find(({ isIntersecting }) => isIntersecting);
-        if (entered) setActive(entered.target.id);
+        // 맨 위에서는 화면이 커서 앞 달이 걸려도 처음 펴 둔 달을 고른 것으로 둔다.
+        if (entered) setActive(window.scrollY > 0 ? entered.target.id : "");
       },
       { rootMargin: "-140px 0px -70% 0px" },
     );
@@ -54,25 +55,26 @@ function useActiveMonth(months: string) {
   useEffect(() => {
     const bar = barRef.current;
     const link = bar?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (bar && link) bar.scrollTo({ left: link.offsetLeft - 16, behavior: "smooth" });
+    if (active && bar && link) bar.scrollTo({ left: link.offsetLeft - 16, behavior: "smooth" });
   }, [active]);
 
-  return { barRef, active };
+  return { barRef, active: active && months.split(" ").includes(active) ? active : first };
 }
 
-function summaryText(matched: CalendarItem[], unsureCount: number, stageLabel: string | undefined, currentMonth: string) {
+function summaryText(matched: CalendarItem[], unsureCount: number, stageLabel: string | undefined, startMonth: string) {
   if (!matched.length && !unsureCount) return "맞는 사업이 없어요.";
   const count = `${stageLabel ? `${stageLabel} 대상` : "사업"} ${matched.length}개`;
   const open = matched.filter(({ status }) => status === "open").length;
   if (open) return `${count}, 지금 모집 중 ${open}개`;
   const first = matched
     .flatMap(({ months }) => months)
-    .filter((month) => month >= currentMonth)
+    .filter((month) => month >= startMonth)
     .sort()[0];
-  return first ? `${count}, 첫 공고 ${Number(first.slice(5))}월 예정` : count;
+  if (!first) return count;
+  return `${count}, ${Number(first.slice(5))}월 예정 ${matched.filter(({ months }) => months.includes(first)).length}개`;
 }
 
-export function SupportCalendar({ items, initialSearch, currentMonth, appOrigin, campaign }: SupportCalendarProps) {
+export function SupportCalendar({ items, initialSearch, startMonth, appOrigin, campaign }: SupportCalendarProps) {
   const search = useSyncExternalStore(
     subscribeLocationSearch,
     readSearch,
@@ -82,10 +84,15 @@ export function SupportCalendar({ items, initialSearch, currentMonth, appOrigin,
   const { matched, unsure } = useMemo(() => filterCalendar(items, filters), [items, filters]);
   const shown = useMemo(() => [...matched, ...unsure], [matched, unsure]);
   const unsureIds = useMemo(() => new Set(unsure.map(({ id }) => id)), [unsure]);
-  const groups = useMemo(() => groupByMonth(shown, currentMonth), [shown, currentMonth]);
-  /** 직접 펴거나 접은 달. 손대지 않은 달은 앞의 두 달만 펴 둔다. */
+  const groups = useMemo(() => groupByMonth(shown, startMonth), [shown, startMonth]);
+  /** 처음에 펴 두는 두 달. 지난달 묶음은 그것밖에 없을 때만 편다. */
+  const firstOpen = useMemo(() => {
+    const rest = groups.filter(({ isLastMonth }) => !isLastMonth);
+    return (rest.length ? rest : groups).slice(0, 2).map(({ month }) => month);
+  }, [groups]);
+  /** 직접 펴거나 접은 달 */
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
-  const { barRef, active } = useActiveMonth(filters.view === "month" ? groups.map(({ month }) => month).join(" ") : "");
+  const { barRef, active } = useActiveMonth(filters.view === "month" ? groups.map(({ month }) => month).join(" ") : "", firstOpen[0]);
 
   const stageLabel = STAGE_OPTIONS.find(({ value }) => value === filters.stage)?.label;
   const filtered = Boolean(filters.stage || filters.age || filters.region || filters.field || filters.all);
@@ -123,7 +130,7 @@ export function SupportCalendar({ items, initialSearch, currentMonth, appOrigin,
       </div>
 
       <div className={styles.summary}>
-        <p aria-live="polite">{summaryText(matched, unsure.length, stageLabel, currentMonth)}</p>
+        <p aria-live="polite">{summaryText(matched, unsure.length, stageLabel, startMonth)}</p>
         <div className={styles.views} role="group" aria-label="보기 방식">
           <button type="button" aria-pressed={filters.view === "month"} onClick={() => update({ view: "month" })}>
             월별
@@ -157,8 +164,8 @@ export function SupportCalendar({ items, initialSearch, currentMonth, appOrigin,
       ) : null}
       {!shown.length ? <p className={styles.empty}>고른 조건에 맞는 사업이 없어요. 조건을 하나 빼고 다시 찾아보세요.</p> : null}
       {filters.view === "month"
-        ? groups.map((group, index) => {
-            const open = toggled[group.month] ?? index < 2;
+        ? groups.map((group) => {
+            const open = toggled[group.month] ?? firstOpen.includes(group.month);
             return (
               <CalendarMonth
                 key={group.month}

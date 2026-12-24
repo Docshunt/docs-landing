@@ -1,6 +1,6 @@
 import { hasPassed } from "@/components/site/molecules/guide/has-passed";
 
-import { CALENDAR_ACTIONS } from "./actions";
+import { calendarAction } from "./actions";
 import { REGION_OPTIONS, monthTitle } from "./filters";
 import rows from "./programs.json" with { type: "json" };
 import statuses from "./status.json" with { type: "json" };
@@ -61,35 +61,42 @@ function regionNote({ regionLimit, targetText }: CalendarProgram) {
 
 const currentMonth = (now: number) => new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0, 7);
 
-export function noticeStatus(notice: CalendarNotice | undefined, now = Date.now()): CalendarStatus {
-  if (notice?.status !== "open") return notice?.status === "closed" ? "closed" : "planned";
-  return hasPassed(notice.closesAt, now) ? "closed" : "open";
+/** 사람이 고치지 않아도 접수 시작, 마감, 지난 예정 월에 맞춰 바뀌는 상태 */
+export function noticeStatus(notice: CalendarNotice | undefined, months: string[], now = Date.now()): CalendarStatus {
+  if (notice?.status === "closed" || hasPassed(notice?.closesAt, now)) return "closed";
+  if (notice?.opensAt) return hasPassed(notice.opensAt, now) ? "open" : "scheduled";
+  if (notice?.status === "open") return "open";
+  if (notice?.url) return "announced";
+  const lastMonth = [...months].sort().at(-1);
+  return lastMonth && lastMonth < currentMonth(now) ? "checking" : "planned";
 }
 
-function closesLabel(closesAt: string | undefined) {
-  if (!closesAt) return null;
-  return new Intl.DateTimeFormat("ko-KR", {
-    timeZone: "Asia/Seoul",
-    month: "long",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(new Date(closesAt));
+const kstText = (at: string, time: Intl.DateTimeFormatOptions = {}) =>
+  new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", ...time }).format(new Date(at));
+
+function closesLabel({ closesAt, closesText }: CalendarNotice) {
+  if (!closesAt) return closesText ?? null;
+  return `${kstText(closesAt, { hour: "numeric", minute: "2-digit", hourCycle: "h23" })} 마감`;
 }
+
+/** 원문 대상을 보면 신청할 수 없는 단계. 유니콘브릿지는 누적 투자유치 50억원 이상 기업이 대상이다. */
+const EXCLUDED_STAGES: Record<string, string[]> = { "unicorn-bridge": ["예비"] };
 
 /** 같은 달 안의 순서: 안내나 양식이 있는 사업 → 융자가 아닌 사업 → 공고예산이 큰 사업 */
 function byUsefulness(a: CalendarProgram, b: CalendarProgram) {
   return (
-    Number(b.id in CALENDAR_ACTIONS) - Number(a.id in CALENDAR_ACTIONS) ||
+    Number(calendarAction(b.id) !== null) - Number(calendarAction(a.id) !== null) ||
     Number(a.isLoan) - Number(b.isLoan) ||
     (b.announcedBudget ?? 0) - (a.announcedBudget ?? 0) ||
     a.name.localeCompare(b.name, "ko")
   );
 }
 
-/** 이번 달보다 앞선 달을 뒤로 보내는 데 쓴다. */
-export const thisMonth = () => currentMonth(Date.now());
+/** 화면이 시작하는 달. 이번 달이지만 2027년 1월보다 앞서지는 않는다. */
+export function startMonth(now = Date.now()) {
+  const month = currentMonth(now);
+  return month < "2027-01" ? "2027-01" : month;
+}
 
 export function calendarItems(now = Date.now()): CalendarItem[] {
   const names = CALENDAR_PROGRAMS.map(({ name }) => name);
@@ -107,6 +114,7 @@ export function calendarItems(now = Date.now()): CalendarItem[] {
       alwaysOpen: /상시|수시/.test(program.plannedMonthText ?? ""),
       stages: program.stages,
       stagesUnsure: program.stagesUnsure,
+      excludedStages: EXCLUDED_STAGES[program.id] ?? [],
       youthOnly: program.ageLimit !== null && !program.ageLimit.includes("중년"),
       regions: regionsFromText(program.regionLimit),
       regionNote: regionNote(program),
@@ -114,10 +122,11 @@ export function calendarItems(now = Date.now()): CalendarItem[] {
       applicant: program.applicant,
       isLoan: program.isLoan,
       page: program.page,
-      status: noticeStatus(notice, now),
+      status: noticeStatus(notice, program.plannedMonths, now),
       noticeUrl: notice?.url ?? null,
-      closesLabel: closesLabel(notice?.closesAt),
-      action: CALENDAR_ACTIONS[program.id] ?? null,
+      opensLabel: notice?.opensAt ? `${kstText(notice.opensAt)}부터 접수` : null,
+      closesLabel: notice ? closesLabel(notice) : null,
+      action: calendarAction(program.id),
     };
   });
 }

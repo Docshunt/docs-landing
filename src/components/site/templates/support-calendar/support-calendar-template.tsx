@@ -1,12 +1,18 @@
 import { JsonLd } from "@/components/json-ld";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { SupportCalendar } from "@/components/site/organisms/support-calendar/support-calendar";
-import { SupportCalendarHeader, SupportCalendarNotes } from "@/components/site/organisms/support-calendar/support-calendar-notes";
-import { CALENDAR_PATH, thisMonth } from "@/data/support-calendar";
+import {
+  SupportCalendarHeader,
+  SupportCalendarNotes,
+  SupportCalendarStart,
+} from "@/components/site/organisms/support-calendar/support-calendar-notes";
+import { CALENDAR_PATH, startMonth } from "@/data/support-calendar";
 import type { CalendarItem } from "@/data/support-calendar/types";
 import { APP_URL, SUPPORT_CALENDAR_DESCRIPTION, SUPPORT_CALENDAR_TITLE, breadcrumbJsonLd, webPageJsonLd } from "@/seo/metadata";
 
 import styles from "./support-calendar-template.module.css";
+
+const CAMPAIGN = "support-calendar";
 
 export function SupportCalendarTemplate({ items, initialSearch }: { items: CalendarItem[]; initialSearch: string }) {
   return (
@@ -19,13 +25,8 @@ export function SupportCalendarTemplate({ items, initialSearch }: { items: Calen
         ])}
       />
       <SupportCalendarHeader />
-      <SupportCalendar
-        items={items}
-        initialSearch={initialSearch}
-        currentMonth={thisMonth()}
-        appOrigin={APP_URL}
-        campaign="support-calendar"
-      />
+      <SupportCalendar items={items} initialSearch={initialSearch} startMonth={startMonth()} appOrigin={APP_URL} campaign={CAMPAIGN} />
+      <SupportCalendarStart appOrigin={APP_URL} campaign={CAMPAIGN} />
       <SupportCalendarNotes direct={items.filter(({ direct }) => direct).length} />
     </BlogPageShell>
   );

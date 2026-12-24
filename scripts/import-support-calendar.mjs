@@ -2,7 +2,8 @@
 // 2027 지원사업 캘린더 자료를 화면이 쓰는 모양으로 옮긴다.
 // 사용: node scripts/import-support-calendar.mjs <programs.json과 status.json이 있는 폴더>
 // - programs.json: 통합공고 중앙부처 표. 창업기업 모집공고가 없는 사업(notRecruitingStartups)은 뺀다.
-// - status.json(없어도 됨): 확인한 공고 상태. {"<사업 id>": {"status": "모집 중", "url": "...", "closesAt": "..."}} 또는 같은 칸의 배열
+// - status.json(없어도 됨): 확인한 공고. {"<사업 id>": {"status": "모집 중", "url": "...", "opensAt": "...", "closesAt": "..."}} 또는 같은 칸의 배열
+//   공고 주소도 접수 날짜도 없는 "공고 예정" 줄은 옮길 것이 없어 뺀다. note는 내부 기록이라 옮기지 않고, "예산 소진 시까지"인지 볼 때만 읽는다.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -49,15 +50,25 @@ if (fs.existsSync(path.join(folder, "status.json"))) {
   const STATUS = { "공고 예정": "planned", planned: "planned", "모집 중": "open", open: "open", 마감: "closed", closed: "closed" };
   const source = read("status.json");
   const rows = Array.isArray(source) ? source : Object.entries(source).map(([id, row]) => ({ id, ...row }));
+  // 날짜만 적힌 값은 한국 시각으로 그날의 처음(접수)이나 끝(마감)으로 본다.
+  const withTime = (at, time) => (/^\d{4}-\d{2}-\d{2}$/.test(at) ? `${at}T${time}+09:00` : at);
   const notices = {};
-  for (const { id, status, url, closesAt } of rows) {
+  for (const { id, status, url, opensAt, closesAt, closesText, note = "" } of rows) {
     if (!STATUS[status]) throw new Error(`${id}: 모르는 상태 ${status}`);
     if (!ids.has(id)) {
       console.warn(`화면에 없는 사업이라 건너뜁니다: ${id}`);
       continue;
     }
     if (STATUS[status] === "open" && !url) throw new Error(`${id}: 모집 중이면 공고 주소(url)가 있어야 합니다.`);
-    if (STATUS[status] !== "planned") notices[id] = { status: STATUS[status], ...(url && { url }), ...(closesAt && { closesAt }) };
+    if (STATUS[status] === "planned" && !url && !opensAt) continue;
+    const untilSpent = !closesAt && /예산이 다 쓰일 때까지|예산 ?소진 ?시까지/.test(note) ? "예산 소진 시까지" : null;
+    notices[id] = {
+      status: STATUS[status],
+      ...(url && { url }),
+      ...(opensAt && { opensAt: withTime(opensAt, "00:00:00") }),
+      ...(closesAt && { closesAt: withTime(closesAt, "23:59:59") }),
+      ...((closesText || untilSpent) && { closesText: closesText || untilSpent }),
+    };
   }
   await write("status.json", notices);
   console.log(`공고 상태 ${Object.keys(notices).length}개를 옮겼습니다.`);
