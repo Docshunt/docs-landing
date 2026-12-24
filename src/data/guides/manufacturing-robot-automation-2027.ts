@@ -1,8 +1,8 @@
 import type { GuidePage } from "./types";
 
-const MSS_ROBOT_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073236&parentSeq=1073236";
+export const MSS_ROBOT_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073236&parentSeq=1073236";
 const KIRIA_PORTAL = "https://www.kiria.org/portal/info/portalInfoBusinessList.do";
-const MSS_PROCESS_AUTO_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073326&parentSeq=1073326";
+export const MSS_PROCESS_AUTO_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073326&parentSeq=1073326";
 const SMART_FACTORY_PORTAL = "https://www.smart-factory.kr/usr/bg/ba/ma/bsnsPbanc";
 
 /** 로봇활용 제조혁신·공정자동화 공통 마감시각(KST). 상태 상자와 트랙 카드 작성 CTA가 이 시각에 함께 바뀐다. */
