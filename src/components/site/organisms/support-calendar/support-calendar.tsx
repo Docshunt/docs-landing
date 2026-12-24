@@ -9,6 +9,7 @@ import {
   FIELD_OPTIONS,
   REGION_OPTIONS,
   STAGE_OPTIONS,
+  calendarSummary,
   filterCalendar,
   groupByMonth,
   initiallyOpen,
@@ -31,6 +32,9 @@ type SupportCalendarProps = {
   appOrigin: string;
   campaign: string;
 };
+
+/** 재창업 화면에서 업력으로 다시 보게 잇는 단계 */
+const YEAR_STAGES: string[] = ["y3", "y7", "y7plus"];
 
 const readSearch = () => window.location.search;
 
@@ -67,19 +71,6 @@ function useActiveMonth(months: string, first: string | undefined) {
   }, [active]);
 
   return { barRef, active: active && months.split(" ").includes(active) ? active : first };
-}
-
-function summaryText(matched: CalendarItem[], unsureCount: number, stageLabel: string | undefined, startMonth: string) {
-  if (!matched.length && !unsureCount) return "맞는 사업이 없어요.";
-  const count = `${stageLabel ? `${stageLabel} 대상` : "사업"} ${matched.length}개`;
-  const open = matched.filter(({ status }) => status === "open").length;
-  if (open) return `${count}, 지금 모집 중 ${open}개`;
-  const first = matched
-    .flatMap(({ months }) => months)
-    .filter((month) => month >= startMonth)
-    .sort()[0];
-  if (!first) return count;
-  return `${count}, ${Number(first.slice(5))}월 예정 ${matched.filter(({ months }) => months.includes(first)).length}개`;
 }
 
 export function SupportCalendar({ items, initialSearch, startMonth, appOrigin, campaign }: SupportCalendarProps) {
@@ -134,7 +125,7 @@ export function SupportCalendar({ items, initialSearch, startMonth, appOrigin, c
       </div>
 
       <div className={styles.summary}>
-        <p aria-live="polite">{summaryText(matched, unsure.length, stageLabel, startMonth)}</p>
+        <p aria-live="polite">{calendarSummary(groups)}</p>
         <div className={styles.views} role="group" aria-label="보기 방식">
           <button type="button" aria-pressed={filters.view === "month"} onClick={() => update({ view: "month" })}>
             월별
@@ -161,11 +152,35 @@ export function SupportCalendar({ items, initialSearch, startMonth, appOrigin, c
         </nav>
       ) : null}
 
+      {filters.stage === "restart" ? (
+        <p className={styles.unsure}>
+          재창업 기업을 뽑는 사업을 먼저 보여 드려요. 일반 창업 사업도 업력 조건이 맞으면 신청할 수 있는 경우가 있어요. 자격은 모집공고에서
+          확인하세요.
+          <span className={styles.byYears}>
+            업력으로 보기
+            {STAGE_OPTIONS.filter(({ value }) => YEAR_STAGES.includes(value)).map(({ value, label }) => (
+              <a
+                key={value}
+                href={writeCalendarFilters(search, { stage: value })}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                  event.preventDefault();
+                  update({ stage: value });
+                }}
+              >
+                {label}
+              </a>
+            ))}
+          </span>
+        </p>
+      ) : null}
       {unsure.length ? (
         <p className={styles.unsure}>
           ‘대상은 원문 확인’으로 적은 {unsure.length}개는{" "}
-          {stageLabel && !filters.age && !filters.region ? `${stageLabel}도 되는지` : "고른 조건에 맞는지"} 통합공고만으로 알 수 없는
-          사업이에요.
+          {stageLabel && !filters.age && !filters.region
+            ? `${stageLabel}${filters.stage === "restart" ? " 기업" : ""}도 되는지`
+            : "고른 조건에 맞는지"}{" "}
+          통합공고만으로 알 수 없는 사업이에요.
         </p>
       ) : null}
       {!shown.length ? <p className={styles.empty}>고른 조건에 맞는 사업이 없어요. 조건을 하나 빼고 다시 찾아보세요.</p> : null}

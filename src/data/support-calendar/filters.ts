@@ -102,7 +102,8 @@ function conditionFits(item: CalendarItem, { stage, age, region }: CalendarFilte
     else if (item.stages.includes(stageName) || open) fits.push("yes");
     else fits.push(item.stages.length ? orUnsure("stages") : "unsure");
   }
-  if (age === "youth") fits.push(item.youthOnly ? "yes" : "no");
+  // 청년·중년처럼 청년이 드는지 나이 기준이 원문에 없는 사업은 남긴다.
+  if (age === "youth") fits.push(item.youthOnly ? "yes" : orUnsure("ageLimit"));
   if (age === "40plus") fits.push(item.youthOnly || item.unsure.includes("ageLimit") ? orUnsure("ageLimit") : "yes");
   const regionName = labelOf(REGION_OPTIONS, region);
   if (regionName) {
@@ -171,6 +172,7 @@ export function groupByMonth(items: CalendarItem[], startMonth: string) {
       items: month === OPEN ? [...monthItems].sort((a, b) => Number(isGrant(b)) - Number(isGrant(a))) : monthItems,
       isLastMonth: month === lastMonth,
       isOpenNow: month === OPEN,
+      isUpcomingMonth: /^\d/.test(month) && month >= startMonth,
     }));
 }
 
@@ -184,4 +186,14 @@ export function initiallyOpen(groups: ReturnType<typeof groupByMonth>) {
   const rest = groups.filter(({ isLastMonth, isOpenNow }) => !isLastMonth && !isOpenNow).slice(0, 2);
   const shown = [...openNow, ...rest];
   return (shown.length ? shown : groups).map(({ month }) => month);
+}
+
+/** 목록 위 한 줄. 월 줄과 같은 묶음에서 세어 두 수가 늘 같다. "대상은 원문 확인" 사업도 들어가고, 그 개수는 화면이 따로 알린다. */
+export function calendarSummary(groups: ReturnType<typeof groupByMonth>) {
+  const total = new Set(groups.flatMap(({ items }) => items)).size;
+  if (!total) return "맞는 사업이 없어요.";
+  const open = groups.find(({ isOpenNow }) => isOpenNow);
+  if (open) return `사업 ${total}개, 지금 모집 중 ${open.items.length}개`;
+  const month = groups.find(({ isUpcomingMonth }) => isUpcomingMonth);
+  return month ? `사업 ${total}개, ${month.title} 예정 ${month.items.length}개` : `사업 ${total}개`;
 }

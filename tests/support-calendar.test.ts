@@ -8,8 +8,16 @@ register("../scripts/tests/src-alias-loader.mjs", import.meta.url);
 const { CALENDAR_NOTICES, CALENDAR_PROGRAMS, calendarItems, noticeStatus, plannedMonthLabel, regionsFromText, startMonth } =
   await import("../src/data/support-calendar/index.ts");
 const { CALENDAR_GUIDES, calendarAction } = await import("../src/data/support-calendar/actions.ts");
-const { FIELD_OPTIONS, filterCalendar, groupByMonth, initiallyOpen, readCalendarFilters, writeCalendarFilters } =
-  await import("../src/data/support-calendar/filters.ts");
+const {
+  FIELD_OPTIONS,
+  STAGE_OPTIONS,
+  calendarSummary,
+  filterCalendar,
+  groupByMonth,
+  initiallyOpen,
+  readCalendarFilters,
+  writeCalendarFilters,
+} = await import("../src/data/support-calendar/filters.ts");
 const { GUIDE_PAGES } = await import("../src/data/guides/index.ts");
 
 const item = (patch: Partial<CalendarItem>): CalendarItem => ({
@@ -108,6 +116,11 @@ test("나이와 지역도 원문으로 확실하지 않으면 숨기지 않고 �
   assert.deepEqual(split("?region=busan"), [["all", "youth", "youth-unsure", "busan", "busan-unsure"], ["somewhere"]]);
   assert.deepEqual(split("?age=40plus"), [["all", "busan", "busan-unsure", "somewhere"], ["youth-unsure"]]);
   assert.deepEqual(split("?age=youth"), [["youth", "youth-unsure"], []]);
+  // 대표자가 청년 또는 중년인 보증은 어느 나이를 골라도 숨기지 않는다.
+  for (const age of ["youth", "40plus"]) {
+    const { unsure } = filterCalendar(calendarItems(), readCalendarFilters(`?age=${age}`));
+    assert.ok(ids(unsure).includes("kodit-youth-midlife"), age);
+  }
 });
 
 test("모집 중인 것이 융자뿐이면 접어 두고, 지원금 공고가 열리면 펴고 융자를 뒤에 둔다", () => {
@@ -155,6 +168,23 @@ test("바로 앞 달을 맨 위에 두고 시작하는 달부터 놓는다. 상�
   );
   assert.equal(startMonth(Date.parse("2026-12-24T00:00:00Z")), "2027-01");
   assert.equal(startMonth(Date.parse("2027-01-31T15:00:00Z")), "2027-02");
+});
+
+test("위쪽 문장의 개수는 어떤 단계를 골라도 월 줄의 개수와 같다", () => {
+  for (const [now, month] of [
+    ["2026-12-24T00:00:00Z", "2027-01"],
+    ["2027-01-05T00:00:00Z", "2027-01"],
+    ["2027-03-02T00:00:00Z", "2027-03"],
+  ] as const) {
+    for (const stage of ["", ...STAGE_OPTIONS.map(({ value }) => value)]) {
+      const { matched, unsure } = filterCalendar(calendarItems(Date.parse(now)), readCalendarFilters(`?stage=${stage}`));
+      const groups = groupByMonth([...matched, ...unsure], month);
+      const counted = groups.find(({ isOpenNow }) => isOpenNow) ?? groups.find((group) => group.month >= month && group.month < "2028");
+      const [total, count] = calendarSummary(groups).match(/\d+(?=개)/g) ?? [];
+      assert.deepEqual([Number(total), Number(count)], [matched.length + unsure.length, counted?.items.length], `${now} ${stage}`);
+    }
+  }
+  assert.equal(calendarSummary([]), "맞는 사업이 없어요.");
 });
 
 test("예정 월은 원문 표기에서 연도 표시만 덜어 낸다", () => {

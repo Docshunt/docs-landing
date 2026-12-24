@@ -5,7 +5,7 @@ import { GuideTable } from "@/components/site/molecules/guide/guide-table";
 import { GuideFormLinks } from "@/components/site/organisms/guide/guide-form-links";
 import { GuideTrackCards } from "@/components/site/organisms/guide/guide-track-cards";
 
-import { hasPassed } from "@/components/site/molecules/guide/has-passed";
+import { hasPassed } from "@/data/has-passed";
 import type { GuideBlock, GuideSection as GuideSectionData } from "@/data/guides/types";
 import { APP_URL } from "@/seo/metadata";
 import { supportProgramPath } from "@/server/support-programs";

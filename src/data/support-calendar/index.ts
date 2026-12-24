@@ -1,4 +1,4 @@
-import { hasPassed } from "@/components/site/molecules/guide/has-passed";
+import { hasPassed } from "@/data/has-passed";
 
 import { calendarAction } from "./actions";
 import { REGION_OPTIONS, monthTitle } from "./filters";

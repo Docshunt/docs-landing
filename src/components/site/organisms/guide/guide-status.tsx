@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import { hasPassed } from "@/components/site/molecules/guide/has-passed";
+import { hasPassed } from "@/data/has-passed";
 import type { GuidePage } from "@/data/guides/types";
 
 const subscribeNothing = () => () => {};

@@ -3,7 +3,7 @@ import { register } from "node:module";
 import test from "node:test";
 
 import { buildGuideAppUrl } from "../../src/components/site/molecules/guide/guide-app-url.ts";
-import { hasPassed } from "../../src/components/site/molecules/guide/has-passed.ts";
+import { hasPassed } from "../../src/data/has-passed.ts";
 
 register("./src-alias-loader.mjs", import.meta.url);
 const { GUIDE_PAGES } = await import("../../src/data/guides/index.ts");

@@ -213,6 +213,20 @@
   line-height: 21px;
 }
 
+.byYears {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  align-items: center;
+}
+
+.byYears a {
+  padding: 10px 0;
+  color: #1b5fd0;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
 .cellCaution {
   display: block;
   color: #4e5968;
@@ -552,6 +566,14 @@
 }
 
 @media (min-width: 761px) and (max-width: 1023px) {
+  .table .cellName {
+    width: 200px;
+  }
+
+  .table .cellMinistry {
+    width: 116px;
+  }
+
   .actions {
     flex-direction: column;
     gap: 8px;
