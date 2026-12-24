@@ -8,7 +8,7 @@ register("../scripts/tests/src-alias-loader.mjs", import.meta.url);
 const { CALENDAR_NOTICES, CALENDAR_PROGRAMS, calendarItems, noticeStatus, plannedMonthLabel, regionsFromText, startMonth } =
   await import("../src/data/support-calendar/index.ts");
 const { CALENDAR_GUIDES, calendarAction } = await import("../src/data/support-calendar/actions.ts");
-const { FIELD_OPTIONS, filterCalendar, groupByMonth, readCalendarFilters, writeCalendarFilters } =
+const { FIELD_OPTIONS, filterCalendar, groupByMonth, initiallyOpen, readCalendarFilters, writeCalendarFilters } =
   await import("../src/data/support-calendar/filters.ts");
 const { GUIDE_PAGES } = await import("../src/data/guides/index.ts");
 
@@ -23,7 +23,7 @@ const item = (patch: Partial<CalendarItem>): CalendarItem => ({
   monthLabel: "1월",
   alwaysOpen: false,
   stages: ["예비"],
-  stagesUnsure: false,
+  unsure: [],
   excludedStages: [],
   youthOnly: false,
   regions: [],
@@ -31,6 +31,7 @@ const item = (patch: Partial<CalendarItem>): CalendarItem => ({
   direct: true,
   applicant: "창업기업·예비창업자",
   isLoan: false,
+  hasGuarantee: false,
   page: 5,
   status: "planned",
   noticeUrl: null,
@@ -55,7 +56,7 @@ test("단계로 거르면 제한 없음은 넣고, 단계를 알 수 없는 사�
     item({ id: "any", stages: ["제한 없음"] }),
     item({ id: "y3", stages: ["3년 이내"] }),
     item({ id: "unknown", stages: [] }),
-    item({ id: "pre-or-more", stages: ["예비"], stagesUnsure: true }),
+    item({ id: "pre-or-more", stages: ["예비"], unsure: ["stages"] }),
     item({ id: "host", stages: [], direct: false }),
   ];
   const result = filterCalendar(items, readCalendarFilters("?stage=pre"));
@@ -69,7 +70,7 @@ test("단계로 거르면 제한 없음은 넣고, 단계를 알 수 없는 사�
     ],
   );
   const mixed = [
-    item({ id: "by-part", stages: ["3년 이내", "제한 없음"], stagesUnsure: true }),
+    item({ id: "by-part", stages: ["3년 이내", "제한 없음"], unsure: ["stages"] }),
     item({ id: "never-pre", stages: [], excludedStages: ["예비"] }),
   ];
   const pre = filterCalendar(mixed, readCalendarFilters("?stage=pre"));
@@ -85,6 +86,39 @@ test("지역을 고르면 지역 제한이 없는 사업과 그 지역 사업만
   assert.equal(regionsFromText("비수도권 소재").includes("서울"), false);
   assert.equal(regionsFromText("비수도권 소재").length, 14);
   assert.deepEqual(regionsFromText(null), []);
+});
+
+test("나이와 지역도 원문으로 확실하지 않으면 숨기지 않고 따로 돌려준다", () => {
+  const items = [
+    item({ id: "all" }),
+    item({ id: "youth", youthOnly: true }),
+    item({ id: "youth-unsure", youthOnly: true, unsure: ["ageLimit"] }),
+    item({ id: "busan", regions: ["부산"] }),
+    item({ id: "busan-unsure", regions: ["부산"], unsure: ["regionLimit"] }),
+    item({ id: "somewhere", unsure: ["regionLimit"] }),
+  ];
+  const split = (search: string) => {
+    const { matched, unsure } = filterCalendar(items, readCalendarFilters(search));
+    return [ids(matched), ids(unsure)];
+  };
+  assert.deepEqual(split("?region=seoul"), [
+    ["all", "youth", "youth-unsure"],
+    ["busan-unsure", "somewhere"],
+  ]);
+  assert.deepEqual(split("?region=busan"), [["all", "youth", "youth-unsure", "busan", "busan-unsure"], ["somewhere"]]);
+  assert.deepEqual(split("?age=40plus"), [["all", "busan", "busan-unsure", "somewhere"], ["youth-unsure"]]);
+  assert.deepEqual(split("?age=youth"), [["youth", "youth-unsure"], []]);
+});
+
+test("모집 중인 것이 융자뿐이면 접어 두고, 지원금 공고가 열리면 펴고 융자를 뒤에 둔다", () => {
+  const loan = item({ id: "loan", status: "open", isLoan: true });
+  const grant = item({ id: "grant", status: "open" });
+  const january = item({ id: "jan" });
+  const opened = (items: CalendarItem[]) => initiallyOpen(groupByMonth(items, "2027-01"));
+  assert.deepEqual(opened([loan, january]), ["2027-01"]);
+  assert.deepEqual(opened([loan, grant, january]), ["open", "2027-01"]);
+  assert.deepEqual(opened([loan, item({ id: "guarantee", months: [], field: "융자·보증" })]), ["open", "undated"]);
+  assert.deepEqual(ids(groupByMonth([loan, grant], "2027-01")[0]?.items ?? []), ["grant", "loan"]);
 });
 
 test("바로 앞 달을 맨 위에 두고 시작하는 달부터 놓는다. 상시, 미정, 더 지난 달은 뒤에 둔다. 두 달에 걸친 사업은 두 달 모두에 넣는다", () => {
@@ -175,7 +209,7 @@ test("자료와 버튼·공고 표의 id가 맞고 안내 주소가 실제로 �
     for (const time of [opensAt, closesAt]) {
       assert.ok(!time || (/[+-]\d{2}:\d{2}$/.test(time) && Date.parse(time)), `${id}: 시각에 시간대가 없다`);
     }
-    // 내부 기록(note)이 공개 저장소에 들어오지 않게 한다.
+    // 화면에 쓰지 않는 칸은 저장소에 넣지 않는다.
     const allowed = ["status", "url", "opensAt", "closesAt", "closesText"];
     assert.deepEqual(
       Object.keys(notice).filter((key) => !allowed.includes(key)),

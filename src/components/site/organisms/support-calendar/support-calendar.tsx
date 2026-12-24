@@ -11,6 +11,7 @@ import {
   STAGE_OPTIONS,
   filterCalendar,
   groupByMonth,
+  initiallyOpen,
   readCalendarFilters,
   writeCalendarFilters,
   type CalendarFilters,
@@ -92,11 +93,7 @@ export function SupportCalendar({ items, initialSearch, startMonth, appOrigin, c
   const shown = useMemo(() => [...matched, ...unsure], [matched, unsure]);
   const unsureIds = useMemo(() => new Set(unsure.map(({ id }) => id)), [unsure]);
   const groups = useMemo(() => groupByMonth(shown, startMonth), [shown, startMonth]);
-  /** 처음에 펴 두는 묶음: 지금 모집 중과 앞의 두 달. 지난달 묶음은 그것밖에 없을 때만 편다. */
-  const firstOpen = useMemo(() => {
-    const rest = groups.filter(({ isLastMonth }) => !isLastMonth);
-    return (rest.length ? rest : groups).slice(0, rest[0]?.isOpenNow ? 3 : 2).map(({ month }) => month);
-  }, [groups]);
+  const firstOpen = useMemo(() => initiallyOpen(groups), [groups]);
   /** 직접 펴거나 접은 달 */
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const { barRef, active } = useActiveMonth(filters.view === "month" ? groups.map(({ month }) => month).join(" ") : "", firstOpen[0]);
@@ -166,7 +163,9 @@ export function SupportCalendar({ items, initialSearch, startMonth, appOrigin, c
 
       {unsure.length ? (
         <p className={styles.unsure}>
-          ‘대상은 원문 확인’으로 적은 {unsure.length}개는 {stageLabel}도 되는지 통합공고만으로 알 수 없는 사업이에요.
+          ‘대상은 원문 확인’으로 적은 {unsure.length}개는{" "}
+          {stageLabel && !filters.age && !filters.region ? `${stageLabel}도 되는지` : "고른 조건에 맞는지"} 통합공고만으로 알 수 없는
+          사업이에요.
         </p>
       ) : null}
       {!shown.length ? <p className={styles.empty}>고른 조건에 맞는 사업이 없어요. 조건을 하나 빼고 다시 찾아보세요.</p> : null}

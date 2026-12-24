@@ -87,27 +87,43 @@ export function writeCalendarFilters(search: string, patch: Partial<CalendarFilt
 
 const labelOf = (options: readonly Option[], value: string) => options.find((option) => option.value === value)?.label;
 
-function matchesWithoutStage(item: CalendarItem, filters: CalendarFilters) {
-  if (!filters.all && !item.direct) return false;
-  if (filters.age === "youth" && !item.youthOnly) return false;
-  if (filters.age === "40plus" && item.youthOnly) return false;
-  const region = labelOf(REGION_OPTIONS, filters.region);
-  if (region && item.regions.length > 0 && !item.regions.includes(region)) return false;
-  const field = labelOf(FIELD_OPTIONS, filters.field);
-  return !field || item.field === field;
+type Fit = "yes" | "unsure" | "no";
+
+/** 고른 단계·나이·지역이 원문 조건과 맞는지. 원문만으로 알 수 없으면 "unsure"다. */
+function conditionFits(item: CalendarItem, { stage, age, region }: CalendarFilters): Fit[] {
+  const orUnsure = (key: string): Fit => (item.unsure.includes(key) ? "unsure" : "no");
+  const fits: Fit[] = [];
+
+  const stageName = STAGE_OPTIONS.find((option) => option.value === stage)?.stage;
+  if (stageName) {
+    // 부문마다 대상이 다른 사업은 "제한 없음"이 있어도 고른 단계가 적혀 있을 때만 맞는 것으로 본다.
+    const open = item.stages.includes("제한 없음") && !item.unsure.includes("stages");
+    if (item.excludedStages.includes(stageName)) fits.push("no");
+    else if (item.stages.includes(stageName) || open) fits.push("yes");
+    else fits.push(item.stages.length ? orUnsure("stages") : "unsure");
+  }
+  if (age === "youth") fits.push(item.youthOnly ? "yes" : "no");
+  if (age === "40plus") fits.push(item.youthOnly || item.unsure.includes("ageLimit") ? orUnsure("ageLimit") : "yes");
+  const regionName = labelOf(REGION_OPTIONS, region);
+  if (regionName) {
+    const open = item.regions.length === 0 && !item.unsure.includes("regionLimit");
+    fits.push(open || item.regions.includes(regionName) ? "yes" : orUnsure("regionLimit"));
+  }
+  return fits;
 }
 
-/** 고른 단계가 원문에 있는 사업(matched)을 앞에 두고, 원문만으로 알 수 없는 사업(unsure)은 숨기지 않고 뒤에 잇는다. */
+/** 고른 조건이 원문과 맞는 사업(matched)을 앞에 두고, 원문만으로 알 수 없는 사업(unsure)은 숨기지 않고 뒤에 잇는다. */
 export function filterCalendar(items: CalendarItem[], filters: CalendarFilters) {
-  const stage = STAGE_OPTIONS.find((option) => option.value === filters.stage)?.stage;
-  const candidates = items.filter((item) => matchesWithoutStage(item, filters) && !(stage && item.excludedStages.includes(stage)));
-  if (!stage) return { matched: candidates, unsure: [] };
-  // 부문마다 대상이 다른 사업은 "제한 없음"이 있어도 고른 단계가 적혀 있을 때만 맞는 것으로 본다.
-  const isMatch = ({ stages, stagesUnsure }: CalendarItem) => stages.includes(stage) || (stages.includes("제한 없음") && !stagesUnsure);
-  return {
-    matched: candidates.filter(isMatch),
-    unsure: candidates.filter((item) => !isMatch(item) && (item.stagesUnsure || item.stages.length === 0)),
-  };
+  const field = labelOf(FIELD_OPTIONS, filters.field);
+  const matched: CalendarItem[] = [];
+  const unsure: CalendarItem[] = [];
+  for (const item of items) {
+    if ((!filters.all && !item.direct) || (field && item.field !== field)) continue;
+    const fits = conditionFits(item, filters);
+    if (fits.includes("no")) continue;
+    (fits.includes("unsure") ? unsure : matched).push(item);
+  }
+  return { matched, unsure };
 }
 
 /** "2027-02" → "2월", "2026-12" → "2026년 12월" */
@@ -121,6 +137,9 @@ const ALWAYS = "always";
 const UNDATED = "undated";
 const GROUP_TITLES: Record<string, string> = { [OPEN]: "지금 모집 중", [ALWAYS]: "상시·수시", [UNDATED]: "예정 월 미정" };
 
+/** 갚거나 보증을 받는 사업이 아닌지 */
+const isGrant = ({ isLoan, field }: CalendarItem) => !isLoan && field !== "융자·보증";
+
 /** "2027-01" → "2026-12" */
 function monthBefore(month: string) {
   const [year, number] = month.split("-").map(Number) as [number, number];
@@ -129,7 +148,7 @@ function monthBefore(month: string) {
 
 /**
  * 월마다 묶는다. 예정 월이 두 달에 걸친 사업은 두 달 모두에 넣는다.
- * 지금 모집 중인 사업은 몇 월이든 맨 위 묶음으로 옮기고 월 묶음에는 다시 넣지 않는다.
+ * 지금 모집 중인 사업은 몇 월이든 맨 위 묶음으로 옮기고 월 묶음에는 다시 넣지 않는다. 그 안에서 융자·보증은 뒤에 둔다.
  * 시작하는 달의 바로 앞 달을 맨 위에 접어 두고(isLastMonth), 시작하는 달부터 놓는다. 상시·수시, 미정, 더 지난 달은 뒤에 둔다.
  */
 export function groupByMonth(items: CalendarItem[], startMonth: string) {
@@ -149,8 +168,20 @@ export function groupByMonth(items: CalendarItem[], startMonth: string) {
       month,
       title: GROUP_TITLES[month] ?? monthTitle(month),
       shortTitle: GROUP_TITLES[month] ?? monthTitle(month).replace(/^20/, ""),
-      items: monthItems,
+      items: month === OPEN ? [...monthItems].sort((a, b) => Number(isGrant(b)) - Number(isGrant(a))) : monthItems,
       isLastMonth: month === lastMonth,
       isOpenNow: month === OPEN,
     }));
+}
+
+/**
+ * 처음에 펴 두는 묶음: 지금 모집 중과 시작하는 달부터 두 묶음. 지난달 묶음은 그것밖에 없을 때만 편다.
+ * 모집 중인 것이 융자·보증뿐이면 첫 화면이 융자로 시작하지 않게 접어 둔다. 융자·보증만 골라 본 화면에서는 편다.
+ */
+export function initiallyOpen(groups: ReturnType<typeof groupByMonth>) {
+  const noGrants = !groups.some(({ items }) => items.some(isGrant));
+  const openNow = groups.filter(({ isOpenNow, items }) => isOpenNow && (noGrants || items.some(isGrant)));
+  const rest = groups.filter(({ isLastMonth, isOpenNow }) => !isLastMonth && !isOpenNow).slice(0, 2);
+  const shown = [...openNow, ...rest];
+  return (shown.length ? shown : groups).map(({ month }) => month);
 }

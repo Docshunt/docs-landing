@@ -13,14 +13,16 @@ export type CalendarProgram = {
   plannedMonths: string[];
   targetText: string | null;
   stages: string[];
-  /** 원문만으로 단계를 다 정할 수 없는 사업(예: 업력 조건 없이 "예비창업자 및 창업기업") */
-  stagesUnsure: boolean;
+  /** 원문만으로 다 정할 수 없는 조건. "stages"(예: 업력 조건 없이 "예비창업자 및 창업기업"), "ageLimit", "regionLimit" */
+  unsure: string[];
   ageLimit: string | null;
   regionLimit: string | null;
   applicant: string;
   /** 공고예산(억 원). 화면에는 보이지 않고 같은 달 안의 순서에만 쓴다. */
   announcedBudget: number | null;
   isLoan: boolean;
+  /** 지원내용 원문이 "융자·보증"인 사업 */
+  hasGuarantee: boolean;
   /** 통합공고 PDF 쪽 */
   page: number;
 };
@@ -55,7 +57,8 @@ export type CalendarItem = {
   /** 월이 없는 사업 가운데 상시·수시로 받는 사업 */
   alwaysOpen: boolean;
   stages: string[];
-  stagesUnsure: boolean;
+  /** 원문만으로 다 정할 수 없는 조건 */
+  unsure: string[];
   /** 원문 대상을 보면 신청할 수 없는 단계 */
   excludedStages: string[];
   /** 청년만 신청하는 사업 */
@@ -68,6 +71,7 @@ export type CalendarItem = {
   direct: boolean;
   applicant: string;
   isLoan: boolean;
+  hasGuarantee: boolean;
   page: number;
   status: CalendarStatus;
   noticeUrl: string | null;

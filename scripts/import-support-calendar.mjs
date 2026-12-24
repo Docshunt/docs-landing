@@ -3,7 +3,7 @@
 // 사용: node scripts/import-support-calendar.mjs <programs.json과 status.json이 있는 폴더>
 // - programs.json: 통합공고 중앙부처 표. 창업기업 모집공고가 없는 사업(notRecruitingStartups)은 뺀다.
 // - status.json(없어도 됨): 확인한 공고. {"<사업 id>": {"status": "모집 중", "url": "...", "opensAt": "...", "closesAt": "..."}} 또는 같은 칸의 배열
-//   공고 주소도 접수 날짜도 없는 "공고 예정" 줄은 옮길 것이 없어 뺀다. note는 내부 기록이라 옮기지 않고, "예산 소진 시까지"인지 볼 때만 읽는다.
+//   공고 주소도 접수 날짜도 없는 "공고 예정" 줄은 옮길 것이 없어 뺀다. note는 옮기지 않고, "예산 소진 시까지"인지 볼 때만 읽는다.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -33,12 +33,13 @@ const programs = read("programs.json")
     plannedMonths: row.plannedMonths ?? [],
     targetText: row.targetText ?? null,
     stages: row.stages ?? [],
-    stagesUnsure: (row.unsure ?? []).includes("stages"),
+    unsure: (row.unsure ?? []).filter((key) => ["stages", "ageLimit", "regionLimit"].includes(key)),
     ageLimit: row.ageLimit ?? null,
     regionLimit: row.regionLimit ?? null,
     applicant: row.applicant,
     announcedBudget: row.announcedBudget?.value ?? null,
     isLoan: row.isLoan === true,
+    hasGuarantee: row.isLoan === true && /보증/.test(row.supportText ?? ""),
     page: row.page,
   }));
 const ids = new Set(programs.map(({ id }) => id));
