@@ -43,10 +43,11 @@ These facts were confirmed from the attached notice files on the Ministry of SME
 
 All three used the same four evaluation items: 문제인식, 실현가능성, 성장전략, 팀(기업) 구성.
 
-## 2027 changes are not final
+## 2027 changes
 
-The Ministry of SMEs and Startups briefing on the 2027 government budget proposal (policy briefing `newsId=156775671` on korea.kr) said several pre-startup programs, including 예비창업패키지 and 도전! K-스타트업, would be consolidated into 모두의 창업. This is a budget proposal before National Assembly approval.
+The 2027 integrated notice (제2026-693호, dated 2026-12-24, mss.go.kr `bcIdx=1073556`) lists 모두의 창업 for pre-startup founders (KRW 441.1B, own notice due February or March 2027). It lists no 예비창업패키지 from the Ministry of SMEs and Startups, and keeps 올해의 K-스타트업 2027 as a separate contest.
 
-- Write it as `2027년 정부 예산안 기준 계획` and never as a confirmed program change.
+- Take eligibility, forms, and dates only from each program's own notice.
+- The notice does not say 예비창업패키지 was abolished or merged; do not write that it was.
 - Do not state that a specific program receives zero budget unless an official document says so; cite it beside the sentence.
 - Do not delete or redirect posts about programs that may be consolidated. Update them with a dated note when the final notice appears.

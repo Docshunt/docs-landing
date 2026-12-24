@@ -46,6 +46,7 @@ export const postNN = {
   sourceUrl: "https://docshunt.ai/blog_detail/example-slug",
   title: "제목",
   description: "검색 결과와 공유 미리보기에 들어갈 설명",
+  seo: { mainKeyword: "제목과 설명에 넣을 말", supportKeywords: ["둘에서", "네 개"], searchIntent: "독자의 질문" },
   date: "2026.07.06",
   modifiedDate: "2026.07.23",
   verification: {
@@ -60,7 +61,7 @@ export const postNN = {
 } satisfies BlogPost;
 ```
 
-`src/data/blog-posts/index.ts` is the ordered aggregate. Blog list, blog detail, sitemap, and JSON-LD read from `BLOG_POSTS`.
+`src/data/blog-posts/index.ts` is the aggregate. Blog list, blog detail, sitemap, and JSON-LD read from `BLOG_POSTS`.
 
 Category rules:
 
@@ -86,20 +87,23 @@ Do not put new post objects directly into `src/data/docshunt-blogs.ts`; that fil
    node .agents/skills/blog-writing/scripts/create-blog-post.mjs \
      --slug example-slug \
      --title "검색 친화적인 제목" \
-     --category business-plan-writing
+     --category business-plan-writing \
+     --main-keyword "제목에 들어간 검색어" \
+     --support-keywords "보조 검색어 1,보조 검색어 2" \
+     --search-intent "독자가 알고 싶은 것"
    ```
    The generator updates the post import, source order, and category placement together.
 3. Complete the generated one-file post. Keep new rich HTML in `contentHtml`; `src/data/docshunt-blog-content.ts` is a legacy compatibility store only.
 4. Set `sourceUrl` to `https://docshunt.ai/blog_detail/<slug>`.
 5. Ensure `title`, `description`, `date`, `image`, and `heroImage` are complete.
-   - Set optional `modifiedDate` only when the published body was actually updated.
+   - Set `modifiedDate` when the body changes, and always with `verification` (the SEO guard requires it).
 6. Put plain fallback copy in `paragraphs`.
 7. Select an editorial pattern from [references/editorial-patterns.md](references/editorial-patterns.md) and keep only the blocks the article needs.
 8. Recommendation cards use the linked post's own title and list image.
 9. Use the article's approved author value, defaulting to `독스헌트 마케팅팀` only when none is provided. Keep the visible author, JSON-LD author, and `/about#editorial-policy` link aligned; preserve an explicit `독스헌트` request exactly.
 10. Confirm the post is mapped to an appropriate `BLOG_CATEGORIES` group through `BLOG_POST_PLACEMENTS`.
 
-`BLOG_POSTS` derives pagination from aggregate order. Put a new post at the top of `BLOG_POST_SOURCE`; do not hand-edit the generated `page` and `index` fields. Renumbering is reserved for repairing a repository-wide filename gap and must include the post export, index import, and every paired cover asset reference in the same change.
+`BLOG_POSTS` sorts by `date`, newest first; source order only breaks ties. Put a new post at the top of `BLOG_POST_SOURCE`. The `page` and `index` values are overwritten, so do not hand-edit them. Renumbering is reserved for repairing a repository-wide filename gap and must include the post export, index import, and every paired cover asset reference in the same change.
 
 ## SEO/GEO Checklist
 
@@ -108,8 +112,7 @@ For every blog post change:
 - `slug` and `sourceUrl` must match.
 - `description` must be unique and useful for search snippets.
 - `heroImage` should be suitable for article OG/social preview.
-- `BLOG_POSTS` ordering must preserve intended list order.
-- `BLOG_PAGE_COUNT` must still reflect the unique page values used by `BLOG_POSTS`.
+- `seo.mainKeyword` must appear verbatim in both `title` and `description`.
 - `/blog_detail/[slug]` must be generated through `generateStaticParams`.
 - `/sitemap-blog_detail.xml` must include the post URL.
 - Blog JSON-LD must receive the new post through `blogListJsonLd` and `articleJsonLd`.
@@ -131,7 +134,7 @@ npm run blog:check-copy
 node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 ```
 
-`blog:check-copy` fails strict posts (dated on or after its effective date) on emoji, banned AI phrases, unsupported performance numbers, out-of-range title/description length, and duplicate descriptions. Legacy posts are reported with `--backlog` and do not block unrelated work. In every post, legacy included, it fails `[app-link]` when a link goes to `${APP_URL}/f`; use `${APP_URL}/f/template`, which opens the notice list without a login wall. It also lists time-sensitive posts whose verification is older than 180 days or whose title still says a notice is open.
+`blog:check-copy` fails strict posts (dated on or after its effective date) on emoji, banned AI phrases, unsupported performance numbers, out-of-range title/description length, and duplicate descriptions. Legacy posts are reported with `--backlog` and do not block unrelated work. In every post, legacy included, it fails `[app-link]` when a link goes to `${APP_URL}/f`; use `${APP_URL}/f/template`, which opens the notice list without a login wall. `--backlog` also lists time-sensitive posts verified over 180 days ago or titled as still open.
 
 ## Writing Guidelines
 
@@ -183,8 +186,5 @@ PR notes must include:
 ## Gotchas
 
 - Percent-encoded legacy slugs must still resolve through `decodeBlogSlug`.
-- Adding a post file without adding it to `src/data/blog-posts/index.ts` means the page and sitemap will not see it.
-- A numeric legacy slug is not an acceptable filename by itself. The file still needs an ordered descriptive name.
 - Adding `contentHtml` without fallback `paragraphs` makes future rendering changes harder.
 - Reusing the same description across posts weakens search snippets.
-- Changing `page` or `index` changes blog list pagination and should be intentional.
