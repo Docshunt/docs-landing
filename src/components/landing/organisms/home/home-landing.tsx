@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import { WebinarStrip } from "@/components/site/molecules/webinar-strip/webinar-strip";
+import { buildAppUrl } from "../../data";
 import { trackLanding } from "../../data/analytics";
 import { LandingBreak, LandingText } from "../../design-system/atoms";
 import { LandingCopy, LandingMain, LandingSection } from "../../design-system/molecules";
@@ -91,12 +92,8 @@ export function HomeLanding() {
         mobileMenuOpen={menuOpen}
         onLogoClick={() => undefined}
         onStart={(event) => {
-          const input = document.getElementById("landing-hero-line");
-          if (!input) return;
           event.preventDefault();
-          // Focus inside the tap itself, or iPhones keep the keyboard closed.
-          input.focus({ preventScroll: true });
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.location.assign(buildAppUrl());
         }}
         onToggleMenu={() => setMenuOpen((open) => !open)}
         scrolled={onLight}
