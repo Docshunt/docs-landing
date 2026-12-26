@@ -10,6 +10,8 @@ export const SITE_URL = new URL(
     (process.env.NEXT_PUBLIC_VERCEL_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}` : DEFAULT_SITE_ORIGIN),
 ).origin;
 export const APP_URL = new URL(process.env.NEXT_PUBLIC_APP_ORIGIN ?? "https://app.docshunt.ai").origin;
+/** Start buttons for guests: the app opens its login window right away. */
+export const APP_START_URL = `${APP_URL}/?login=1`;
 export const CHANNEL_URL = new URL(process.env.NEXT_PUBLIC_CHANNEL_ORIGIN ?? "https://docshunt.channel.io").origin;
 
 export const SITE_NAME = "독스헌트 | 지원사업 사업계획서 작성 AI";
