@@ -1,0 +1,27 @@
+services:
+  landing:
+    container_name: docs-landing-container
+    image: ${ACR_NAME}.azurecr.io/docs-landing:${TAG:?TAG is required}
+    restart: unless-stopped
+    mem_limit: 320m
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3001
+      NODE_OPTIONS: --max-old-space-size=256
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+    networks:
+      azureuser_default:
+        aliases:
+          - docs-landing
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3001/ >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+networks:
+  azureuser_default:
+    external: true
