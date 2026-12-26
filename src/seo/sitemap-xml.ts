@@ -33,6 +33,7 @@ export const STATIC_SITEMAP_URLS: SitemapUrl[] = [
   { loc: "/companies", priority: "0.8", changefreq: "daily" },
   { loc: "/this-week", priority: "0.8", changefreq: "daily" },
   { loc: "/support-programs", priority: "0.8", changefreq: "daily" },
+  { loc: "/support-calendar", priority: "0.8", changefreq: "weekly" },
   ...GUIDE_PAGES.map(({ slug, dateModified }): SitemapUrl => {
     const lastmod = dateToIso(dateModified);
     return { loc: guidePath(slug), ...(lastmod ? { lastmod } : {}), priority: "0.8", changefreq: "weekly" };

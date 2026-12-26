@@ -69,6 +69,17 @@ export const REVIEW_DESCRIPTION =
 export const SUPPORT_PROGRAMS_TITLE = "정부지원사업 공고 | 독스헌트";
 export const SUPPORT_PROGRAMS_DESCRIPTION =
   "최신 정부지원사업과 창업지원사업 공고의 주관기관, 마감일, 지원금, 지역과 지원 내용을 확인하세요.";
+/** 검색어를 나눠 맡는다. '통합공고·예산'은 /guides/startup-integrated-notice, '캘린더·월별 일정'은 이 페이지다. */
+export const SUPPORT_CALENDAR_TITLE = "2027 지원사업 캘린더 | 창업 단계별로 보는 월별 공고 일정";
+export const SUPPORT_CALENDAR_DESCRIPTION =
+  "2027년 중앙부처 지원사업이 몇 월에 나올 예정인지 달력처럼 월별로 확인하세요. 예비창업자, 창업 3년 이내, 7년 이내, 재창업 등 내 창업 단계와 나이, 지역, 분야로 골라 볼 수 있습니다. 예정 월은 바뀔 수 있습니다.";
+export const SUPPORT_CALENDAR_KEYWORDS = [
+  "2027 지원사업 캘린더",
+  "지원사업 일정",
+  "2027 지원사업 일정",
+  "예비창업자 지원사업",
+  "월별 지원사업",
+];
 
 export function absoluteUrl(path: string) {
   if (path.startsWith("http://") || path.startsWith("https://")) {

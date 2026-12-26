@@ -1,0 +1,33 @@
+{
+  "public-tech-icorps": { "status": "planned", "url": "https://www.compa.re.kr/board/BB00000002/detail.do?nttId=NT00003191" },
+  "manufacturing-scaleup-operator": {
+    "status": "planned",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180018",
+    "opensAt": "2026-12-29T00:00:00+09:00",
+    "closesAt": "2027-01-13T16:00:00+09:00"
+  },
+  "regional-manufacturing-hub-operator": {
+    "status": "planned",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180018",
+    "opensAt": "2026-12-29T00:00:00+09:00",
+    "closesAt": "2027-01-13T16:00:00+09:00"
+  },
+  "all-in-one-product-operator": {
+    "status": "planned",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180018",
+    "opensAt": "2026-12-29T00:00:00+09:00",
+    "closesAt": "2027-01-13T16:00:00+09:00"
+  },
+  "restart-loan": {
+    "status": "planned",
+    "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073534&parentSeq=1073534",
+    "opensAt": "2027-01-04T00:00:00+09:00",
+    "closesText": "예산 소진 시까지"
+  },
+  "startup-fund-loan": {
+    "status": "planned",
+    "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073534&parentSeq=1073534",
+    "opensAt": "2027-01-04T00:00:00+09:00",
+    "closesText": "예산 소진 시까지"
+  }
+}

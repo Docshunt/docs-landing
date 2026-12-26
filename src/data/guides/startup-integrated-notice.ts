@@ -25,6 +25,11 @@ export const startupIntegratedNoticeGuide: GuidePage = {
     text: "중소벤처기업부 예비창업패키지는 이 공고에 없고, 예비창업자는 모두의 창업(2월 또는 3월 공고 예정)을 보면 됩니다.",
     checkedAt: "2026-12-23",
   },
+  companionLink: {
+    text: "내 창업 단계에 맞는 사업을 월별로 골라 보려면",
+    href: "/support-calendar",
+    label: "2027 지원사업 캘린더",
+  },
   summary: {
     type: "table",
     caption: "내 단계에서 먼저 볼 사업과 2027 공고 예정 월",

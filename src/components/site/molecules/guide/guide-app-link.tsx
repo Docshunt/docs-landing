@@ -12,12 +12,13 @@ type GuideAppLinkProps = {
   source?: string | undefined;
   content?: string | undefined;
   className?: string | undefined;
+  ariaLabel?: string | undefined;
   children: string;
 };
 
 const getServerSearch = () => "";
 
-export function GuideAppLink({ appUrl, campaign, source, content, className, children }: GuideAppLinkProps) {
+export function GuideAppLink({ appUrl, campaign, source, content, className, ariaLabel, children }: GuideAppLinkProps) {
   const search = useSyncExternalStore(subscribeLocationSearch, campaignSearch, getServerSearch);
   const href = buildGuideAppUrl(appUrl, campaign, search, source, content);
 
@@ -31,7 +32,7 @@ export function GuideAppLink({ appUrl, campaign, source, content, className, chi
   };
 
   return (
-    <a className={className} href={href} onPointerDown={refreshHref} onClick={refreshHref} onFocus={refreshHref}>
+    <a className={className} aria-label={ariaLabel} href={href} onPointerDown={refreshHref} onClick={refreshHref} onFocus={refreshHref}>
       {children}
     </a>
   );

@@ -43,6 +43,7 @@ export function llmsTxt(origin: string) {
 - 이번 주 마감 지원사업 공고: ${siteUrl("/this-week")}
 - 기존 창업자용 지원사업 공고 찾기: ${siteUrl("/companies")}
 - 최신 지원사업 공고: ${siteUrl("/support-programs")}
+- 2027 지원사업 캘린더(중앙부처 사업의 월별 공고 예정 월, 창업 단계별): ${siteUrl("/support-calendar")}
 ${GUIDE_PAGES.map(({ heading, slug, description }) => `- [${heading}](${siteUrl(guidePath(slug))}) — ${description}`).join("\n")}
 - 블로그 카테고리 허브:
 ${BLOG_CATEGORIES.map(({ id, label }) => `  - ${label}: ${siteUrl(`/blog_list?category=${id}`)}`).join("\n")}
