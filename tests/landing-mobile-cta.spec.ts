@@ -25,6 +25,13 @@ test("휴대폰에서 헤더 시작 버튼은 앱으로 이동하고, 입력칸�
   expect(params.get("utm_source")).toBe("search-ad");
 });
 
+test("공고 페이지의 시작 버튼도 앱으로 이동한다", async ({ page }) => {
+  await page.route("https://app.docshunt.ai/**", (route) => route.fulfill({ contentType: "text/html", body: "app" }));
+  await page.goto(`${baseUrl}/companies`);
+  await page.getByRole("link", { name: "무료로 시작하기" }).first().click();
+  await expect(page).toHaveURL(/^https:\/\/app\.docshunt\.ai\/\?login=1/);
+});
+
 for (const width of [320, 360, 390, 768, 1440]) {
   test(`${width}px 홈은 옆으로 넘치지 않는다`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
