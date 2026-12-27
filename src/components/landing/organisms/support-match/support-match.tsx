@@ -63,8 +63,14 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
       </h1>
 
       <nav className={styles.jump} aria-label="바로 가기">
-        {notices && <a href="#open">모집 중 {open.count}</a>}
-        <a href="#upcoming">2027 통합공고 {upcomingCount}</a>
+        {notices && (
+          <a href="#open">
+            모집 중 <span>{open.count}</span>
+          </a>
+        )}
+        <a href="#upcoming">
+          2027 통합공고 <span>{upcomingCount}</span>
+        </a>
       </nav>
 
       <MatchFilters
