@@ -190,7 +190,7 @@ function score({ program }: MatchedProgram) {
 }
 
 function byScore(a: MatchedProgram, b: MatchedProgram) {
-  return score(b) - score(a) || a.program.id - b.program.id;
+  return Number(Boolean(a.reason)) - Number(Boolean(b.reason)) || score(b) - score(a) || a.program.id - b.program.id;
 }
 
 export type ProgramGroup = { key: string; title: string; items: MatchedProgram[] };
