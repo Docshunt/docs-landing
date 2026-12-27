@@ -1,6 +1,6 @@
 import { REGIONS, type FieldId } from "../data/startup-programs-2027/match.ts";
 import type { OpenNotice } from "../data/startup-programs-2027/open-notices.ts";
-import { formatSupportProgramDeadline, supportProgramId, type SupportProgram } from "./support-programs.ts";
+import { formatSupportProgramDeadline, supportProgramId, supportProgramSourceLabel, type SupportProgram } from "./support-programs.ts";
 import { normalizeSupportTypes, parseDeadlineKst } from "./weekly-support-programs-model.ts";
 
 const FIELD_MAP: Record<string, readonly FieldId[]> = {
@@ -153,12 +153,14 @@ export function toOpenNotice(program: SupportProgram, detail: SupportProgram | u
   const deadline = parseDeadlineKst(program.deadline, program.deadlineDateOnly);
   const fields = parseFields(program.businessFields, target);
   const agency = program.organizingAgency?.trim();
+  const source = supportProgramSourceLabel(program.source);
   const amount = program.supportAmount?.trim();
 
   return {
     id: supportProgramId(program),
     title,
     ...(agency && { agency }),
+    ...(source && { source }),
     ...(type && { type }),
     ...(amount && amount !== "-" && { amount }),
     ...(target && { target }),

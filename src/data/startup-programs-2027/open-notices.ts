@@ -5,6 +5,8 @@ export type OpenNotice = {
   id: string;
   title: string;
   agency?: string;
+  /** 공고를 가져온 곳. 직접 올린 양식이면 없다. */
+  source?: string;
   type?: string;
   amount?: string;
   target?: string;

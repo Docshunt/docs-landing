@@ -126,8 +126,9 @@ export function ProgramReportView({ conditions, expanded, hasConditions, report 
       <header className={styles.header}>
         <div>
           <div className={styles.titleRow}>
-            <h2>{hasConditions ? `내게 맞는 사업 ${fitCount}개` : "2027년 지원사업 한눈에 보기"}</h2>
-            <a href={NOTICE_URL} target="_blank" rel="noreferrer" aria-label="통합공고 원문 새 창으로 열기" title="원문">
+            <h2>{hasConditions ? `내게 맞는 사업 ${fitCount}개` : "2027년 지원사업"}</h2>
+            <a href={NOTICE_URL} target="_blank" rel="noreferrer" aria-label="K-Startup 통합공고 원문 새 창으로 열기" title="원문">
+              <img src="/docshunt-assets/k-startup-logo.png" alt="" width={184} height={41} />
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />
               </svg>

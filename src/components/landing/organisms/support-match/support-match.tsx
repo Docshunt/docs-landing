@@ -65,7 +65,6 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
           모집 중 {notices && <span>{open.count}</span>}
         </button>
         <button type="button" aria-pressed={tab === "upcoming"} onClick={() => setTab("upcoming")}>
-          <img src="/docshunt-assets/k-startup-logo.png" alt="K-Startup" width={184} height={41} />
           2027 통합공고 <span>{upcomingCount}</span>
         </button>
       </div>
@@ -104,7 +103,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
                   </Link>
                 }
                 target={notice.target}
-                meta={[notice.regions.join("·") || "전국", notice.type, notice.agency].filter(Boolean).join(" · ")}
+                meta={[notice.regions.join("·") || "전국", notice.type, notice.agency, notice.source].filter(Boolean).join(" · ")}
                 reason={hasConditions ? reason : undefined}
                 amount={notice.amount}
                 time={notice.closingTime}

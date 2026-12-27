@@ -26,12 +26,11 @@
 /* 누르는 넓이는 44px로 두고 줄 높이는 늘리지 않는다. */
 .titleRow a {
   display: flex;
-  width: 44px;
   height: 44px;
   flex: none;
   align-items: center;
-  justify-content: center;
-  margin: -5px 0 -5px -6px;
+  margin: -5px 0 -5px 12px;
+  gap: 6px;
   color: #8b95a1;
 }
 
@@ -39,9 +38,14 @@
   color: #4e5968;
 }
 
-.titleRow svg {
-  width: 20px;
+.titleRow img {
+  width: auto;
   height: 20px;
+}
+
+.titleRow svg {
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -272,6 +276,10 @@
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
+  }
+
+  .titleRow img {
+    height: 18px;
   }
 
   .header h2 {
