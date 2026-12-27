@@ -51,6 +51,15 @@ test("모든 사업에 상세 내용이 있고 공고 시기를 읽을 수 있�
   assert.ok(programs.every((program) => !/[’']\s*2[67]\./.test(whenLabel(program))));
 });
 
+test("PDF에 독스헌트로 가는 링크를 넣는다", async () => {
+  const pdf = (await renderNoticeReport(programs, details, base, now)).toString("latin1");
+  const links = [...pdf.matchAll(/\/URI \((.*?)\)/g)].map(([, url = ""]) => url);
+  const { picks, rest, checks } = buildReport(programs, base, now);
+  const shown = picks.length + rest.flatMap(({ items }) => items).length + checks.length;
+  assert.equal(links.filter((url) => /\/match\?.*#program-\d+$/.test(url)).length, shown);
+  assert.ok(links.some((url) => url.startsWith("https://app.docshunt.ai/start?mode=basic&utm_source=notice_2027_pdf")));
+});
+
 test("조건이 맞는 사업이 없거나 많아도 PDF가 만들어진다", async () => {
   for (const conditions of [base, { ...base, region: "경기", age: null, field: "" as const }, { ...base, age: 99, types: ["인력"] }]) {
     const pdf = await renderNoticeReport(programs, details, conditions, now);

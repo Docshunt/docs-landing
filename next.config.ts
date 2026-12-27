@@ -7,7 +7,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // 통합공고 PDF는 글꼴과 pdfkit의 자료 파일을 실행 중에 읽는다.
   serverExternalPackages: ["pdfkit"],
-  outputFileTracingIncludes: { "/api/notice-2027": ["./src/server/fonts/*.ttf", "./node_modules/pdfkit/js/**/*"] },
+  outputFileTracingIncludes: {
+    "/api/notice-2027": ["./src/server/fonts/*.ttf", "./public/docshunt-assets/docshunt-logo.svg", "./node_modules/pdfkit/js/**/*"],
+  },
   async redirects() {
     return [
       { source: "/reset_pw", destination: `${appOrigin}/reset_pw`, permanent: true },

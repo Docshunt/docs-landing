@@ -7,7 +7,7 @@ import { trackSupportMatch } from "@/components/landing/data/analytics";
 import { districtsOf, matchPrograms, type Conditions } from "@/data/startup-programs-2027/match";
 import { groupByClosing, matchNotices, noticeDistricts, type OpenNotice } from "@/data/startup-programs-2027/open-notices";
 import { STARTUP_PROGRAMS } from "@/data/startup-programs-2027/programs";
-import { buildReport, canReport, NOTICE_PAGES, NOTICE_URL } from "@/data/startup-programs-2027/report";
+import { buildReport, NOTICE_URL } from "@/data/startup-programs-2027/report";
 
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import { MatchFilters } from "./match-filters";
@@ -18,15 +18,17 @@ import styles from "./support-match.module.css";
 const EMPTY: Conditions = { region: "", district: "", stage: "", age: null, field: "", restart: false, types: [] };
 
 type SupportMatchProps = {
+  /** PDF에서 돌아온 주소에 실린 조건. 있으면 통합공고부터 펼쳐 보여 준다. */
+  initialConditions?: Conditions | undefined;
   /** 모집 중인 공고를 불러오지 못했으면 null */
   notices: readonly OpenNotice[] | null;
   /** 서버와 브라우저가 같은 시각으로 마감을 센다. */
   now: number;
 };
 
-export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
-  const [tab, setTab] = useState<"open" | "upcoming">(notices ? "open" : "upcoming");
-  const [conditions, setConditions] = useState(EMPTY);
+export function SupportMatch({ initialConditions, notices, now: nowMs }: SupportMatchProps) {
+  const [tab, setTab] = useState<"open" | "upcoming">(notices && !initialConditions ? "open" : "upcoming");
+  const [conditions, setConditions] = useState(initialConditions ?? EMPTY);
   const { region, stage, age, field, types } = conditions;
   const hasConditions = Boolean(region || stage || age !== null || field || types.length > 0);
 
@@ -130,15 +132,13 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
             </p>
             <span>중소벤처기업부 · 2026년 12월 24일 발표 · 일정과 자격은 바뀔 수 있어요</span>
           </div>
-          {canReport(conditions) ? (
-            <ProgramReportView key={listKey} conditions={conditions} report={report} />
-          ) : (
-            <div className={weekly.empty}>
-              지역과 업력을 고르면 {NOTICE_PAGES}쪽 통합공고에서
-              <br />
-              내게 맞는 사업만 추려 드려요.
-            </div>
-          )}
+          <ProgramReportView
+            key={listKey}
+            conditions={conditions}
+            expanded={conditions === initialConditions}
+            hasConditions={hasConditions}
+            report={report}
+          />
         </>
       )}
     </div>

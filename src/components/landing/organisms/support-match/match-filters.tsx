@@ -29,7 +29,7 @@ type MatchFiltersProps = {
 export function MatchFilters({ conditions, districts, hasConditions, resultLabel, onChange, onReset }: MatchFiltersProps) {
   const bar = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<FilterKey | null>(null);
-  const [ageText, setAgeText] = useState("");
+  const [ageText, setAgeText] = useState(conditions.age === null ? "" : String(conditions.age));
   const { region, district, stage, age, field, restart, types } = conditions;
 
   useEffect(() => {

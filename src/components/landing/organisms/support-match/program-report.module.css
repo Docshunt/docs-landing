@@ -101,6 +101,11 @@
   content: " · ";
 }
 
+.pick,
+.row {
+  scroll-margin-top: 140px;
+}
+
 .pick {
   margin-top: 12px;
   padding: 24px;

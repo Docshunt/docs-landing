@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 
 import { trackSupportMatch } from "@/components/landing/data/analytics";
 import { landingStartUrl } from "@/components/landing/data/start-url";
-import type { Conditions, MatchedProgram } from "@/data/startup-programs-2027/match";
+import type { Conditions, MatchedProgram, ProgramGroup } from "@/data/startup-programs-2027/match";
 import {
   budgetLabel,
+  canReport,
   conditionLabel,
+  NOTICE_PAGES,
   officeLabel,
   reportQuery,
   whenLabel,
@@ -29,7 +31,7 @@ function PickCard({ match: { program }, details }: { match: MatchedProgram; deta
     ["담당", officeLabel(program, detail)],
   ].filter(([, value]) => value);
   return (
-    <li className={styles.pick}>
+    <li className={styles.pick} id={`program-${program.id}`}>
       <h3>{program.name}</h3>
       <p>{detail?.overview ?? `${program.region} · ${program.type}`}</p>
       <dl>
@@ -47,20 +49,48 @@ function PickCard({ match: { program }, details }: { match: MatchedProgram; deta
 function ProgramRow({ match: { program, reason }, details }: { match: MatchedProgram; details: ProgramDetails }) {
   const support = details[program.id]?.support;
   return (
-    <li className={styles.row}>
+    <li className={styles.row} id={`program-${program.id}`}>
       <h4>{program.name}</h4>
-      {reason ? <p className={styles.reason}>확인할 조건: {reason}</p> : support && <p>{support}</p>}
+      {reason ? <p className={styles.reason}>세부조건: {reason}</p> : support && <p>{support}</p>}
       <p className={styles.meta}>{[whenLabel(program), program.target, program.agency].join(" · ")}</p>
     </li>
   );
 }
 
-type ProgramReportViewProps = { conditions: Conditions; report: ProgramReport };
+function MonthRows({ group, details, limit }: { group: ProgramGroup; details: ProgramDetails; limit: number }) {
+  const [open, setOpen] = useState(false);
+  const items = open ? group.items : group.items.slice(0, limit);
+  return (
+    <section className={styles.month}>
+      <h3>{group.title.replace(" 공고 예정", "")}</h3>
+      <ul className={styles.list}>
+        {items.map((match) => (
+          <ProgramRow key={match.program.id} match={match} details={details} />
+        ))}
+      </ul>
+      {group.items.length > items.length && (
+        <button type="button" className={styles.more} onClick={() => setOpen(true)}>
+          {group.items.length - items.length}개 더 보기
+        </button>
+      )}
+    </section>
+  );
+}
+
+type ProgramReportViewProps = {
+  conditions: Conditions;
+  /** 주소의 #program-번호로 바로 갈 수 있게 모두 펼친다. */
+  expanded: boolean;
+  hasConditions: boolean;
+  report: ProgramReport;
+};
 
 /** 통합공고에서 내 조건에 맞는 사업만 추린 문서. PDF도 같은 순서로 만든다. */
-export function ProgramReportView({ conditions, report }: ProgramReportViewProps) {
+export function ProgramReportView({ conditions, expanded, hasConditions, report }: ProgramReportViewProps) {
   const [details, setDetails] = useState<ProgramDetails>({});
-  const [allChecks, setAllChecks] = useState(false);
+  const [allChecks, setAllChecks] = useState(expanded);
+  const ready = canReport(conditions);
+  const limit = expanded ? Infinity : ready ? 10 : 5;
   const { calendar, checks, fitCount, picks, rest } = report;
 
   useEffect(() => {
@@ -73,6 +103,12 @@ export function ProgramReportView({ conditions, report }: ProgramReportViewProps
       active = false;
     };
   }, []);
+
+  // 상세 내용이 들어와 길이가 달라진 뒤에 고른 사업으로 옮긴다.
+  useEffect(() => {
+    if (expanded && window.location.hash.startsWith("#program-"))
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [details, expanded]);
 
   if (fitCount + checks.length === 0) {
     return (
@@ -88,17 +124,19 @@ export function ProgramReportView({ conditions, report }: ProgramReportViewProps
     <article className={styles.report}>
       <header className={styles.header}>
         <div>
-          <h2>내게 맞는 사업 {fitCount}개</h2>
-          <p>{conditionLabel(conditions)}</p>
+          <h2>{hasConditions ? `내게 맞는 사업 ${fitCount}개` : "2027년 지원사업 한눈에 보기"}</h2>
+          <p>{ready ? conditionLabel(conditions) : `지역과 업력을 고르면 ${NOTICE_PAGES}쪽에서 내 것만 추려 PDF로 드려요`}</p>
         </div>
-        <a
-          className={styles.download}
-          href={`/api/notice-2027?${reportQuery(conditions)}`}
-          download
-          onClick={() => trackSupportMatch("pdf_click")}
-        >
-          PDF로 받기
-        </a>
+        {ready && (
+          <a
+            className={styles.download}
+            href={`/api/notice-2027?${reportQuery(conditions)}`}
+            download
+            onClick={() => trackSupportMatch("pdf_click")}
+          >
+            PDF로 받기
+          </a>
+        )}
       </header>
 
       {calendar.length > 0 && (
@@ -109,9 +147,10 @@ export function ProgramReportView({ conditions, report }: ProgramReportViewProps
               <div key={key}>
                 <dt>{title.replace(" 공고 예정", "")}</dt>
                 <dd>
-                  {items.map(({ program }) => (
+                  {(ready ? items : items.slice(0, 5)).map(({ program }) => (
                     <span key={program.id}>{program.name}</span>
                   ))}
+                  {!ready && items.length > 5 && <span>외 {items.length - 5}개</span>}
                 </dd>
               </div>
             ))}
@@ -140,17 +179,11 @@ export function ProgramReportView({ conditions, report }: ProgramReportViewProps
       {rest.length > 0 && (
         <section>
           <h2 className={styles.sectionTitle}>
-            {picks.length > 0 ? "그 밖에 맞는 사업" : "맞는 사업"} <span>{rest.reduce((sum, { items }) => sum + items.length, 0)}개</span>
+            {!hasConditions ? "월별 사업" : picks.length > 0 ? "그 밖에 맞는 사업" : "맞는 사업"}{" "}
+            <span>{rest.reduce((sum, { items }) => sum + items.length, 0)}개</span>
           </h2>
-          {rest.map(({ key, title, items }) => (
-            <section className={styles.month} key={key}>
-              <h3>{title.replace(" 공고 예정", "")}</h3>
-              <ul className={styles.list}>
-                {items.map((match) => (
-                  <ProgramRow key={match.program.id} match={match} details={details} />
-                ))}
-              </ul>
-            </section>
+          {rest.map((group) => (
+            <MonthRows key={group.key} group={group} details={details} limit={limit} />
           ))}
         </section>
       )}
@@ -158,7 +191,7 @@ export function ProgramReportView({ conditions, report }: ProgramReportViewProps
       {checks.length > 0 && (
         <section>
           <h2 className={styles.sectionTitle}>
-            조건을 확인할 사업 <span>{checks.length}개</span>
+            세부조건이 있는 사업 <span>{checks.length}개</span>
           </h2>
           <ul className={styles.list}>
             {(allChecks ? checks : checks.slice(0, VISIBLE_CHECKS)).map((match) => (
