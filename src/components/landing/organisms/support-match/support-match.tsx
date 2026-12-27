@@ -7,7 +7,7 @@ import { trackSupportMatch } from "@/components/landing/data/analytics";
 import { districtsOf, matchPrograms, type Conditions } from "@/data/startup-programs-2027/match";
 import { groupByClosing, matchNotices, noticeDistricts, type OpenNotice } from "@/data/startup-programs-2027/open-notices";
 import { STARTUP_PROGRAMS } from "@/data/startup-programs-2027/programs";
-import { buildReport, NOTICE_URL } from "@/data/startup-programs-2027/report";
+import { buildReport } from "@/data/startup-programs-2027/report";
 
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import { MatchFilters } from "./match-filters";
@@ -57,9 +57,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
   return (
     <div className={weekly.wk}>
       <h1 className={weekly.title}>
-        내게 맞는
-        <br />
-        지원사업 <em>{open.count + upcomingCount}개</em>
+        내게 맞는 지원사업 <em>{open.count + upcomingCount}개</em>
       </h1>
 
       <div className={styles.tabs} role="group" aria-label="모집 상태">
@@ -67,6 +65,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
           모집 중 {notices && <span>{open.count}</span>}
         </button>
         <button type="button" aria-pressed={tab === "upcoming"} onClick={() => setTab("upcoming")}>
+          <img src="/docshunt-assets/k-startup-logo.png" alt="K-Startup" width={184} height={41} />
           2027 통합공고 <span>{upcomingCount}</span>
         </button>
       </div>
@@ -120,27 +119,13 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
         />
       )}
       {tab === "upcoming" && (
-        <>
-          <div className={styles.source}>
-            <img src="/docshunt-assets/k-startup-logo.png" alt="K-Startup" width={184} height={41} />
-            <p>
-              <strong>2027년 창업지원사업 통합공고</strong>
-              <a href={NOTICE_URL} target="_blank" rel="noreferrer" aria-label="통합공고 원문 새 창으로 열기" title="원문">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />
-                </svg>
-              </a>
-            </p>
-            <span>중소벤처기업부 · 2026년 12월 24일 발표 · 일정과 자격은 바뀔 수 있어요</span>
-          </div>
-          <ProgramReportView
-            key={listKey}
-            conditions={conditions}
-            expanded={conditions === initialConditions}
-            hasConditions={hasConditions}
-            report={report}
-          />
-        </>
+        <ProgramReportView
+          key={listKey}
+          conditions={conditions}
+          expanded={conditions === initialConditions}
+          hasConditions={hasConditions}
+          report={report}
+        />
       )}
     </div>
   );

@@ -23,6 +23,14 @@
   font-weight: 700;
 }
 
+.tabs img {
+  display: inline-block;
+  width: auto;
+  height: 18px;
+  margin: -3px 8px 0 0;
+  vertical-align: middle;
+}
+
 .tabs span {
   font-size: 16px;
   font-weight: 600;
@@ -96,66 +104,6 @@ select.control {
   color: #6b7684;
 }
 
-.source {
-  margin-top: 20px;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: #f2f4f6;
-}
-
-.source img {
-  display: block;
-  width: auto;
-  height: 22px;
-  margin-bottom: 8px;
-}
-
-.source p {
-  display: flex;
-  align-items: center;
-  margin: 0;
-}
-
-.source strong {
-  color: #191f28;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
-}
-
-.source span {
-  display: block;
-  margin-top: 2px;
-  color: #6b7684;
-  font-size: 14px;
-  line-height: 21px;
-}
-
-/* 누르는 넓이는 44px로 두고 줄 높이는 늘리지 않는다. */
-.source a {
-  display: flex;
-  width: 44px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  margin: -10px 0 -10px -8px;
-  color: #8b95a1;
-}
-
-.source a:hover {
-  color: #4e5968;
-}
-
-.source svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
-}
-
 @media (max-width: 760px) {
   .tabs {
     margin-top: 20px;
@@ -165,6 +113,11 @@ select.control {
   .tabs button {
     font-size: 18px;
     line-height: 28px;
+  }
+
+  .tabs img {
+    height: 14px;
+    margin-right: 6px;
   }
 
   .tabs + div {

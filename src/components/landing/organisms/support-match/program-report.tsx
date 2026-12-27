@@ -8,6 +8,7 @@ import {
   canReport,
   conditionLabel,
   NOTICE_PAGES,
+  NOTICE_URL,
   officeLabel,
   reportQuery,
   whenLabel,
@@ -124,7 +125,14 @@ export function ProgramReportView({ conditions, expanded, hasConditions, report 
     <article className={styles.report}>
       <header className={styles.header}>
         <div>
-          <h2>{hasConditions ? `내게 맞는 사업 ${fitCount}개` : "2027년 지원사업 한눈에 보기"}</h2>
+          <div className={styles.titleRow}>
+            <h2>{hasConditions ? `내게 맞는 사업 ${fitCount}개` : "2027년 지원사업 한눈에 보기"}</h2>
+            <a href={NOTICE_URL} target="_blank" rel="noreferrer" aria-label="통합공고 원문 새 창으로 열기" title="원문">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />
+              </svg>
+            </a>
+          </div>
           <p>{ready ? conditionLabel(conditions) : `지역과 업력을 고르면 ${NOTICE_PAGES}쪽에서 내 것만 추려 PDF로 드려요`}</p>
         </div>
         {ready && (
@@ -205,6 +213,7 @@ export function ProgramReportView({ conditions, expanded, hasConditions, report 
           )}
         </section>
       )}
+      <p className={styles.source}>출처: 중소벤처기업부 2027년 창업지원사업 통합공고 (2026년 12월 24일). 일정과 자격은 바뀔 수 있어요.</p>
     </article>
   );
 }

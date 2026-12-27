@@ -18,6 +18,44 @@
   gap: 24px;
 }
 
+.titleRow {
+  display: flex;
+  align-items: center;
+}
+
+/* 누르는 넓이는 44px로 두고 줄 높이는 늘리지 않는다. */
+.titleRow a {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: -5px 0 -5px -6px;
+  color: #8b95a1;
+}
+
+.titleRow a:hover {
+  color: #4e5968;
+}
+
+.titleRow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.report .source {
+  margin-top: 40px;
+  color: #6b7684;
+  font-size: 14px;
+  line-height: 21px;
+}
+
 .header h2 {
   margin: 0;
   font-size: 28px;
