@@ -1,18 +1,21 @@
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+
 import type { MatchedNotice } from "@/data/startup-programs-2027/open-notices";
 
 import styles from "./month-calendar.module.css";
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
-const LAST_MONTH = "2027-12";
+const NO_DATE = "마감일 없음";
 const VISIBLE_TITLES = 2;
 
 /** 한국 시간 기준 날짜(YYYY-MM-DD) */
-export const kstDate = (time: number) => new Date(time + 9 * 3_600_000).toISOString().slice(0, 10);
+const kstDate = (time: number) => new Date(time + 9 * 3_600_000).toISOString().slice(0, 10);
 
 const shiftMonth = (month: string, by: number) =>
   new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)) - 1 + by, 1)).toISOString().slice(0, 7);
 
-export function dayLabel(date: string) {
+function dayLabel(date: string) {
   return `${Number(date.slice(5, 7))}월 ${Number(date.slice(8))}일(${WEEKDAYS[new Date(date).getUTCDay()]})`;
 }
 
@@ -22,6 +25,7 @@ const shortTitle = (title: string) => title.replace(/^\[[^\]]*\]\s*/, "").replac
 type MonthCalendarProps = {
   /** 날짜별로 마감하는 모집 중 공고 */
   closings: ReadonlyMap<string, readonly MatchedNotice[]>;
+  lastMonth: string;
   month: string;
   now: number;
   selectedDay: string;
@@ -29,7 +33,7 @@ type MonthCalendarProps = {
   onDay: (date: string) => void;
 };
 
-export function MonthCalendar({ closings, month, now, selectedDay, onMonth, onDay }: MonthCalendarProps) {
+function MonthCalendar({ closings, lastMonth, month, now, selectedDay, onMonth, onDay }: MonthCalendarProps) {
   const today = kstDate(now);
   const first = new Date(`${month}-01`);
   const size = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
@@ -46,7 +50,7 @@ export function MonthCalendar({ closings, month, now, selectedDay, onMonth, onDa
         <h3 aria-live="polite">
           {first.getUTCFullYear()}년 {first.getUTCMonth() + 1}월
         </h3>
-        <button type="button" aria-label="다음 달" disabled={month >= LAST_MONTH} onClick={() => onMonth(shiftMonth(month, 1))}>
+        <button type="button" aria-label="다음 달" disabled={month >= lastMonth} onClick={() => onMonth(shiftMonth(month, 1))}>
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="m10 6 6 6-6 6" />
           </svg>
@@ -66,7 +70,7 @@ export function MonthCalendar({ closings, month, now, selectedDay, onMonth, onDa
           const number = <span className={date === today ? styles.today : styles.number}>{index + 1}</span>;
           if (items.length === 0)
             return (
-              <div className={styles.day} key={date} style={style}>
+              <div className={`${styles.day} ${date < today ? styles.past : ""}`} key={date} style={style}>
                 {number}
               </div>
             );
@@ -77,8 +81,9 @@ export function MonthCalendar({ closings, month, now, selectedDay, onMonth, onDa
               key={date}
               style={style}
               aria-label={`${dayLabel(date)} 마감 ${items.length}개`}
-              aria-pressed={date === selectedDay}
-              onClick={() => onDay(date === selectedDay ? "" : date)}
+              aria-haspopup="dialog"
+              aria-expanded={date === selectedDay}
+              onClick={() => onDay(date)}
             >
               {number}
               <span className={styles.count}>
@@ -94,5 +99,100 @@ export function MonthCalendar({ closings, month, now, selectedDay, onMonth, onDa
         })}
       </div>
     </div>
+  );
+}
+
+type ClosingDialogProps = { title: string; matches: readonly MatchedNotice[]; onClose: () => void };
+
+/** 목록을 달력 아래에 두면 화면 밖에서 바뀌어 눌린 줄 모른다. 누른 자리에서 바로 띄운다. */
+function ClosingDialog({ title, matches, onClose }: ClosingDialogProps) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current;
+    element?.showModal();
+    return () => element?.close();
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      className={styles.dialog}
+      aria-label={title}
+      onClose={onClose}
+      onClick={(event) => event.target === event.currentTarget && onClose()}
+    >
+      <div className={styles.sheet}>
+        <header>
+          <h3>
+            {title} <span>{matches.length}개</span>
+          </h3>
+          <button type="button" aria-label="닫기" onClick={onClose}>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+        <ul>
+          {matches.map(({ notice }) => (
+            <li key={notice.id}>
+              <Link prefetch={false} href={`/support-programs/${encodeURIComponent(notice.id)}`}>
+                <strong>{notice.title}</strong>
+                <span>
+                  {[notice.closingTime, notice.regions.join("·") || "전국", notice.amount, notice.agency].filter(Boolean).join(" · ")}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </dialog>
+  );
+}
+
+type ClosingCalendarProps = { matches: readonly MatchedNotice[]; now: number };
+
+/** 모집 중인 공고를 마감일 달력으로 보여 준다. 날짜를 누르면 그날 마감하는 공고가 뜬다. */
+export function ClosingCalendar({ matches, now }: ClosingCalendarProps) {
+  const thisMonth = kstDate(now).slice(0, 7);
+  const [month, setMonth] = useState(thisMonth);
+  const [day, setDay] = useState("");
+  const closings = useMemo(() => {
+    const days = new Map<string, MatchedNotice[]>();
+    for (const match of matches) {
+      const key = match.notice.closesAt ? kstDate(match.notice.closesAt) : NO_DATE;
+      days.set(key, [...(days.get(key) ?? []), match]);
+    }
+    return days;
+  }, [matches]);
+  const lastMonth = [...closings.keys()].reduce(
+    (last, key) => (key !== NO_DATE && key.slice(0, 7) > last ? key.slice(0, 7) : last),
+    thisMonth,
+  );
+  const noDate = closings.get(NO_DATE);
+  const selected = closings.get(day);
+
+  return (
+    <>
+      <MonthCalendar
+        closings={closings}
+        lastMonth={lastMonth}
+        month={month}
+        now={now}
+        selectedDay={day}
+        onDay={setDay}
+        onMonth={setMonth}
+      />
+      {noDate && (
+        <button type="button" className={styles.noDate} aria-haspopup="dialog" onClick={() => setDay(NO_DATE)}>
+          마감일이 정해지지 않은 공고 <span>{noDate.length}개</span>
+        </button>
+      )}
+      {selected && (
+        <ClosingDialog
+          title={day === NO_DATE ? "마감일이 정해지지 않은 공고" : `${dayLabel(day)} 마감`}
+          matches={selected}
+          onClose={() => setDay("")}
+        />
+      )}
+    </>
   );
 }

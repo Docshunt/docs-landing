@@ -12,6 +12,7 @@ import { buildReport, canReport, reportQuery } from "@/data/startup-programs-202
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import { MatchFilters, type FilterKey } from "./match-filters";
 import { MatchList, MatchRow } from "./match-list";
+import { ClosingCalendar } from "./month-calendar";
 import { ProgramReportView } from "./program-report";
 import reportStyles from "./program-report.module.css";
 import styles from "./support-match.module.css";
@@ -29,6 +30,7 @@ type SupportMatchProps = {
 
 export function SupportMatch({ initialConditions, notices, now: nowMs }: SupportMatchProps) {
   const [conditions, setConditions] = useState(initialConditions ?? EMPTY);
+  const [view, setView] = useState<"list" | "calendar">("list");
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null);
   const { region, stage, age, field, types } = conditions;
   const hasConditions = Boolean(region || stage || age !== null || field || types.length > 0);
@@ -102,7 +104,19 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
       <div className={styles.belowBar}>{pdfButton}</div>
 
       <section className={styles.part} id="open">
-        <h2 className={reportStyles.title}>지금 신청할 수 있는 사업{notices && ` ${open.count}개`}</h2>
+        <header className={styles.partHeader}>
+          <h2 className={reportStyles.title}>지금 신청할 수 있는 사업{notices && ` ${open.count}개`}</h2>
+          {open.count > 0 && (
+            <div className={styles.views} role="group" aria-label="보기 방식">
+              <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>
+                리스트
+              </button>
+              <button type="button" aria-pressed={view === "calendar"} onClick={() => setView("calendar")}>
+                캘린더
+              </button>
+            </div>
+          )}
+        </header>
         {!notices && (
           <div className={weekly.empty}>
             모집 중인 공고를 불러오지 못했어요.
@@ -110,7 +124,8 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
             잠시 뒤 새로고침해 주세요.
           </div>
         )}
-        {notices && (
+        {open.count > 0 && view === "calendar" && <ClosingCalendar key={`calendar-${listKey}`} matches={open.matches} now={nowMs} />}
+        {notices && (open.count === 0 || view === "list") && (
           <MatchList
             key={`open-${listKey}`}
             groups={open.groups}
@@ -142,14 +157,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
         )}
       </section>
       <section className={styles.part} id="upcoming">
-        <ProgramReportView
-          key={listKey}
-          count={upcomingCount}
-          expanded={conditions === initialConditions}
-          now={nowMs}
-          opened={open.matches}
-          report={report}
-        />
+        <ProgramReportView key={listKey} count={upcomingCount} expanded={conditions === initialConditions} report={report} />
       </section>
     </div>
   );

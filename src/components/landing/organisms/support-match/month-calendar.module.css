@@ -73,7 +73,7 @@
 .day {
   display: flex;
   min-width: 0;
-  height: 112px;
+  min-height: 112px;
   flex-direction: column;
   align-items: stretch;
   padding: 6px;
@@ -86,6 +86,12 @@
   text-align: left;
 }
 
+/* 지난 날은 낮게 두어 다가오는 마감이 먼저 보이게 한다. */
+.days .past {
+  min-height: 44px;
+  color: #b0b8c1;
+}
+
 button.day {
   color: #191f28;
   cursor: pointer;
@@ -95,7 +101,7 @@ button.day:hover {
   background: #f9fafb;
 }
 
-button.day[aria-pressed="true"] {
+button.day[aria-expanded="true"] {
   border-radius: 12px;
   background: #e8f1ff;
 }
@@ -136,14 +142,146 @@ button.day[aria-pressed="true"] {
   white-space: nowrap;
 }
 
+.noDate {
+  width: 100%;
+  height: 52px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #f2f4f6;
+  color: #333d4b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.noDate span {
+  color: #6b7684;
+  font-weight: 400;
+}
+
+.dialog {
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  max-height: min(640px, 80dvh);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: #191f28;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 12, 30, 0.48);
+}
+
+.sheet {
+  display: flex;
+  max-height: inherit;
+  flex-direction: column;
+}
+
+.sheet header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 12px 8px 24px;
+}
+
+.sheet h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.sheet h3 span {
+  color: #6b7684;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.sheet header button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4e5968;
+  cursor: pointer;
+  place-items: center;
+}
+
+.sheet svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.sheet ul {
+  margin: 0;
+  overflow-y: auto;
+  padding: 0 12px 16px;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+
+.sheet a {
+  display: block;
+  padding: 12px;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sheet a:hover {
+  background: #f2f4f6;
+}
+
+.sheet strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.sheet a span {
+  display: block;
+  margin-top: 2px;
+  color: #6b7684;
+  font-size: 14px;
+  line-height: 21px;
+}
+
 @media (max-width: 760px) {
+  .dialog {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .sheet ul {
+    padding: 0 4px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .sheet header {
+    padding-left: 16px;
+  }
+
   .weekday {
     padding: 6px 0;
     text-align: center;
   }
 
   .day {
-    height: 72px;
+    min-height: 72px;
     align-items: center;
     padding: 4px 0;
   }
