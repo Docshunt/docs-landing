@@ -122,6 +122,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
       {tab === "upcoming" && (
         <>
           <div className={styles.source}>
+            <img src="/docshunt-assets/k-startup-logo.png" alt="K-Startup" width={184} height={41} />
             <p>
               <strong>2027년 창업지원사업 통합공고</strong>
               <a href={NOTICE_URL} target="_blank" rel="noreferrer" aria-label="통합공고 원문 새 창으로 열기" title="원문">

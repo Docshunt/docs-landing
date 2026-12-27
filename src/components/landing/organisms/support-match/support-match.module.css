@@ -103,6 +103,13 @@ select.control {
   background: #f2f4f6;
 }
 
+.source img {
+  display: block;
+  width: auto;
+  height: 22px;
+  margin-bottom: 8px;
+}
+
 .source p {
   display: flex;
   align-items: center;
