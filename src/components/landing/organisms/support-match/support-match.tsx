@@ -56,6 +56,17 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
   const count = open.count + upcomingCount;
   const listKey = JSON.stringify(conditions);
 
+  // 지역과 업력을 고르기 전에는 꺼진 모습으로 두고, 누르면 빠진 조건을 고르게 한다.
+  const pdfButton = canReport(conditions) ? (
+    <a className={styles.pdf} href={`/api/notice-2027?${reportQuery(conditions)}`} download onClick={() => trackSupportMatch("pdf_click")}>
+      맞춤 공고 PDF 받기
+    </a>
+  ) : (
+    <button type="button" className={`${styles.pdf} ${styles.pdfOff}`} onClick={() => setOpenFilter(region ? "stage" : "region")}>
+      맞춤 공고 PDF 받기
+    </button>
+  );
+
   return (
     <div className={weekly.wk}>
       <h1 className={weekly.title}>
@@ -74,6 +85,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
       </nav>
 
       <MatchFilters
+        action={pdfButton}
         conditions={conditions}
         districts={districts}
         hasConditions={hasConditions}
@@ -87,24 +99,10 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
         onReset={() => setConditions(EMPTY)}
       />
 
+      <div className={styles.belowBar}>{pdfButton}</div>
+
       <section className={styles.part} id="open">
-        <header className={reportStyles.header}>
-          <h2>지금 신청할 수 있는 사업{notices && ` ${open.count}개`}</h2>
-          {canReport(conditions) ? (
-            <a
-              className={reportStyles.download}
-              href={`/api/notice-2027?${reportQuery(conditions)}`}
-              download
-              onClick={() => trackSupportMatch("pdf_click")}
-            >
-              맞춤 공고 PDF 받기
-            </a>
-          ) : (
-            <button type="button" className={reportStyles.download} onClick={() => setOpenFilter(region ? "stage" : "region")}>
-              맞춤 공고 PDF 받기
-            </button>
-          )}
-        </header>
+        <h2 className={reportStyles.title}>지금 신청할 수 있는 사업{notices && ` ${open.count}개`}</h2>
         {!notices && (
           <div className={weekly.empty}>
             모집 중인 공고를 불러오지 못했어요.

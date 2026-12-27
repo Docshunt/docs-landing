@@ -18,6 +18,8 @@ function Option({ children, pressed, onClick }: OptionProps) {
 }
 
 type MatchFiltersProps = {
+  /** 넓은 화면에서 조건 줄 오른쪽 끝에 두는 버튼 */
+  action: ReactNode;
   conditions: Conditions;
   districts: readonly string[];
   hasConditions: boolean;
@@ -28,7 +30,17 @@ type MatchFiltersProps = {
   setOpen: (key: FilterKey | null) => void;
 };
 
-export function MatchFilters({ conditions, districts, hasConditions, open, resultLabel, onChange, onReset, setOpen }: MatchFiltersProps) {
+export function MatchFilters({
+  action,
+  conditions,
+  districts,
+  hasConditions,
+  open,
+  resultLabel,
+  onChange,
+  onReset,
+  setOpen,
+}: MatchFiltersProps) {
   const bar = useRef<HTMLDivElement>(null);
   const [ageText, setAgeText] = useState(conditions.age === null ? "" : String(conditions.age));
   const { region, district, stage, age, field, restart, types } = conditions;
@@ -174,7 +186,7 @@ export function MatchFilters({ conditions, districts, hasConditions, open, resul
   ];
 
   return (
-    <div ref={bar} className={`${weekly.bar} ${open ? weekly.barOpen : ""}`} role="group" aria-label="조건">
+    <div ref={bar} className={`${weekly.bar} ${styles.filters} ${open ? weekly.barOpen : ""}`} role="group" aria-label="조건">
       {open && <div className={weekly.backdrop} aria-hidden="true" onClick={() => setOpen(null)} />}
       {filters.map(({ key, name, value, content }) => (
         <div key={key} className={`${weekly.filterGroup} ${value ? weekly.filterOn : ""}`}>
@@ -211,6 +223,7 @@ export function MatchFilters({ conditions, districts, hasConditions, open, resul
           초기화
         </button>
       )}
+      <div className={styles.inBar}>{action}</div>
     </div>
   );
 }

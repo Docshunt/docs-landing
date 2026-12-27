@@ -7,13 +7,6 @@
   list-style: none;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
 .origin {
   display: inline-flex;
   height: 44px;
@@ -50,7 +43,6 @@
   line-height: 21px;
 }
 
-.header h2,
 .title {
   margin: 0;
   font-size: 28px;
@@ -59,7 +51,6 @@
   line-height: 38px;
 }
 
-.download,
 .draft a {
   display: flex;
   height: 52px;
@@ -78,7 +69,6 @@
   text-decoration: none;
 }
 
-.download:hover,
 .draft a:hover {
   background: #1558d6;
 }
@@ -258,14 +248,12 @@ header + section > .sectionTitle {
 }
 
 @media (max-width: 760px) {
-  .header,
   .draft {
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
   }
 
-  .header h2,
   .title {
     font-size: 24px;
     line-height: 34px;
