@@ -126,7 +126,7 @@ function closingDate(program: SupportProgram, closesAt: number) {
   return closesAt - Date.now() < 180 * 86_400_000 ? date.replace(/^\d+년 /, "") : date;
 }
 
-/** `detail`은 아직 못 읽었을 수 있다. 그때는 목록에 있는 지역·분야만으로 고르고 자격은 직접 확인하게 한다. */
+/** `detail`은 아직 못 읽었을 수 있다. 그때는 목록에 있는 지역·분야만으로 고른다. */
 export function toOpenNotice(program: SupportProgram, detail: SupportProgram | undefined): OpenNotice | undefined {
   const title = program.title.trim();
   const condition = (label: string) => detail?.conditions?.find((item) => item.label === label)?.value;
@@ -149,7 +149,7 @@ export function toOpenNotice(program: SupportProgram, detail: SupportProgram | u
       : isAnywhere && type === "공간·입주"
         ? "입주 위치"
         : undefined;
-  const check = detail ? (regionCheck ?? yearsCheck ?? ageCheck) : "지원 자격";
+  const check = regionCheck ?? yearsCheck ?? ageCheck;
   const deadline = parseDeadlineKst(program.deadline, program.deadlineDateOnly);
   const fields = parseFields(program.businessFields, target);
   const agency = program.organizingAgency?.trim();

@@ -55,7 +55,7 @@ export function matchNotice(notice: OpenNotice, conditions: Conditions): Matched
     checks.push(`${first}${others.length > 0 ? ` 외 ${others.length}곳` : ""} ${isSpace ? "입주" : "소재"}`);
   }
   if (notice.check) checks.push(notice.check);
-  if (stage && allowed === null) checks.push(stage === "pre" ? "예비창업자 가능 여부" : "지원 대상");
+  if (stage === "pre" && allowed === null && notice.target) checks.push("예비창업자 가능 여부");
 
   const [reason] = checks;
   return { notice, ...(reason && { reason }) };

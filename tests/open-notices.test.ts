@@ -72,10 +72,10 @@ test("운영할 기관을 뽑는 공고는 뺀다", () => {
   assert.ok(withConditions({ "지원 대상": "중소기업 또는 연구기관" }));
 });
 
-test("자격을 아직 못 읽은 공고는 확인이 필요하다고 보여 준다", () => {
+test("자격을 아직 못 읽은 공고에는 확인 문구를 붙이지 않는다", () => {
   const pending = toOpenNotice(program, undefined);
   assert.ok(pending);
-  assert.equal(matchNotice(pending, base)?.reason, "지원 자격");
+  assert.deepEqual(matchNotice(pending, { ...base, stage: "pre" }), { notice: pending });
 });
 
 test("지역·시기·나이·분야가 다르면 빼고, 시·군·구를 모르면 확인하게 한다", () => {
@@ -91,7 +91,8 @@ test("지역·시기·나이·분야가 다르면 빼고, 시·군·구를 모�
   assert.equal(status({ regions: ["서울"], districts: ["서초구"] }, { district: "서초구" }), "fit");
   assert.equal(status({ regions: ["서울"], districts: ["서초구"] }, { district: "종로구" }), "none");
   assert.equal(status({ regions: ["서울"], districts: ["서초구"], type: "공간·입주" }, { district: "종로구" }), "check");
-  assert.equal(status({ biz: null }), "check");
+  assert.equal(status({ biz: null, target: "음식점" }), "fit");
+  assert.equal(status({ pre: null, target: "음식점" }, { stage: "pre" }), "check");
 });
 
 test("마감이 지난 공고는 빼고 마감일로 묶는다", () => {
