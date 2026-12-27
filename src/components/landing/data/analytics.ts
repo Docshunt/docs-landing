@@ -9,8 +9,8 @@ export function trackLanding(action: LandingAction, { placement, example_index }
 }
 
 /** 고른 조건은 보내지 않고, 결과를 봤는지와 작성으로 넘어갔는지만 센다. */
-export function trackStartupPrograms(action: "submit" | "prepare_click") {
-  capture(`startup_programs_2027_${action}`, {});
+export function trackStartupPrograms(action: "submit" | "notice_click" | "prepare_click") {
+  capture(`support_match_${action}`, {});
 }
 
 function capture(event: string, payload: object) {

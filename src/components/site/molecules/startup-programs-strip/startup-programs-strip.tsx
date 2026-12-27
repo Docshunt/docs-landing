@@ -6,7 +6,7 @@ import styles from "./startup-programs-strip.module.css";
 export function StartupProgramsStrip() {
   return (
     <div className={styles.strip}>
-      <Link className={styles.link} href="/2027">
+      <Link className={styles.link} href="/match">
         <span className={styles.copy}>
           <span className={styles.date}>2027년 창업지원사업</span>
           <span className={styles.title}>통합공고에서 내게 맞는 사업만 골라 보세요</span>

@@ -261,7 +261,7 @@
   line-height: 24px;
 }
 
-.picks h2 {
+.picks h3 {
   margin: 6px 0 0;
   font-size: 24px;
   font-weight: 700;
@@ -281,26 +281,12 @@
   padding-top: 20px;
 }
 
-.cta {
-  display: flex;
-  align-items: center;
-  margin-top: 20px;
-  gap: 20px;
-}
-
-.cta p {
-  margin: 0;
-  color: #6b7684;
-  font-size: 15px;
-  line-height: 23px;
-}
-
-.rest,
+.block,
 .overview {
   margin-top: 80px;
 }
 
-.rest > h2,
+.block > h2,
 .overview > h2 {
   margin: 0;
   font-size: 28px;
@@ -309,6 +295,7 @@
   line-height: 38px;
 }
 
+.blockLead,
 .overview > p {
   margin: 6px 0 0;
   color: #6b7684;
@@ -316,9 +303,111 @@
   line-height: 25px;
 }
 
+.block {
+  scroll-margin-top: 88px;
+}
+
+.blockLead a {
+  color: #1b64da;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.block + .block {
+  padding-top: 80px;
+  border-top: 1px solid #e5e8eb;
+}
+
+.jump {
+  display: grid;
+  max-width: 480px;
+  margin-top: 24px;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.jump a {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #f2f4f6;
+  color: #4e5968;
+  font-size: 15px;
+  line-height: 23px;
+  text-decoration: none;
+}
+
+.jump strong {
+  display: block;
+  color: #191f28;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.picks h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.picks .pickTarget {
+  margin-bottom: 20px;
+  color: #6b7684;
+}
+
+.picks .pickAction {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  border-radius: 14px;
+  background: #1e6df6;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.picks .pickAction:hover {
+  background: #1b62dd;
+}
+
+.page .prepare {
+  margin-top: 20px;
+}
+
+.page .noticeList {
+  margin-top: 12px;
+}
+
+.rowLink {
+  display: block;
+  padding: 18px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rowLink:hover .rowName {
+  color: #1b64da;
+}
+
+.page .moreLink {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  border-radius: 14px;
+  background: #f2f4f6;
+  color: #4e5968;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .tabs {
   display: flex;
-  margin-top: 16px;
+  margin-top: 40px;
   gap: 8px;
 }
 
@@ -547,7 +636,7 @@
     border-radius: 20px;
   }
 
-  .picks h2 {
+  .picks h3 {
     margin-top: 2px;
     font-size: 22px;
     line-height: 30px;
@@ -561,25 +650,36 @@
     padding-top: 8px;
   }
 
-  .cta {
-    display: block;
-    margin-top: 16px;
-  }
-
-  .cta p {
-    margin-top: 10px;
-    text-align: center;
-  }
-
-  .rest,
+  .block,
   .overview {
     margin-top: 56px;
   }
 
-  .rest > h2,
+  .block > h2,
   .overview > h2 {
     font-size: 22px;
     line-height: 31px;
+  }
+
+  .block + .block {
+    padding-top: 56px;
+  }
+
+  .jump {
+    max-width: none;
+    margin-top: 16px;
+  }
+
+  .picks .pickTarget {
+    margin-bottom: 16px;
+  }
+
+  .tabs {
+    margin-top: 28px;
+  }
+
+  .rowLink {
+    padding: 16px 0;
   }
 
   .month {

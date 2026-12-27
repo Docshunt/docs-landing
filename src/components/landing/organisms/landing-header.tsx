@@ -30,8 +30,8 @@ export function LandingHeader({ mobileMenuOpen, onLogoClick, onStart, onToggleMe
         />
       </LandingLink>
       <LandingBox as="nav" className="header-nav" aria-label="주요 메뉴">
-        <LandingLink className="nav-link" href="/companies">
-          지원사업 공고
+        <LandingLink className="nav-link" href="/match">
+          내게 맞는 지원사업
         </LandingLink>
         <LandingLink className="nav-link" href="/pricing">
           요금제 / 환급
@@ -63,8 +63,8 @@ export function LandingHeader({ mobileMenuOpen, onLogoClick, onStart, onToggleMe
           <LandingText as="span" />
         </LandingButton>
         <LandingBox as="nav" className={`mobile-menu ${mobileMenuOpen ? "is-open" : ""}`} id="mobile-menu" aria-label="모바일 메뉴">
-          <LandingLink className="mobile-menu-link" href="/companies">
-            지원사업 공고
+          <LandingLink className="mobile-menu-link" href="/match">
+            내게 맞는 지원사업
           </LandingLink>
           <LandingLink className="mobile-menu-link" href="/pricing">
             요금제 / 환급

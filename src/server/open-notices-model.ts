@@ -1,0 +1,175 @@
+import { REGIONS, type FieldId } from "../data/startup-programs-2027/match.ts";
+import type { OpenNotice } from "../data/startup-programs-2027/open-notices.ts";
+import { formatSupportProgramDeadline, supportProgramId, type SupportProgram } from "./support-programs.ts";
+import { normalizeSupportTypes, parseDeadlineKst } from "./weekly-support-programs-model.ts";
+
+const FIELD_MAP: Record<string, readonly FieldId[]> = {
+  "IT · 소프트웨어": ["it"],
+  "제조 · 하드웨어": ["make"],
+  "모빌리티 · 물류 · 우주": ["make", "etc"],
+  "의료 · 바이오 · 헬스케어": ["bio"],
+  "농림수산 · 식품": ["food", "sea"],
+  "에너지 · 환경 · 자원": ["env"],
+  "콘텐츠 · 미디어 · 엔터테인먼트": ["cult"],
+  "문화예술 · 스포츠 · 레저": ["cult"],
+  "관광 · 여행 · 숙박": ["tour"],
+  "공공 · 국방 · 안전 · 국제협력": ["defense", "etc"],
+  "선박·해양모빌리티": ["sea"],
+  "생활 · 패션 · 뷰티 · 반려동물": ["make", "etc"],
+};
+const ANY_FIELD = "사업분야 무관";
+/** 분야가 비어 있는 공고는 지원 대상 문구로 가늠한다. */
+const TARGET_FIELDS: ReadonlyArray<[RegExp, readonly FieldId[]]> = [
+  [/의료기기|디지털헬스/, ["bio", "make", "it"]],
+  [/제조\s*(업|기업|사업)/, ["make", "bio", "food", "env", "sea", "defense", "etc"]],
+  [/영화|드라마|영상물|방송사|콘텐츠/, ["cult"]],
+  [/소재|부품|로봇|디스플레이/, ["make"]],
+  [/여행사|여행업|관광/, ["tour"]],
+  [/농업|농지|농식품/, ["food"]],
+];
+
+const BUSINESS = /기업|업체|사업자|소상공인|사업장|법인|농가|제조사|자영업/;
+const INSTITUTION = /기관|대학|협회|단체|연구소/;
+const HOST_NOTICE = /(주관|운영|멘토|수행|전담)기관\s*(모집|선정)/;
+
+const PRE = /예비(?!\)?\s*(사회적|마을))/;
+const PRE_REJECTED = /예비창업자[^,.]*(불가|제외)/;
+const YEARS = /^(예비창업자 또는 )?(?:(?:사업 ?개시일부터|창업 후|창업|업력) )?(\d+)년 (미만|이내|이하|이상)(?: (?:창업)?기업)?$/;
+const PRE_AND_BUSINESS = /^(전체|예비창업자 또는 기창업자)$/;
+const BUSINESS_ONLY = /^(기창업|창업기업$|기존 사업자$|사업자등록)/;
+
+type Eligibility = Pick<OpenNotice, "pre" | "biz" | "minYears" | "maxYears"> & { check?: string };
+
+function audienceOf(target: string): Pick<OpenNotice, "pre" | "biz"> {
+  const pre = PRE.test(target) && !PRE_REJECTED.test(target);
+  const biz = BUSINESS.test(target.replace(/예비\s*창업기업/g, "")) || PRE_REJECTED.test(target);
+  if (!pre && !biz) return { pre: null, biz: null };
+  return { pre, biz: biz || null };
+}
+
+export function parseYears(value: string | undefined, target: string): Eligibility {
+  if (!value) return audienceOf(target);
+  if (PRE_AND_BUSINESS.test(value)) return value === "전체" ? audienceOf(target) : { pre: true, biz: true };
+  if (value === "예비창업자") return { pre: true, biz: false };
+  const match = value.match(YEARS);
+  if (match) {
+    const years = Number(match[2]);
+    return { pre: Boolean(match[1]), biz: true, ...(match[3] === "이상" ? { minYears: years } : { maxYears: years }) };
+  }
+  if (BUSINESS_ONLY.test(value)) return { pre: false, biz: true };
+  const audience = audienceOf(target);
+  return { pre: PRE.test(value) && !PRE_REJECTED.test(value) ? true : audience.pre, biz: audience.biz, check: `업력 조건: ${value}` };
+}
+
+export function parseAge(value: string | undefined): Pick<OpenNotice, "ageMin" | "ageMax" | "check"> {
+  if (!value || value === "전체") return {};
+  const range = value.match(/^만 (\d+)(?:세? ?~ ?|세 이상 ?~? ?)(?:만 )?(\d+)세(?: 이하)?$/);
+  if (range) return { ageMin: Number(range[1]), ageMax: Number(range[2]) };
+  const single = value.match(/^만 (\d+)세 (이상|이하)$/);
+  if (single) return single[2] === "이상" ? { ageMin: Number(single[1]) } : { ageMax: Number(single[1]) };
+  return { check: `나이 조건: ${value}` };
+}
+
+const REGION_HINT = new RegExp(`(?:^|[\\s[(])(${[...REGIONS, "전남", "광주"].join("|")})(?=$|[\\s\\])·,]|도|시|에|내)`);
+
+function regionOf(name: string) {
+  if (name === "전남" || name === "광주" || name.startsWith("전남광주")) return "전남광주";
+  return REGIONS.find((region) => region === name);
+}
+
+/** `hints`는 지역 값이 비어 있을 때 대신 읽을 문구(지역 조건, 제목, 지원 대상)다. */
+export function parseRegion(
+  value: string | null | undefined,
+  hints: readonly string[],
+): Pick<OpenNotice, "regions" | "excludeRegions" | "districts"> & { known: boolean } {
+  const raw = value?.trim() ?? "";
+  if (raw.startsWith("전국")) {
+    const excluded = (raw.match(/제외:\s*([^)]+)/)?.[1] ?? "").split(/[,·]\s*/).flatMap((name) => regionOf(name.trim()) ?? []);
+    return { regions: [], known: true, ...(excluded.length > 0 && { excludeRegions: excluded }) };
+  }
+  const regions = new Set<string>();
+  const districts = new Set<string>();
+  for (const part of raw.split(/,\s*/)) {
+    const [name = "", district] = part.split(" ");
+    const region = regionOf(name);
+    if (!region) continue;
+    regions.add(region);
+    if (district && /[시군구]$/.test(district)) districts.add(district);
+  }
+  if (regions.size === 0) {
+    const hinted = hints.map((hint) => hint.match(REGION_HINT)?.[1]).find(Boolean);
+    const region = hinted && regionOf(hinted);
+    return { regions: region ? [region] : [], known: Boolean(region) };
+  }
+  return { regions: [...regions], known: true, ...(districts.size > 0 && { districts: [...districts] }) };
+}
+
+function parseFields(values: readonly string[], target: string): FieldId[] | undefined {
+  if (values.includes(ANY_FIELD)) return undefined;
+  if (values.length === 0) {
+    const inferred = TARGET_FIELDS.find(([pattern]) => pattern.test(target))?.[1];
+    return inferred && [...inferred];
+  }
+  // 큰 분야는 "제조 · 하드웨어"처럼 가운뎃점 양옆을 띄우고, 세부 분야는 붙여 쓴다.
+  const fields = values.flatMap((value): readonly FieldId[] => FIELD_MAP[value] ?? (value.includes(" · ") ? ["etc"] : []));
+  return fields.length > 0 ? [...new Set(fields)] : undefined;
+}
+
+/** 창업자가 아니라 사업을 맡아 운영할 기관을 뽑는 공고 */
+function isForInstitution(title: string, target: string) {
+  return HOST_NOTICE.test(title) || (INSTITUTION.test(target) && !BUSINESS.test(target) && !/창업|개인|팀/.test(target));
+}
+
+/** 반년 안에 끝나면 연도를 뺀다. */
+function closingDate(program: SupportProgram, closesAt: number) {
+  const date = formatSupportProgramDeadline(program) ?? "";
+  return closesAt - Date.now() < 180 * 86_400_000 ? date.replace(/^\d+년 /, "") : date;
+}
+
+/** `detail`은 아직 못 읽었을 수 있다. 그때는 목록에 있는 지역·분야만으로 고르고 자격은 직접 확인하게 한다. */
+export function toOpenNotice(program: SupportProgram, detail: SupportProgram | undefined): OpenNotice | undefined {
+  const title = program.title.trim();
+  const condition = (label: string) => detail?.conditions?.find((item) => item.label === label)?.value;
+  const target = condition("지원 대상") ?? "";
+  if (isForInstitution(title, target)) return undefined;
+  // 공고 없이 신청서 양식만 올려 둔 항목
+  if (detail && program.source === "manual_template" && !program.deadline && !target) return undefined;
+
+  const { check: yearsCheck, ...eligibility } = parseYears(condition("업력"), target);
+  const { check: ageCheck, ...age } = parseAge(condition("창업자 연령"));
+  const regionText = condition("지역");
+  const { known, ...region } = parseRegion(program.region, [regionText ?? "", title, target]);
+  const { supportTypeLabel: type } = normalizeSupportTypes(program.supportTypes, program.supportType);
+  // 지역 값이 비어 문구에서 시·도만 찾았다면, 긴 문구에는 다른 조건이 더 있을 수 있다.
+  const isUnlisted = !program.region || program.region.trim() === "-";
+  const isAnywhere = region.regions.length === 0;
+  const regionCheck =
+    regionText && !regionText.startsWith("국내") && (!known || (isUnlisted && regionText.length > 10))
+      ? `지역 조건: ${regionText}`
+      : isAnywhere && type === "공간·입주"
+        ? "입주할 곳의 위치를 확인해 주세요"
+        : undefined;
+  const check = detail ? (regionCheck ?? yearsCheck ?? ageCheck) : "공고에서 지원 자격을 확인해 주세요";
+  const deadline = parseDeadlineKst(program.deadline, program.deadlineDateOnly);
+  const fields = parseFields(program.businessFields, target);
+  const agency = program.organizingAgency?.trim();
+  const amount = program.supportAmount?.trim();
+
+  return {
+    id: supportProgramId(program),
+    title,
+    ...(agency && { agency }),
+    ...(type && { type }),
+    ...(amount && amount !== "-" && { amount }),
+    ...(target && { target }),
+    ...(deadline && { closesAt: deadline.epochMs }),
+    closing: deadline
+      ? `${closingDate(program, deadline.epochMs)} 마감`
+      : (program.applicationPeriodLabel ?? "마감일은 공고에서 확인해 주세요"),
+    ...region,
+    ...(fields && { fields }),
+    ...eligibility,
+    ...age,
+    ...(check && { check }),
+  };
+}
