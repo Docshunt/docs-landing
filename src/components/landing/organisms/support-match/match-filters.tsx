@@ -5,7 +5,7 @@ import { FIELDS, REGIONS, STAGES, SUPPORT_TYPES, type Conditions } from "@/data/
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import styles from "./support-match.module.css";
 
-type FilterKey = "region" | "stage" | "age" | "field" | "types";
+export type FilterKey = "region" | "stage" | "age" | "field" | "types";
 
 type OptionProps = { children: ReactNode; pressed: boolean; onClick: () => void };
 
@@ -21,14 +21,15 @@ type MatchFiltersProps = {
   conditions: Conditions;
   districts: readonly string[];
   hasConditions: boolean;
+  open: FilterKey | null;
   resultLabel: string;
   onChange: (patch: Partial<Conditions>) => void;
   onReset: () => void;
+  setOpen: (key: FilterKey | null) => void;
 };
 
-export function MatchFilters({ conditions, districts, hasConditions, resultLabel, onChange, onReset }: MatchFiltersProps) {
+export function MatchFilters({ conditions, districts, hasConditions, open, resultLabel, onChange, onReset, setOpen }: MatchFiltersProps) {
   const bar = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState<FilterKey | null>(null);
   const [ageText, setAgeText] = useState(conditions.age === null ? "" : String(conditions.age));
   const { region, district, stage, age, field, restart, types } = conditions;
 
@@ -49,7 +50,7 @@ export function MatchFilters({ conditions, districts, hasConditions, resultLabel
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
   const changeAge = (value: string) => {
     const text = value.replace(/\D/g, "");
@@ -182,7 +183,7 @@ export function MatchFilters({ conditions, districts, hasConditions, resultLabel
             className={weekly.filterBtn}
             aria-label={value ? `${name} ${value}` : name}
             aria-expanded={open === key}
-            onClick={() => setOpen((current) => (current === key ? null : key))}
+            onClick={() => setOpen(open === key ? null : key)}
           >
             <span>{value || name}</span>
           </button>

@@ -6,8 +6,6 @@ import type { Conditions, MatchedProgram, ProgramGroup } from "@/data/startup-pr
 import {
   budgetLabel,
   canReport,
-  conditionLabel,
-  NOTICE_PAGES,
   NOTICE_URL,
   officeLabel,
   reportQuery,
@@ -84,10 +82,12 @@ type ProgramReportViewProps = {
   expanded: boolean;
   hasConditions: boolean;
   report: ProgramReport;
+  /** 지역이나 업력을 고르지 않고 PDF를 눌렀을 때 */
+  onMissing: () => void;
 };
 
 /** 통합공고에서 내 조건에 맞는 사업만 추린 문서. PDF도 같은 순서로 만든다. */
-export function ProgramReportView({ conditions, expanded, hasConditions, report }: ProgramReportViewProps) {
+export function ProgramReportView({ conditions, expanded, hasConditions, report, onMissing }: ProgramReportViewProps) {
   const [details, setDetails] = useState<ProgramDetails>({});
   const [allChecks, setAllChecks] = useState(expanded);
   const ready = canReport(conditions);
@@ -123,34 +123,35 @@ export function ProgramReportView({ conditions, expanded, hasConditions, report 
 
   return (
     <article className={styles.report}>
-      <header className={styles.header}>
-        <div>
-          <div className={styles.titleRow}>
-            <h2>{hasConditions ? `내게 맞는 사업 ${fitCount}개` : "2027년 지원사업"}</h2>
-            <a href={NOTICE_URL} target="_blank" rel="noreferrer" aria-label="K-Startup 통합공고 원문 새 창으로 열기" title="원문">
-              <img src="/docshunt-assets/k-startup-logo.png" alt="" width={184} height={41} />
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />
-              </svg>
-            </a>
-          </div>
-          <p>{ready ? conditionLabel(conditions) : `지역과 업력을 고르면 ${NOTICE_PAGES}쪽에서 내 것만 추려 PDF로 드려요`}</p>
+      <header className={`${styles.header} ${hasConditions ? "" : styles.plain}`}>
+        <div className={styles.titleRow}>
+          <h2>{hasConditions ? `내게 맞는 사업 ${fitCount}개` : "공고 일정"}</h2>
+          <a href={NOTICE_URL} target="_blank" rel="noreferrer" aria-label="K-Startup 통합공고 원문 새 창으로 열기" title="원문">
+            <img src="/docshunt-assets/k-startup-logo.png" alt="" width={184} height={41} />
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />
+            </svg>
+          </a>
         </div>
-        {ready && (
+        {ready ? (
           <a
             className={styles.download}
             href={`/api/notice-2027?${reportQuery(conditions)}`}
             download
             onClick={() => trackSupportMatch("pdf_click")}
           >
-            PDF로 받기
+            맞춤 PDF 받기
           </a>
+        ) : (
+          <button type="button" className={styles.download} onClick={onMissing}>
+            맞춤 PDF 받기
+          </button>
         )}
       </header>
 
       {calendar.length > 0 && (
         <section>
-          <h2 className={styles.sectionTitle}>공고 일정</h2>
+          {hasConditions && <h2 className={styles.sectionTitle}>공고 일정</h2>}
           <dl className={styles.calendar}>
             {calendar.map(({ key, title, items }) => (
               <div key={key}>

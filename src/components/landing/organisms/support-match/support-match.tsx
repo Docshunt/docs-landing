@@ -10,7 +10,7 @@ import { STARTUP_PROGRAMS } from "@/data/startup-programs-2027/programs";
 import { buildReport } from "@/data/startup-programs-2027/report";
 
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
-import { MatchFilters } from "./match-filters";
+import { MatchFilters, type FilterKey } from "./match-filters";
 import { MatchList, MatchRow } from "./match-list";
 import { ProgramReportView } from "./program-report";
 import styles from "./support-match.module.css";
@@ -29,6 +29,7 @@ type SupportMatchProps = {
 export function SupportMatch({ initialConditions, notices, now: nowMs }: SupportMatchProps) {
   const [tab, setTab] = useState<"open" | "upcoming">(notices && !initialConditions ? "open" : "upcoming");
   const [conditions, setConditions] = useState(initialConditions ?? EMPTY);
+  const [openFilter, setOpenFilter] = useState<FilterKey | null>(null);
   const { region, stage, age, field, types } = conditions;
   const hasConditions = Boolean(region || stage || age !== null || field || types.length > 0);
 
@@ -73,6 +74,8 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
         conditions={conditions}
         districts={districts}
         hasConditions={hasConditions}
+        open={openFilter}
+        setOpen={setOpenFilter}
         resultLabel={count ? `${tab === "open" ? "공고" : "사업"} ${count}개 보기` : "맞는 공고가 없어요"}
         onChange={(patch) => {
           if (!hasConditions) trackSupportMatch("filter");
@@ -125,6 +128,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
           expanded={conditions === initialConditions}
           hasConditions={hasConditions}
           report={report}
+          onMissing={() => setOpenFilter(region ? "stage" : "region")}
         />
       )}
     </div>
