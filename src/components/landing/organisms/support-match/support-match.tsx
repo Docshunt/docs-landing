@@ -5,20 +5,21 @@ import { useMemo, useState } from "react";
 
 import { trackSupportMatch } from "@/components/landing/data/analytics";
 import { districtsOf, matchPrograms, type Conditions } from "@/data/startup-programs-2027/match";
-import { groupByClosing, matchNotices, noticeDistricts, type OpenNotice } from "@/data/startup-programs-2027/open-notices";
+import { groupByClosing, matchNotices, noticeDistricts, withoutOpened, type OpenNotice } from "@/data/startup-programs-2027/open-notices";
 import { STARTUP_PROGRAMS } from "@/data/startup-programs-2027/programs";
-import { buildReport } from "@/data/startup-programs-2027/report";
+import { buildReport, canReport, reportQuery } from "@/data/startup-programs-2027/report";
 
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import { MatchFilters, type FilterKey } from "./match-filters";
 import { MatchList, MatchRow } from "./match-list";
 import { ProgramReportView } from "./program-report";
+import reportStyles from "./program-report.module.css";
 import styles from "./support-match.module.css";
 
 const EMPTY: Conditions = { region: "", district: "", stage: "", age: null, field: "", restart: false, types: [] };
 
 type SupportMatchProps = {
-  /** PDF에서 돌아온 주소에 실린 조건. 있으면 통합공고부터 펼쳐 보여 준다. */
+  /** PDF에서 돌아온 주소에 실린 조건 */
   initialConditions?: Conditions | undefined;
   /** 모집 중인 공고를 불러오지 못했으면 null */
   notices: readonly OpenNotice[] | null;
@@ -27,7 +28,6 @@ type SupportMatchProps = {
 };
 
 export function SupportMatch({ initialConditions, notices, now: nowMs }: SupportMatchProps) {
-  const [tab, setTab] = useState<"open" | "upcoming">(notices && !initialConditions ? "open" : "upcoming");
   const [conditions, setConditions] = useState(initialConditions ?? EMPTY);
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null);
   const { region, stage, age, field, types } = conditions;
@@ -36,10 +36,11 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
   const { open, report, upcomingCount } = useMemo(() => {
     const now = new Date(nowMs);
     const openMatches = matchNotices(notices ?? [], conditions, now);
+    const upcoming = withoutOpened(STARTUP_PROGRAMS, openMatches);
     return {
       open: { count: openMatches.length, groups: groupByClosing(openMatches, now) },
-      report: buildReport(STARTUP_PROGRAMS, conditions, now),
-      upcomingCount: matchPrograms(STARTUP_PROGRAMS, conditions).length,
+      report: buildReport(upcoming, conditions, now),
+      upcomingCount: matchPrograms(upcoming, conditions).length,
     };
   }, [conditions, notices, nowMs]);
   const districts = useMemo(
@@ -52,23 +53,19 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
     [notices, region],
   );
 
-  const count = tab === "open" ? open.count : upcomingCount;
+  const count = open.count + upcomingCount;
   const listKey = JSON.stringify(conditions);
 
   return (
     <div className={weekly.wk}>
       <h1 className={weekly.title}>
-        내게 맞는 지원사업 <em>{open.count + upcomingCount}개</em>
+        내게 맞는 지원사업 <em>{count}개</em>
       </h1>
 
-      <div className={styles.tabs} role="group" aria-label="모집 상태">
-        <button type="button" aria-pressed={tab === "open"} onClick={() => setTab("open")}>
-          모집 중 {notices && <span>{open.count}</span>}
-        </button>
-        <button type="button" aria-pressed={tab === "upcoming"} onClick={() => setTab("upcoming")}>
-          2027 통합공고 <span>{upcomingCount}</span>
-        </button>
-      </div>
+      <nav className={styles.jump} aria-label="바로 가기">
+        {notices && <a href="#open">모집 중 {open.count}</a>}
+        <a href="#upcoming">2027 통합공고 {upcomingCount}</a>
+      </nav>
 
       <MatchFilters
         conditions={conditions}
@@ -76,7 +73,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
         hasConditions={hasConditions}
         open={openFilter}
         setOpen={setOpenFilter}
-        resultLabel={count ? `${tab === "open" ? "공고" : "사업"} ${count}개 보기` : "맞는 공고가 없어요"}
+        resultLabel={count ? `사업 ${count}개 보기` : "맞는 사업이 없어요"}
         onChange={(patch) => {
           if (!hasConditions) trackSupportMatch("filter");
           setConditions((current) => ({ ...current, ...patch }));
@@ -84,53 +81,72 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
         onReset={() => setConditions(EMPTY)}
       />
 
-      {tab === "open" && !notices && (
-        <div className={weekly.empty}>
-          모집 중인 공고를 불러오지 못했어요.
-          <br />
-          잠시 뒤 새로고침해 주세요.
-        </div>
-      )}
-      {tab === "open" && notices && (
-        <MatchList
-          key={`open-${listKey}`}
-          groups={open.groups}
-          renderItem={({ notice, reason }) => {
-            const href = `/support-programs/${encodeURIComponent(notice.id)}`;
-            return (
-              <MatchRow
-                key={notice.id}
-                title={
-                  <Link prefetch={false} href={href}>
-                    {notice.title}
-                  </Link>
-                }
-                source={notice.source}
-                target={notice.target}
-                meta={[notice.regions.join("·") || "전국", notice.type, notice.agency].filter(Boolean).join(" · ")}
-                reason={hasConditions ? reason : undefined}
-                amount={notice.amount}
-                time={notice.closingTime}
-                action={
-                  <Link className={weekly.make} prefetch={false} href={href} aria-label={`${notice.title} 공고 보기`}>
-                    공고 보기
-                  </Link>
-                }
-              />
-            );
-          }}
-        />
-      )}
-      {tab === "upcoming" && (
+      <section className={styles.part} id="open">
+        <header className={reportStyles.header}>
+          <h2>지금 신청할 수 있는 사업{notices && ` ${open.count}개`}</h2>
+          {canReport(conditions) ? (
+            <a
+              className={reportStyles.download}
+              href={`/api/notice-2027?${reportQuery(conditions)}`}
+              download
+              onClick={() => trackSupportMatch("pdf_click")}
+            >
+              맞춤 PDF 받기
+            </a>
+          ) : (
+            <button type="button" className={reportStyles.download} onClick={() => setOpenFilter(region ? "stage" : "region")}>
+              맞춤 PDF 받기
+            </button>
+          )}
+        </header>
+        {!notices && (
+          <div className={weekly.empty}>
+            모집 중인 공고를 불러오지 못했어요.
+            <br />
+            잠시 뒤 새로고침해 주세요.
+          </div>
+        )}
+        {notices && (
+          <MatchList
+            key={`open-${listKey}`}
+            groups={open.groups}
+            renderItem={({ notice, reason }) => {
+              const href = `/support-programs/${encodeURIComponent(notice.id)}`;
+              return (
+                <MatchRow
+                  key={notice.id}
+                  title={
+                    <Link prefetch={false} href={href}>
+                      {notice.title}
+                    </Link>
+                  }
+                  source={notice.source}
+                  target={notice.target}
+                  meta={[notice.regions.join("·") || "전국", notice.type, notice.agency].filter(Boolean).join(" · ")}
+                  reason={hasConditions ? reason : undefined}
+                  amount={notice.amount}
+                  time={notice.closingTime}
+                  action={
+                    <Link className={weekly.make} prefetch={false} href={href} aria-label={`${notice.title} 공고 보기`}>
+                      공고 보기
+                    </Link>
+                  }
+                />
+              );
+            }}
+          />
+        )}
+      </section>
+      <section className={styles.part} id="upcoming">
         <ProgramReportView
           key={listKey}
           conditions={conditions}
+          count={upcomingCount}
           expanded={conditions === initialConditions}
           hasConditions={hasConditions}
           report={report}
-          onMissing={() => setOpenFilter(region ? "stage" : "region")}
         />
-      )}
+      </section>
     </div>
   );
 }

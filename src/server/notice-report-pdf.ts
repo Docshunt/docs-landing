@@ -2,12 +2,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import PDFDocument from "pdfkit";
 
-import type { Conditions, StartupProgram } from "../data/startup-programs-2027/match.ts";
+import { matchPrograms, type Conditions, type StartupProgram } from "../data/startup-programs-2027/match.ts";
+import { matchNotices, withoutOpened, type MatchedNotice, type OpenNotice } from "../data/startup-programs-2027/open-notices.ts";
 import {
   budgetLabel,
   buildReport,
   conditionLabel,
-  NOTICE_PAGES,
   NOTICE_URL,
   officeLabel,
   reportQuery,
@@ -62,6 +62,7 @@ function reportLinks(conditions: Conditions) {
   return {
     home: tag(SITE_URL, "logo"),
     report: tag(report, "report"),
+    notice: ({ id }: OpenNotice) => tag(`${SITE_URL}/support-programs/${encodeURIComponent(id)}`, "notice"),
     program: ({ id }: StartupProgram) => tag(report, "program", `program-${id}`),
     draft: tag(`${APP_URL}/start?mode=basic`, "draft"),
   };
@@ -192,19 +193,58 @@ function draftPanel(doc: Doc, link: string) {
   doc.y = top + 58;
 }
 
+function heading1(doc: Doc, title: string, note: string) {
+  if (!fits(doc, 260)) doc.addPage();
+  else doc.y += 26;
+  write(doc, title, 18, { bold: true, color: COLOR.text });
+  write(doc, note, 9.5, { color: COLOR.hint });
+}
+
+/** 지원 대상이 한 문단을 넘는 공고가 있어 앞부분만 싣는다. 전체는 링크에 있다. */
+const shorten = (text: string) => (text.length > 90 ? `${text.slice(0, 89).trimEnd()}…` : text);
+
+function noticeTable(doc: Doc, matches: readonly MatchedNotice[], linkOf: (notice: OpenNotice) => string) {
+  table(
+    doc,
+    [
+      { title: "마감", width: 84 },
+      { title: "사업", width: 152, bold: true, color: COLOR.accent },
+      { title: "지원대상", width: 126 },
+      { title: "지원금", width: 62 },
+      { title: "기관", width: 83 },
+    ],
+    matches.map(({ notice, reason }) => ({
+      cells: [
+        [notice.closing, notice.closingTime].filter(Boolean).join("\n"),
+        notice.title,
+        [shorten(notice.target ?? ""), reason && `세부조건: ${reason}`].filter(Boolean).join("\n"),
+        notice.amount ?? "",
+        [notice.agency, notice.source].filter(Boolean).join(" · "),
+      ],
+      link: linkOf(notice),
+    })),
+  );
+}
+
+/** `notices`는 모집 중인 공고. 불러오지 못했으면 null */
 export async function renderNoticeReport(
+  notices: readonly OpenNotice[] | null,
   programs: readonly StartupProgram[],
   details: ProgramDetails,
   conditions: Conditions,
   now: Date,
 ): Promise<Buffer> {
-  const report = buildReport(programs, conditions, now);
+  const opened = matchNotices(notices ?? [], conditions, now);
+  const upcoming = withoutOpened(programs, opened);
+  const upcomingCount = matchPrograms(upcoming, conditions).length;
+  const report = buildReport(upcoming, conditions, now);
+  const today = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric" }).format(now);
   const doc = new PDFDocument({
     size: "A4",
     margins: { top: TOP, left: MARGIN, right: MARGIN, bottom: 0 },
     bufferPages: true,
     font: fontPath("regular"),
-    info: { Title: "내게 맞는 2027 창업지원사업", Author: "독스헌트" },
+    info: { Title: "내게 맞는 지원사업", Author: "독스헌트" },
   });
   const chunks: Buffer[] = [];
   const done = new Promise<Buffer>((resolve, reject) => {
@@ -222,12 +262,32 @@ export async function renderNoticeReport(
   doc.link(MARGIN, 22, 112, 28, links.home);
   button(doc, "독스헌트에서 보기", links.report, pageWidth - MARGIN - 118, 21, 118, { fill: "#ffffff", text: COLOR.accent });
   doc.y = 68;
-  write(doc, `내게 맞는 2027 창업지원사업 ${report.fitCount}개`, 22, { bold: true, color: "#ffffff" });
+  write(doc, `내게 맞는 지원사업 ${opened.length + upcomingCount}개`, 22, { bold: true, color: "#ffffff" });
   doc.y += 1;
-  write(doc, `${conditionLabel(conditions)}   |   통합공고 ${NOTICE_PAGES}쪽, 사업 ${programs.length}개에서 골랐어요`, 10, {
+  write(doc, `${conditionLabel(conditions)}   |   ${today} 기준`, 10, {
     color: "#dbe8ff",
   });
   doc.y = BAND_HEIGHT;
+
+  heading1(
+    doc,
+    `지금 신청할 수 있는 사업${notices ? ` ${opened.length}개` : ""}`,
+    !notices
+      ? "모집 중인 공고를 불러오지 못했어요. 독스헌트에서 확인해 주세요."
+      : opened.length > 0
+        ? "마감이 빠른 순서예요. 사업 이름을 누르면 공고가 열려요."
+        : "지금은 조건에 맞는 공고가 없어요.",
+  );
+  if (opened.length > 0) {
+    doc.y += 8;
+    noticeTable(doc, opened, links.notice);
+  }
+
+  heading1(
+    doc,
+    `곧 나올 사업 ${upcomingCount}개`,
+    upcomingCount > 0 ? "2027년 창업지원사업 통합공고에서 골랐어요." : "2027년 창업지원사업 통합공고에는 조건에 맞는 사업이 없어요.",
+  );
 
   if (report.calendar.length > 0) {
     heading(doc, "공고 일정");
@@ -280,7 +340,7 @@ export async function renderNoticeReport(
       doc.y = top + height + 10;
     }
   }
-  draftPanel(doc, links.draft);
+  if (upcomingCount > 0) draftPanel(doc, links.draft);
 
   const rest = report.rest.flatMap(({ items }) => items);
   if (rest.length > 0) {
@@ -334,7 +394,9 @@ export async function renderNoticeReport(
       .font("regular")
       .fontSize(8)
       .fillColor(COLOR.hint)
-      .text("출처: 중소벤처기업부 공고 제2026-693호 (2026.12.24). 일정과 자격은 바뀔 수 있어요.", MARGIN, y, { lineBreak: false })
+      .text(`출처: K-Startup·기업마당·각 기관 공고, 2027 창업지원사업 통합공고. ${today} 기준이며 바뀔 수 있어요.`, MARGIN, y, {
+        lineBreak: false,
+      })
       .text(`독스헌트 docshunt.ai   ${index - start + 1} / ${count}`, doc.page.width - MARGIN - 170, y, {
         width: 170,
         align: "right",
@@ -348,7 +410,7 @@ export async function renderNoticeReport(
     doc
       .fontSize(8.5)
       .fillColor(COLOR.hint)
-      .text("내게 맞는 2027 창업지원사업", pageWidth - MARGIN - 200, 28, { width: 200, align: "right", lineBreak: false });
+      .text("내게 맞는 지원사업", pageWidth - MARGIN - 200, 28, { width: 200, align: "right", lineBreak: false });
   }
   doc.end();
   return done;

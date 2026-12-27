@@ -11,6 +11,7 @@ import {
   whenLabel,
   type ProgramDetails,
 } from "../src/data/startup-programs-2027/report.ts";
+import type { OpenNotice } from "../src/data/startup-programs-2027/open-notices.ts";
 import { renderNoticeReport } from "../src/server/notice-report-pdf.ts";
 
 const read = (name: string) =>
@@ -19,6 +20,7 @@ const programs = read("programs") as StartupProgram[];
 const details = read("details") as ProgramDetails;
 const now = new Date("2026-12-28T10:00:00+09:00");
 const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false, types: [] };
+const notice: OpenNotice = { id: "n1", title: "서울 창업기업 모집", closing: "1월 10일(일)", regions: ["서울"], pre: false, biz: true };
 const districts = (region: string) => districtsOf(programs, region);
 
 test("추린 문서에는 맞는 사업이 빠지거나 겹치지 않는다", () => {
@@ -52,17 +54,23 @@ test("모든 사업에 상세 내용이 있고 공고 시기를 읽을 수 있�
 });
 
 test("PDF에 독스헌트로 가는 링크를 넣는다", async () => {
-  const pdf = (await renderNoticeReport(programs, details, base, now)).toString("latin1");
+  const pdf = (await renderNoticeReport([notice], programs, details, base, now)).toString("latin1");
   const links = [...pdf.matchAll(/\/URI \((.*?)\)/g)].map(([, url = ""]) => url);
   const { picks, rest, checks } = buildReport(programs, base, now);
   const shown = picks.length + rest.flatMap(({ items }) => items).length + checks.length;
   assert.equal(links.filter((url) => /\/match\?.*#program-\d+$/.test(url)).length, shown);
+  assert.equal(links.filter((url) => url.includes("/support-programs/n1?")).length, 1);
   assert.ok(links.some((url) => url.startsWith("https://app.docshunt.ai/start?mode=basic&utm_source=notice_2027_pdf")));
+});
+
+test("모집 중인 공고를 못 불러와도 PDF가 만들어진다", async () => {
+  const pdf = await renderNoticeReport(null, programs, details, base, now);
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
 });
 
 test("조건이 맞는 사업이 없거나 많아도 PDF가 만들어진다", async () => {
   for (const conditions of [base, { ...base, region: "경기", age: null, field: "" as const }, { ...base, age: 99, types: ["인력"] }]) {
-    const pdf = await renderNoticeReport(programs, details, conditions, now);
+    const pdf = await renderNoticeReport([notice], programs, details, conditions, now);
     assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
   }
 });

@@ -1,4 +1,4 @@
-import { yearsOf, type Conditions, type FieldId } from "./match.ts";
+import { yearsOf, type Conditions, type FieldId, type StartupProgram } from "./match.ts";
 
 /** 지금 모집 중인 공고 하나. 서버가 공고 문구를 읽어 비교할 수 있는 값으로 바꿔 보낸다. */
 export type OpenNotice = {
@@ -107,4 +107,14 @@ export function groupByClosing(matches: readonly MatchedNotice[], now: Date): No
 /** 시·군·구 목록에 모집 중인 공고의 지역도 넣는다. */
 export function noticeDistricts(notices: readonly OpenNotice[], region: string) {
   return notices.flatMap(({ regions, districts }) => (regions.length === 1 && regions[0] === region ? (districts ?? []) : []));
+}
+
+const nameKey = (name: string) => name.toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)|20\d\d년도?|[^0-9a-z가-힣]/g, "");
+
+/** 통합공고 사업이 벌써 모집을 시작했으면 모집 중에만 남긴다. 이름이 흔한 사업이 많아 지역까지 같아야 같은 사업으로 본다. */
+export function withoutOpened(programs: readonly StartupProgram[], opened: readonly MatchedNotice[]) {
+  const titles = opened
+    .filter(({ notice }) => !notice.title.includes("2026"))
+    .map(({ notice }) => ({ key: nameKey(notice.title), region: notice.regions.length === 0 ? "전국" : notice.regions.join() }));
+  return programs.filter(({ name, region }) => !titles.some((title) => title.region === region && title.key.includes(nameKey(name))));
 }

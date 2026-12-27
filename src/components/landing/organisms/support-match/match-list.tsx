@@ -3,6 +3,8 @@ import { useState, type ReactNode } from "react";
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import styles from "./support-match.module.css";
 
+/** 아래에 곧 나올 사업이 이어지므로 처음에는 조금만 보인다. */
+const FIRST_SIZE = 10;
 const PAGE_SIZE = 30;
 
 const SOURCE_LOGOS: Record<string, { src: string; width: number; height: number }> = {
@@ -32,7 +34,7 @@ export function MatchRow({ action, amount, meta, reason, source, target, time, t
           {logo ? <img className={styles.logo} {...logo} alt={source} loading="lazy" /> : source && `${source} · `}
           {meta}
         </p>
-        {reason && <p className={styles.reason}>확인 필요: {reason}</p>}
+        {reason && <p className={styles.reason}>세부조건: {reason}</p>}
       </div>
       <div className={weekly.side}>
         {amount && <b>{amount}</b>}
@@ -47,9 +49,9 @@ type Group<Item> = { key: string; title: string; subtitle?: string; isToday?: bo
 
 type MatchListProps<Item> = { groups: ReadonlyArray<Group<Item>>; renderItem: (item: Item) => ReactNode };
 
-/** 묶음 제목은 전체 개수를 보여 주고, 줄은 서른 개씩 늘려 보인다. */
+/** 묶음 제목은 전체 개수를 보여 주고, 줄은 "더 보기"로 늘려 보인다. */
 export function MatchList<Item>({ groups, renderItem }: MatchListProps<Item>) {
-  const [visible, setVisible] = useState(PAGE_SIZE);
+  const [visible, setVisible] = useState(FIRST_SIZE);
   const total = groups.reduce((sum, { items }) => sum + items.length, 0);
 
   if (total === 0) {

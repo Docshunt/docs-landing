@@ -1,7 +1,3 @@
-.report {
-  margin-top: 32px;
-}
-
 .report ul,
 .report dl,
 .report dd,
@@ -18,34 +14,28 @@
   gap: 24px;
 }
 
-.titleRow {
-  display: flex;
-  align-items: center;
-}
-
-/* 누르는 넓이는 44px로 두고 줄 높이는 늘리지 않는다. */
-.titleRow a {
-  display: flex;
+.origin {
+  display: inline-flex;
   height: 44px;
-  flex: none;
   align-items: center;
-  margin: -5px 0 -5px 12px;
-  gap: 6px;
-  color: #8b95a1;
+  color: #6b7684;
+  font-size: 15px;
+  gap: 8px;
+  text-decoration: none;
 }
 
-.titleRow a:hover {
-  color: #4e5968;
+.origin:hover {
+  color: #191f28;
 }
 
-.titleRow img {
+.origin img {
   width: auto;
-  height: 20px;
+  height: 18px;
 }
 
-.titleRow svg {
-  width: 18px;
-  height: 18px;
+.origin svg {
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -60,7 +50,8 @@
   line-height: 21px;
 }
 
-.header h2 {
+.header h2,
+.title {
   margin: 0;
   font-size: 28px;
   font-weight: 700;
@@ -98,6 +89,10 @@
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 32px;
+}
+
+header + section > .sectionTitle {
+  margin-top: 20px;
 }
 
 .sectionTitle span {
@@ -263,10 +258,6 @@
 }
 
 @media (max-width: 760px) {
-  .report {
-    margin-top: 24px;
-  }
-
   .header,
   .draft {
     flex-direction: column;
@@ -274,24 +265,8 @@
     gap: 16px;
   }
 
-  .titleRow img {
-    height: 18px;
-  }
-
-  .header.plain {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .plain .download {
-    height: 44px;
-    padding: 0 14px;
-    border-radius: 12px;
-    font-size: 15px;
-  }
-
-  .header h2 {
+  .header h2,
+  .title {
     font-size: 24px;
     line-height: 34px;
   }

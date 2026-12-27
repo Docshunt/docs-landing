@@ -8,7 +8,6 @@ import {
   canReport,
   NOTICE_URL,
   officeLabel,
-  reportQuery,
   whenLabel,
   type ProgramDetails,
   type ProgramReport,
@@ -80,19 +79,18 @@ type ProgramReportViewProps = {
   conditions: Conditions;
   /** 주소의 #program-번호로 바로 갈 수 있게 모두 펼친다. */
   expanded: boolean;
+  count: number;
   hasConditions: boolean;
   report: ProgramReport;
-  /** 지역이나 업력을 고르지 않고 PDF를 눌렀을 때 */
-  onMissing: () => void;
 };
 
 /** 통합공고에서 내 조건에 맞는 사업만 추린 문서. PDF도 같은 순서로 만든다. */
-export function ProgramReportView({ conditions, expanded, hasConditions, report, onMissing }: ProgramReportViewProps) {
+export function ProgramReportView({ conditions, count, expanded, hasConditions, report }: ProgramReportViewProps) {
   const [details, setDetails] = useState<ProgramDetails>({});
   const [allChecks, setAllChecks] = useState(expanded);
   const ready = canReport(conditions);
   const limit = expanded ? Infinity : ready ? 10 : 5;
-  const { calendar, checks, fitCount, picks, rest } = report;
+  const { calendar, checks, picks, rest } = report;
 
   useEffect(() => {
     let active = true;
@@ -111,47 +109,39 @@ export function ProgramReportView({ conditions, expanded, hasConditions, report,
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
   }, [details, expanded]);
 
-  if (fitCount + checks.length === 0) {
+  const heading = (
+    <header>
+      <h2 className={styles.title}>곧 나올 사업 {count}개</h2>
+      <a className={styles.origin} href={NOTICE_URL} target="_blank" rel="noreferrer" title="원문">
+        <img src="/docshunt-assets/k-startup-logo.png" alt="K-Startup" width={184} height={41} />
+        2027 통합공고
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />
+        </svg>
+      </a>
+    </header>
+  );
+
+  if (count === 0) {
     return (
-      <div className={weekly.empty}>
-        통합공고에는 고른 조건에 맞는 사업이 없어요.
-        <br />
-        조건을 하나 빼고 다시 찾아보세요.
-      </div>
+      <>
+        {heading}
+        <div className={weekly.empty}>
+          통합공고에는 고른 조건에 맞는 사업이 없어요.
+          <br />
+          조건을 하나 빼고 다시 찾아보세요.
+        </div>
+      </>
     );
   }
 
   return (
     <article className={styles.report}>
-      <header className={`${styles.header} ${hasConditions ? "" : styles.plain}`}>
-        <div className={styles.titleRow}>
-          <h2>{hasConditions ? `내게 맞는 사업 ${fitCount}개` : "공고 일정"}</h2>
-          <a href={NOTICE_URL} target="_blank" rel="noreferrer" aria-label="K-Startup 통합공고 원문 새 창으로 열기" title="원문">
-            <img src="/docshunt-assets/k-startup-logo.png" alt="" width={184} height={41} />
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />
-            </svg>
-          </a>
-        </div>
-        {ready ? (
-          <a
-            className={styles.download}
-            href={`/api/notice-2027?${reportQuery(conditions)}`}
-            download
-            onClick={() => trackSupportMatch("pdf_click")}
-          >
-            맞춤 PDF 받기
-          </a>
-        ) : (
-          <button type="button" className={styles.download} onClick={onMissing}>
-            맞춤 PDF 받기
-          </button>
-        )}
-      </header>
+      {heading}
 
       {calendar.length > 0 && (
         <section>
-          {hasConditions && <h2 className={styles.sectionTitle}>공고 일정</h2>}
+          <h2 className={styles.sectionTitle}>공고 일정</h2>
           <dl className={styles.calendar}>
             {calendar.map(({ key, title, items }) => (
               <div key={key}>

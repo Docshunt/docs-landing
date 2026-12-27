@@ -127,7 +127,7 @@ function closingDate(program: SupportProgram, closesAt: number) {
 }
 
 /** `detail`은 아직 못 읽었을 수 있다. 그때는 목록에 있는 지역·분야만으로 고른다. */
-export function toOpenNotice(program: SupportProgram, detail: SupportProgram | undefined): OpenNotice | undefined {
+export function toOpenNotice(program: SupportProgram, detail: Pick<SupportProgram, "conditions"> | undefined): OpenNotice | undefined {
   const title = program.title.trim();
   const condition = (label: string) => detail?.conditions?.find((item) => item.label === label)?.value;
   const target = condition("지원 대상") ?? "";

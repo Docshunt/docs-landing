@@ -1,34 +1,41 @@
-.tabs {
+.jump {
   display: flex;
-  margin-top: 28px;
-  gap: 24px;
+  margin-top: 8px;
+  gap: 20px;
 }
 
-.tabs button {
-  padding: 8px 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: #6b7684;
-  cursor: pointer;
-  font: inherit;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 30px;
-}
-
-.tabs button[aria-pressed="true"] {
-  border-bottom-color: #191f28;
-  color: #191f28;
-  font-weight: 700;
-}
-
-.tabs span {
+.jump a {
+  padding: 10px 0;
+  color: #4e5968;
   font-size: 16px;
   font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
 }
 
-.tabs + div {
+.jump a::after {
+  content: " ↓";
+  color: #8b95a1;
+}
+
+.jump a:hover {
+  color: #191f28;
+}
+
+/* 위에 붙어 있는 메뉴와 조건 줄에 제목이 가리지 않게 한다. */
+.part {
+  scroll-margin-top: 150px;
+}
+
+.part + .part {
+  margin-top: 88px;
+}
+
+.part:first-of-type {
+  margin-top: 32px;
+}
+
+.jump + div {
   margin-top: 12px;
 }
 
@@ -105,17 +112,15 @@ select.control {
 }
 
 @media (max-width: 760px) {
-  .tabs {
-    margin-top: 20px;
-    gap: 20px;
+  .part + .part {
+    margin-top: 72px;
   }
 
-  .tabs button {
-    font-size: 18px;
-    line-height: 28px;
+  .part:first-of-type {
+    margin-top: 24px;
   }
 
-  .tabs + div {
+  .jump + div {
     margin-top: 4px;
   }
 }

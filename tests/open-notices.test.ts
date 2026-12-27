@@ -1,8 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { Conditions } from "../src/data/startup-programs-2027/match.ts";
-import { matchNotice, matchNotices, groupByClosing, type OpenNotice } from "../src/data/startup-programs-2027/open-notices.ts";
+import type { Conditions, StartupProgram } from "../src/data/startup-programs-2027/match.ts";
+import {
+  matchNotice,
+  matchNotices,
+  groupByClosing,
+  withoutOpened,
+  type OpenNotice,
+} from "../src/data/startup-programs-2027/open-notices.ts";
 import { parseAge, parseRegion, parseYears, toOpenNotice } from "../src/server/open-notices-model.ts";
 import type { SupportProgram } from "../src/server/support-programs.ts";
 
@@ -126,4 +132,12 @@ test("마감이 지난 공고는 빼고 마감일로 묶는다", () => {
 test("공고마다 가져온 곳을 알리고 직접 올린 양식은 비워 둔다", () => {
   const sourceOf = (source: string) => toOpenNotice({ ...program, source }, undefined)?.source;
   assert.deepEqual(["bizinfo", "kstartup", "manual_template"].map(sourceOf), ["기업마당", "K-Startup", undefined]);
+});
+
+test("벌써 모집을 시작한 통합공고 사업은 이름과 지역이 같을 때만 뺀다", () => {
+  const programs = [{ name: "청년창업지원센터", region: "서울" }] as StartupProgram[];
+  const left = (title: string, regions: string[]) => withoutOpened(programs, [{ notice: { ...notice, title, regions } }]).length;
+  assert.equal(left("2027년 청년창업지원센터 입주기업 모집", ["서울"]), 0);
+  assert.equal(left("2027년 청년창업지원센터 입주기업 모집", ["경기"]), 1);
+  assert.equal(left("2026년 청년창업지원센터 입주기업 모집", ["서울"]), 1);
 });
