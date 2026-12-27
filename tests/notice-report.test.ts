@@ -34,6 +34,12 @@ test("추린 문서에는 맞는 사업이 빠지거나 겹치지 않는다", ()
   );
 });
 
+test("지역과 업력을 고르기 전에는 추천하지 않고 목록에는 남긴다", () => {
+  const { picks, rest, fitCount } = buildReport(programs, { ...base, stage: "" }, now);
+  assert.equal(picks.length, 0);
+  assert.equal(rest.flatMap(({ items }) => items).length, fitCount);
+});
+
 test("지역과 업력을 골라야 문서를 만든다", () => {
   assert.equal(canReport({ ...base, region: "" }), false);
   assert.equal(canReport({ ...base, stage: "" }), false);

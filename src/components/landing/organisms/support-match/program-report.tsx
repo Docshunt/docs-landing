@@ -7,6 +7,7 @@ import {
   budgetLabel,
   canReport,
   NOTICE_URL,
+  PICK_NOTE,
   officeLabel,
   whenLabel,
   type ProgramDetails,
@@ -160,7 +161,9 @@ export function ProgramReportView({ conditions, count, expanded, hasConditions, 
 
       {picks.length > 0 && (
         <section>
-          <h2 className={styles.sectionTitle}>먼저 볼 사업</h2>
+          <h2 className={styles.sectionTitle}>
+            추천 사업 <span>{PICK_NOTE}</span>
+          </h2>
           <ul className={styles.list}>
             {picks.map((match) => (
               <PickCard key={match.program.id} match={match} details={details} />

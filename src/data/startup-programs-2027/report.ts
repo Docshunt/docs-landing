@@ -20,11 +20,14 @@ export type ProgramDetails = Readonly<Record<string, ProgramDetail>>;
 export const NOTICE_PAGES = 131;
 export const NOTICE_URL = "https://www.k-startup.go.kr/web/s/7GYEpiYhmL";
 const PICK_COUNT = 5;
+/** 추천 기준(`pickScore`)을 화면과 PDF에 알리는 말 */
+export const PICK_NOTE = "사업화 자금·예산 큰 사업 위주";
 
 export type ProgramReport = {
   fitCount: number;
   /** 조건에 맞는 모든 사업의 달별 일정 */
   calendar: ProgramGroup[];
+  /** 추천 사업. 지역과 업력을 고르기 전에는 누구에게나 같아서 비워 둔다. */
   picks: MatchedProgram[];
   /** `picks`를 뺀 나머지 */
   rest: ProgramGroup[];
@@ -57,7 +60,7 @@ export function buildReport(programs: readonly StartupProgram[], conditions: Con
   const picks = fit
     .filter(({ program }) => (program.month ?? "") >= from && program.type !== "행사·네트워킹")
     .sort((a, b) => pickScore(b.program) - pickScore(a.program) || a.program.id - b.program.id)
-    .slice(0, PICK_COUNT)
+    .slice(0, canReport(conditions) ? PICK_COUNT : 0)
     .sort((a, b) => (a.program.month ?? "").localeCompare(b.program.month ?? "") || pickScore(b.program) - pickScore(a.program));
   const picked = new Set(picks.map(({ program }) => program.id));
   return {

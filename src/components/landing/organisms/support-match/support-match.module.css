@@ -13,11 +13,6 @@
   text-decoration: none;
 }
 
-.jump a::after {
-  content: " ↓";
-  color: #8b95a1;
-}
-
 .jump a:hover {
   color: #191f28;
 }

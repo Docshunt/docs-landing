@@ -10,6 +10,7 @@ import {
   conditionLabel,
   NOTICE_URL,
   officeLabel,
+  PICK_NOTE,
   reportQuery,
   whenLabel,
   type ProgramDetails,
@@ -304,7 +305,10 @@ export async function renderNoticeReport(
   }
 
   if (report.picks.length > 0) {
-    heading(doc, "먼저 볼 사업");
+    heading(doc, "추천 사업");
+    doc.y -= 6;
+    write(doc, PICK_NOTE, 9.5, { color: COLOR.hint });
+    doc.y += 6;
     for (const { program } of report.picks) {
       const detail = details[program.id];
       const budget = budgetLabel(program);
