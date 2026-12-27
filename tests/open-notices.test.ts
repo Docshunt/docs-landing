@@ -2,14 +2,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import type { Conditions } from "../src/data/startup-programs-2027/match.ts";
-import { matchNotice, matchNotices, pickNotices, type OpenNotice } from "../src/data/startup-programs-2027/open-notices.ts";
+import { matchNotice, matchNotices, groupByClosing, type OpenNotice } from "../src/data/startup-programs-2027/open-notices.ts";
 import { parseAge, parseRegion, parseYears, toOpenNotice } from "../src/server/open-notices-model.ts";
 import type { SupportProgram } from "../src/server/support-programs.ts";
 
-const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false };
-const notice: OpenNotice = { id: "a", title: "공고", closing: "1월 10일(일) 마감", regions: [], pre: true, biz: true };
-const status = (patch: Partial<OpenNotice>, conditions: Partial<Conditions> = {}) =>
-  matchNotice({ ...notice, ...patch }, { ...base, ...conditions })?.status ?? "none";
+const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false, types: [] };
+const notice: OpenNotice = { id: "a", title: "공고", closing: "1월 10일(일)", regions: [], pre: true, biz: true };
+const status = (patch: Partial<OpenNotice>, conditions: Partial<Conditions> = {}) => {
+  const match = matchNotice({ ...notice, ...patch }, { ...base, ...conditions });
+  return !match ? "none" : match.reason ? "check" : "fit";
+};
 
 const program: SupportProgram = {
   productFileId: "p1",
@@ -31,7 +33,7 @@ test("업력 문구를 비교할 수 있는 값으로 바꾼다", () => {
   assert.deepEqual(parseYears("1년 이상", ""), { pre: false, biz: true, minYears: 1 });
   assert.deepEqual(parseYears("예비창업자", ""), { pre: true, biz: false });
   assert.deepEqual(parseYears("기창업 기업(예비창업자 제외)", ""), { pre: false, biz: true });
-  assert.equal(parseYears("자금별 상이: 7년 미만·7년 이상 등", "중소기업").check, "업력 조건: 자금별 상이: 7년 미만·7년 이상 등");
+  assert.equal(parseYears("자금별 상이: 7년 미만·7년 이상 등", "중소기업").check, "업력(자금별 상이: 7년 미만·7년 이상 등)");
 });
 
 test("업력이 없으면 지원 대상 문구로 예비창업자 여부를 가늠한다", () => {
@@ -46,7 +48,7 @@ test("나이 문구는 확실할 때만 값으로 바꾼다", () => {
   assert.deepEqual(parseAge("만 15~39세"), { ageMin: 15, ageMax: 39 });
   assert.deepEqual(parseAge("만 45세 이하"), { ageMax: 45 });
   assert.deepEqual(parseAge("전체"), {});
-  assert.equal(parseAge("추가지원 대상 만 34세 이하").check, "나이 조건: 추가지원 대상 만 34세 이하");
+  assert.equal(parseAge("추가지원 대상 만 34세 이하").check, "나이(추가지원 대상 만 34세 이하)");
 });
 
 test("지역은 시·도와 시·군·구로 나누고 비어 있으면 다른 문구에서 찾는다", () => {
@@ -61,7 +63,7 @@ test("지역 값이 비어 있고 지역 문구가 길면 문구를 보여 주�
   const text = "일부 신청 경로에 서울 서남권 거주 요건이 적용됩니다.";
   const partial = withConditions({ "지원 대상": "초기 창업기업", 지역: text }, { region: "-" });
   assert.deepEqual(partial?.regions, ["서울"]);
-  assert.equal(partial?.check, `지역 조건: ${text}`);
+  assert.equal(partial?.check, `지역(${text})`);
 });
 
 test("운영할 기관을 뽑는 공고는 뺀다", () => {
@@ -73,7 +75,7 @@ test("운영할 기관을 뽑는 공고는 뺀다", () => {
 test("자격을 아직 못 읽은 공고는 확인이 필요하다고 보여 준다", () => {
   const pending = toOpenNotice(program, undefined);
   assert.ok(pending);
-  assert.equal(matchNotice(pending, base)?.status, "check");
+  assert.equal(matchNotice(pending, base)?.reason, "지원 자격");
 });
 
 test("지역·시기·나이·분야가 다르면 빼고, 시·군·구를 모르면 확인하게 한다", () => {
@@ -92,20 +94,30 @@ test("지역·시기·나이·분야가 다르면 빼고, 시·군·구를 모�
   assert.equal(status({ biz: null }), "check");
 });
 
-test("마감이 지난 공고는 빼고 마감이 가까운 공고는 먼저 볼 공고에 넣지 않는다", () => {
+test("마감이 지난 공고는 빼고 마감일로 묶는다", () => {
   const now = new Date("2026-12-28T10:00:00+09:00");
-  const at = (id: string, date?: string): OpenNotice => ({ ...notice, id, title: id, ...(date && { closesAt: Date.parse(date) }) });
+  const at = (closing: string, date?: string): OpenNotice => ({
+    ...notice,
+    id: closing,
+    closing,
+    ...(date && { closesAt: Date.parse(date) }),
+  });
   const matches = matchNotices(
-    [at("상시"), at("한참", "2027-01-20T18:00:00+09:00"), at("내일", "2026-12-29T18:00:00+09:00"), at("지남", "2026-12-27T18:00:00+09:00")],
+    [
+      at("예산 소진 시까지"),
+      at("1월 20일(수)", "2027-01-20T18:00:00+09:00"),
+      at("12월 28일(월)", "2026-12-28T23:59:00+09:00"),
+      at("12월 27일(일)", "2026-12-27T18:00:00+09:00"),
+    ],
     base,
     now,
   );
   assert.deepEqual(
-    matches.map(({ notice: { id } }) => id),
-    ["내일", "한참", "상시"],
-  );
-  assert.deepEqual(
-    pickNotices(matches, now).map(({ notice: { id } }) => id),
-    ["한참", "상시"],
+    groupByClosing(matches, now).map(({ title, subtitle }) => [title, subtitle]),
+    [
+      ["오늘 마감", "12월 28일(월)"],
+      ["1월 20일(수) 마감", "23일 남음"],
+      ["예산 소진 시까지", undefined],
+    ],
   );
 });

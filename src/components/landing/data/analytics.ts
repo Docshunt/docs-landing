@@ -8,8 +8,8 @@ export function trackLanding(action: LandingAction, { placement, example_index }
   capture(`landing_redesign_${action}`, payload);
 }
 
-/** 고른 조건은 보내지 않고, 결과를 봤는지와 작성으로 넘어갔는지만 센다. */
-export function trackStartupPrograms(action: "submit" | "notice_click" | "prepare_click") {
+/** 고른 조건은 보내지 않고, 조건을 썼는지와 작성으로 넘어갔는지만 센다. */
+export function trackSupportMatch(action: "filter" | "prepare_click") {
   capture(`support_match_${action}`, {});
 }
 

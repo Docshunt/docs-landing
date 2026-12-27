@@ -32,14 +32,27 @@ export const FIELDS = [
 
 /** `years`는 창업한 뒤 꽉 채운 햇수의 시작값이다. 공고의 업력 기준(1·2·3·5·7·10년)이 모두 이 경계에 놓인다. */
 export const STAGES = [
-  { id: "pre", label: "아직 창업 전이에요", short: "예비창업자", years: null },
-  { id: "0", label: "1년 미만", short: "창업 1년 미만", years: 0 },
-  { id: "1", label: "1년 이상 2년 미만", short: "창업 1년 이상", years: 1 },
-  { id: "2", label: "2년 이상 3년 미만", short: "창업 2년 이상", years: 2 },
-  { id: "3", label: "3년 이상 5년 미만", short: "창업 3년 이상", years: 3 },
-  { id: "5", label: "5년 이상 7년 미만", short: "창업 5년 이상", years: 5 },
-  { id: "7", label: "7년 이상 10년 미만", short: "창업 7년 이상", years: 7 },
-  { id: "10", label: "10년 이상", short: "창업 10년 이상", years: 10 },
+  { id: "pre", label: "예비창업자", years: null },
+  { id: "0", label: "1년 미만", years: 0 },
+  { id: "1", label: "1~2년", years: 1 },
+  { id: "2", label: "2~3년", years: 2 },
+  { id: "3", label: "3~5년", years: 3 },
+  { id: "5", label: "5~7년", years: 5 },
+  { id: "7", label: "7~10년", years: 7 },
+  { id: "10", label: "10년 이상", years: 10 },
+] as const;
+
+export const SUPPORT_TYPES = [
+  "사업화 자금",
+  "R&D",
+  "융자·보증",
+  "투자·IR",
+  "판로·마케팅",
+  "해외 진출",
+  "공간·입주",
+  "교육·멘토링",
+  "행사·네트워킹",
+  "인력",
 ] as const;
 
 export type StageId = (typeof STAGES)[number]["id"];
@@ -81,77 +94,67 @@ export type StartupProgram = {
   excludeRegions?: string[];
 };
 
+/** 고르지 않은 조건은 빈 값이고, 비교하지 않는다. */
 export type Conditions = {
   region: string;
   district: string;
-  stage: StageId;
-  age: number;
-  field: FieldId;
+  stage: StageId | "";
+  age: number | null;
+  field: FieldId | "";
   restart: boolean;
+  types: readonly string[];
 };
 
-export type MatchedProgram = { program: StartupProgram; status: "fit" | "check"; reason: string };
+/** `reason`은 직접 확인해야 하는 조건이다. 없으면 고른 조건에 모두 맞는다. */
+export type MatchedProgram = { program: StartupProgram; reason?: string };
 
-function ageLabel({ ageMin, ageMax, youth }: StartupProgram) {
-  if (ageMin && ageMax) return `만 ${ageMin}~${ageMax}세`;
-  if (ageMax) return `만 ${ageMax}세 이하`;
-  if (ageMin) return `만 ${ageMin}세 이상`;
-  return youth ? "청년" : "";
+export function yearsOf(stage: Conditions["stage"]) {
+  return STAGES.find(({ id }) => id === stage)?.years ?? null;
 }
 
-function fitReason(program: StartupProgram, isPre: boolean) {
-  const { minYears, maxYears } = program;
-  const stage = isPre
-    ? "예비창업자"
-    : minYears && maxYears
-      ? `창업 ${minYears}~${maxYears}년 기업`
-      : maxYears
-        ? `창업 ${maxYears}년 이내 기업`
-        : minYears
-          ? `창업 ${minYears}년 이상 기업`
-          : "창업기업";
-  return [ageLabel(program), program.restart ? `재창업 ${stage}` : stage].filter(Boolean).join(", ");
-}
-
-/** 조건에 맞지 않으면 null. 하나라도 직접 확인할 조건이 있으면 `check`다. */
+/** 조건에 맞지 않으면 null */
 export function matchProgram(program: StartupProgram, conditions: Conditions): MatchedProgram | null {
-  const { region, district, stage, age, field, restart } = conditions;
-  const years = STAGES.find(({ id }) => id === stage)?.years ?? null;
-  const isPre = years === null;
+  const { region, district, stage, age, field, restart, types } = conditions;
+  const years = yearsOf(stage);
   const checks: string[] = [];
 
-  if (program.region !== "전국" && program.region !== region) return null;
-  if (program.excludeRegions?.includes(region)) return null;
-  if (isPre ? !program.pre : !program.biz) return null;
-  if (program.restart && !restart) return null;
-  if (program.fields?.length && !program.fields.includes(field)) return null;
+  if (types.length > 0 && !types.includes(program.type)) return null;
+  if (region && program.region !== "전국" && program.region !== region) return null;
+  if (region && program.excludeRegions?.includes(region)) return null;
+  if (field && program.fields?.length && !program.fields.includes(field)) return null;
 
-  if (!isPre) {
+  if (stage) {
+    if (stage === "pre" ? !program.pre : !program.biz) return null;
+    if (program.restart && !restart) return null;
+  }
+  if (years !== null) {
     if (program.minYears && years < program.minYears) return null;
     if (program.maxYears && years >= program.maxYears) {
       if (!program.newIndustryYears || years >= program.newIndustryYears) return null;
-      checks.push(`신산업 분야면 ${program.newIndustryYears}년까지 가능해요`);
+      checks.push(`신산업 분야만 ${program.newIndustryYears}년까지`);
     }
-    if (program.early && years >= 3) checks.push("초기 창업 기준을 확인해 주세요");
-    else if (!program.maxYears && !program.minYears && years >= 7) checks.push("업력 제한이 있는지 확인해 주세요");
+    if (program.early && years >= 3) checks.push("초기 창업 기준");
+    else if (!program.maxYears && !program.minYears && years >= 7) checks.push("업력 제한");
   }
 
-  if (program.ageMin && age < program.ageMin) return null;
-  if (program.ageMax && age > program.ageMax) return null;
-  if (program.youth && age > 39) {
-    if (age > 49) return null;
-    checks.push("청년 나이 기준을 확인해 주세요");
+  if (age !== null) {
+    if (program.ageMin && age < program.ageMin) return null;
+    if (program.ageMax && age > program.ageMax) return null;
+    if (program.youth && age > 39) {
+      if (age > 49) return null;
+      checks.push("청년 나이 기준");
+    }
   }
 
-  if (program.district && program.district !== district) {
+  if (region && program.district && program.district !== district) {
     if (district && program.districtOnly) return null;
-    checks.push(program.districtOnly ? `${program.district}에 있어야 해요` : `${program.district} 밖에서도 가능한지 확인해 주세요`);
+    checks.push(program.districtOnly ? `${program.district} 소재` : `${program.district} 외 지역 가능 여부`);
   }
 
-  const known = (!isPre && program.checkBusiness) || program.check;
+  const known = (years !== null && program.checkBusiness) || program.check;
   if (known) checks.unshift(known);
   const [reason] = checks;
-  return reason ? { program, status: "check", reason } : { program, status: "fit", reason: fitReason(program, isPre) };
+  return { program, ...(reason && { reason }) };
 }
 
 export function matchPrograms(programs: readonly StartupProgram[], conditions: Conditions) {
@@ -190,43 +193,22 @@ function byScore(a: MatchedProgram, b: MatchedProgram) {
   return score(b) - score(a) || a.program.id - b.program.id;
 }
 
-/** 조건이 맞고 앞으로 넉 달 안에 공고가 나올 사업 중 먼저 준비할 것을 고른다. */
-export function pickPrograms(matches: readonly MatchedProgram[], now: Date, count = 3) {
-  const from = upcomingMonth(now);
-  const [year = 0, month = 1] = from.split("-").map(Number);
-  const until = new Date(Date.UTC(year, month + 2, 1)).toISOString().slice(0, 7);
-  return matches
-    .filter(({ status, program }) => status === "fit" && program.month && program.month >= from && program.month <= until)
-    .filter(({ program }) => program.type !== "행사·네트워킹")
-    .sort(byScore)
-    .slice(0, count)
-    .sort((a, b) => (a.program.month ?? "").localeCompare(b.program.month ?? "") || byScore(a, b));
-}
-
 export type ProgramGroup = { key: string; title: string; items: MatchedProgram[] };
 
 export function monthLabel(month: string) {
   return `${Number(month.slice(5))}월`;
 }
 
+/** 공고가 나올 달 순서로 묶고, 이미 나왔을 것과 시기를 모르는 것은 뒤에 둔다. */
 export function groupByMonth(matches: readonly MatchedProgram[], now: Date): ProgramGroup[] {
   const from = upcomingMonth(now);
   const groups = new Map<string, MatchedProgram[]>();
   for (const match of matches) {
     const { month } = match.program;
-    const key = !month ? "z" : month < from ? "0" : month;
+    const key = !month ? "수시·미정" : month < from ? "이미 공고됐을 수 있음" : month;
     groups.set(key, [...(groups.get(key) ?? []), match]);
   }
   return [...groups]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([key, items]) => ({
-      key,
-      title:
-        key === "0"
-          ? "이미 열렸을 수 있어요"
-          : key === "z"
-            ? "수시로 뽑거나 아직 미정이에요"
-            : `${monthLabel(key)}에 공고가 나올 예정이에요`,
-      items: items.sort(byScore),
-    }));
+    .sort(([a], [b]) => a.localeCompare(b, "en"))
+    .map(([key, items]) => ({ key, title: /^\d/.test(key) ? `${monthLabel(key)} 공고 예정` : key, items: items.sort(byScore) }));
 }

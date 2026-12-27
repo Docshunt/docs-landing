@@ -58,7 +58,7 @@ export function parseYears(value: string | undefined, target: string): Eligibili
   }
   if (BUSINESS_ONLY.test(value)) return { pre: false, biz: true };
   const audience = audienceOf(target);
-  return { pre: PRE.test(value) && !PRE_REJECTED.test(value) ? true : audience.pre, biz: audience.biz, check: `업력 조건: ${value}` };
+  return { pre: PRE.test(value) && !PRE_REJECTED.test(value) ? true : audience.pre, biz: audience.biz, check: `업력(${value})` };
 }
 
 export function parseAge(value: string | undefined): Pick<OpenNotice, "ageMin" | "ageMax" | "check"> {
@@ -67,7 +67,7 @@ export function parseAge(value: string | undefined): Pick<OpenNotice, "ageMin" |
   if (range) return { ageMin: Number(range[1]), ageMax: Number(range[2]) };
   const single = value.match(/^만 (\d+)세 (이상|이하)$/);
   if (single) return single[2] === "이상" ? { ageMin: Number(single[1]) } : { ageMax: Number(single[1]) };
-  return { check: `나이 조건: ${value}` };
+  return { check: `나이(${value})` };
 }
 
 const REGION_HINT = new RegExp(`(?:^|[\\s[(])(${[...REGIONS, "전남", "광주"].join("|")})(?=$|[\\s\\])·,]|도|시|에|내)`);
@@ -122,7 +122,7 @@ function isForInstitution(title: string, target: string) {
 
 /** 반년 안에 끝나면 연도를 뺀다. */
 function closingDate(program: SupportProgram, closesAt: number) {
-  const date = formatSupportProgramDeadline(program) ?? "";
+  const date = formatSupportProgramDeadline({ deadline: program.deadline, deadlineDateOnly: true }) ?? "";
   return closesAt - Date.now() < 180 * 86_400_000 ? date.replace(/^\d+년 /, "") : date;
 }
 
@@ -145,11 +145,11 @@ export function toOpenNotice(program: SupportProgram, detail: SupportProgram | u
   const isAnywhere = region.regions.length === 0;
   const regionCheck =
     regionText && !regionText.startsWith("국내") && (!known || (isUnlisted && regionText.length > 10))
-      ? `지역 조건: ${regionText}`
+      ? `지역(${regionText})`
       : isAnywhere && type === "공간·입주"
-        ? "입주할 곳의 위치를 확인해 주세요"
+        ? "입주 위치"
         : undefined;
-  const check = detail ? (regionCheck ?? yearsCheck ?? ageCheck) : "공고에서 지원 자격을 확인해 주세요";
+  const check = detail ? (regionCheck ?? yearsCheck ?? ageCheck) : "지원 자격";
   const deadline = parseDeadlineKst(program.deadline, program.deadlineDateOnly);
   const fields = parseFields(program.businessFields, target);
   const agency = program.organizingAgency?.trim();
@@ -163,9 +163,8 @@ export function toOpenNotice(program: SupportProgram, detail: SupportProgram | u
     ...(amount && amount !== "-" && { amount }),
     ...(target && { target }),
     ...(deadline && { closesAt: deadline.epochMs }),
-    closing: deadline
-      ? `${closingDate(program, deadline.epochMs)} 마감`
-      : (program.applicationPeriodLabel ?? "마감일은 공고에서 확인해 주세요"),
+    closing: deadline ? closingDate(program, deadline.epochMs) : (program.applicationPeriodLabel ?? "마감일 미정"),
+    ...(deadline?.timeLabel && { closingTime: deadline.timeLabel }),
     ...region,
     ...(fields && { fields }),
     ...eligibility,

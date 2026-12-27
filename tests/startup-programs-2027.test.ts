@@ -7,9 +7,9 @@ import {
   groupByMonth,
   matchProgram,
   matchPrograms,
-  pickPrograms,
   REGIONS,
   STAGES,
+  SUPPORT_TYPES,
   upcomingMonth,
   type Conditions,
   type StartupProgram,
@@ -18,13 +18,14 @@ import {
 const programs = JSON.parse(
   readFileSync(new URL("../src/data/startup-programs-2027/programs.json", import.meta.url), "utf8"),
 ) as StartupProgram[];
-const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false };
+const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false, types: [] };
 const now = new Date("2026-12-28T10:00:00+09:00");
 
 function status(name: string, patch: Partial<Conditions> = {}) {
   const program = programs.find((item) => item.name === name);
   assert.ok(program, name);
-  return matchProgram(program, { ...base, ...patch })?.status ?? "none";
+  const match = matchProgram(program, { ...base, ...patch });
+  return !match ? "none" : match.reason ? "check" : "fit";
 }
 
 test("모든 사업의 지역·분야·업력 기준이 화면에서 고를 수 있는 값이다", () => {
@@ -77,34 +78,32 @@ test("시·군·구를 고르지 않으면 확인 필요, 다른 곳이면 제�
   assert.equal(status("창업 첫걸음 지원사업"), "none");
 });
 
-test("먼저 준비할 사업은 조건이 맞고 곧 공고가 나오는 것만 공고 순서로 고른다", () => {
-  const picks = pickPrograms(matchPrograms(programs, base), now);
-  assert.deepEqual(
-    picks.map(({ program }) => program.name),
-    ["초기창업패키지", "창업중심대학", "청년창업사관학교"],
-  );
-  const later = pickPrograms(matchPrograms(programs, base), new Date("2027-03-02T10:00:00+09:00"));
-  assert.ok(later.length > 0 && later.every(({ program, status: fit }) => fit === "fit" && (program.month ?? "") >= "2027-03"));
+test("아무 조건도 고르지 않으면 모두 보인다", () => {
+  const none: Conditions = { region: "", district: "", stage: "", age: null, field: "", restart: false, types: [] };
+  assert.equal(matchPrograms(programs, none).length, programs.length);
+  assert.ok(matchPrograms(programs, { ...none, types: ["R&D"] }).every(({ program }) => program.type === "R&D"));
 });
 
-test("지난 달 공고는 이미 열렸을 수 있다고 묶고 미정은 맨 뒤에 둔다", () => {
+test("달 순서로 묶고 이미 나왔을 것과 미정은 뒤에 둔다", () => {
   assert.equal(upcomingMonth(new Date("2027-01-15T10:00:00+09:00")), "2027-01");
   assert.equal(upcomingMonth(new Date("2027-01-31T10:00:00+09:00")), "2027-02");
   const matches = matchPrograms(programs, base);
   const groups = groupByMonth(matches, now);
-  assert.equal(groups[0]?.title, "이미 열렸을 수 있어요");
-  assert.equal(groups.at(-1)?.key, "z");
+  assert.equal(groups[0]?.title, "1월 공고 예정");
+  assert.deepEqual(
+    groups
+      .slice(-2)
+      .map(({ key }) => key)
+      .sort(),
+    ["수시·미정", "이미 공고됐을 수 있음"],
+  );
   assert.equal(
     groups.reduce((sum, { items }) => sum + items.length, 0),
     matches.length,
   );
 });
 
-test("어느 지역이든 예비창업자와 창업기업에게 먼저 준비할 사업이 나온다", () => {
-  for (const region of REGIONS) {
-    for (const stage of ["pre", "0", "3", "5"] as const) {
-      const picks = pickPrograms(matchPrograms(programs, { ...base, region, stage, field: "etc" }), now);
-      assert.ok(picks.length > 0, `${region} ${stage}`);
-    }
-  }
+test("지원 종류는 모두 고를 수 있는 값이다", () => {
+  const types = new Set<string>(SUPPORT_TYPES);
+  assert.ok(programs.every(({ type }) => types.has(type)));
 });

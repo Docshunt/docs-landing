@@ -1,0 +1,78 @@
+import { useState, type ReactNode } from "react";
+
+import weekly from "../weekly-notices/weekly-notices-section.module.css";
+import styles from "./support-match.module.css";
+
+const PAGE_SIZE = 30;
+
+type MatchRowProps = {
+  action: ReactNode;
+  amount?: string | undefined;
+  meta: string;
+  reason?: string | undefined;
+  target?: string | undefined;
+  time?: string | undefined;
+  title: ReactNode;
+};
+
+export function MatchRow({ action, amount, meta, reason, target, time, title }: MatchRowProps) {
+  return (
+    <li className={weekly.item}>
+      <div className={weekly.txt}>
+        <h3 className={weekly.itemTitle}>{title}</h3>
+        {target && <p className={weekly.who}>{target}</p>}
+        <p className={weekly.meta}>{meta}</p>
+        {reason && <p className={styles.reason}>확인 필요: {reason}</p>}
+      </div>
+      <div className={weekly.side}>
+        {amount && <b>{amount}</b>}
+        {time && <span>{time}</span>}
+      </div>
+      {action}
+    </li>
+  );
+}
+
+type Group<Item> = { key: string; title: string; subtitle?: string; isToday?: boolean; items: readonly Item[] };
+
+type MatchListProps<Item> = { groups: ReadonlyArray<Group<Item>>; renderItem: (item: Item) => ReactNode };
+
+/** 묶음 제목은 전체 개수를 보여 주고, 줄은 서른 개씩 늘려 보인다. */
+export function MatchList<Item>({ groups, renderItem }: MatchListProps<Item>) {
+  const [visible, setVisible] = useState(PAGE_SIZE);
+  const total = groups.reduce((sum, { items }) => sum + items.length, 0);
+
+  if (total === 0) {
+    return (
+      <div className={weekly.empty}>
+        고른 조건에 맞는 공고가 없어요.
+        <br />
+        조건을 하나 빼고 다시 찾아보세요.
+      </div>
+    );
+  }
+
+  const starts = groups.map((_, index) => groups.slice(0, index).reduce((sum, { items }) => sum + items.length, 0));
+  return (
+    <>
+      {groups.map(({ key, title, subtitle, isToday, items }, index) => {
+        const room = visible - (starts[index] ?? 0);
+        return room > 0 ? (
+          <section className={`${weekly.day} ${isToday ? weekly.dayToday : ""}`} key={key}>
+            <h2 className={weekly.dayHeading}>
+              {title}
+              {subtitle && <span>{subtitle}</span>}
+              <em>{items.length}</em>
+            </h2>
+            <ul className={weekly.list}>{items.slice(0, room).map(renderItem)}</ul>
+          </section>
+        ) : null;
+      })}
+      {total > visible && (
+        <button type="button" className={styles.more} onClick={() => setVisible((count) => count + PAGE_SIZE)}>
+          더 보기 <span>{total - visible}</span>
+        </button>
+      )}
+    </>
+  );
+}
