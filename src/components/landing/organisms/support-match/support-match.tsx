@@ -91,11 +91,11 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
               download
               onClick={() => trackSupportMatch("pdf_click")}
             >
-              맞춤 PDF 받기
+              사업 {count}개 PDF로 받기
             </a>
           ) : (
             <button type="button" className={reportStyles.download} onClick={() => setOpenFilter(region ? "stage" : "region")}>
-              맞춤 PDF 받기
+              조건 고르고 PDF 받기
             </button>
           )}
         </header>
