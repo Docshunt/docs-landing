@@ -97,24 +97,16 @@ select.control {
 }
 
 .source {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   margin-top: 20px;
   padding: 18px 20px;
   border-radius: 16px;
   background: #f2f4f6;
-  gap: 16px;
 }
 
 .source p {
-  min-width: 0;
+  display: flex;
+  align-items: center;
   margin: 0;
-}
-
-.source strong,
-.source span {
-  display: block;
 }
 
 .source strong {
@@ -125,22 +117,36 @@ select.control {
 }
 
 .source span {
+  display: block;
   margin-top: 2px;
   color: #6b7684;
   font-size: 14px;
   line-height: 21px;
 }
 
+/* 누르는 넓이는 44px로 두고 줄 높이는 늘리지 않는다. */
 .source a {
   display: flex;
-  min-height: 44px;
-  flex: none;
+  width: 44px;
+  height: 44px;
   align-items: center;
-  color: #1b5fd0;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  justify-content: center;
+  margin: -10px 0 -10px -8px;
+  color: #8b95a1;
+}
+
+.source a:hover {
+  color: #4e5968;
+}
+
+.source svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
 }
 
 @media (max-width: 760px) {

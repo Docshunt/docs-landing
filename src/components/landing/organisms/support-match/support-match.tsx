@@ -123,11 +123,13 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
           <div className={styles.source}>
             <p>
               <strong>2027년 창업지원사업 통합공고</strong>
-              <span>중소벤처기업부 · 2026년 12월 24일 발표 · 일정과 자격은 바뀔 수 있어요</span>
+              <a href={NOTICE_URL} target="_blank" rel="noreferrer" aria-label="통합공고 원문 새 창으로 열기" title="원문">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />
+                </svg>
+              </a>
             </p>
-            <a href={NOTICE_URL} target="_blank" rel="noreferrer">
-              원문 보기
-            </a>
+            <span>중소벤처기업부 · 2026년 12월 24일 발표 · 일정과 자격은 바뀔 수 있어요</span>
           </div>
           <MatchList
             key={`upcoming-${listKey}`}
@@ -143,10 +145,10 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
                   <a
                     className={weekly.make}
                     href={landingStartUrl(APP_URL, "")}
-                    aria-label={`${program.name} 미리 준비`}
+                    aria-label={`${program.name} 초안 만들기`}
                     onClick={() => trackSupportMatch("prepare_click")}
                   >
-                    미리 준비
+                    초안 만들기
                   </a>
                 }
               />
