@@ -102,8 +102,9 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
                     {notice.title}
                   </Link>
                 }
+                source={notice.source}
                 target={notice.target}
-                meta={[notice.regions.join("·") || "전국", notice.type, notice.agency, notice.source].filter(Boolean).join(" · ")}
+                meta={[notice.regions.join("·") || "전국", notice.type, notice.agency].filter(Boolean).join(" · ")}
                 reason={hasConditions ? reason : undefined}
                 amount={notice.amount}
                 time={notice.closingTime}

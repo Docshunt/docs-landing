@@ -5,19 +5,27 @@ import styles from "./support-match.module.css";
 
 const PAGE_SIZE = 30;
 
+const SOURCE_LOGOS: Record<string, { src: string; width: number; height: number }> = {
+  "K-Startup": { src: "/docshunt-assets/k-startup-logo.png", width: 184, height: 41 },
+  기업마당: { src: "/docshunt-assets/bizinfo-logo.png", width: 120, height: 44 },
+};
+
 type MatchRowProps = {
   action: ReactNode;
   amount?: string | undefined;
   meta: string;
   reason?: string | undefined;
+  source?: string | undefined;
   target?: string | undefined;
   time?: string | undefined;
   title: ReactNode;
 };
 
-export function MatchRow({ action, amount, meta, reason, target, time, title }: MatchRowProps) {
+export function MatchRow({ action, amount, meta, reason, source, target, time, title }: MatchRowProps) {
+  const logo = source ? SOURCE_LOGOS[source] : undefined;
   return (
-    <li className={weekly.item}>
+    <li className={`${weekly.item} ${styles.notice}`}>
+      <div className={styles.logo}>{logo ? <img {...logo} alt={source} loading="lazy" /> : source}</div>
       <div className={weekly.txt}>
         <h3 className={weekly.itemTitle}>{title}</h3>
         {target && <p className={weekly.who}>{target}</p>}
