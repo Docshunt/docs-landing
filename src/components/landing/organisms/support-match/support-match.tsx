@@ -15,7 +15,7 @@ import { MatchFilters } from "./match-filters";
 import { MatchList, MatchRow } from "./match-list";
 import styles from "./support-match.module.css";
 
-const NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=180009";
+const NOTICE_URL = "https://www.k-startup.go.kr/web/s/7GYEpiYhmL";
 const EMPTY: Conditions = { region: "", district: "", stage: "", age: null, field: "", restart: false, types: [] };
 
 type SupportMatchProps = {
@@ -66,7 +66,7 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
           모집 중 {notices && <span>{open.count}</span>}
         </button>
         <button type="button" aria-pressed={tab === "upcoming"} onClick={() => setTab("upcoming")}>
-          공고 예정 <span>{upcoming.count}</span>
+          2027 통합공고 <span>{upcoming.count}</span>
         </button>
       </div>
 
@@ -120,6 +120,15 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
       )}
       {tab === "upcoming" && (
         <>
+          <div className={styles.source}>
+            <p>
+              <strong>2027년 창업지원사업 통합공고</strong>
+              <span>중소벤처기업부 · 2026년 12월 24일 발표 · 일정과 자격은 바뀔 수 있어요</span>
+            </p>
+            <a href={NOTICE_URL} target="_blank" rel="noreferrer">
+              원문 보기
+            </a>
+          </div>
           <MatchList
             key={`upcoming-${listKey}`}
             groups={upcoming.groups}
@@ -143,13 +152,6 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
               />
             )}
           />
-          <p className={styles.source}>
-            출처:{" "}
-            <a href={NOTICE_URL} target="_blank" rel="noreferrer">
-              2027년 창업지원사업 통합공고
-            </a>
-            (중소벤처기업부, 2026년 12월 24일). 일정과 자격은 바뀔 수 있어요.
-          </p>
         </>
       )}
     </div>
