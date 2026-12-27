@@ -9,7 +9,7 @@ export function trackLanding(action: LandingAction, { placement, example_index }
 }
 
 /** 고른 조건은 보내지 않고, 조건을 썼는지와 작성으로 넘어갔는지만 센다. */
-export function trackSupportMatch(action: "filter" | "prepare_click") {
+export function trackSupportMatch(action: "filter" | "pdf_click" | "prepare_click") {
   capture(`support_match_${action}`, {});
 }
 

@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+import { districtsOf, matchPrograms, type Conditions, type StartupProgram } from "../src/data/startup-programs-2027/match.ts";
+import {
+  buildReport,
+  canReport,
+  parseReportQuery,
+  reportQuery,
+  whenLabel,
+  type ProgramDetails,
+} from "../src/data/startup-programs-2027/report.ts";
+import { renderNoticeReport } from "../src/server/notice-report-pdf.ts";
+
+const read = (name: string) =>
+  JSON.parse(readFileSync(new URL(`../src/data/startup-programs-2027/${name}.json`, import.meta.url), "utf8")) as unknown;
+const programs = read("programs") as StartupProgram[];
+const details = read("details") as ProgramDetails;
+const now = new Date("2026-12-28T10:00:00+09:00");
+const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false, types: [] };
+const districts = (region: string) => districtsOf(programs, region);
+
+test("추린 문서에는 맞는 사업이 빠지거나 겹치지 않는다", () => {
+  const report = buildReport(programs, base, now);
+  const ids = [...report.picks, ...report.rest.flatMap(({ items }) => items), ...report.checks].map(({ program }) => program.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(ids.length, matchPrograms(programs, base).length);
+  assert.equal(report.fitCount, ids.length - report.checks.length);
+  assert.ok(
+    ["초기창업패키지", "창업중심대학", "청년창업사관학교"].every((name) => report.picks.some(({ program }) => program.name === name)),
+  );
+});
+
+test("지역과 업력을 골라야 문서를 만든다", () => {
+  assert.equal(canReport({ ...base, region: "" }), false);
+  assert.equal(canReport({ ...base, stage: "" }), false);
+  assert.equal(canReport({ ...base, age: null, field: "" }), true);
+});
+
+test("PDF 주소에 실은 조건이 그대로 돌아오고 모르는 값은 받지 않는다", () => {
+  const conditions: Conditions = { ...base, district: "서초구", restart: true, types: ["사업화 자금", "R&D"] };
+  assert.deepEqual(parseReportQuery(new URLSearchParams(reportQuery(conditions)), districts), conditions);
+  assert.equal(parseReportQuery(new URLSearchParams("region=없음&stage=2"), districts), undefined);
+  assert.equal(parseReportQuery(new URLSearchParams("region=서울&stage=2&age=abc"), districts), undefined);
+  assert.equal(parseReportQuery(new URLSearchParams("region=서울&stage=2&district=<b>"), districts)?.district, "");
+});
+
+test("모든 사업에 상세 내용이 있고 공고 시기를 읽을 수 있다", () => {
+  assert.ok(programs.every(({ id }) => details[id]));
+  assert.ok(programs.every((program) => !/[’']\s*2[67]\./.test(whenLabel(program))));
+});
+
+test("조건이 맞는 사업이 없거나 많아도 PDF가 만들어진다", async () => {
+  for (const conditions of [base, { ...base, region: "경기", age: null, field: "" as const }, { ...base, age: 99, types: ["인력"] }]) {
+    const pdf = await renderNoticeReport(programs, details, conditions, now);
+    assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+  }
+});

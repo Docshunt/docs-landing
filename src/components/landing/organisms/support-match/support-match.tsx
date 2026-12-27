@@ -4,18 +4,17 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { trackSupportMatch } from "@/components/landing/data/analytics";
-import { landingStartUrl } from "@/components/landing/data/start-url";
-import { districtsOf, groupByMonth, matchPrograms, type Conditions } from "@/data/startup-programs-2027/match";
+import { districtsOf, matchPrograms, type Conditions } from "@/data/startup-programs-2027/match";
 import { groupByClosing, matchNotices, noticeDistricts, type OpenNotice } from "@/data/startup-programs-2027/open-notices";
 import { STARTUP_PROGRAMS } from "@/data/startup-programs-2027/programs";
-import { APP_URL } from "@/seo/metadata";
+import { buildReport, canReport, NOTICE_PAGES, NOTICE_URL } from "@/data/startup-programs-2027/report";
 
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import { MatchFilters } from "./match-filters";
 import { MatchList, MatchRow } from "./match-list";
+import { ProgramReportView } from "./program-report";
 import styles from "./support-match.module.css";
 
-const NOTICE_URL = "https://www.k-startup.go.kr/web/s/7GYEpiYhmL";
 const EMPTY: Conditions = { region: "", district: "", stage: "", age: null, field: "", restart: false, types: [] };
 
 type SupportMatchProps = {
@@ -31,13 +30,13 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
   const { region, stage, age, field, types } = conditions;
   const hasConditions = Boolean(region || stage || age !== null || field || types.length > 0);
 
-  const { open, upcoming } = useMemo(() => {
+  const { open, report, upcomingCount } = useMemo(() => {
     const now = new Date(nowMs);
     const openMatches = matchNotices(notices ?? [], conditions, now);
-    const upcomingMatches = matchPrograms(STARTUP_PROGRAMS, conditions);
     return {
       open: { count: openMatches.length, groups: groupByClosing(openMatches, now) },
-      upcoming: { count: upcomingMatches.length, groups: groupByMonth(upcomingMatches, now) },
+      report: buildReport(STARTUP_PROGRAMS, conditions, now),
+      upcomingCount: matchPrograms(STARTUP_PROGRAMS, conditions).length,
     };
   }, [conditions, notices, nowMs]);
   const districts = useMemo(
@@ -50,7 +49,7 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
     [notices, region],
   );
 
-  const count = tab === "open" ? open.count : upcoming.count;
+  const count = tab === "open" ? open.count : upcomingCount;
   const listKey = JSON.stringify(conditions);
 
   return (
@@ -58,7 +57,7 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
       <h1 className={weekly.title}>
         내게 맞는
         <br />
-        지원사업 <em>{open.count + upcoming.count}개</em>
+        지원사업 <em>{open.count + upcomingCount}개</em>
       </h1>
 
       <div className={styles.tabs} role="group" aria-label="모집 상태">
@@ -66,7 +65,7 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
           모집 중 {notices && <span>{open.count}</span>}
         </button>
         <button type="button" aria-pressed={tab === "upcoming"} onClick={() => setTab("upcoming")}>
-          2027 통합공고 <span>{upcoming.count}</span>
+          2027 통합공고 <span>{upcomingCount}</span>
         </button>
       </div>
 
@@ -74,7 +73,7 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
         conditions={conditions}
         districts={districts}
         hasConditions={hasConditions}
-        resultLabel={count ? `공고 ${count}개 보기` : "맞는 공고가 없어요"}
+        resultLabel={count ? `${tab === "open" ? "공고" : "사업"} ${count}개 보기` : "맞는 공고가 없어요"}
         onChange={(patch) => {
           if (!hasConditions) trackSupportMatch("filter");
           setConditions((current) => ({ ...current, ...patch }));
@@ -131,29 +130,15 @@ export function SupportMatch({ notices, now: nowMs }: SupportMatchProps) {
             </p>
             <span>중소벤처기업부 · 2026년 12월 24일 발표 · 일정과 자격은 바뀔 수 있어요</span>
           </div>
-          <MatchList
-            key={`upcoming-${listKey}`}
-            groups={upcoming.groups}
-            renderItem={({ program, reason }) => (
-              <MatchRow
-                key={program.id}
-                title={program.name}
-                target={program.target}
-                meta={[...new Set([program.region, program.type, program.agency])].join(" · ")}
-                reason={hasConditions ? reason : undefined}
-                action={
-                  <a
-                    className={weekly.make}
-                    href={landingStartUrl(APP_URL, "")}
-                    aria-label={`${program.name} 초안 만들기`}
-                    onClick={() => trackSupportMatch("prepare_click")}
-                  >
-                    초안 만들기
-                  </a>
-                }
-              />
-            )}
-          />
+          {canReport(conditions) ? (
+            <ProgramReportView key={listKey} conditions={conditions} report={report} />
+          ) : (
+            <div className={weekly.empty}>
+              지역과 업력을 고르면 {NOTICE_PAGES}쪽 통합공고에서
+              <br />
+              내게 맞는 사업만 추려 드려요.
+            </div>
+          )}
         </>
       )}
     </div>

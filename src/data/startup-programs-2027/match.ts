@@ -205,7 +205,7 @@ export function groupByMonth(matches: readonly MatchedProgram[], now: Date): Pro
   const groups = new Map<string, MatchedProgram[]>();
   for (const match of matches) {
     const { month } = match.program;
-    const key = !month ? "수시·미정" : month < from ? "이미 공고됐을 수 있음" : month;
+    const key = !month ? "수시·미정" : month < from ? "지난 일정" : month;
     groups.set(key, [...(groups.get(key) ?? []), match]);
   }
   return [...groups]

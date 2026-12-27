@@ -95,7 +95,7 @@ test("달 순서로 묶고 이미 나왔을 것과 미정은 뒤에 둔다", () 
       .slice(-2)
       .map(({ key }) => key)
       .sort(),
-    ["수시·미정", "이미 공고됐을 수 있음"],
+    ["수시·미정", "지난 일정"],
   );
   assert.equal(
     groups.reduce((sum, { items }) => sum + items.length, 0),

@@ -5,6 +5,9 @@ const appOrigin = new URL(process.env.NEXT_PUBLIC_APP_ORIGIN ?? "https://app.doc
 const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   output: "standalone",
+  // 통합공고 PDF는 글꼴과 pdfkit의 자료 파일을 실행 중에 읽는다.
+  serverExternalPackages: ["pdfkit"],
+  outputFileTracingIncludes: { "/api/notice-2027": ["./src/server/fonts/*.ttf", "./node_modules/pdfkit/js/**/*"] },
   async redirects() {
     return [
       { source: "/reset_pw", destination: `${appOrigin}/reset_pw`, permanent: true },
