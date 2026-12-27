@@ -142,14 +142,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
         )}
       </section>
       <section className={styles.part} id="upcoming">
-        <ProgramReportView
-          key={listKey}
-          conditions={conditions}
-          count={upcomingCount}
-          expanded={conditions === initialConditions}
-          hasConditions={hasConditions}
-          report={report}
-        />
+        <ProgramReportView key={listKey} count={upcomingCount} expanded={conditions === initialConditions} report={report} />
       </section>
     </div>
   );
