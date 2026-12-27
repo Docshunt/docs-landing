@@ -24,12 +24,14 @@ type MatchRowProps = {
 export function MatchRow({ action, amount, meta, reason, source, target, time, title }: MatchRowProps) {
   const logo = source ? SOURCE_LOGOS[source] : undefined;
   return (
-    <li className={`${weekly.item} ${styles.notice}`}>
-      <div className={styles.logo}>{logo ? <img {...logo} alt={source} loading="lazy" /> : source}</div>
+    <li className={weekly.item}>
       <div className={weekly.txt}>
         <h3 className={weekly.itemTitle}>{title}</h3>
         {target && <p className={weekly.who}>{target}</p>}
-        <p className={weekly.meta}>{meta}</p>
+        <p className={weekly.meta}>
+          {logo ? <img className={styles.logo} {...logo} alt={source} loading="lazy" /> : source && `${source} · `}
+          {meta}
+        </p>
         {reason && <p className={styles.reason}>확인 필요: {reason}</p>}
       </div>
       <div className={weekly.side}>
