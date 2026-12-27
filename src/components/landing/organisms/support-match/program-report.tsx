@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 
 import { trackSupportMatch } from "@/components/landing/data/analytics";
 import { landingStartUrl } from "@/components/landing/data/start-url";
-import type { MatchedProgram, ProgramGroup } from "@/data/startup-programs-2027/match";
+import { upcomingMonth, type MatchedProgram, type ProgramGroup } from "@/data/startup-programs-2027/match";
+import type { MatchedNotice } from "@/data/startup-programs-2027/open-notices";
 import {
   budgetLabel,
   NOTICE_URL,
@@ -15,10 +17,11 @@ import {
 import { APP_URL } from "@/seo/metadata";
 
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
+import { dayLabel, kstDate, MonthCalendar } from "./month-calendar";
 import styles from "./program-report.module.css";
 
 const VISIBLE_ROWS = 10;
-const MONTHS = Array.from({ length: 12 }, (_, index) => `2027-${String(index + 1).padStart(2, "0")}`);
+const isMonth = (key: string) => /^\d/.test(key);
 
 function PickCard({ match: { program }, details }: { match: MatchedProgram; details: ProgramDetails }) {
   const detail = details[program.id];
@@ -90,35 +93,29 @@ function MonthRows({ group, details, expanded, pickedIds }: MonthRowsProps) {
   );
 }
 
-const groupName = ({ title }: ProgramGroup) => title.replace(" 공고 예정", "");
+const groupName = ({ key, title }: ProgramGroup) => (isMonth(key) ? `${title.replace(" 공고 예정", "")}에 나올 사업` : title);
 
-type YearCalendarProps = { groups: readonly ProgramGroup[]; selected: string; onSelect: (key: string) => void };
-
-/** 통합공고에는 공고 날짜가 달까지만 있어 열두 달로 보여 준다. 달이 없는 묶음은 아래에 따로 둔다. */
-function YearCalendar({ groups, selected, onSelect }: YearCalendarProps) {
+function ClosingRows({ date, matches }: { date: string; matches: readonly MatchedNotice[] }) {
   return (
-    <>
-      <div className={styles.year} role="group" aria-label="2027년 공고 월">
-        {MONTHS.map((key) => {
-          const size = groups.find((group) => group.key === key)?.items.length ?? 0;
-          return (
-            <button key={key} type="button" aria-pressed={selected === key} disabled={size === 0} onClick={() => onSelect(key)}>
-              <strong>{Number(key.slice(5))}월</strong>
-              <span>{size > 0 ? `${size}개` : "–"}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div className={styles.others} role="group" aria-label="달이 정해지지 않은 공고">
-        {groups
-          .filter(({ key }) => !MONTHS.includes(key))
-          .map((group) => (
-            <button key={group.key} type="button" aria-pressed={selected === group.key} onClick={() => onSelect(group.key)}>
-              {groupName(group)} <span>{group.items.length}개</span>
-            </button>
-          ))}
-      </div>
-    </>
+    <section className={styles.month} aria-live="polite">
+      <h3>
+        {dayLabel(date)} 마감 <span>{matches.length}개</span>
+      </h3>
+      <ul className={styles.list}>
+        {matches.map(({ notice }) => (
+          <li className={styles.row} key={notice.id}>
+            <h4>
+              <Link prefetch={false} href={`/support-programs/${encodeURIComponent(notice.id)}`}>
+                {notice.title}
+              </Link>
+            </h4>
+            <p className={styles.meta}>
+              {[notice.closingTime, notice.regions.join("·") || "전국", notice.amount, notice.agency].filter(Boolean).join(" · ")}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -126,16 +123,31 @@ type ProgramReportViewProps = {
   /** 주소의 #program-번호로 바로 갈 수 있게 모두 펼친다. */
   expanded: boolean;
   count: number;
+  now: number;
+  /** 모집 중인 공고. 달력에 마감일을 표시한다. */
+  opened: readonly MatchedNotice[];
   report: ProgramReport;
 };
 
 /** 통합공고에서 내 조건에 맞는 사업만 추린 문서. PDF도 같은 순서로 만든다. */
-export function ProgramReportView({ count, expanded, report }: ProgramReportViewProps) {
+export function ProgramReportView({ count, expanded, now, opened, report }: ProgramReportViewProps) {
   const [details, setDetails] = useState<ProgramDetails>({});
   const [allChecks, setAllChecks] = useState(expanded);
-  const [month, setMonth] = useState("");
+  const [month, setMonth] = useState(() => upcomingMonth(new Date(now)));
+  // 고른 날짜나 달이 없는 묶음. 비어 있으면 보고 있는 달의 사업을 보여 준다.
+  const [selected, setSelected] = useState("");
   const { calendar, checks, picks } = report;
-  const group = calendar.find(({ key }) => key === month) ?? calendar[0];
+  const group = calendar.find(({ key }) => key === (selected || month));
+  const closings = useMemo(() => {
+    const days = new Map<string, MatchedNotice[]>();
+    for (const match of opened) {
+      if (!match.notice.closesAt) continue;
+      const date = kstDate(match.notice.closesAt);
+      days.set(date, [...(days.get(date) ?? []), match]);
+    }
+    return days;
+  }, [opened]);
+  const selectedClosings = closings.get(selected);
   const pickedIds = new Set(picks.map(({ program }) => program.id));
 
   useEffect(() => {
@@ -147,7 +159,8 @@ export function ProgramReportView({ count, expanded, report }: ProgramReportView
       (module) => {
         if (!active) return;
         setDetails(module.default);
-        if (linkedMonth) setMonth(linkedMonth);
+        if (isMonth(linkedMonth)) setMonth(linkedMonth);
+        else setSelected(linkedMonth);
       },
       () => undefined,
     );
@@ -207,13 +220,34 @@ export function ProgramReportView({ count, expanded, report }: ProgramReportView
         </section>
       )}
 
-      {group && (
-        <section>
-          <h2 className={styles.sectionTitle}>공고 일정</h2>
-          <YearCalendar groups={calendar} selected={group.key} onSelect={setMonth} />
+      <section>
+        <h2 className={styles.sectionTitle}>공고 일정</h2>
+        <MonthCalendar
+          closings={closings}
+          month={month}
+          now={now}
+          selectedDay={selected}
+          onDay={setSelected}
+          onMonth={(next) => {
+            setMonth(next);
+            setSelected("");
+          }}
+        />
+        <div className={styles.others} role="group" aria-label="달이 정해지지 않은 공고">
+          {calendar
+            .filter(({ key }) => !isMonth(key))
+            .map(({ key, title, items }) => (
+              <button key={key} type="button" aria-pressed={selected === key} onClick={() => setSelected(selected === key ? "" : key)}>
+                {title} <span>{items.length}개</span>
+              </button>
+            ))}
+        </div>
+        {selectedClosings && <ClosingRows date={selected} matches={selectedClosings} />}
+        {!selectedClosings && group && (
           <MonthRows key={group.key} group={group} details={details} expanded={expanded} pickedIds={pickedIds} />
-        </section>
-      )}
+        )}
+        {!selectedClosings && !group && <p className={styles.none}>{Number(month.slice(5))}월에 나올 사업이 없어요.</p>}
+      </section>
 
       <aside className={styles.draft}>
         <p>공고가 나오기 전에 사업계획서 초안부터 만들어 두세요</p>

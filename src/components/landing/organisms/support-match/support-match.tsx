@@ -38,7 +38,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
     const openMatches = matchNotices(notices ?? [], conditions, now);
     const upcoming = withoutOpened(STARTUP_PROGRAMS, openMatches);
     return {
-      open: { count: openMatches.length, groups: groupByClosing(openMatches, now) },
+      open: { matches: openMatches, count: openMatches.length, groups: groupByClosing(openMatches, now) },
       report: buildReport(upcoming, conditions, now),
       upcomingCount: matchPrograms(upcoming, conditions).length,
     };
@@ -142,7 +142,14 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
         )}
       </section>
       <section className={styles.part} id="upcoming">
-        <ProgramReportView key={listKey} count={upcomingCount} expanded={conditions === initialConditions} report={report} />
+        <ProgramReportView
+          key={listKey}
+          count={upcomingCount}
+          expanded={conditions === initialConditions}
+          now={nowMs}
+          opened={open.matches}
+          report={report}
+        />
       </section>
     </div>
   );

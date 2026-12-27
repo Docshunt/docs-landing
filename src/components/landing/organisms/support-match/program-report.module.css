@@ -91,66 +91,10 @@ header + section > .sectionTitle {
   font-weight: 500;
 }
 
-.year {
-  display: grid;
-  margin-top: 16px;
-  gap: 8px;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.year button {
-  display: flex;
-  height: 80px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 12px 14px;
-  border: 0;
-  border-radius: 14px;
-  background: #f2f4f6;
-  color: #191f28;
-  cursor: pointer;
-  font: inherit;
-}
-
-.year strong {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
-}
-
-.year span {
-  color: #4e5968;
-  font-size: 15px;
-  line-height: 22px;
-}
-
-.year button:not(:disabled):hover {
-  background: #e5e8eb;
-}
-
-.year button:disabled {
-  background: #f9fafb;
-  cursor: default;
-}
-
-.year button:disabled > * {
-  color: #b0b8c1;
-}
-
-.year button[aria-pressed="true"],
-.year button[aria-pressed="true"]:hover {
-  background: #1e6df6;
-}
-
-.year button[aria-pressed="true"] > * {
-  color: #fff;
-}
-
 .others {
   display: flex;
   flex-wrap: wrap;
-  margin-top: 8px;
+  margin-top: 16px;
   gap: 8px;
 }
 
@@ -311,6 +255,21 @@ header + section > .sectionTitle {
   line-height: 26px;
 }
 
+.row h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.row h4 a:hover {
+  color: #1b64da;
+}
+
+.report .none {
+  margin-top: 24px;
+  color: #6b7684;
+  font-size: 15px;
+}
+
 .row p {
   margin-top: 3px;
   color: #333d4b;
@@ -357,16 +316,6 @@ header + section > .sectionTitle {
     margin-top: 40px;
     font-size: 20px;
     line-height: 30px;
-  }
-
-  .year {
-    gap: 6px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .year button {
-    height: 68px;
-    padding: 9px 12px;
   }
 
   .pick dl > div {

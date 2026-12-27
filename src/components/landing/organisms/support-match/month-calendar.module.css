@@ -1,0 +1,166 @@
+.calendar {
+  margin-top: 12px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.nav h3 {
+  min-width: 132px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+
+.nav button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #4e5968;
+  cursor: pointer;
+  place-items: center;
+}
+
+.nav button:not(:disabled):hover {
+  background: #f2f4f6;
+}
+
+.nav button:disabled {
+  color: #d1d6db;
+  cursor: default;
+}
+
+.nav svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekday {
+  padding: 8px;
+  color: #6b7684;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.weekday:first-child {
+  color: #e42939;
+}
+
+.days {
+  border-top: 1px solid #e5e8eb;
+}
+
+.day {
+  display: flex;
+  min-width: 0;
+  height: 112px;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 6px;
+  border: 0;
+  border-bottom: 1px solid #f2f4f6;
+  background: none;
+  color: #6b7684;
+  font: inherit;
+  gap: 2px;
+  text-align: left;
+}
+
+button.day {
+  color: #191f28;
+  cursor: pointer;
+}
+
+button.day:hover {
+  background: #f9fafb;
+}
+
+button.day[aria-pressed="true"] {
+  border-radius: 12px;
+  background: #e8f1ff;
+}
+
+.number,
+.today {
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  line-height: 26px;
+  text-align: center;
+}
+
+.today {
+  border-radius: 50%;
+  background: #191f28;
+  color: #fff;
+}
+
+.count {
+  padding: 0 4px;
+  color: #1b64da;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.count b {
+  font-weight: 700;
+}
+
+.name {
+  overflow: hidden;
+  padding: 0 4px;
+  color: #4e5968;
+  font-size: 13px;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .weekday {
+    padding: 6px 0;
+    text-align: center;
+  }
+
+  .day {
+    height: 72px;
+    align-items: center;
+    padding: 4px 0;
+  }
+
+  .count {
+    padding: 0;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  .count b {
+    display: block;
+    font-size: 13px;
+  }
+
+  .name {
+    display: none;
+  }
+}
