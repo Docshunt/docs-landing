@@ -61,7 +61,7 @@ export const earlyStartupPackageGuide: GuidePage = {
   sections: [
     {
       id: "2027",
-      heading: "2027년에 정해진 것과 모집공고에서 확인할 것",
+      heading: "2027년 계획(안)과 2026년 조건",
       blocks: [
         {
           type: "table",
