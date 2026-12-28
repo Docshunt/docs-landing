@@ -67,6 +67,8 @@ export type StartupProgram = {
   minYears?: number;
   maxYears?: number;
   newIndustryYears?: number;
+  /** 업력이 기준을 벗어나도 지원할 수 있는 유형이 있을 때 확인할 조건. `until`년부터는 그 유형도 지원할 수 없다. */
+  outsideYears?: { until?: number; check: string };
   /** '초기 창업자'라고만 적혀 있고 햇수가 없다. */
   early?: boolean;
   ageMin?: number;
@@ -119,6 +121,7 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
   const years = STAGES.find(({ id }) => id === stage)?.years ?? null;
   const isPre = years === null;
   const checks: string[] = [];
+  let outsideCheck = "";
 
   if (program.region !== "전국" && program.region !== region) return null;
   if (program.excludeRegions?.includes(region)) return null;
@@ -127,8 +130,15 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
   if (program.fields?.length && !program.fields.includes(field)) return null;
 
   if (!isPre) {
-    if (program.minYears && years < program.minYears) return null;
-    if (program.maxYears && years >= program.maxYears) {
+    const { outsideYears } = program;
+    const tooEarly = years < (program.minYears ?? 0);
+    const tooLate = years >= (program.maxYears ?? Infinity);
+    if ((tooEarly || tooLate) && outsideYears) {
+      if (years >= (outsideYears.until ?? Infinity)) return null;
+      outsideCheck = outsideYears.check;
+    } else if (tooEarly) {
+      return null;
+    } else if (tooLate) {
       if (!program.newIndustryYears || years >= program.newIndustryYears) return null;
       checks.push(`신산업 분야면 ${program.newIndustryYears}년까지 가능해요`);
     }
@@ -148,7 +158,7 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
     checks.push(program.districtOnly ? `${program.district}에 있어야 해요` : `${program.district} 밖에서도 가능한지 확인해 주세요`);
   }
 
-  const known = (!isPre && program.checkBusiness) || program.check;
+  const known = outsideCheck || (!isPre && program.checkBusiness) || program.check;
   if (known) checks.unshift(known);
   const [reason] = checks;
   return reason ? { program, status: "check", reason } : { program, status: "fit", reason: fitReason(program, isPre) };

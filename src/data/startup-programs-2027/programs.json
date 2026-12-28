@@ -260,6 +260,7 @@
     "pre": true,
     "biz": true,
     "maxYears": 5,
+    "outsideYears": { "check": "5년이 넘었으면 사회적기업을 준비하는 법인이어야 해요" },
     "check": "사회적기업을 준비하는 팀인지 확인해 주세요"
   },
   {
@@ -334,7 +335,8 @@
     "budget": 67.57,
     "pre": true,
     "biz": true,
-    "maxYears": 7,
+    "maxYears": 3,
+    "outsideYears": { "until": 7, "check": "사회적기업 유형만 7년 미만까지 지원할 수 있어요" },
     "fields": ["cult"]
   },
   {
@@ -629,7 +631,6 @@
     "budget": 520.0,
     "pre": false,
     "biz": true,
-    "maxYears": 5,
     "check": "최근 5년 투자 유치 50억 원 이상이어야 해요"
   },
   {
@@ -759,7 +760,7 @@
     "month": "2027-02",
     "target": "창업도시 내 소재하거나 이전을 희망하는 업력 7년 이내 창업기업(신산업은 10년 이내)",
     "budget": 1225.0,
-    "pre": true,
+    "pre": false,
     "biz": true,
     "maxYears": 7,
     "newIndustryYears": 10,
@@ -832,7 +833,8 @@
     "budget": 32.0,
     "pre": false,
     "biz": true,
-    "youth": true
+    "youth": true,
+    "check": "지역 제한이 있는지 확인해 주세요"
   },
   {
     "id": 68,
@@ -1856,7 +1858,7 @@
     "pre": true,
     "biz": true,
     "district": "울진군",
-    "maxYears": 3,
+    "maxYears": 7,
     "check": "울진군 제안공모에 뽑힌 아이디어여야 해요"
   },
   {
@@ -5210,7 +5212,9 @@
     "budget": 6.3,
     "pre": true,
     "biz": true,
-    "maxYears": 7
+    "minYears": 1,
+    "maxYears": 7,
+    "outsideYears": { "until": 7, "check": "창업 1년 미만도 되는지 확인해 주세요" }
   },
   {
     "id": 365,

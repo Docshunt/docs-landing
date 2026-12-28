@@ -21,10 +21,18 @@ const programs = JSON.parse(
 const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false };
 const now = new Date("2026-12-28T10:00:00+09:00");
 
-function status(name: string, patch: Partial<Conditions> = {}) {
-  const program = programs.find((item) => item.name === name);
+function find(name: string, list: readonly StartupProgram[] = programs) {
+  const program = list.find((item) => item.name === name);
   assert.ok(program, name);
-  return matchProgram(program, { ...base, ...patch })?.status ?? "none";
+  return program;
+}
+
+function reason(name: string, patch: Partial<Conditions> = {}) {
+  return matchProgram(find(name), { ...base, ...patch })?.reason;
+}
+
+function status(name: string, patch: Partial<Conditions> = {}) {
+  return matchProgram(find(name), { ...base, ...patch })?.status ?? "none";
 }
 
 test("모든 사업의 지역·분야·업력 기준이 화면에서 고를 수 있는 값이다", () => {
@@ -36,7 +44,7 @@ test("모든 사업의 지역·분야·업력 기준이 화면에서 고를 수 
     assert.ok(regions.has(program.region), program.name);
     assert.ok(program.pre || program.biz, program.name);
     assert.ok(program.fields?.every((field) => fields.has(field)) ?? true, program.name);
-    for (const years of [program.minYears, program.maxYears, program.newIndustryYears]) {
+    for (const years of [program.minYears, program.maxYears, program.newIndustryYears, program.outsideYears?.until]) {
       assert.ok(!years || boundaries.has(years) || program.check, `${program.name} ${years}`);
     }
   }
@@ -107,4 +115,63 @@ test("어느 지역이든 예비창업자와 창업기업에게 먼저 준비할
       assert.ok(picks.length > 0, `${region} ${stage}`);
     }
   }
+});
+
+/** 업력 구간마다 기대하는 결과를 한 번에 본다. */
+function byStage(name: string, patch: Partial<Conditions> = {}) {
+  return Object.fromEntries(STAGES.map(({ id }) => [id, status(name, { ...patch, stage: id })]));
+}
+
+test("스포츠산업 창업기업 육성 지원: 3년 미만은 맞고, 3~7년은 사회적기업 유형인지 확인한다", () => {
+  const name = "스포츠산업 창업기업 육성 지원";
+  const expected = { pre: "fit", 0: "fit", 1: "fit", 2: "fit", 3: "check", 5: "check", 7: "none", 10: "none" };
+  assert.deepEqual(byStage(name, { field: "cult" }), expected);
+  assert.equal(reason(name, { field: "cult", stage: "2" }), "창업 3년 이내 기업");
+  assert.match(reason(name, { field: "cult", stage: "3" }) ?? "", /사회적기업 유형만/);
+  const picks = pickPrograms(matchPrograms(programs, { ...base, field: "cult", stage: "3" }), now);
+  assert.ok(picks.every(({ program }) => program.name !== name));
+});
+
+test("창업도시 조성 프로젝트: 예비창업자는 빼고 신산업은 10년까지 확인한다", () => {
+  const expected = { pre: "none", 0: "check", 1: "check", 2: "check", 3: "check", 5: "check", 7: "check", 10: "none" };
+  assert.deepEqual(byStage("창업도시 조성 프로젝트"), expected);
+});
+
+test("청년 IP바우처: 바로 맞는다고 하지 않고 지역 제한을 확인하게 한다", () => {
+  assert.equal(status("청년 IP바우처 지원"), "check");
+  assert.match(reason("청년 IP바우처 지원") ?? "", /지역 제한/);
+  assert.equal(status("청년 IP바우처 지원", { stage: "pre" }), "none");
+  assert.equal(status("청년 IP바우처 지원", { age: 50 }), "none");
+});
+
+test("강원 로컬벤처기업 육성사업: 예비와 1~7년은 맞고 1년 미만은 확인한다", () => {
+  const expected = { pre: "fit", 0: "check", 1: "fit", 2: "fit", 3: "fit", 5: "fit", 7: "none", 10: "none" };
+  assert.deepEqual(byStage("강원 로컬벤처기업 육성사업", { region: "강원" }), expected);
+  assert.match(reason("강원 로컬벤처기업 육성사업", { region: "강원", stage: "0" }) ?? "", /1년 미만/);
+});
+
+test("유니콘브릿지: 업력과 상관없이 최근 5년 투자 유치액을 확인한다", () => {
+  const expected = { pre: "none", 0: "check", 1: "check", 2: "check", 3: "check", 5: "check", 7: "check", 10: "check" };
+  assert.deepEqual(byStage("유니콘브릿지"), expected);
+  assert.match(reason("유니콘브릿지", { stage: "10" }) ?? "", /투자 유치 50억/);
+});
+
+test("사회적기업 창업지원: 5년이 넘으면 법인인지 확인한다", () => {
+  const expected = { pre: "check", 0: "check", 1: "check", 2: "check", 3: "check", 5: "check", 7: "check", 10: "check" };
+  assert.deepEqual(byStage("사회적기업 창업지원"), expected);
+  assert.doesNotMatch(reason("사회적기업 창업지원", { stage: "3" }) ?? "", /법인/);
+  assert.match(reason("사회적기업 창업지원", { stage: "5" }) ?? "", /법인/);
+});
+
+test("울진군 제안공모: 3~7년 기업도 보인다", () => {
+  const expected = { pre: "check", 0: "check", 1: "check", 2: "check", 3: "check", 5: "check", 7: "none", 10: "none" };
+  assert.deepEqual(byStage("제안공모 채택자 창업 지원사업", { region: "경북", district: "울진군" }), expected);
+});
+
+test("업력 예외가 있어도 나이와 시·군·구 조건은 그대로 거른다", () => {
+  const program = { ...find("스포츠산업 창업기업 육성 지원"), ageMax: 39, district: "안동시", districtOnly: true };
+  const conditions: Conditions = { ...base, field: "cult", stage: "3", district: "안동시" };
+  assert.equal(matchProgram(program, conditions)?.status, "check");
+  assert.equal(matchProgram(program, { ...conditions, age: 40 }), null);
+  assert.equal(matchProgram(program, { ...conditions, district: "구미시" }), null);
 });
