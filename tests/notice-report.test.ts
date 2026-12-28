@@ -73,11 +73,23 @@ test("PDF에 독스헌트로 가는 링크를 넣는다", async () => {
   assert.ok(links.some((url) => url.startsWith("https://app.docshunt.ai/start?mode=basic&utm_source=notice_2027_pdf")));
 });
 
-test("독스헌트 소개는 맞는 사업이 있든 없든 PDF 끝에 한 번 들어간다", async () => {
-  const count = async (conditions: Conditions) =>
-    (await renderNoticeReport([], programs, details, conditions, now)).toString("latin1").split("utm_content=intro").length - 1;
-  assert.equal(await count(base), 1);
-  assert.equal(await count({ ...base, age: 99, types: ["인력"] }), 1);
+test("독스헌트 소개는 맞는 사업이 있든 없든 PDF 마지막 장에만 들어간다", async () => {
+  for (const conditions of [base, { ...base, age: 99, types: ["인력"] }]) {
+    const pdf = (await renderNoticeReport([], programs, details, conditions, now)).toString("latin1");
+    const objects = new Map([...pdf.matchAll(/(?:^|\n)(\d+) 0 obj\n(.*?)\nendobj/gs)].map(([, id = "", body = ""]) => [id, body]));
+    const refs = (text = "") => [...text.matchAll(/(\d+) 0 R/g)].map(([, id = ""]) => id);
+    const pages = refs([...objects.values()].map((body) => /\/Kids \[(.*?)\]/s.exec(body)?.[1]).find(Boolean));
+    const withIntro = pages.filter((page) =>
+      refs(/\/Annots \[(.*?)\]/s.exec(objects.get(page) ?? "")?.[1]).some((id) => {
+        const annotation = objects.get(id) ?? "";
+        const action = objects.get(/\/A (\d+) 0 R/.exec(annotation)?.[1] ?? "") ?? "";
+        return `${annotation}${action}`.includes("utm_content=intro");
+      }),
+    );
+    assert.ok(pages.length > 1);
+    assert.deepEqual(withIntro, pages.slice(-1));
+    assert.equal(pdf.split("utm_content=intro").length - 1, 1);
+  }
 });
 
 test("모집 중인 공고를 못 불러와도 PDF가 만들어진다", async () => {
