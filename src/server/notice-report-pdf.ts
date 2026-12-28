@@ -84,6 +84,7 @@ function reportLinks(conditions: Conditions) {
     notice: ({ id }: OpenNotice) => tag(`${SITE_URL}/support-programs/${encodeURIComponent(id)}`, "notice"),
     program: ({ id }: StartupProgram) => tag(report, "program", `program-${id}`),
     draft: tag(`${APP_URL}/start?mode=basic`, "draft"),
+    intro: tag(`${APP_URL}/start?mode=basic`, "intro"),
   };
 }
 
@@ -266,7 +267,7 @@ function button(doc: Doc, label: string, link: string, x: number, y: number, wid
   doc.link(x, y, width, 30, link);
 }
 
-function draftPanel(doc: Doc, link: string) {
+function panel(doc: Doc, title: string, note: string, action: { label: string; link: string; width: number }) {
   if (!fits(doc, 70)) doc.addPage();
   else doc.y += 10;
   const top = doc.y;
@@ -276,13 +277,16 @@ function draftPanel(doc: Doc, link: string) {
     .font("bold")
     .fontSize(11.5)
     .fillColor(COLOR.text)
-    .text("공고가 나오기 전에 사업계획서 초안부터 만들어 두세요", MARGIN + 16, top + 14, { lineBreak: false });
+    .text(title, MARGIN + 16, top + 14, { lineBreak: false });
   doc
     .font("regular")
     .fontSize(9)
     .fillColor(COLOR.hint)
-    .text("독스헌트가 질문 몇 개로 사업계획서 초안을 써 드려요.", MARGIN + 16, top + 32, { lineBreak: false });
-  button(doc, "초안 만들기", link, MARGIN + width - 116, top + 14, 100, { fill: COLOR.brand, text: "#ffffff" });
+    .text(note, MARGIN + 16, top + 32, { lineBreak: false });
+  button(doc, action.label, action.link, MARGIN + width - action.width - 16, top + 14, action.width, {
+    fill: COLOR.brand,
+    text: "#ffffff",
+  });
   doc.y = top + 58;
 }
 
@@ -443,10 +447,14 @@ export async function renderNoticeReport(
       doc.y = top + height + 10;
     }
   }
-  if (upcomingCount > 0) draftPanel(doc, links.draft);
 
   const rest = report.rest.flatMap(({ items }) => items);
   if (rest.length > 0) {
+    panel(doc, "공고가 나오기 전에 사업계획서 초안부터 만들어 두세요", "독스헌트가 질문 몇 개로 사업계획서 초안을 써 드려요.", {
+      label: "초안 만들기",
+      link: links.draft,
+      width: 100,
+    });
     heading(doc, `${report.picks.length > 0 ? "그 밖에 맞는 사업" : "맞는 사업"} ${rest.length}개`);
     entries(
       doc,
@@ -464,9 +472,14 @@ export async function renderNoticeReport(
     );
   }
 
-  if (rest.length > 0) {
+  // PDF만 전달받은 사람도 독스헌트가 무엇인지 알 수 있게 끝에 한 번 소개한다.
+  if (opened.length + upcomingCount > 0) {
     doc.y += 10;
-    draftPanel(doc, links.draft);
+    panel(doc, "마음에 드는 공고를 찾으셨나요?", "독스헌트에서 공고를 고르면 사업계획서 초안을 써드려요.", {
+      label: "독스헌트에서 초안 만들기",
+      link: links.intro,
+      width: 150,
+    });
   }
 
   // 출처는 글이 끝난 자리에 한 번만 적는다. 자리가 모자라면 쪽을 늘리지 않고 쪽 번호 바로 위에 둔다.
