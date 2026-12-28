@@ -45,7 +45,10 @@ export function SampleWritingGuide() {
           <dt>사업추진 일정(전체 사업단계)</dt>
           <dd>첫해에는 한 지역에서 시제품을 검증한다. 예약 취소율이 5% 이하로 3개월간 유지되면 이듬해 인접 지역 두 곳으로 넓힌다.</dd>
         </dl>
-        <GuideLink href="/guides/early-startup-package#form" label="초기창업패키지 양식과 작성 항목 보기" />
+        <GuideLink
+          href="/guides/early-startup-package#full-example"
+          label="일반현황부터 팀 구성까지 채운 초기창업패키지 사업계획서 예시 보기"
+        />
         <a
           href="https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176019"
           target="_blank"
@@ -66,7 +69,10 @@ export function SampleWritingGuide() {
           <dt>3-2-3 달성 방안</dt>
           <dd>지역 숙소 100곳을 모집하고 관광 안내소와 제휴해 11월 말까지 숙소당 평균 20건의 예약을 성사시킨다.</dd>
         </dl>
-        <GuideLink href="/guides/youth-startup-academy#form" label="청년창업사관학교 신청서와 작성 항목 보기" />
+        <GuideLink
+          href="/guides/youth-startup-academy#full-example"
+          label="과제 개요부터 팀 구성까지 채운 청년창업사관학교 사업계획서 예시 보기"
+        />
         <a
           href="https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176107"
           target="_blank"
