@@ -10562,6 +10562,14 @@ img {
   text-decoration: none;
 }
 
+/* 본문과 표의 링크는 안내 페이지(.guide-content)와 같은 색과 밑줄이다. 버튼, 목차, 카드, 그림 링크는 그대로 둔다. */
+.blog-detail-page
+  .dh-seo-post:not(.guide-content)
+  a:not(.dh-cta-button, .dh-document-slider-arrow, nav a, .dh-card-columns a, .dh-image a) {
+  color: #2563c4;
+  text-decoration: underline;
+}
+
 .blog-detail-body .dh-seo-post .dh-emphasis {
   color: inherit;
   font-weight: 600;
@@ -11005,8 +11013,8 @@ img {
   margin: 24px 0 34px;
 }
 
-.blog-detail-body .dh-seo-post.guide-content a:not(.dh-cta-button) {
-  color: #2c6fd6;
+.blog-detail-body .dh-seo-post.guide-content a:not(.dh-cta-button, .guide-form-links a) {
+  color: #2563c4;
   text-decoration: underline;
 }
 
@@ -11105,7 +11113,9 @@ img {
   border: 1px solid #2c6fd6;
   border-radius: 8px;
   padding: 0 16px;
+  color: #2c6fd6;
   font-weight: 700;
+  text-decoration: underline;
 }
 
 .guide-page .guide-example {

@@ -1,0 +1,323 @@
+.report ul,
+.report dl,
+.report dd,
+.report p {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.origin {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  color: #6b7684;
+  font-size: 15px;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.origin:hover {
+  color: #191f28;
+}
+
+.origin img {
+  width: auto;
+  height: 18px;
+}
+
+.origin svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.report .source {
+  margin-top: 40px;
+  color: #6b7684;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 38px;
+}
+
+.draft a {
+  display: flex;
+  height: 52px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 14px;
+  background: #1e6df6;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.draft a:hover {
+  background: #1558d6;
+}
+
+.sectionTitle {
+  margin: 48px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 32px;
+}
+
+header + section > .sectionTitle {
+  margin-top: 20px;
+}
+
+.sectionTitle span {
+  color: #6b7684;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.months {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  gap: 8px;
+}
+
+.months button {
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #f2f4f6;
+  color: #191f28;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.months span {
+  color: #4e5968;
+  font-weight: 400;
+}
+
+.months button[aria-pressed="true"],
+.months button[aria-pressed="true"] span {
+  background: #1e6df6;
+  color: #fff;
+}
+
+.pick,
+.row {
+  scroll-margin-top: 140px;
+}
+
+.pick {
+  margin-top: 8px;
+  border-radius: 16px;
+  background: #f7f8fa;
+}
+
+.pick summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  cursor: pointer;
+  gap: 16px;
+  list-style: none;
+}
+
+.pick summary::-webkit-details-marker {
+  display: none;
+}
+
+.pick summary::after {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-top: -4px;
+  border: solid #8b95a1;
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.pick [open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.pick summary span {
+  color: #6b7684;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.pick summary strong {
+  display: block;
+  color: #191f28;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.report .pick details > p {
+  padding: 0 20px;
+  color: #4e5968;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.report .pick dl {
+  display: grid;
+  padding: 12px 20px 20px;
+  gap: 8px;
+}
+
+.pick dl > div {
+  display: grid;
+  font-size: 15px;
+  gap: 12px;
+  grid-template-columns: 72px minmax(0, 1fr);
+  line-height: 23px;
+}
+
+.pick dt {
+  color: #6b7684;
+}
+
+.pick dd {
+  color: #191f28;
+  overflow-wrap: anywhere;
+}
+
+.draft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: #e8f1ff;
+  gap: 16px;
+}
+
+.draft p {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.month {
+  margin-top: 24px;
+}
+
+.month h3 {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e8eb;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.month h3 span {
+  color: #6b7684;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.row {
+  padding: 16px 0;
+  border-bottom: 1px solid #f2f4f6;
+}
+
+.row h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.row p {
+  margin-top: 3px;
+  color: #333d4b;
+  font-size: 15px;
+  line-height: 23px;
+  overflow-wrap: anywhere;
+}
+
+.row .meta {
+  color: #6b7684;
+}
+
+.row .reason {
+  color: #b45309;
+}
+
+.more {
+  width: 100%;
+  height: 52px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #f2f4f6;
+  color: #333d4b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .months {
+    flex-wrap: nowrap;
+    margin-right: -16px;
+    margin-left: -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .months button {
+    flex: none;
+  }
+
+  .draft {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .sectionTitle {
+    margin-top: 40px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .pick dl > div {
+    gap: 8px;
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+}
