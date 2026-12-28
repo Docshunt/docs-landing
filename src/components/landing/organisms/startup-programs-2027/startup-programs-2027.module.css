@@ -406,6 +406,7 @@
 
 .rowName,
 .rowMeta,
+.rowNotice,
 .rowFit,
 .rowCheck {
   display: block;
@@ -419,6 +420,7 @@
 }
 
 .rowMeta,
+.rowNotice,
 .rowFit,
 .rowCheck {
   color: #6b7684;
@@ -428,6 +430,11 @@
 
 .rowFit {
   color: #1b64da;
+}
+
+.rowNotice {
+  color: #333d4b;
+  font-weight: 600;
 }
 
 .rowCheck {
@@ -454,6 +461,19 @@
   margin: 0;
   color: #333d4b;
   overflow-wrap: anywhere;
+}
+
+.noticeLink {
+  align-self: flex-start;
+  color: #1b64da;
+  font-size: 15px;
+  line-height: 23px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.picks .noticeLink {
+  margin-top: 8px;
 }
 
 .page .more {

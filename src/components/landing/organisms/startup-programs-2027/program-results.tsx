@@ -6,6 +6,7 @@ import {
   STAGES,
   groupByMonth,
   monthLabel,
+  noticeLabel,
   pickPrograms,
   type Conditions,
   type MatchedProgram,
@@ -83,7 +84,7 @@ export function ProgramResults({ conditions, headingRef, matches, now, onEdit, o
         <ul className={styles.picks}>
           {picks.map(({ program, reason }) => (
             <li key={program.id}>
-              <span className={styles.pickMonth}>{monthLabel(program.month ?? "")} 공고 예정</span>
+              <span className={styles.pickMonth}>{noticeLabel(program, now) ?? `${monthLabel(program.month ?? "")} 공고 예정`}</span>
               <h2>{program.name}</h2>
               <p>
                 {program.type} · {program.agency}
@@ -92,6 +93,11 @@ export function ProgramResults({ conditions, headingRef, matches, now, onEdit, o
                 {reason}
                 {reason.endsWith("자") ? "면" : "이면"} 지원할 수 있어요
               </p>
+              {program.notice && (
+                <a className={styles.noticeLink} href={program.notice.url} target="_blank" rel="noreferrer">
+                  공고 원문 보기
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -117,7 +123,7 @@ export function ProgramResults({ conditions, headingRef, matches, now, onEdit, o
               확인이 필요해요 <span>{check.length}</span>
             </button>
           </div>
-          <ProgramList key={active} groups={groupByMonth(active === "fit" ? fit : check, now)} />
+          <ProgramList key={active} groups={groupByMonth(active === "fit" ? fit : check, now)} now={now} />
         </section>
       )}
     </>

@@ -45,6 +45,24 @@ export const STAGES = [
 export type StageId = (typeof STAGES)[number]["id"];
 export type FieldId = (typeof FIELDS)[number]["id"];
 
+/** 개별 공고가 나온 사업의 접수 정보. 시각은 모두 `2027-01-04T10:00:00+09:00` 형식이다. */
+export type ProgramNotice = {
+  /** 공고 원문 주소 */
+  url: string;
+  /** 접수 시작. 공고에 날짜만 있으면 00:00 */
+  opensAt?: string;
+  /** 접수 시작일이 아직 없고 신청 안내가 나올 달만 있을 때(YYYY-MM) */
+  guideMonth?: string;
+  /** 접수 마감. 공고에 날짜만 있으면 23:59 */
+  closesAt?: string;
+  /** 마감일 대신 적힌 말. 예: 예산 소진 시까지 */
+  closesText?: string;
+  /** 접수 기간 뒤에 붙일 짧은 안내 */
+  periodNote?: string;
+  /** 공고 원문을 마지막으로 확인한 날(YYYY-MM-DD) */
+  checkedAt: string;
+};
+
 export type StartupProgram = {
   id: number;
   name: string;
@@ -67,6 +85,8 @@ export type StartupProgram = {
   minYears?: number;
   maxYears?: number;
   newIndustryYears?: number;
+  /** 업력이 기준을 벗어나도 지원할 수 있는 유형이 있을 때 확인할 조건. `until`년부터는 그 유형도 지원할 수 없다. */
+  outsideYears?: { until?: number; check: string };
   /** '초기 창업자'라고만 적혀 있고 햇수가 없다. */
   early?: boolean;
   ageMin?: number;
@@ -79,6 +99,7 @@ export type StartupProgram = {
   check?: string;
   checkBusiness?: string;
   excludeRegions?: string[];
+  notice?: ProgramNotice | undefined;
 };
 
 export type Conditions = {
@@ -119,6 +140,7 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
   const years = STAGES.find(({ id }) => id === stage)?.years ?? null;
   const isPre = years === null;
   const checks: string[] = [];
+  let outsideCheck = "";
 
   if (program.region !== "전국" && program.region !== region) return null;
   if (program.excludeRegions?.includes(region)) return null;
@@ -127,8 +149,15 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
   if (program.fields?.length && !program.fields.includes(field)) return null;
 
   if (!isPre) {
-    if (program.minYears && years < program.minYears) return null;
-    if (program.maxYears && years >= program.maxYears) {
+    const { outsideYears } = program;
+    const tooEarly = years < (program.minYears ?? 0);
+    const tooLate = years >= (program.maxYears ?? Infinity);
+    if ((tooEarly || tooLate) && outsideYears) {
+      if (years >= (outsideYears.until ?? Infinity)) return null;
+      outsideCheck = outsideYears.check;
+    } else if (tooEarly) {
+      return null;
+    } else if (tooLate) {
       if (!program.newIndustryYears || years >= program.newIndustryYears) return null;
       checks.push(`신산업 분야면 ${program.newIndustryYears}년까지 가능해요`);
     }
@@ -148,7 +177,7 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
     checks.push(program.districtOnly ? `${program.district}에 있어야 해요` : `${program.district} 밖에서도 가능한지 확인해 주세요`);
   }
 
-  const known = (!isPre && program.checkBusiness) || program.check;
+  const known = outsideCheck || (!isPre && program.checkBusiness) || program.check;
   if (known) checks.unshift(known);
   const [reason] = checks;
   return reason ? { program, status: "check", reason } : { program, status: "fit", reason: fitReason(program, isPre) };
@@ -177,6 +206,40 @@ export function upcomingMonth(now: Date) {
   return new Date(now.getTime() + (9 + 24 * 10) * 3_600_000).toISOString().slice(0, 7);
 }
 
+/** 공고가 나온 사업의 모집 상태. 공고가 없거나 안내할 달이 지나도록 접수일을 모르면 null이다. */
+export function noticeStatus({ notice }: StartupProgram, now: Date) {
+  if (!notice) return null;
+  const { opensAt, closesAt, guideMonth } = notice;
+  if (closesAt && now >= new Date(closesAt)) return "closed";
+  if (opensAt) return now < new Date(opensAt) ? "soon" : "open";
+  return guideMonth && guideMonth >= upcomingMonth(now) ? "soon" : null;
+}
+
+/** `2027-01-04T10:00:00+09:00` → `1월 4일 10:00`. 날짜만 있던 시각(00:00, 23:59)은 날짜만 적는다. */
+function dateLabel(date: string) {
+  const time = date.slice(11, 16);
+  const day = `${monthLabel(date.slice(0, 7))} ${Number(date.slice(8, 10))}일`;
+  return time === "00:00" || time === "23:59" ? day : `${day} ${time}`;
+}
+
+function closingLabel({ closesAt, closesText }: ProgramNotice) {
+  return closesAt ? `${dateLabel(closesAt)}까지` : (closesText ?? "");
+}
+
+export function noticeLabel(program: StartupProgram, now: Date) {
+  const status = noticeStatus(program, now);
+  if (!status || !program.notice) return null;
+  if (status === "closed") return "마감";
+  const { opensAt, guideMonth = "" } = program.notice;
+  if (status === "soon") return `모집 예정 · ${opensAt ? `${dateLabel(opensAt)}부터` : `${monthLabel(guideMonth)}에 신청 안내`}`;
+  return ["모집 중", closingLabel(program.notice)].filter(Boolean).join(" · ");
+}
+
+/** 접수 시작일을 모르면 빈 글이다. */
+export function noticePeriod(notice: ProgramNotice) {
+  return notice.opensAt ? `${dateLabel(notice.opensAt)}부터 ${closingLabel(notice)}`.trim() : "";
+}
+
 function score({ program }: MatchedProgram) {
   return (
     (TYPE_WEIGHT[program.type] ?? 0) +
@@ -190,17 +253,28 @@ function byScore(a: MatchedProgram, b: MatchedProgram) {
   return score(b) - score(a) || a.program.id - b.program.id;
 }
 
-/** 조건이 맞고 앞으로 넉 달 안에 공고가 나올 사업 중 먼저 준비할 것을 고른다. */
+function startMonth({ program }: MatchedProgram) {
+  return program.notice?.opensAt?.slice(0, 7) ?? program.month ?? "";
+}
+
+/**
+ * 조건이 맞고 앞으로 넉 달 안에 공고가 나올 사업 중 먼저 준비할 것을 고른다.
+ * 공고가 나와 마감일이 정해진 사업은 달이 지나도 마감 전까지 남긴다. 예산 소진 시까지 받는 융자가 내내 추천을 차지하지 않게 마감일이 없으면 달로만 본다.
+ */
 export function pickPrograms(matches: readonly MatchedProgram[], now: Date, count = 3) {
   const from = upcomingMonth(now);
   const [year = 0, month = 1] = from.split("-").map(Number);
   const until = new Date(Date.UTC(year, month + 2, 1)).toISOString().slice(0, 7);
   return matches
-    .filter(({ status, program }) => status === "fit" && program.month && program.month >= from && program.month <= until)
+    .filter(({ status, program }) => {
+      if (status !== "fit") return false;
+      if (noticeStatus(program, now) === "closed") return false;
+      return program.notice?.closesAt || (program.month && program.month >= from && program.month <= until);
+    })
     .filter(({ program }) => program.type !== "행사·네트워킹")
     .sort(byScore)
     .slice(0, count)
-    .sort((a, b) => (a.program.month ?? "").localeCompare(b.program.month ?? "") || byScore(a, b));
+    .sort((a, b) => startMonth(a).localeCompare(startMonth(b)) || byScore(a, b));
 }
 
 export type ProgramGroup = { key: string; title: string; items: MatchedProgram[] };
@@ -209,24 +283,30 @@ export function monthLabel(month: string) {
   return `${Number(month.slice(5))}월`;
 }
 
+/** 달(YYYY-MM)이 아닌 묶음. 키 순서대로 보인다. */
+const GROUP_TITLES: Record<string, string> = {
+  "0": "지금 모집 중이에요",
+  "1": "곧 모집을 시작해요",
+  "2": "이미 열렸을 수 있어요",
+  z: "수시로 뽑거나 아직 미정이에요",
+  zz: "모집이 끝났어요",
+};
+const NOTICE_GROUPS = { open: "0", soon: "1", closed: "zz" } as const;
+
 export function groupByMonth(matches: readonly MatchedProgram[], now: Date): ProgramGroup[] {
   const from = upcomingMonth(now);
   const groups = new Map<string, MatchedProgram[]>();
   for (const match of matches) {
     const { month } = match.program;
-    const key = !month ? "z" : month < from ? "0" : month;
+    const recruiting = noticeStatus(match.program, now);
+    const key = recruiting ? NOTICE_GROUPS[recruiting] : !month ? "z" : month < from ? "2" : month;
     groups.set(key, [...(groups.get(key) ?? []), match]);
   }
   return [...groups]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, items]) => ({
       key,
-      title:
-        key === "0"
-          ? "이미 열렸을 수 있어요"
-          : key === "z"
-            ? "수시로 뽑거나 아직 미정이에요"
-            : `${monthLabel(key)}에 공고가 나올 예정이에요`,
+      title: GROUP_TITLES[key] ?? `${monthLabel(key)}에 공고가 나올 예정이에요`,
       items: items.sort(byScore),
     }));
 }
