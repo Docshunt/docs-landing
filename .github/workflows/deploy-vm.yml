@@ -97,30 +97,63 @@ jobs:
         run: |
           set -euo pipefail
           IMAGE="${ACR_NAME}.azurecr.io/docs-landing:${IMAGE_TAG}"
-          az vm run-command invoke \
+          # 새것(docs-landing-next)이 200을 준 뒤에만 옛것과 바꾸고, 바꾼 뒤 nginx 경유 확인이 실패하면 옛것으로 되돌린다.
+          # - nginx는 docs-landing 주소를 30초 기억하므로 새것을 알린 뒤와 옛것을 멈춘 뒤에 reload한다.
+          # - 지난 배포가 교체 도중 끊겨 임시 컨테이너만 서비스 중이면 그것을 옛것으로 삼는다.
+          # - run-command는 VM 스크립트가 실패해도 성공으로 끝날 수 있어, 끝까지 갔을 때만 찍는 줄로 판단한다.
+          RESULT=$(az vm run-command invoke \
             --resource-group docshunt-prod \
             --name docshunt-frontend-prod \
             --command-id RunShellScript \
             --scripts '
               set -eu
+              WEB=docs-front-web-container LIVE=docs-landing-container NEXT=docs-landing-next NET=azureuser_default
+              reload() { docker exec $WEB nginx -s reload 2>/dev/null && sleep 1; }
+              opens() {
+                tries=$1; shift
+                for _ in $(seq "$tries"); do
+                  [ "$(docker exec $WEB curl -ksm 5 -o /dev/null -w "%{http_code}" "$@")" = 200 ] && return 0
+                  sleep 2
+                done
+                return 1
+              }
+              via_nginx() { opens "$1" --resolve docshunt.ai:443:127.0.0.1 https://docshunt.ai/; }
+              fail() {
+                echo "DEPLOY FAILED: $1"
+                docker logs --tail 20 $NEXT 2>&1 | grep -vF -e "${SUPABASE_SERVICE_ROLE_KEY:-none}" | cut -c1-200 || true
+                docker rm -f $NEXT >/dev/null
+                exit 1
+              }
+
               echo "$ACR_PASS" | docker login "${ACR_NAME}.azurecr.io" -u "$ACR_USER" --password-stdin >/dev/null
               docker pull "$IMAGE" >/dev/null
-              docker rm -f docs-landing-container >/dev/null 2>&1 || true
+              if [ "$(docker inspect -f "{{.State.Running}}" $LIVE 2>/dev/null)" != true ] && docker inspect $NEXT >/dev/null 2>&1; then
+                docker rm -f $LIVE >/dev/null 2>&1 || true
+                docker rename $NEXT $LIVE
+              fi
+              docker rm -f $NEXT >/dev/null 2>&1 || true
               docker run -d \
-                --name docs-landing-container \
+                --name $NEXT \
                 --restart unless-stopped \
                 --memory=320m \
-                --network azureuser_default \
-                --network-alias docs-landing \
+                --network $NET \
                 -e NODE_ENV=production \
                 -e HOSTNAME=0.0.0.0 \
                 -e PORT=3001 \
                 -e NODE_OPTIONS=--max-old-space-size=256 \
                 -e SUPABASE_URL="$SUPABASE_URL" \
                 -e SUPABASE_SERVICE_ROLE_KEY="$SUPABASE_SERVICE_ROLE_KEY" \
-                "$IMAGE" >/dev/null
-              sleep 4
-              docker exec docs-front-web-container sh -c "curl -fsSI http://docs-landing:3001/ | head -n 1"
+                "$IMAGE" >/dev/null && opens 20 http://$NEXT:3001/ || fail "new container is not serving 200, old one untouched"
+
+              docker network disconnect $NET $NEXT && docker network connect --alias docs-landing $NET $NEXT &&
+                reload && { docker stop $LIVE >/dev/null 2>&1 || true; } && reload && via_nginx 3 || {
+                docker network disconnect $NET $NEXT || true
+                docker start $LIVE >/dev/null 2>&1 && reload && via_nginx 20 && echo "old container is serving again" || true
+                fail "not serving 200 through nginx"
+              }
+              docker rm -f $LIVE >/dev/null 2>&1 || true
+              docker rename $NEXT $LIVE
+              echo LANDING_DEPLOY_OK
             ' \
             --parameters \
               "ACR_NAME=$ACR_NAME" \
@@ -129,4 +162,6 @@ jobs:
               "IMAGE=$IMAGE" \
               "SUPABASE_URL=$SUPABASE_URL" \
               "SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY" \
-            --query "value[0].message" -o tsv
+            --query "value[0].message" -o tsv)
+          echo "$RESULT"
+          grep -qx LANDING_DEPLOY_OK <<<"$RESULT"
