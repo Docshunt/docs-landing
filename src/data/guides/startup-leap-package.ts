@@ -14,7 +14,7 @@ const INTEGRATED_NOTICE_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?c
 export const startupLeapPackageGuide: GuidePage = {
   slug: "startup-leap-package",
   title: "2027 창업도약패키지 공고 시기·신청 자격·예산 | 매출 실적 쓰는 사업계획서 예시",
-  heading: "2027 창업도약패키지 신청 자격과 매출 실적 쓰는 법",
+  heading: "2027 창업도약패키지 자격, 사업계획서 매출 실적 작성법",
   description:
     "창업 3년 초과 7년 이내 기업을 위한 2027 창업도약패키지는 1월 공고 예정이고 사업예산은 585억 원입니다. 2026년 접수 일정, 신청할 수 없는 경우, 매출 실적표와 성장전략 작성 예시까지 확인하세요.",
   keywords: [

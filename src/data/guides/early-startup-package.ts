@@ -15,7 +15,7 @@ export const earlyStartupPackageGuide: GuidePage = {
   title: "2027 초기창업패키지 공고 일정·지원 대상·예산 | 사업계획서 양식과 작성 예시",
   heading: "2027 초기창업패키지 공고 일정과 사업계획서 작성 예시",
   description:
-    "2027 초기창업패키지는 2027년 1월 공고 예정입니다. 창업 3년 이내 기업이 대상이고 사업예산은 469.2억 원입니다. 지난 2026년 접수 기간과 지원금, 지금 준비할 일, 사업계획서 양식과 작성 예시를 정리했습니다.",
+    "2027 초기창업패키지는 2027년 1월 공고 예정입니다. 창업 3년 이내 기업이 대상이고 사업예산은 469.2억 원입니다. 지난 2026년 접수 기간과 지원금·자부담, 지금 준비할 일, 사업계획서 양식과 작성 예시를 정리했습니다.",
   keywords: [
     "초기창업패키지 2027",
     "2027 초기창업패키지 공고",
@@ -80,6 +80,7 @@ export const earlyStartupPackageGuide: GuidePage = {
     },
     {
       id: "checklist",
+      shortcutLabel: "준비할 것",
       heading: "1월 공고 전에 지금 할 일",
       blocks: [
         {
@@ -173,7 +174,7 @@ export const earlyStartupPackageGuide: GuidePage = {
     },
     {
       id: "schedule",
-      shortcutLabel: "2026 모집 일정",
+      shortcutLabel: "2026 일정",
       heading: "2026년엔 이런 일정이었습니다",
       blocks: [
         {
@@ -203,7 +204,7 @@ export const earlyStartupPackageGuide: GuidePage = {
     },
     {
       id: "form",
-      shortcutLabel: "일반형 양식",
+      shortcutLabel: "양식",
       heading: "사업계획서 양식 구조 (2026 양식)",
       blocks: [
         {
@@ -388,7 +389,7 @@ export const earlyStartupPackageGuide: GuidePage = {
     {
       question: "지금 사업자등록을 하면 2027년에 신청할 수 있나요?",
       answer:
-        "2027년 모집공고의 기준일을 확인해야 합니다. 2026 공고는 1월 23일에 나왔고 하루 전인 1월 22일까지 창업한 기업만 신청할 수 있었습니다. 공고일이나 그 뒤에 창업한 기업은 대상이 아니었습니다.",
+        "2027년 모집공고의 기준일을 확인해야 합니다. 2026 공고는 1월 23일에 나왔고 하루 전인 1월 22일까지 창업한 기업만 신청할 수 있었습니다.",
     },
     {
       question: "초기창업패키지 지원금은 얼마인가요?",
@@ -398,7 +399,7 @@ export const earlyStartupPackageGuide: GuidePage = {
     {
       question: "자부담은 얼마나 필요한가요?",
       answer:
-        "본점 소재지에 따라 총사업비의 10%, 20%, 25%, 30% 이상으로 나뉩니다. 2026 기준으로 정부지원사업비 1억 원이면 수도권 등 지방우대 비해당 지역은 총사업비 1억 4,286만 원 가운데 자부담이 4,286만 원이고, 그중 현금이 총사업비의 10% 이상이어야 합니다.",
+        "2026년에는 본점 소재지에 따라 총사업비의 10%, 20%, 25%, 30% 이상으로 나뉘었습니다. 정부지원사업비 1억 원이면 수도권 등 지방우대 비해당 지역은 총사업비 1억 4,286만 원 가운데 자부담이 4,286만 원이었고, 그중 현금이 총사업비의 10% 이상이어야 했습니다.",
     },
     {
       question: "사업계획서는 자유 양식으로 내도 되나요?",

@@ -9,6 +9,7 @@ const STARTUP_DECREE_URL =
 const EARLY_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1065015&cbIdx=310";
 const PRE_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066579&cbIdx=310";
 const DECREE_PRESS_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1064087&parentSeq=1064087";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post107 = {
   page: 1,
@@ -31,13 +32,14 @@ export const post107 = {
   modifiedDate: "2026.12.28",
   verification: {
     date: "2026.11.23",
-    note: "창업·창업기업·초기창업기업·예비창업자의 정의, 사업 개시일, 창업으로 보지 않는 경우와 그 예외, 같은 종류의 사업 판단 기준은 2026년 11월 23일 국가법령정보센터의 「중소기업창업 지원법」(2026.7.1. 시행)과 같은 법 시행령(2026.9.1. 시행) 원문으로 확인했습니다. 업력 계산 예시, 창업 여부 기준표, 창업기업확인서 발급 기간은 2026년 초기창업패키지(일반형) 모집공고 첨부 공고문에서, 예비창업자 기준일과 폐업 이력 조건은 2026년 예비창업패키지 수정 공고(2차) 첨부 공고문에서 확인했습니다. 두 공고는 접수가 끝난 지난 공고입니다. 개인 상황의 최종 판단은 해당 공고의 운영기관이나 중소벤처기업부 1357에 확인해야 합니다.",
+    note: "창업·창업기업·초기창업기업·예비창업자의 정의, 사업 개시일, 창업으로 보지 않는 경우와 그 예외, 같은 종류의 사업 판단 기준은 2026년 11월 23일 국가법령정보센터의 「중소기업창업 지원법」(2026.7.1. 시행)과 같은 법 시행령(2026.9.1. 시행) 원문으로 확인했습니다. 업력 계산 예시, 창업 여부 기준표, 창업기업확인서 발급 기간은 2026년 초기창업패키지(일반형) 모집공고 첨부 공고문에서, 예비창업자 기준일과 폐업 이력 조건은 2026년 예비창업패키지 수정 공고(2차) 첨부 공고문에서 확인했습니다. 두 공고는 접수가 끝난 지난 공고입니다. 초기창업패키지와 창업도약패키지의 2027년 공고 예정 월과 대상 업력은 2027년 창업지원사업 통합공고(제2026-693호)에서 2026년 12월 28일 확인했습니다. 개인 상황의 최종 판단은 해당 공고의 운영기관이나 중소벤처기업부 1357에 확인해야 합니다.",
     sources: [
       { label: "국가법령정보센터, 중소기업창업 지원법", url: STARTUP_ACT_URL },
       { label: "국가법령정보센터, 중소기업창업 지원법 시행령", url: STARTUP_DECREE_URL },
       { label: "중소벤처기업부, 2026년 초기창업패키지(일반형) 창업기업 모집공고", url: EARLY_NOTICE_URL },
       { label: "중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)", url: PRE_NOTICE_URL },
       { label: "중소벤처기업부, 창업 인정 기준 완화를 위한 「중소기업창업 지원법 시행령」 개정안 국무회의 의결", url: DECREE_PRESS_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00107-startup-business-age-criteria-list.jpg",
@@ -86,7 +88,7 @@ export const post107 = {
     <li>신청 가능 업력: <strong>2023년 1월 23일 ~ 2026년 1월 22일</strong>에 개업(설립등기)한 기업</li>
   </ul>
   <p>그러니까 개업일이 2023년 1월 20일인 개인사업자는 접수 기간(2월 13일까지) 안이어도 신청할 수 없었고, 2026년 1월 23일 이후에 사업자를 낸 사람도 대상이 아니었습니다. 이런 경우는 예비창업자 사업 쪽을 봐야 합니다. 같은 3년 이내라도 기준일을 마감일로 잡는 공고가 있으니 '신청 자격' 칸의 기준일 문구를 꼭 찾아 읽으세요.</p>
-  <p>2027년 1월 공고 예정인 두 사업도 업력으로 나뉩니다. 3년 이내면 <a href="/guides/early-startup-package">초기창업패키지</a>, 3년 초과 7년 이내면 <a href="/guides/startup-leap-package">창업도약패키지</a>가 대상입니다.</p>
+  <p><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 1월 공고 예정으로 실린 두 사업도 업력으로 나뉩니다. 3년 이내면 <a href="/guides/early-startup-package">초기창업패키지</a>, 3년 초과 7년 이내면 <a href="/guides/startup-leap-package">창업도약패키지</a>가 대상입니다.</p>
 
   <h2>개인사업자에서 법인으로 바꾸면 업력이 처음부터 시작되나요?</h2>
   <p>어떻게 바꿨는지에 따라 다릅니다.</p>
@@ -163,6 +165,7 @@ export const post107 = {
       <li><a href="${EARLY_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 초기창업패키지(일반형) 창업기업 모집공고 (2026.11.23 확인)</a></li>
       <li><a href="${PRE_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차) (2026.11.23 확인)</a></li>
       <li><a href="${DECREE_PRESS_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 창업 인정 기준 완화를 위한 「중소기업창업 지원법 시행령」 개정안 국무회의 의결 (2025.12.16, 2026.11.23 확인)</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.28 확인)</a></li>
     </ul>
   </section>
 </div>`,
