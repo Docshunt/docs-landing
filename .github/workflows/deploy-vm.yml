@@ -97,62 +97,56 @@ jobs:
         run: |
           set -euo pipefail
           IMAGE="${ACR_NAME}.azurecr.io/docs-landing:${IMAGE_TAG}"
-          # 새것(docs-landing-next)이 200을 준 뒤에만 옛것과 바꾸고, 바꾼 뒤 nginx 경유 확인이 실패하면 옛것으로 되돌린다.
-          # - nginx는 docs-landing 주소를 30초 기억하므로 새것을 알린 뒤와 옛것을 멈춘 뒤에 reload한다.
-          # - 지난 배포가 교체 도중 끊겨 임시 컨테이너만 서비스 중이면 그것을 옛것으로 삼는다.
-          # - run-command는 VM 스크립트가 실패해도 성공으로 끝날 수 있어, 끝까지 갔을 때만 찍는 줄로 판단한다.
+          # VM 메모리가 1GB라 두 벌을 함께 켜지 않는다. 옛것을 docs-landing-prev로 멈춰 두고, 새것이 nginx를 거쳐 200을 못 주면 되살린다.
+          # prev가 남아 있으면 지난 배포가 중간에 끊긴 것이다. nginx는 주소를 30초 기억하므로 바꿀 때마다 reload한다.
+          # run-command는 VM 스크립트가 실패해도 성공으로 끝날 수 있어, 끝까지 갔을 때만 찍는 줄로 판단한다.
           RESULT=$(az vm run-command invoke \
             --resource-group docshunt-prod \
             --name docshunt-frontend-prod \
             --command-id RunShellScript \
             --scripts '
               set -eu
-              WEB=docs-front-web-container LIVE=docs-landing-container NEXT=docs-landing-next NET=azureuser_default
-              reload() { docker exec $WEB nginx -s reload 2>/dev/null && sleep 1; }
-              opens() {
-                tries=$1; shift
-                for _ in $(seq "$tries"); do
-                  [ "$(docker exec $WEB curl -ksm 5 -o /dev/null -w "%{http_code}" "$@")" = 200 ] && return 0
-                  sleep 2
+              WEB=docs-front-web-container LIVE=docs-landing-container PREV=docs-landing-prev
+              serving() {
+                docker exec $WEB nginx -s reload 2>/dev/null
+                end=$(($(date +%s) + 20))
+                while [ "$(date +%s)" -lt "$end" ]; do
+                  sleep 1
+                  [ "$(docker exec $WEB curl -ksm 3 -o /dev/null -w "%{http_code}" --resolve docshunt.ai:443:127.0.0.1 https://docshunt.ai/)" = 200 ] && return 0
                 done
                 return 1
               }
-              via_nginx() { opens "$1" --resolve docshunt.ai:443:127.0.0.1 https://docshunt.ai/; }
-              fail() {
-                echo "DEPLOY FAILED: $1"
-                docker logs --tail 20 $NEXT 2>&1 | grep -vF -e "${SUPABASE_SERVICE_ROLE_KEY:-none}" | cut -c1-200 || true
-                docker rm -f $NEXT >/dev/null
-                exit 1
+              restore() {
+                docker rm -f $LIVE >/dev/null 2>&1
+                docker rename $PREV $LIVE && docker start $LIVE >/dev/null && serving
               }
-
+              if docker inspect $PREV >/dev/null 2>&1; then
+                if docker exec $LIVE true 2>/dev/null && serving; then docker rm -f $PREV >/dev/null; else restore || true; fi
+              fi
               echo "$ACR_PASS" | docker login "${ACR_NAME}.azurecr.io" -u "$ACR_USER" --password-stdin >/dev/null
               docker pull "$IMAGE" >/dev/null
-              if [ "$(docker inspect -f "{{.State.Running}}" $LIVE 2>/dev/null)" != true ] && docker inspect $NEXT >/dev/null 2>&1; then
-                docker rm -f $LIVE >/dev/null 2>&1 || true
-                docker rename $NEXT $LIVE
+              if docker inspect $LIVE >/dev/null 2>&1; then
+                docker rename $LIVE $PREV
+                docker stop -t 3 $PREV >/dev/null
               fi
-              docker rm -f $NEXT >/dev/null 2>&1 || true
               docker run -d \
-                --name $NEXT \
+                --name $LIVE \
                 --restart unless-stopped \
                 --memory=320m \
-                --network $NET \
+                --network azureuser_default \
+                --network-alias docs-landing \
                 -e NODE_ENV=production \
                 -e HOSTNAME=0.0.0.0 \
                 -e PORT=3001 \
                 -e NODE_OPTIONS=--max-old-space-size=256 \
                 -e SUPABASE_URL="$SUPABASE_URL" \
                 -e SUPABASE_SERVICE_ROLE_KEY="$SUPABASE_SERVICE_ROLE_KEY" \
-                "$IMAGE" >/dev/null && opens 20 http://$NEXT:3001/ || fail "new container is not serving 200, old one untouched"
-
-              docker network disconnect $NET $NEXT && docker network connect --alias docs-landing $NET $NEXT &&
-                reload && { docker stop $LIVE >/dev/null 2>&1 || true; } && reload && via_nginx 3 || {
-                docker network disconnect $NET $NEXT || true
-                docker start $LIVE >/dev/null 2>&1 && reload && via_nginx 20 && echo "old container is serving again" || true
-                fail "not serving 200 through nginx"
+                "$IMAGE" >/dev/null && serving || {
+                docker logs --tail 20 $LIVE 2>&1 | grep -vF -e "${SUPABASE_SERVICE_ROLE_KEY:-@@no-key@@}" | cut -c1-200 | sed "s/^/| /"
+                restore && echo "DEPLOY FAILED: old container is back" || echo "DEPLOY FAILED: old container is NOT back"
+                exit 1
               }
-              docker rm -f $LIVE >/dev/null 2>&1 || true
-              docker rename $NEXT $LIVE
+              docker rm -f $PREV >/dev/null 2>&1 || true
               echo LANDING_DEPLOY_OK
             ' \
             --parameters \
