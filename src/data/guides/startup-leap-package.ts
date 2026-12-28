@@ -10,9 +10,9 @@ const INTEGRATED_NOTICE_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?c
 /**
  * 공고 날 채우는 값. 창업기업 모집공고 원문을 보고 채우고, 채운 줄에서는 표시와 예시를 지운다.
  * 유형 이름, 기업 수, 한도는 주관기관 모집 공고의 계획(안)을 옮기지 않고 창업기업 모집공고에서 다시 읽는다.
- * 표시나 2099년 날짜가 남아 있으면 test:seo가 실패한다.
+ * 표시나 2099년 날짜가 남거나, 빈칸이 있거나, 마감 날짜끼리 다르면 test:seo가 실패한다.
  */
-const D0 = {
+export const D0 = {
   noticeTitle: "TODO_D0 공고 이름", // 2026 예: 2026년도 창업도약패키지(일반형) 창업기업 모집공고
   noticeNumber: "TODO_D0 공고 번호", // 2026 예: 제2026-39호
   noticeId: "TODO_D0", // K-Startup 공고 주소의 pbancSn. 2026 예: 176065
@@ -31,7 +31,7 @@ const D0 = {
     ["TODO_D0 유형 2", "TODO_D0 기업 수", "TODO_D0 한도"],
   ],
   trackNames: "TODO_D0 유형 이름", // 2026 예: 일반형
-  countText: "TODO_D0 선정 규모", // 2026 예: 일반형 300개사 내외
+  countText: "TODO_D0 선정 규모", // 2026 예: 일반형 300개사 내외. 공고에 없으면 "모집공고에서 확인"
   limitText: "TODO_D0 지원 한도", // 2026 예: 일반형 최대 2억 원
   missingTracks: "TODO_D0 이번 공고에 없는 유형", // 예: 스케일업형은 이 공고에 없습니다. 모두 있으면 빈 문자열
   regions: "TODO_D0 신청 권역", // 2026 예: 본점 소재지 기준 4개: 수도권, 충청권, 호남권, 동부권
@@ -39,6 +39,7 @@ const D0 = {
   dateModified: "2099.12.31", // TODO_D0 배포하는 날
   checkedAt: "2099-12-31", // TODO_D0 원문을 확인한 날
 };
+const HAS_COUNT = !D0.countText.startsWith("모집공고에서 확인");
 // 접수가 끝나면 모집중(ongoing) 주소가 빈 화면이 된다. 마감 뒤에는 K_STARTUP_NOTICE(deadline) 주소로 바꾼다.
 const LEAP_NOTICE_2027 = `https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=${D0.noticeId}`;
 
@@ -90,12 +91,13 @@ export const startupLeapPackageGuide: GuidePage = {
     label: "2026년 양식으로 연습하기",
   },
   lead: [
-    `창업한 지 3년이 넘고 7년이 안 지났다면 지금 접수하는 2027 창업도약패키지를 확인하세요. 모집공고(${D0.noticeNumber})는 ${D0.noticeDate}에 나왔고, 접수 기간은 ${D0.applyStart} ~ ${D0.applyEnd}입니다. 지원 한도는 ${D0.limitText}입니다.`,
+    `창업한 지 3년이 넘고 7년이 안 지났다면 2027 창업도약패키지 신청 대상인지 확인하세요. 모집공고(${D0.noticeNumber})는 ${D0.noticeDate}에 나왔고, 접수 기간은 ${D0.applyStart} ~ ${D0.applyEnd}입니다. 지원 한도는 ${D0.limitText}입니다.`,
     "사업계획서에는 지금까지의 매출과 협약기간에 달성할 추정 매출을 다른 표에 씁니다. 매출 증빙부터 모으세요. 이 페이지의 신청 제외 조건, 자부담, 평가 일정, 양식 설명은 2027년이라고 적은 곳을 빼면 모두 2026 일반형 공고를 따릅니다. 제출 전에 2027년 모집공고 원문과 대조하세요.",
   ],
   sections: [
     {
       id: "2027",
+      shortcutLabel: "2027 공고",
       heading: "2027년 모집공고 내용",
       blocks: [
         {
@@ -440,7 +442,7 @@ export const startupLeapPackageGuide: GuidePage = {
     },
     {
       question: "2027 창업도약패키지는 몇 개사를 뽑나요?",
-      answer: `2027 공고의 선정 규모는 ${D0.countText}입니다. 2026 일반형은 300개사 내외였습니다.`,
+      answer: `2027 공고의 선정 규모는 ${HAS_COUNT ? `${D0.countText}입니다` : "모집공고 원문에서 확인하세요"}. 2026 일반형은 300개사 내외였습니다.`,
     },
     {
       question: "창업 3년이 안 됐는데 신청할 수 있나요?",
@@ -468,7 +470,7 @@ export const startupLeapPackageGuide: GuidePage = {
   ctaText:
     "독스헌트에서 지난 2026년 일반형 양식으로 목표시장과 매출 실적부터 연습해 보세요. 제출할 때는 2027년 모집공고에 첨부된 양식을 쓰세요. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
   verification: {
-    note: `2027 접수 기간, 신청처, 창업일 범위, 유형, 선정 규모, 한도는 2027 창업기업 모집공고(${D0.noticeNumber}) 원문에서 확인했습니다. 2027 예산은 2027 통합공고 원문 9쪽에서, 계획(안)은 주관기관 모집 공고 원문 1~2쪽과 수정공고에서 확인했습니다. 2026이라고 적은 조건, 금액, 일정, 양식 구조, 가점, 패스트트랙은 2026 창업도약패키지(일반형) 모집공고와 첨부 사업계획서 양식 원문 기준입니다.`,
+    note: `2027 접수 기간, 신청처, 창업일 범위, 유형, ${HAS_COUNT ? "선정 규모, " : ""}한도는 2027 창업기업 모집공고(${D0.noticeNumber}) 원문에서 확인했습니다. 2027 예산은 2027 통합공고 원문 9쪽에서, 계획(안)은 주관기관 모집 공고 원문 1~2쪽과 수정공고에서 확인했습니다. 2026이라고 적은 조건, 금액, 일정, 양식 구조, 가점, 패스트트랙은 2026 창업도약패키지(일반형) 모집공고와 첨부 사업계획서 양식 원문 기준입니다.`,
     sources: [
       { label: `중소벤처기업부, ${D0.noticeTitle}(${D0.noticeNumber})`, url: LEAP_NOTICE_2027 },
       { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_NOTICE_2027 },
