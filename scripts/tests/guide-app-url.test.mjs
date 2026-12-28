@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
 import { register } from "node:module";
 import test from "node:test";
 
@@ -409,4 +410,18 @@ test("정해진 시각부터 상태 문구를 바꾸고 신규 가이드 2종의
       }
     }
   }
+});
+
+// 공고 날 수정본은 채울 자리에 TODO_D0 표시와 2099년 날짜를 넣어 초안 PR로 올려 둔다. 하나라도 남으면 CI와 배포 검사가 실패한다.
+// 값을 채우는 중간에 이 컴퓨터에서 커밋할 때만 ALLOW_TODO_D0=1로 건너뛴다. CI에서는 건너뛰지 못한다.
+test("안내 데이터에 공고 날 채울 자리가 남아 있지 않다", { skip: !process.env.CI && process.env.ALLOW_TODO_D0 === "1" }, async () => {
+  const folder = new URL("../../src/data/guides/", import.meta.url);
+  const left = [];
+  for (const name of await readdir(folder)) {
+    const lines = (await readFile(new URL(name, folder), "utf8")).split("\n");
+    lines.forEach((line, index) => {
+      if (/TODO_D0|\b2099[-.]/.test(line)) left.push(`${name}:${index + 1} ${line.trim()}`);
+    });
+  }
+  assert.deepEqual(left, [], "공고 원문을 보고 채운 뒤 표시를 지운다");
 });
