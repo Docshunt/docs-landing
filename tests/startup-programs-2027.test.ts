@@ -7,19 +7,26 @@ import {
   groupByMonth,
   matchProgram,
   matchPrograms,
+  noticeLabel,
+  noticePeriod,
+  noticeStatus,
   pickPrograms,
   REGIONS,
   STAGES,
   upcomingMonth,
   type Conditions,
+  type ProgramNotice,
   type StartupProgram,
 } from "../src/data/startup-programs-2027/match.ts";
+import { PROGRAM_NOTICES } from "../src/data/startup-programs-2027/notices.ts";
 
 const programs = JSON.parse(
   readFileSync(new URL("../src/data/startup-programs-2027/programs.json", import.meta.url), "utf8"),
 ) as StartupProgram[];
 const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false };
 const now = new Date("2026-12-28T10:00:00+09:00");
+
+const announced = programs.map((program) => ({ ...program, notice: PROGRAM_NOTICES[program.id] }));
 
 function find(name: string, list: readonly StartupProgram[] = programs) {
   const program = list.find((item) => item.name === name);
@@ -174,4 +181,87 @@ test("업력 예외가 있어도 나이와 시·군·구 조건은 그대로 거
   assert.equal(matchProgram(program, conditions)?.status, "check");
   assert.equal(matchProgram(program, { ...conditions, age: 40 }), null);
   assert.equal(matchProgram(program, { ...conditions, district: "구미시" }), null);
+});
+
+test("공고 자료는 있는 사업을 가리키고 시각 형식과 순서가 맞다", () => {
+  const ids = new Set(programs.map(({ id }) => id));
+  const time = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00\+09:00$/;
+  for (const [id, notice] of Object.entries(PROGRAM_NOTICES)) {
+    assert.ok(ids.has(Number(id)), id);
+    assert.match(notice.url, /^https:\/\//);
+    assert.match(notice.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(notice.opensAt || notice.guideMonth, `${id} 접수 시작이나 안내할 달이 있어야 한다`);
+    assert.ok(!notice.opensAt || notice.closesAt || notice.closesText, `${id} 마감이 있어야 한다`);
+    for (const value of [notice.opensAt, notice.closesAt]) assert.ok(!value || (time.test(value) && !Number.isNaN(Date.parse(value))), id);
+    if (notice.guideMonth) assert.match(notice.guideMonth, /^\d{4}-\d{2}$/);
+    if (notice.opensAt && notice.closesAt) assert.ok(new Date(notice.opensAt) < new Date(notice.closesAt), id);
+  }
+});
+
+test("융자는 1월 4일 0시부터 모집 중이고 예산 소진 시까지다", () => {
+  for (const name of ["창업기업지원자금 융자", "재창업융자"]) {
+    const loan = find(name, announced);
+    assert.equal(loan.type, "융자·보증");
+    assert.equal(noticeLabel(loan, new Date("2027-01-03T23:59:59+09:00")), "모집 예정 · 1월 4일부터");
+    assert.equal(noticeLabel(loan, new Date("2027-01-04T00:00:00+09:00")), "모집 중 · 예산 소진 시까지");
+    assert.ok(loan.notice);
+    assert.equal(noticePeriod(loan.notice), "1월 4일부터 예산 소진 시까지");
+  }
+});
+
+test("접수일이 아직 없는 공고는 안내할 달까지만 모집 예정이고 지나면 원래 묶음으로 돌아간다", () => {
+  const program = find("공공기술기반 시장연계 창업탐색지원", announced);
+  assert.equal(noticeLabel(program, now), "모집 예정 · 2월에 신청 안내");
+  const later = new Date("2027-03-02T10:00:00+09:00");
+  assert.equal(noticeStatus(program, later), null);
+  const [match] = matchPrograms([program], { ...base, stage: "pre" });
+  assert.ok(match);
+  assert.equal(groupByMonth([match], now)[0]?.title, "곧 모집을 시작해요");
+  assert.equal(groupByMonth([match], later)[0]?.title, "이미 열렸을 수 있어요");
+});
+
+test("공고가 나온 사업은 달과 상관없이 접수 시각으로 추천되고 마감되면 빠진다", () => {
+  const notice: ProgramNotice = {
+    url: "https://example.com",
+    opensAt: "2027-01-05T10:00:00+09:00",
+    closesAt: "2027-01-26T16:00:00+09:00",
+    checkedAt: "2027-01-05",
+  };
+  const list = programs.map((program) => (program.name === "초기창업패키지" ? { ...program, notice } : program));
+  const program = find("초기창업패키지", list);
+  const matches = matchPrograms(list, base);
+  const picked = (at: string) => pickPrograms(matches, new Date(at)).some((item) => item.program.id === program.id);
+  const group = (at: string) =>
+    groupByMonth(matches, new Date(at)).find(({ items }) => items.some((item) => item.program.id === program.id));
+
+  assert.equal(noticeLabel(program, new Date("2027-01-05T09:59:59+09:00")), "모집 예정 · 1월 5일 10:00부터");
+  assert.equal(noticeLabel(program, new Date("2027-01-25T10:00:00+09:00")), "모집 중 · 1월 26일 16:00까지");
+  assert.equal(noticeLabel(program, new Date("2027-01-26T16:00:00+09:00")), "마감");
+  assert.ok(picked("2027-01-04T10:00:00+09:00"));
+  assert.ok(picked("2027-01-25T10:00:00+09:00"));
+  assert.ok(!picked("2027-01-26T16:00:00+09:00"));
+  assert.equal(group("2027-01-25T10:00:00+09:00")?.title, "지금 모집 중이에요");
+  const closed = groupByMonth(matches, new Date("2027-01-26T16:00:00+09:00"));
+  assert.equal(closed.at(-1)?.title, "모집이 끝났어요");
+  assert.equal(
+    closed.reduce((sum, { items }) => sum + items.length, 0),
+    matches.length,
+  );
+});
+
+test("예산 소진 시까지 받는 융자는 공고가 나와도 추천을 바꾸지 않고 목록에만 보인다", () => {
+  for (const patch of [
+    { stage: "pre", age: 29 },
+    { stage: "5", age: 45 },
+    { stage: "3", restart: true },
+  ] as const) {
+    for (const at of ["2026-12-28", "2027-01-04", "2027-01-25"]) {
+      const date = new Date(`${at}T10:00:00+09:00`);
+      const conditions = { ...base, ...patch };
+      const ids = (list: StartupProgram[]) => pickPrograms(matchPrograms(list, conditions), date).map(({ program }) => program.id);
+      assert.deepEqual(ids(announced), ids(programs));
+      const [first] = groupByMonth(matchPrograms(announced, conditions), date);
+      assert.ok(first?.items.some(({ program }) => program.name === "창업기업지원자금 융자"));
+    }
+  }
 });
