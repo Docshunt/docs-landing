@@ -26,7 +26,7 @@ export type GuideBlock =
       why: string;
       swap: string;
       /** 표 바로 아래에 두는 글 안 링크. 끝의 formLinks와 같은 값을 쓴다. */
-      formLink?: FormLink & { until: string };
+      formLink?: FormLink & { until: string; note: string };
     }
   /** 앱에서 공고 양식을 여는 링크 묶음. until(시간대까지 쓴 ISO 8601)이 지나면 배포 없이 사라진다. */
   | { type: "formLinks"; text: string; until: string; links: FormLink[] }

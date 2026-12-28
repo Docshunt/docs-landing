@@ -56,7 +56,7 @@ if (share(government) > FORM.limits.governmentMax || share(cash) < FORM.limits.c
   throw new Error("청년창업사관학교 작성 예시의 사업비가 공고의 자부담 비율을 벗어났습니다.");
 }
 
-const formLink = { path: FORM.appPath, label: FORM.buttonLabel, until: FORM.buttonUntil };
+const formLink = { path: FORM.appPath, label: FORM.buttonLabel, until: FORM.buttonUntil, note: "초안 전체 보기는 Pro 이상 유료" };
 
 const blocks: GuideBlock[] = [
   {
