@@ -18,7 +18,7 @@ import {
 import { APP_URL, SITE_URL } from "../seo/metadata.ts";
 
 const MARGIN = 44;
-const TOP = 62;
+const TOP = 44;
 const BOTTOM = 56;
 const BAND_HEIGHT = 122;
 const COLOR = {
@@ -483,20 +483,13 @@ export async function renderNoticeReport(
       .font("regular")
       .fontSize(8)
       .fillColor(COLOR.hint)
-      .text("독스헌트 docshunt.ai", MARGIN, y, { lineBreak: false })
       .text(`${index - start + 1} / ${count}`, pageWidth - MARGIN - 80, y, {
         width: 80,
         align: "right",
         lineBreak: false,
       });
-    doc.link(MARGIN, y - 2, 90, 14, links.home);
-    if (index === start) continue;
-    drawLogo(doc, MARGIN, 26, 74, COLOR.brand);
-    doc.link(MARGIN, 20, 80, 24, links.home);
-    doc
-      .fontSize(8.5)
-      .fillColor(COLOR.hint)
-      .text("내게 맞는 지원사업", pageWidth - MARGIN - 200, 28, { width: 200, align: "right", lineBreak: false });
+    drawLogo(doc, MARGIN, y - 1.5, 56, COLOR.brand);
+    doc.link(MARGIN, y - 5, 60, 18, links.home);
   }
   doc.end();
   return done;
