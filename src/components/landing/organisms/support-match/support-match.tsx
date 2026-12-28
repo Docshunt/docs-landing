@@ -109,9 +109,15 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
           {open.count > 0 && (
             <div className={styles.views} role="group" aria-label="보기 방식">
               <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M3 5h.01M7 5h10M3 10h.01M7 10h10M3 15h.01M7 15h10" />
+                </svg>
                 리스트
               </button>
               <button type="button" aria-pressed={view === "calendar"} onClick={() => setView("calendar")}>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M5 4h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 8.5h14M7 2.5v3M13 2.5v3" />
+                </svg>
                 캘린더
               </button>
             </div>
