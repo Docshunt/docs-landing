@@ -1,5 +1,6 @@
 import { GuideProgramComparison } from "@/components/site/molecules/guide/guide-program-comparison";
 import { GuideExample } from "@/components/site/molecules/guide/guide-example";
+import { GuideFilledForm } from "@/components/site/molecules/guide/filled-form/guide-filled-form";
 import { GuideRichText } from "@/components/site/molecules/guide/guide-rich-text";
 import { GuideTable } from "@/components/site/molecules/guide/guide-table";
 import { GuideFormLinks } from "@/components/site/organisms/guide/guide-form-links";
@@ -32,6 +33,8 @@ function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: stri
       return <h3>{block.text}</h3>;
     case "example":
       return <GuideExample example={block} />;
+    case "filledForm":
+      return <GuideFilledForm example={block} />;
     case "note":
       return (
         <div className="dh-note">

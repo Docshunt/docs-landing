@@ -1,3 +1,4 @@
+import { earlyStartupPackageExample } from "./examples/early-startup-package";
 import type { GuidePage } from "./types";
 
 const K_STARTUP_NOTICE = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=";
@@ -284,6 +285,7 @@ export const earlyStartupPackageGuide: GuidePage = {
         },
       ],
     },
+    earlyStartupPackageExample,
     {
       id: "psst",
       shortcutLabel: "작성 요령",
