@@ -24,14 +24,12 @@ const PICK_COUNT = 5;
 export const PICK_NOTE = "사업화 자금·예산 큰 사업 위주";
 
 export type ProgramReport = {
-  fitCount: number;
   /** 조건에 맞는 모든 사업의 달별 일정 */
   calendar: ProgramGroup[];
-  /** 추천 사업. 지역과 업력을 고르기 전에는 누구에게나 같아서 비워 둔다. */
+  /** 추천 사업. 세부조건이 있는 사업은 넣지 않는다. 지역과 업력을 고르기 전에는 누구에게나 같아서 비워 둔다. */
   picks: MatchedProgram[];
   /** `picks`를 뺀 나머지 */
   rest: ProgramGroup[];
-  checks: MatchedProgram[];
 };
 
 /** 지역과 업력을 알아야 내 사업이라고 할 만큼 줄어든다. */
@@ -55,26 +53,20 @@ function pickScore({ type, region, fields, budget }: StartupProgram) {
 
 export function buildReport(programs: readonly StartupProgram[], conditions: Conditions, now: Date): ProgramReport {
   const matches = matchPrograms(programs, conditions);
-  const fit = matches.filter(({ reason }) => !reason);
   const from = upcomingMonth(now);
-  const picks = fit
-    .filter(({ program }) => (program.month ?? "") >= from && program.type !== "행사·네트워킹")
+  const picks = matches
+    .filter(({ program, reason }) => !reason && (program.month ?? "") >= from && program.type !== "행사·네트워킹")
     .sort((a, b) => pickScore(b.program) - pickScore(a.program) || a.program.id - b.program.id)
     .slice(0, canReport(conditions) ? PICK_COUNT : 0)
     .sort((a, b) => (a.program.month ?? "").localeCompare(b.program.month ?? "") || pickScore(b.program) - pickScore(a.program));
   const picked = new Set(picks.map(({ program }) => program.id));
   return {
-    fitCount: fit.length,
-    calendar: groupByMonth(fit, now),
+    calendar: groupByMonth(matches, now),
     picks,
     rest: groupByMonth(
-      fit.filter(({ program }) => !picked.has(program.id)),
+      matches.filter(({ program }) => !picked.has(program.id)),
       now,
     ),
-    checks: groupByMonth(
-      matches.filter(({ reason }) => reason),
-      now,
-    ).flatMap(({ items }) => items),
   };
 }
 

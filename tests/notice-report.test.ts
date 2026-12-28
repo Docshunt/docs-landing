@@ -25,19 +25,23 @@ const districts = (region: string) => districtsOf(programs, region);
 
 test("추린 문서에는 맞는 사업이 빠지거나 겹치지 않는다", () => {
   const report = buildReport(programs, base, now);
-  const ids = [...report.picks, ...report.rest.flatMap(({ items }) => items), ...report.checks].map(({ program }) => program.id);
+  const ids = [...report.picks, ...report.rest.flatMap(({ items }) => items)].map(({ program }) => program.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(ids.length, matchPrograms(programs, base).length);
-  assert.equal(report.fitCount, ids.length - report.checks.length);
+  const monthly = report.calendar.flatMap(({ items }) => items);
+  assert.equal(monthly.length, ids.length);
+  assert.ok(monthly.some(({ reason }) => reason));
+  assert.ok(report.picks.every(({ reason }) => !reason));
   assert.ok(
     ["초기창업패키지", "창업중심대학", "청년창업사관학교"].every((name) => report.picks.some(({ program }) => program.name === name)),
   );
 });
 
 test("지역과 업력을 고르기 전에는 추천하지 않고 목록에는 남긴다", () => {
-  const { picks, rest, fitCount } = buildReport(programs, { ...base, stage: "" }, now);
+  const conditions = { ...base, stage: "" as const };
+  const { picks, rest } = buildReport(programs, conditions, now);
   assert.equal(picks.length, 0);
-  assert.equal(rest.flatMap(({ items }) => items).length, fitCount);
+  assert.equal(rest.flatMap(({ items }) => items).length, matchPrograms(programs, conditions).length);
 });
 
 test("지역과 업력을 골라야 문서를 만든다", () => {
@@ -62,8 +66,8 @@ test("모든 사업에 상세 내용이 있고 공고 시기를 읽을 수 있�
 test("PDF에 독스헌트로 가는 링크를 넣는다", async () => {
   const pdf = (await renderNoticeReport([notice], programs, details, base, now)).toString("latin1");
   const links = [...pdf.matchAll(/\/URI \((.*?)\)/g)].map(([, url = ""]) => url);
-  const { picks, rest, checks } = buildReport(programs, base, now);
-  const shown = picks.length + rest.flatMap(({ items }) => items).length + checks.length;
+  const { picks, rest } = buildReport(programs, base, now);
+  const shown = picks.length + rest.flatMap(({ items }) => items).length;
   assert.equal(links.filter((url) => /\/match\?.*#program-\d+$/.test(url)).length, shown);
   assert.equal(links.filter((url) => url.includes("/support-programs/n1?")).length, 1);
   assert.ok(links.some((url) => url.startsWith("https://app.docshunt.ai/start?mode=basic&utm_source=notice_2027_pdf")));

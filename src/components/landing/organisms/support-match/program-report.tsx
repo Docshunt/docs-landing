@@ -60,7 +60,8 @@ function ProgramRow({ match: { program, reason }, details, isPicked }: ProgramRo
   return (
     <li className={styles.row} id={isPicked ? undefined : `program-${program.id}`}>
       <h4>{program.name}</h4>
-      {reason ? <p className={styles.reason}>세부조건: {reason}</p> : support && <p>{support}</p>}
+      {support && <p>{support}</p>}
+      {reason && <p className={styles.reason}>세부조건: {reason}</p>}
       <p className={styles.meta}>{[whenLabel(program), program.target, program.agency].join(" · ")}</p>
     </li>
   );
@@ -102,9 +103,8 @@ type ProgramReportViewProps = {
 /** 통합공고에서 내 조건에 맞는 사업만 추린 문서. PDF도 같은 순서로 만든다. */
 export function ProgramReportView({ count, expanded, report }: ProgramReportViewProps) {
   const [details, setDetails] = useState<ProgramDetails>({});
-  const [allChecks, setAllChecks] = useState(expanded);
   const [selected, setSelected] = useState("");
-  const { calendar, checks, picks } = report;
+  const { calendar, picks } = report;
   const group = calendar.find(({ key }) => key === selected) ?? calendar[0];
   const pickedIds = new Set(picks.map(({ program }) => program.id));
 
@@ -198,23 +198,6 @@ export function ProgramReportView({ count, expanded, report }: ProgramReportView
         </a>
       </aside>
 
-      {checks.length > 0 && (
-        <section>
-          <h2 className={styles.sectionTitle}>
-            세부조건이 있는 사업 <span>{checks.length}개</span>
-          </h2>
-          <ul className={styles.list}>
-            {(allChecks ? checks : checks.slice(0, VISIBLE_ROWS)).map((match) => (
-              <ProgramRow key={match.program.id} match={match} details={details} />
-            ))}
-          </ul>
-          {!allChecks && checks.length > VISIBLE_ROWS && (
-            <button type="button" className={styles.more} onClick={() => setAllChecks(true)}>
-              {checks.length - VISIBLE_ROWS}개 더 보기
-            </button>
-          )}
-        </section>
-      )}
       <p className={styles.source}>출처: 중소벤처기업부 2027년 창업지원사업 통합공고 (2026년 12월 24일). 일정과 자격은 바뀔 수 있어요.</p>
     </article>
   );

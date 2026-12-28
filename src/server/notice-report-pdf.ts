@@ -30,7 +30,6 @@ const COLOR = {
   accent: "#1b64da",
   brand: "#1e6df6",
   tint: "#e8f1ff",
-  check: "#b45309",
 };
 const fontPath = (weight: string) => join(process.cwd(), "src/server/fonts", `pyeojin-gothic-${weight}.ttf`);
 
@@ -358,34 +357,23 @@ export async function renderNoticeReport(
         { title: "지원대상", width: 105 },
         { title: "담당", width: 90 },
       ],
-      rest.map(({ program }) => {
+      rest.map(({ program, reason }) => {
         const detail = details[program.id];
         return {
-          cells: [whenLabel(program), program.name, detail?.support ?? "", program.target, officeLabel(program, detail)],
+          cells: [
+            whenLabel(program),
+            program.name,
+            detail?.support ?? "",
+            [program.target, reason && `세부조건: ${reason}`].filter(Boolean).join("\n"),
+            officeLabel(program, detail),
+          ],
           link: links.program(program),
         };
       }),
     );
   }
 
-  if (report.checks.length > 0) {
-    heading(doc, `세부조건이 있는 사업 ${report.checks.length}개`);
-    table(
-      doc,
-      [
-        { title: "시기", width: 62 },
-        { title: "사업", width: 175, bold: true, color: COLOR.accent },
-        { title: "세부조건", width: 160, color: COLOR.check },
-        { title: "담당", width: 110 },
-      ],
-      report.checks.map(({ program, reason }) => ({
-        cells: [whenLabel(program), program.name, reason ?? "", program.agency],
-        link: links.program(program),
-      })),
-    );
-  }
-
-  if (rest.length + report.checks.length > 0) {
+  if (rest.length > 0) {
     doc.y += 10;
     draftPanel(doc, links.draft);
   }
