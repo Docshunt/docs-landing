@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -365,8 +365,8 @@ export const post101 = {
   <h2 id="section-10">내 아이디어로 초안 쓰기</h2>
 
   <div class="dh-cta">
-    <p>고객 문제와 실행 계획을 기본 사업계획서 초안으로 정리하세요. 로그인 후 Free 계정당 기본 초안을 최초 1회 만들 수 있습니다. 완성본 전체 열람·편집·HWPX 받기는 Pro부터 가능합니다. 실제 도전신청서는 해당 모집의 접수 화면에서 작성하세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/business-plan?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-application-writing-guide&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">기본 사업계획서 초안 시작하기</a>
+    <p>위 질문에 답을 적었다면 2026년 2차 신청 양식의 문항에 옮겨 보세요. 실제 도전신청서는 해당 모집의 접수 화면에서 작성하세요. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-application-writing-guide&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
   </div>
 
 </div>`,

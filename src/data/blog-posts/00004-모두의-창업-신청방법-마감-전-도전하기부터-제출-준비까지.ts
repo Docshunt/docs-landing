@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -208,8 +208,8 @@ export const post04 = {
   </ul>
 
   <div class="dh-cta">
-    <p>도전신청서 답변을 미리 써 두고 싶다면 독스헌트에서 아이디어를 입력해 고객 문제, 해결 방식, 실행 계획 순서로 초안을 잡아 볼 수 있습니다. 초안은 내 경험과 사실에 맞게 직접 고쳐 쓰세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1778551083864x517902503675335550&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 초안 잡기</a>
+    <p>2026년 2차 신청 양식은 한 줄 소개, 아이디어 배경, 차별점, 수익 계획, 사업화 계획을 물었습니다. 다음 모집 전에 이 문항으로 답변을 미리 써 보세요. 초안은 내가 확인한 사실에 맞게 직접 고쳐 쓰세요. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1778551083864x517902503675335550&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
   </div>
 
   <section class="dh-sources">

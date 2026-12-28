@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_SOCIAL_VENTURE_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -92,8 +92,8 @@ export const post66 = {
   </ol>
 
   <div class="dh-cta">
-    <p>신청 유형과 지정과제를 확인했다면, 공고의 제안서 질문에 맞춰 사회문제의 근거와 해결방안을 분리해 초안을 준비하세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-social-venture-league-eligibility&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 제안서 준비하기</a>
+    <p>신청 유형과 과제를 골랐다면 2026년 솔루션 제안서 양식에 맞춰 써 보세요. 과제 선택 배경, 기존 대응의 문제점, 해결방안, 임팩트 성과를 나눠 묻습니다. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${MODOO_SOCIAL_VENTURE_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-social-venture-league-eligibility&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 제안서 써 보기</a>
   </div>
 
   <section class="dh-sources">

@@ -1,3 +1,4 @@
+import { EARLY_STARTUP_FORM_URL, FORM_DRAFT_NOTE } from "@/data/app-forms";
 import type { BlogPost } from "./types";
 
 export const post33 = {
@@ -117,5 +118,10 @@ export const post33 = {
   <p>아이템이 얼마나 대단한지보다, 그 아이템이 왜 필요한지부터 선명하게 정리해보세요.</p>
 
   <p><strong>좋은 사업계획서는 솔루션에 대한 자랑이 아니라, 해결해야 할 문제에 대한 정확한 이해에서 시작됩니다.</strong></p>
+
+  <div class="dh-cta">
+    <p>2026년 초기창업패키지 사업계획서는 본문 첫 항목으로 ‘문제 인식’을 물었습니다. 누가 어떤 문제를 겪는지 이 항목부터 써 보세요. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${EARLY_STARTUP_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1783933805576x494076817525278100&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 문제 인식 쓰기</a>
+  </div>
 </div>`,
 } satisfies BlogPost;

@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_ROUND1_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -117,8 +117,8 @@ export const post91 = {
   <p><strong class="dh-emphasis">아이템 변경이 필요하다면 “전혀 다른 아이템인가, 같은 문제를 더 구체화한 것인가”를 먼저 나눠 적어보세요.</strong> 그다음 운영기관에 확인하는 순서가 안전합니다.</p>
 
   <div class="dh-cta">
-    <p>아이템을 바꾸기 전에 독스헌트에서 기존 사업계획서와 새 방향을 나란히 정리해보세요. 고객, 문제, 핵심가치가 유지되는지 먼저 확인할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-item-change-after-selection&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 변경 범위 점검하기</a>
+    <p>선정된 아이디어를 구체화한다면 고객과 문제가 그대로인지 먼저 써 보세요. 2026년 2차 일반·기술트랙의 1R 사업계획서 양식은 목표 고객, 해결 방식, 차별성을 차례로 묻습니다. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${MODOO_ROUND1_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-item-change-after-selection&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 사업계획서 쓰기</a>
   </div>
 
   <section class="dh-sources">

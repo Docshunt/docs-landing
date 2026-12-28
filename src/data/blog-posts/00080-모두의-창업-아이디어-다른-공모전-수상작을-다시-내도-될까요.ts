@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -120,8 +120,8 @@ export const post80 = {
   <p><strong class="dh-emphasis">제목을 바꾸는 데서 멈추지 말고 이전 수상작과 무엇이 실질적으로 달라졌는지 근거로 설명할 수 있어야 합니다.</strong></p>
 
   <div class="dh-cta">
-    <p>이전 아이디어와 달라진 고객·문제·해결 근거를 정리했다면, 독스헌트에서 사업 아이디어 초안이 한 방향으로 이어지는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-public-idea-reapplication&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 달라진 근거 정리하기</a>
+    <p>2026년 2차 신청 양식은 기존 제품·서비스와 무엇이 다른지 물었습니다. 이전 아이디어에서 달라진 고객과 해결 방법을 그 문항에 써 보세요. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-public-idea-reapplication&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
   </div>
 
   <section class="dh-sources">

@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_ROUND1_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -108,8 +108,8 @@ export const post87 = {
   <p><strong class="dh-emphasis">쓸 수 있는 비용인지 묻기 전에 어떤 아이디어를 어떻게 검증하려는 지출인지 한 문장으로 설명해보세요.</strong></p>
 
   <div class="dh-cta">
-    <p>활동 목적과 예상 결과를 정했다면 독스헌트에서 고객 문제, 검증 방법과 다음 실행이 서로 맞물리는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-activity-fund-eligible-expenses&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 검증계획 정리하기</a>
+    <p>활동으로 확인한 결과는 다음 계획의 근거가 됩니다. 2026년 2차 일반·기술트랙의 1R 사업계획서 양식에는 추진 일정과 자금 계획을 쓰는 문항이 있습니다. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${MODOO_ROUND1_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-activity-fund-eligible-expenses&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 사업계획서 쓰기</a>
   </div>
 
   <section class="dh-sources">

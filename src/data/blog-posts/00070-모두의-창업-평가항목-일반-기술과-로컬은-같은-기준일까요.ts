@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -82,8 +82,8 @@ export const post70 = {
   <p><strong class="dh-emphasis">트랙 선택은 곧 어떤 근거를 앞세울지 정하는 일입니다.</strong></p>
 
   <div class="dh-cta">
-    <p>아이디어 설명 옆에 차별성·효과성 또는 창의성·지역적 가치를 입증할 기록을 붙여보고, 비어 있는 근거부터 보완해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-evaluation-track-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 아이디어 근거 정리하기</a>
+    <p>2026년 2차 신청 양식은 차별점과 사업화 계획을 따로 물었습니다. 문항마다 근거로 쓸 기록을 붙여 가며 써 보세요. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-evaluation-track-difference&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
   </div>
 
   <section class="dh-sources">

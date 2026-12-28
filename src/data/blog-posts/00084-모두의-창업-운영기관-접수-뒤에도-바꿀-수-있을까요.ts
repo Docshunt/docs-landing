@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -110,8 +110,8 @@ export const post84 = {
   <p><strong class="dh-emphasis">운영기관은 마감 전에는 고칠 수 있었습니다. 마감 뒤에는 바꿀 수 없었습니다. 이름보다 실제로 참여하고 도움받을 수 있는 곳인지 먼저 보세요.</strong></p>
 
   <div class="dh-cta">
-    <p>운영기관과 지역을 정했다면, 독스헌트에서 고객 검증과 실행 일정이 선택한 기관의 프로그램과 맞는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-operating-organization-change&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 실행계획 정리하기</a>
+    <p>운영기관을 정했다면 그 기관에서 받을 도움을 적어 보세요. 2026년 2차 신청 양식은 사업화 계획과 함께 책임멘토에게 받고 싶은 도움을 물었습니다. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-operating-organization-change&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
   </div>
 
   <section class="dh-sources">

@@ -4,12 +4,25 @@ import test from "node:test";
 
 register("./src-alias-loader.mjs", import.meta.url);
 
-const { findBlogPost } = await import("../../src/data/docshunt-blogs.ts");
+const { BLOG_POSTS, findBlogPost } = await import("../../src/data/docshunt-blogs.ts");
 const { articleJsonLd } = await import("../../src/seo/metadata.ts");
 const { GET: getBlogSitemap } = await import("../../src/app/(crawler)/(blog)/sitemap-blog_detail.xml/route.ts");
 
+const forms = await import("../../src/data/app-forms.ts");
+
 const hub = "modoo-startup-3-2027-changes";
 const priorPosts = ["modoo-startup-business-plan-form-difference", "modoo-startup-2-application-writing-guide"];
+// 여기 없는 글의 양식 버튼은 모두의 창업 2차 신청 양식으로 간다.
+const otherForms = {
+  "modoo-startup-activity-fund-eligible-expenses": forms.MODOO_ROUND1_FORM_URL,
+  "modoo-startup-withdrawal-track-difference": forms.MODOO_ROUND1_FORM_URL,
+  "modoo-startup-item-change-after-selection": forms.MODOO_ROUND1_FORM_URL,
+  "modoo-startup-business-registration-during-round": forms.MODOO_ROUND1_FORM_URL,
+  "modoo-startup-outsourcing-advance-payment-limit": forms.MODOO_ROUND1_FORM_URL,
+  "modoo-social-venture-league-eligibility": forms.MODOO_SOCIAL_VENTURE_FORM_URL,
+  "modoo-social-venture-solution-proposal": forms.MODOO_SOCIAL_VENTURE_FORM_URL,
+  "1783933805576x494076817525278100": forms.EARLY_STARTUP_FORM_URL,
+};
 const detailPath = (slug) => "/blog_detail/" + slug;
 const bodyLinks = (post) => [...post.contentHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href.replaceAll("&amp;", "&"));
 
@@ -32,20 +45,22 @@ test("모두의 창업 3개 검색 URL을 유지하고 지난 글과 대표 안�
   }
 });
 
-test("모두의 창업 글의 본문 버튼은 기존 캠페인 값으로 기본 사업계획서에 바로 연결된다", () => {
-  for (const slug of [hub, ...priorPosts]) {
-    const links = bodyLinks(findBlogPost(slug));
+test("양식 버튼은 글마다 하나이고, 지난 공고 양식으로 바로 열리며 이전 버튼과 유입 값이 다르다", () => {
+  const formPosts = BLOG_POSTS.filter((post) => post.contentHtml?.includes("utm_content=blog_form_cta"));
+  for (const slug of [hub, ...priorPosts, ...Object.keys(otherForms)]) assert.ok(formPosts.includes(findBlogPost(slug)), slug);
+
+  for (const post of formPosts) {
+    const cta = post.contentHtml.match(/<div class="dh-cta">[\s\S]*?<\/div>/g);
+    assert.equal(cta?.length, 1, post.slug);
+    assert.ok(cta[0].includes(">지난 공고 양식으로 "), post.slug);
+    assert.doesNotMatch(cta[0], /무료|Free|undefined/, post.slug);
+
+    const links = bodyLinks(post);
     const appLinks = links.filter((href) => href.startsWith("https://app.docshunt.ai/"));
-    assert.equal(appLinks.length, 1, slug);
-    const url = new URL(appLinks[0]);
-    assert.equal(url.pathname, "/business-plan");
-    assert.deepEqual(Object.fromEntries(url.searchParams), {
-      utm_source: "blog",
-      utm_medium: "owned",
-      utm_campaign: slug,
-      utm_content: "blog_cta",
-    });
-    assert.ok(!links.includes("/") && !links.includes("https://docshunt.ai/"), slug);
+    assert.equal(appLinks.length, 1, post.slug);
+    const form = otherForms[post.slug] ?? forms.MODOO_APPLICATION_FORM_URL;
+    assert.equal(appLinks[0], `${form}&utm_source=blog&utm_medium=owned&utm_campaign=${post.slug}&utm_content=blog_form_cta`);
+    assert.ok(!links.includes("/") && !links.includes("https://docshunt.ai/"), post.slug);
   }
 });
 

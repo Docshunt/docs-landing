@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -113,8 +113,8 @@ export const post79 = {
   <p><strong class="dh-emphasis">가장 탄탄한 근거가 모인 한 아이디어와 한 트랙을 먼저 정하세요.</strong></p>
 
   <div class="dh-cta">
-    <p>한 트랙을 골랐다면 고객·문제·해결 근거가 같은 방향을 가리키는지 독스헌트에서 도전신청서 초안을 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-one-track-one-idea-rule&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 아이디어 구조 잡기</a>
+    <p>낼 트랙과 아이디어를 하나로 정했다면 2026년 2차 신청 양식의 문항에 맞춰 써 보세요. 한 줄 소개와 사업화 계획이 같은 고객을 가리키는지 확인하세요. ${FORM_DRAFT_NOTE}</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-one-track-one-idea-rule&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
   </div>
 
   <section class="dh-sources">
