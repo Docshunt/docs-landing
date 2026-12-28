@@ -20,7 +20,8 @@ export function GuideInlineFormLink({ link, appOrigin, campaign, passed }: Guide
     <p>
       <GuideAppLink appUrl={`${appOrigin}${link.path}`} campaign={campaign} content="example_first_table">
         {link.label}
-      </GuideAppLink>
+      </GuideAppLink>{" "}
+      ({link.note})
     </p>
   );
 }
