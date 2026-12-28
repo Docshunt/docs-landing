@@ -54,6 +54,9 @@ test("양식 버튼은 글마다 하나이고, 지난 공고 양식으로 바로
     assert.equal(cta?.length, 1, post.slug);
     assert.ok(cta[0].includes(">지난 공고 양식으로 "), post.slug);
     assert.doesNotMatch(cta[0], /무료|Free|undefined/, post.slug);
+    // 버튼 위는 휴대폰에서 두 줄 안에 드는 한 문장, 요금 안내는 버튼 아래에 둔다.
+    assert.match(cta[0], /<p class="dh-cta-lead">[^<.]{1,36}\.<\/p>\s*<a class="dh-cta-button"/, post.slug);
+    assert.ok(cta[0].includes(`</a>\n    <p class="guide-cta-note">${forms.FORM_DRAFT_NOTE}</p>`), post.slug);
 
     const links = bodyLinks(post);
     const appLinks = links.filter((href) => href.startsWith("https://app.docshunt.ai/"));

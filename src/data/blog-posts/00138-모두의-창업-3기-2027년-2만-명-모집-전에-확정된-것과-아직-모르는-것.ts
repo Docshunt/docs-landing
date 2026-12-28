@@ -86,8 +86,9 @@ export const post138 = {
   <p>참여자 모집이 열리면 <a href="${MODOO_NOTICES_URL}" target="_blank" rel="noopener noreferrer"><u>모두의 창업 공식 공지</u></a>에서 접수 기간과 시각, 자격과 제외 대상, 트랙, 실제 입력 항목과 첨부 기준을 확인한 뒤 세 문장을 맞춰 쓰세요.</p>
 
   <div class="dh-cta">
-    <p>참여자 공고를 기다리는 동안 2026년 2차 신청 양식으로 고객 문제와 사업화 계획을 써 보세요. 2027년 문항은 달라질 수 있으니 새 공고에서 확인하세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">다음 모집이 열리기 전에, 신청서 초안부터 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-3-2027-changes&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 </div>`,
 } satisfies BlogPost;

@@ -113,8 +113,9 @@ export const post79 = {
   <p><strong class="dh-emphasis">가장 탄탄한 근거가 모인 한 아이디어와 한 트랙을 먼저 정하세요.</strong></p>
 
   <div class="dh-cta">
-    <p>낼 트랙과 아이디어를 하나로 정했다면 2026년 2차 신청 양식의 문항에 맞춰 써 보세요. 한 줄 소개와 사업화 계획이 같은 고객을 가리키는지 확인하세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">쓸 내용을 정했다면, AI로 신청서 초안을 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-one-track-one-idea-rule&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

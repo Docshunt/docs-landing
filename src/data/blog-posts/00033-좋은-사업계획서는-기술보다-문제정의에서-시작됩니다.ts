@@ -120,8 +120,9 @@ export const post33 = {
   <p><strong>좋은 사업계획서는 솔루션에 대한 자랑이 아니라, 해결해야 할 문제에 대한 정확한 이해에서 시작됩니다.</strong></p>
 
   <div class="dh-cta">
-    <p>2026년 초기창업패키지 사업계획서는 본문 첫 항목으로 ‘문제 인식’을 물었습니다. 누가 어떤 문제를 겪는지 이 항목부터 써 보세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">해결할 문제를 정했다면, ‘문제 인식’ 칸부터 써 보세요.</p>
     <a class="dh-cta-button" href="${EARLY_STARTUP_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1783933805576x494076817525278100&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 문제 인식 쓰기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 </div>`,
 } satisfies BlogPost;

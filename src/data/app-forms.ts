@@ -16,5 +16,5 @@ export const MODOO_SOCIAL_VENTURE_FORM_URL = formUrl("555ab327-31ea-8fa0-f698-25
 /** 2026년 초기창업패키지(일반형) 사업계획서 */
 export const EARLY_STARTUP_FORM_URL = formUrl("8a7e3c98-ca3e-cd3f-aa8c-2b726d11188f");
 
-/** 양식으로 가는 버튼 앞에 붙이는 요금 안내 */
-export const FORM_DRAFT_NOTE = "독스헌트에서 AI로 초안을 쓸 수 있습니다(전체 보기·AI 편집·한글 파일은 유료).";
+/** 양식으로 가는 버튼 아래에 작은 글자로 붙이는 요금 안내 */
+export const FORM_DRAFT_NOTE = "초안 전체 보기, AI 편집, 한글 파일은 유료입니다.";

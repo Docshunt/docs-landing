@@ -148,8 +148,9 @@ export const post75 = {
   <p><strong class="dh-emphasis">정책 방향은 준비의 힌트이고, 모집공고는 신청의 기준입니다.</strong> 두 문서를 같은 효력으로 읽지 않아야 불필요한 재작업을 줄일 수 있습니다.</p>
 
   <div class="dh-cta">
-    <p>새 공고를 기다리는 동안 2026년 2차 신청 양식으로 고객 문제와 사업화 계획을 먼저 써 보세요. 공고가 나오면 새 문항과 비교해 고치세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">다음 모집이 열리기 전에, 신청서 초안부터 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-pre-startup-package-status&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

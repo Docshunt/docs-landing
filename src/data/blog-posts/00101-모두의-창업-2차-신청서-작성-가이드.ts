@@ -365,8 +365,9 @@ export const post101 = {
   <h2 id="section-10">내 아이디어로 초안 쓰기</h2>
 
   <div class="dh-cta">
-    <p>위 질문에 답을 적었다면 2026년 2차 신청 양식의 문항에 옮겨 보세요. 실제 도전신청서는 해당 모집의 접수 화면에서 작성하세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">쓸 내용을 정했다면, AI로 신청서 초안을 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-application-writing-guide&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
 </div>`,

@@ -96,8 +96,9 @@ export const post99 = {
     <p><strong><u>사업계획서는 독스헌트.</u></strong></p>
   </div>
   <div class="dh-cta">
-    <p>문제, 차별점, 사업화 계획이 글에 보이는지 2026년 2차 신청 양식의 문항으로 확인해 보세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">아이디어만 있다면, 신청서 빈칸은 AI로 먼저 채워 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-selection-minimum-criteria&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

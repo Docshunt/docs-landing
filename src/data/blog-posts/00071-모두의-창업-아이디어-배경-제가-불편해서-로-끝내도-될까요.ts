@@ -80,8 +80,9 @@ export const post71 = {
   <p><strong class="dh-emphasis">관찰한 장면, 반복을 확인한 기록, 다음에 물어볼 질문이 한 단락 안에서 순서대로 이어져야 합니다.</strong></p>
 
   <div class="dh-cta">
-    <p>2026년 2차 신청 양식에는 아이디어를 떠올린 배경을 묻는 문항이 있었습니다. 문제를 처음 본 장면과 반복을 확인한 기록을 그 문항에 써 보세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">쓸 내용을 정했다면, AI로 신청서 초안을 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-idea-background-story&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

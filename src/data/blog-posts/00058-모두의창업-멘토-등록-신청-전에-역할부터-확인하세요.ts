@@ -77,8 +77,9 @@ export const post58 = {
   <p><strong class="dh-emphasis">모두의창업 멘토 등록이라는 검색어가 헷갈리는 이유는 도전자, 멘토, 운영기관, 별도 리그 공고가 한 이름 아래 함께 움직이기 때문입니다.</strong> 내가 어떤 역할로 들어가는지 먼저 정하면 다음 화면에서 헤매는 시간을 줄일 수 있습니다.</p>
 
   <div class="dh-cta">
-    <p>도전자로 신청할 생각이라면 멘토에게 받을 도움부터 적어 보세요. 2026년 2차 신청 양식에는 ‘책임멘토를 통해 어떤 도움을 받고 싶은가요?’라는 문항이 있었습니다. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">멘토에게 받고 싶은 도움이 있다면, 신청서에 먼저 적어 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-mentor-registration-role&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

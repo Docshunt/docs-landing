@@ -81,8 +81,9 @@ export const post48 = {
   <p>직장인이나 팀이라는 이유만으로 먼저 포기할 필요는 없습니다. 다만 신청할 수 있다는 것과 선정 이후 프로그램을 실제로 수행할 수 있다는 것은 별개의 문제입니다.</p>
 
   <div class="dh-cta">
-    <p>2026년 2차 신청 양식은 아이디어를 사업화할 본인의 역량을 물었습니다. 팀원과 나눈 역할과 직접 확인한 고객 문제를 문항에 맞춰 써 보세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">아이디어만 있다면, 신청서 빈칸은 AI로 먼저 채워 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-team-employee&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

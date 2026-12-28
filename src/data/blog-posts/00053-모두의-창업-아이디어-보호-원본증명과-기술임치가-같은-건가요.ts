@@ -75,8 +75,9 @@ export const post53 = {
   <p><strong class="dh-emphasis">원본증명과 기술임치는 특허 등록 절차가 아닙니다.</strong> 도용 우려나 분쟁 가능성이 있다면 등록 기록만 믿기보다 함께 제공되는 지식재산·법률 상담에서 필요한 보호 조치를 확인해야 합니다.</p>
 
   <div class="dh-cta">
-    <p>원본증명을 받으려면 먼저 아이디어를 파일로 적어 두어야 합니다. 2026년 2차 신청 양식의 문항에 맞춰 문제, 차별점, 사업화 계획을 써 보세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">아이디어만 있다면, 신청서 빈칸은 AI로 먼저 채워 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-idea-proof-technology-escrow&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

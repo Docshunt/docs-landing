@@ -108,8 +108,9 @@ export const post87 = {
   <p><strong class="dh-emphasis">쓸 수 있는 비용인지 묻기 전에 어떤 아이디어를 어떻게 검증하려는 지출인지 한 문장으로 설명해보세요.</strong></p>
 
   <div class="dh-cta">
-    <p>활동으로 확인한 결과는 다음 계획의 근거가 됩니다. 2026년 2차 일반·기술트랙의 1R 사업계획서 양식에는 추진 일정과 자금 계획을 쓰는 문항이 있습니다. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">쓸 돈을 정했다면, 자금 계획 칸까지 한 번에 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_ROUND1_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-activity-fund-eligible-expenses&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 사업계획서 쓰기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

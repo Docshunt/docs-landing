@@ -117,8 +117,9 @@ export const post91 = {
   <p><strong class="dh-emphasis">아이템 변경이 필요하다면 “전혀 다른 아이템인가, 같은 문제를 더 구체화한 것인가”를 먼저 나눠 적어보세요.</strong> 그다음 운영기관에 확인하는 순서가 안전합니다.</p>
 
   <div class="dh-cta">
-    <p>선정된 아이디어를 구체화한다면 고객과 문제가 그대로인지 먼저 써 보세요. 2026년 2차 일반·기술트랙의 1R 사업계획서 양식은 목표 고객, 해결 방식, 차별성을 차례로 묻습니다. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">아이디어를 더 구체화했다면, 해결 방식 칸부터 다시 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_ROUND1_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-item-change-after-selection&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 사업계획서 쓰기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

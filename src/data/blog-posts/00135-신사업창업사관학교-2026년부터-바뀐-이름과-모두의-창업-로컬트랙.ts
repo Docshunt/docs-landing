@@ -164,8 +164,9 @@ export const post135 = {
   </div>
 
   <div class="dh-cta">
-    <p>아이디어 한 줄을 정리했다면 모두의 창업 2026년 2차 신청 양식에 이어서 써 보세요. 다음 모집의 문항과 로컬트랙 조건은 새 공고에서 확인하세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">다음 모집이 열리기 전에, 신청서 초안부터 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=new-business-startup-academy-modoo-local-track&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

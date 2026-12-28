@@ -106,8 +106,9 @@ export const post88 = {
   <p><strong class="dh-emphasis">중도포기 여부를 결정하기 전에 자신의 트랙과 현재 단계를 확인한 뒤 운영기관에 사실관계를 전달하세요.</strong></p>
 
   <div class="dh-cta">
-    <p>계속 참여하기로 했다면 남은 일정부터 적어 보세요. 2026년 2차 일반·기술트랙의 1R 사업계획서 양식에는 추진 일정과 자금 계획을 쓰는 문항이 있습니다. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">계속하기로 했다면, 남은 일정부터 사업계획서에 적어 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_ROUND1_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-withdrawal-track-difference&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 사업계획서 쓰기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

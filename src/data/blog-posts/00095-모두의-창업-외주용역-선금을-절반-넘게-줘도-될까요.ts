@@ -111,8 +111,9 @@ export const post95 = {
   <p><strong class="dh-emphasis">선금 비율을 맞추는 일은 계약서 맨 마지막에 고치는 숫자가 아닙니다. 산출물, 검수, 지급 시점, 심의 여부를 같이 설계해야 사업비 집행이 흔들리지 않습니다.</strong></p>
 
   <div class="dh-cta">
-    <p>외주로 맡길 일과 금액을 정했다면 1R 사업계획서에도 같은 내용으로 적어 보세요. 2026년 2차 일반·기술트랙 양식에는 개발 방법과 자금 계획을 쓰는 문항이 있습니다. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">쓸 돈을 정했다면, 자금 계획 칸까지 한 번에 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_ROUND1_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-outsourcing-advance-payment-limit&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 사업계획서 쓰기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

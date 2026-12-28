@@ -110,8 +110,9 @@ export const post84 = {
   <p><strong class="dh-emphasis">운영기관은 마감 전에는 고칠 수 있었습니다. 마감 뒤에는 바꿀 수 없었습니다. 이름보다 실제로 참여하고 도움받을 수 있는 곳인지 먼저 보세요.</strong></p>
 
   <div class="dh-cta">
-    <p>운영기관을 정했다면 그 기관에서 받을 도움을 적어 보세요. 2026년 2차 신청 양식은 사업화 계획과 함께 책임멘토에게 받고 싶은 도움을 물었습니다. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">멘토에게 받고 싶은 도움이 있다면, 신청서에 먼저 적어 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-operating-organization-change&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

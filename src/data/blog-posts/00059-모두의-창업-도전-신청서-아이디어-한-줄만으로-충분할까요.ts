@@ -81,8 +81,9 @@ export const post59 = {
   <p><strong class="dh-emphasis">모두의 창업 도전 신청서에서 중요한 것은 완성된 회사처럼 보이는 문장이 아니라, 멘토링을 통해 무엇을 검증할지 보이는 문장입니다.</strong></p>
 
   <div class="dh-cta">
-    <p>2026년 2차 신청 양식은 아이디어 한 줄에 이어 배경, 차별점, 수익 계획, 사업화 계획을 물었습니다. 정리한 한 줄 뒤에 이어서 써 보세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">아이디어만 있다면, 신청서 빈칸은 AI로 먼저 채워 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-challenge-application-one-page&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

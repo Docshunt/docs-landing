@@ -164,8 +164,9 @@ export const post08 = {
   <p>도전신청서 문항별로 무엇을 써야 하는지는 <a href="/blog_detail/modoo-startup-challenge-application-one-page">도전 신청서 작성 글</a>에 정리해 두었습니다.</p>
 
   <div class="dh-cta">
-    <p>심사 의견을 정리했다면 2026년 2차 신청 양식의 문항에 바꾼 점을 넣어 다시 써 보세요. 초안은 내가 확인한 사실에 맞게 직접 고쳐 쓰세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">쓸 내용을 정했다면, AI로 신청서 초안을 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777862024151x122956064282869310&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

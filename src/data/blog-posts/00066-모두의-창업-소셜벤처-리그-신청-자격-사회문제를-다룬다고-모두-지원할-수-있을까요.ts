@@ -92,8 +92,9 @@ export const post66 = {
   </ol>
 
   <div class="dh-cta">
-    <p>신청 유형과 과제를 골랐다면 2026년 솔루션 제안서 양식에 맞춰 써 보세요. 과제 선택 배경, 기존 대응의 문제점, 해결방안, 임팩트 성과를 나눠 묻습니다. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">신청할 과제를 골랐다면, 제안서 빈칸은 AI로 먼저 채워 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_SOCIAL_VENTURE_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-social-venture-league-eligibility&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 제안서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

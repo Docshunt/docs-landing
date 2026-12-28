@@ -86,8 +86,9 @@ export const post63 = {
   <p><strong class="dh-emphasis">기존 사업계획서는 재검토할 자료로 참고하고, 실제 제출 문서는 새 공고의 질문과 형식에 맞춰 구성하세요.</strong></p>
 
   <div class="dh-cta">
-    <p>예창패 원고에서 다시 쓸 고객·문제·검증 근거를 골랐다면 모두의 창업 2026년 2차 신청 양식의 문항에 맞춰 써 보세요. 실제 신청은 공고의 접수처와 제출 형식을 따르세요. ${FORM_DRAFT_NOTE}</p>
+    <p class="dh-cta-lead">쓸 내용을 정했다면, AI로 신청서 초안을 써 보세요.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-business-plan-form-difference&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">
