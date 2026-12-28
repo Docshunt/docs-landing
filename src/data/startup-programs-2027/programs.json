@@ -260,7 +260,10 @@
     "pre": true,
     "biz": true,
     "maxYears": 5,
-    "check": "사회적기업 준비 팀"
+    "check": "사회적기업 준비 팀",
+    "outsideYears": {
+      "check": "사회적기업 준비 법인"
+    }
   },
   {
     "id": 23,
@@ -334,8 +337,12 @@
     "budget": 67.57,
     "pre": true,
     "biz": true,
-    "maxYears": 7,
-    "fields": ["cult"]
+    "maxYears": 3,
+    "fields": ["cult"],
+    "outsideYears": {
+      "until": 7,
+      "check": "사회적기업 유형만 7년 미만까지"
+    }
   },
   {
     "id": 28,
@@ -629,7 +636,6 @@
     "budget": 520.0,
     "pre": false,
     "biz": true,
-    "maxYears": 5,
     "check": "최근 5년 투자 유치 50억 원 이상"
   },
   {
@@ -759,7 +765,7 @@
     "month": "2027-02",
     "target": "창업도시 내 소재하거나 이전을 희망하는 업력 7년 이내 창업기업(신산업은 10년 이내)",
     "budget": 1225.0,
-    "pre": true,
+    "pre": false,
     "biz": true,
     "maxYears": 7,
     "newIndustryYears": 10,
@@ -832,7 +838,8 @@
     "budget": 32.0,
     "pre": false,
     "biz": true,
-    "youth": true
+    "youth": true,
+    "check": "지역·나이·업력 제한"
   },
   {
     "id": 68,
@@ -1309,7 +1316,8 @@
     "pre": true,
     "biz": true,
     "maxYears": 7,
-    "restart": true
+    "restart": true,
+    "newIndustryYears": 10
   },
   {
     "id": 102,
@@ -1856,8 +1864,10 @@
     "pre": true,
     "biz": true,
     "district": "울진군",
-    "maxYears": 3,
-    "check": "울진군 제안공모 선정 아이디어"
+    "maxYears": 7,
+    "check": "울진군 제안공모 선정 아이디어",
+    "ageMin": 19,
+    "ageMax": 49
   },
   {
     "id": 138,
@@ -5209,7 +5219,12 @@
     "budget": 6.3,
     "pre": true,
     "biz": true,
-    "maxYears": 7
+    "maxYears": 7,
+    "minYears": 1,
+    "outsideYears": {
+      "until": 7,
+      "check": "창업 1년 미만 가능 여부"
+    }
   },
   {
     "id": 365,

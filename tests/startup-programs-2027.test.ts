@@ -107,3 +107,30 @@ test("지원 종류는 모두 고를 수 있는 값이다", () => {
   const types = new Set<string>(SUPPORT_TYPES);
   assert.ok(programs.every(({ type }) => types.has(type)));
 });
+
+/** 업력마다 기대하는 결과: o 바로 맞음, ? 세부조건 있음, x 안 보임 (예비·0·1·2·3·5·7·10년) */
+test("공고 원문에 맞춘 8개 사업의 업력 조건", () => {
+  const cases: Array<[number, string, Partial<Conditions>]> = [
+    [21, "????????", {}],
+    [27, "oooo??xx", { field: "cult" }],
+    [47, "x???????", {}],
+    [57, "x??????x", {}],
+    [67, "x???????", {}],
+    [101, "oooooo?x", { restart: true }],
+    [137, "??????xx", { region: "경북", district: "울진군" }],
+    [364, "o?ooooxx", { region: "강원" }],
+  ];
+  for (const [id, expected, patch] of cases) {
+    const program = programs.find((item) => item.id === id);
+    assert.ok(program);
+    const actual = STAGES.map(({ id: stage }) => {
+      const match = matchProgram(program, { ...base, ...patch, stage });
+      return !match ? "x" : match.reason ? "?" : "o";
+    });
+    assert.equal(actual.join(""), expected, program.name);
+  }
+  const social = programs.find(({ id }) => id === 21);
+  assert.ok(social);
+  assert.equal(matchProgram(social, { ...base, stage: "3" })?.reason, "사회적기업 준비 팀");
+  assert.equal(matchProgram(social, { ...base, stage: "5" })?.reason, "사회적기업 준비 법인");
+});

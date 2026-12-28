@@ -80,6 +80,8 @@ export type StartupProgram = {
   minYears?: number;
   maxYears?: number;
   newIndustryYears?: number;
+  /** 업력이 기준을 벗어나도 지원할 수 있는 유형이 있을 때 확인할 조건. `until`년부터는 그 유형도 지원할 수 없다. */
+  outsideYears?: { until?: number; check: string };
   /** '초기 창업자'라고만 적혀 있고 햇수가 없다. */
   early?: boolean;
   ageMin?: number;
@@ -117,6 +119,7 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
   const { region, district, stage, age, field, restart, types } = conditions;
   const years = yearsOf(stage);
   const checks: string[] = [];
+  let outsideCheck = "";
 
   if (types.length > 0 && !types.includes(program.type)) return null;
   if (region && program.region !== "전국" && program.region !== region) return null;
@@ -128,8 +131,15 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
     if (program.restart && !restart) return null;
   }
   if (years !== null) {
-    if (program.minYears && years < program.minYears) return null;
-    if (program.maxYears && years >= program.maxYears) {
+    const { outsideYears } = program;
+    const tooEarly = years < (program.minYears ?? 0);
+    const tooLate = years >= (program.maxYears ?? Infinity);
+    if ((tooEarly || tooLate) && outsideYears) {
+      if (years >= (outsideYears.until ?? Infinity)) return null;
+      outsideCheck = outsideYears.check;
+    } else if (tooEarly) {
+      return null;
+    } else if (tooLate) {
       if (!program.newIndustryYears || years >= program.newIndustryYears) return null;
       checks.push(`신산업 분야만 ${program.newIndustryYears}년까지`);
     }
@@ -151,7 +161,7 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
     checks.push(program.districtOnly ? `${program.district} 소재` : `${program.district} 외 지역 가능 여부`);
   }
 
-  const known = (years !== null && program.checkBusiness) || program.check;
+  const known = outsideCheck || (years !== null && program.checkBusiness) || program.check;
   if (known) checks.unshift(known);
   const [reason] = checks;
   return { program, ...(reason && { reason }) };
