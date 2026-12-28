@@ -414,14 +414,47 @@ test("정해진 시각부터 상태 문구를 바꾸고 신규 가이드 2종의
 
 // 공고 날 수정본은 채울 자리에 TODO_D0 표시와 2099년 날짜를 넣어 초안 PR로 올려 둔다. 하나라도 남으면 CI와 배포 검사가 실패한다.
 // 값을 채우는 중간에 이 컴퓨터에서 커밋할 때만 ALLOW_TODO_D0=1로 건너뛴다. CI에서는 건너뛰지 못한다.
-test("안내 데이터에 공고 날 채울 자리가 남아 있지 않다", { skip: !process.env.CI && process.env.ALLOW_TODO_D0 === "1" }, async () => {
-  const folder = new URL("../../src/data/guides/", import.meta.url);
-  const left = [];
-  for (const name of await readdir(folder)) {
-    const lines = (await readFile(new URL(name, folder), "utf8")).split("\n");
-    lines.forEach((line, index) => {
-      if (/TODO_D0|\b2099[-.]/.test(line)) left.push(`${name}:${index + 1} ${line.trim()}`);
-    });
-  }
+const UNFILLED = /TODO_D0|\b2099[-.]/;
+const guideFolder = new URL("../../src/data/guides/", import.meta.url);
+const guideFiles = (await readdir(guideFolder, { recursive: true })).filter((name) => name.endsWith(".ts")).sort();
+const guideSources = await Promise.all(
+  guideFiles.map(async (name) => ({ name, source: await readFile(new URL(name, guideFolder), "utf8") })),
+);
+
+test("안내 데이터에 공고 날 채울 자리가 남아 있지 않다", { skip: !process.env.CI && process.env.ALLOW_TODO_D0 === "1" }, () => {
+  const left = guideSources.flatMap(({ name, source }) =>
+    source.split("\n").flatMap((line, index) => (UNFILLED.test(line) ? [`${name}:${index + 1} ${line.trim()}`] : [])),
+  );
   assert.deepEqual(left, [], "공고 원문을 보고 채운 뒤 표시를 지운다");
+});
+
+// 아직 채우지 않은 D0는 위 시험이 잡으므로 여기서는 다 채운 D0의 값만 본다.
+test("공고 날 채운 값에 빈칸이 없고 마감 날짜가 서로 맞는다", async () => {
+  for (const { name, source } of guideSources) {
+    if (!/^(?:export )?const D0 = /m.test(source)) continue;
+    const { D0 } = await import(new URL(name, guideFolder));
+    assert.ok(D0, `${name}: D0를 export해야 값을 검사할 수 있다`);
+    if (UNFILLED.test(JSON.stringify(D0))) continue;
+
+    const { missingTracks, tracks, ...values } = D0;
+    assert.equal(typeof missingTracks, "string", `${name}: missingTracks는 문장이나 빈 문자열이다`);
+    assert.ok(tracks.length > 0, `${name}: tracks가 비어 있다`);
+    const texts = [...Object.entries(values), ...tracks.flatMap((row, index) => row.map((cell) => [`tracks[${index}]`, cell]))];
+    for (const [key, value] of texts) assert.ok(value.trim(), `${name}: ${key}가 비어 있다`);
+
+    const end = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):00\+09:00$/.exec(D0.applyEndAt);
+    assert.ok(end && Date.parse(D0.applyEndAt), `${name}: applyEndAt은 2027-02-12T16:00:00+09:00처럼 쓴다`);
+    const [year, month, day, hour, minute] = end.slice(1).map(Number);
+    const date = `${month}월 ${day}일`;
+    assert.equal(D0.applyEndDate, date, `${name}: applyEndDate가 applyEndAt과 다르다`);
+    assert.equal(D0.applyEnd, `${date} ${hour}시${minute ? ` ${minute}분` : ""}`, `${name}: applyEnd가 applyEndAt과 다르다`);
+
+    const page = GUIDE_PAGES.find(({ slug }) => name === `${slug}.ts`);
+    assert.equal(year, Number.parseInt(page.title, 10), `${name}: 마감 연도가 검색 제목의 연도와 다르다`);
+
+    assert.match(D0.checkedAt, /^\d{4}-\d{2}-\d{2}$/, `${name}: checkedAt은 2027-01-22처럼 쓴다`);
+    // 접수가 끝난 뒤 공고 주소를 마감 주소로 바꾸면 확인일이 마감보다 늦어도 된다.
+    const isOpen = JSON.stringify(page).includes(`bizpbanc-ongoing.do?schM=view&pbancSn=${D0.noticeId}`);
+    if (isOpen) assert.ok(D0.applyEndAt.slice(0, 10) >= D0.checkedAt, `${name}: 마감일이 확인일보다 이르다`);
+  }
 });
