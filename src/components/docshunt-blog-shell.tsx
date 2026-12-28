@@ -6,7 +6,7 @@ import { FooterGuideLinks } from "@/components/site/molecules/guide-links/guide-
 
 const assets = "/docshunt-assets";
 const siteNavLinks = [
-  { href: "/companies", label: "지원사업 공고" },
+  { href: "/match", label: "내게 맞는 지원사업" },
   { href: "/pricing", label: "요금제 / 환급" },
   { href: "/blog_list", label: "블로그" },
   { href: "/updates", label: "업데이트" },

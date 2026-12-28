@@ -21,7 +21,7 @@ export default async function ThisWeekPage() {
   if (!data) return <SupportProgramErrorTemplate />;
 
   return (
-    <BlogPageShell mainClassName="this-week-main" pageClassName="this-week-page">
+    <BlogPageShell mainClassName="this-week-main" pageClassName="this-week-page" showTopStrip>
       <WeeklyNoticesSection data={data} headingAs="h1" />
     </BlogPageShell>
   );

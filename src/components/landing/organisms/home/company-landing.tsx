@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { WebinarStrip } from "@/components/site/molecules/webinar-strip/webinar-strip";
+import { StartupProgramsStrip } from "@/components/site/molecules/startup-programs-strip/startup-programs-strip";
 import type { WeeklyNoticesData } from "@/server/weekly-support-programs-model";
 import { buildAppUrl } from "../../data";
 import { trackLanding } from "../../data/analytics";
@@ -73,7 +73,7 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
         onToggleMenu={() => setMenuOpen((open) => !open)}
         scrolled={onLight}
       />
-      <WebinarStrip />
+      <StartupProgramsStrip />
       <LandingPromotionBanner hidden={!pastHero} />
 
       <div ref={main} className={homeStyles.content}>

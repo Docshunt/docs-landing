@@ -6,7 +6,7 @@ const UNIVERSITY_NOTICE_2026 = `${K_STARTUP_NOTICE}176498`;
 const DEEPTECH_NOTICE_2026 = `${K_STARTUP_NOTICE}178198`;
 const DEFENSE_NOTICE_2026 = `${K_STARTUP_NOTICE}178662`;
 const REGION_NOTICE_2025 = `${K_STARTUP_NOTICE}172295`;
-const HOST_NOTICE_2027 = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179941";
+const HOST_NOTICE_2027 = `${K_STARTUP_NOTICE}179941`;
 const INTEGRATED_NOTICE_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556&parentSeq=1073556";
 
 /**
