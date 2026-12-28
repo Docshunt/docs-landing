@@ -30,6 +30,7 @@
 
 .example.example .points + .points,
 .example.example .points + figure,
+.example.example figure + figure,
 .example.example figure + .points {
   margin-top: 20px;
 }
