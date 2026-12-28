@@ -66,11 +66,9 @@ scripts/visual-ralph-docshunt-check.mjs
 
 # Template-only scaffolding not used by this app build
 components.json
-.dockerignore
 AGENTS.md
 CHANGELOG.md
 CLAUDE.md
-Dockerfile
 Dockerfile.dev
 GEMINI.md
 README.md

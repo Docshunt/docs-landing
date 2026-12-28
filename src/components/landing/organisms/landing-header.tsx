@@ -3,7 +3,7 @@
 import type { MouseEventHandler } from "react";
 
 import { useLandingLoginStatus } from "@/components/landing-login-status";
-import { APP_URL } from "@/seo/metadata";
+import { APP_START_URL, APP_URL } from "@/seo/metadata";
 import { LandingBox, LandingButton, LandingImage, LandingLink, LandingText } from "../design-system/atoms";
 
 const assets = "/docshunt-assets";
@@ -44,7 +44,7 @@ export function LandingHeader({ mobileMenuOpen, onLogoClick, onStart, onToggleMe
         </LandingLink>
       </LandingBox>
       <LandingBox className="header-actions">
-        <LandingLink className="header-button primary" href={APP_URL} onClick={loggedIn ? undefined : onStart}>
+        <LandingLink className="header-button primary" href={loggedIn ? APP_URL : APP_START_URL} onClick={loggedIn ? undefined : onStart}>
           <LandingText as="span" className="desktop-label">
             {loggedIn ? "앱으로 가기" : "무료로 시작하기"}
           </LandingText>

@@ -2,12 +2,12 @@
 
 import type { MouseEvent } from "react";
 
-import { APP_URL } from "@/seo/metadata";
+import { APP_START_URL } from "@/seo/metadata";
 
 import { appendAttribution, currentCampaign } from "./attribution";
 
 export const assets = "/docshunt-assets";
-export const startPath = APP_URL;
+export const startPath = APP_START_URL;
 
 export const heroWorkflowSlides = [
   {

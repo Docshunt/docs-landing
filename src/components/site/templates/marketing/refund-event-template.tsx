@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { AccessibleMobileMenu } from "@/components/accessible-mobile-menu";
 import { JsonLd } from "@/components/json-ld";
-import { APP_URL, REFUND_EVENT_DESCRIPTION, REFUND_EVENT_TITLE, buildPageMetadata, webPageJsonLd } from "@/seo/metadata";
+import { APP_START_URL, APP_URL, REFUND_EVENT_DESCRIPTION, REFUND_EVENT_TITLE, buildPageMetadata, webPageJsonLd } from "@/seo/metadata";
 
 const assets = "/docshunt-assets";
 const refundApplicationUrl = "https://tally.so/r/XxkVYj";
@@ -143,7 +143,7 @@ export function RefundEventPageTemplate() {
             </Link>
           ))}
         </div>
-        <a className="refund-event-nav-cta" href={APP_URL}>
+        <a className="refund-event-nav-cta" href={APP_START_URL}>
           무료로 시작하기
         </a>
         <AccessibleMobileMenu className="refund-event-mobile-menu">

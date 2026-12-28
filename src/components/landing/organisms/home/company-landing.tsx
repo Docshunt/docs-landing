@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { WebinarStrip } from "@/components/site/molecules/webinar-strip/webinar-strip";
 import type { WeeklyNoticesData } from "@/server/weekly-support-programs-model";
+import { buildAppUrl } from "../../data";
 import { trackLanding } from "../../data/analytics";
 import { LandingBreak, LandingText } from "../../design-system/atoms";
 import { LandingCopy, LandingMain, LandingSection } from "../../design-system/molecules";
@@ -60,11 +61,6 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
     return () => document.removeEventListener("pointerdown", close);
   }, [menuOpen]);
 
-  const scrollToNotices = () => {
-    const el = document.getElementById("notices");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <LandingShell draftLanding className={homeStyles.home}>
       <LandingHeader
@@ -72,7 +68,7 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
         onLogoClick={() => undefined}
         onStart={(event) => {
           event.preventDefault();
-          scrollToNotices();
+          window.location.assign(buildAppUrl());
         }}
         onToggleMenu={() => setMenuOpen((open) => !open)}
         scrolled={onLight}
