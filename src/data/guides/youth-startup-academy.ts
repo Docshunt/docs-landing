@@ -1,3 +1,4 @@
+import { youthStartupAcademyExample } from "./examples/youth-startup-academy";
 import type { GuidePage } from "./types";
 
 const K_STARTUP_NOTICE = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=";
@@ -18,7 +19,7 @@ export const youthStartupAcademyGuide: GuidePage = {
     "청년창업사관학교 2026 기본과정 신청서의 내수시장 진출 실적과 협약기간 성과 목표를 실제 문항별 예시로 확인하세요. 증빙을 맞추는 법, 업력·나이 조건, 2027 통합공고의 예산과 공고 예정 월도 정리했습니다.",
   keywords: ["청년창업사관학교", "청년창업사관학교 사업계획서", "청창사", "청년창업사관학교 2027", "청창사 사업계획서"],
   datePublished: "2026.12.15",
-  dateModified: "2026.12.23",
+  dateModified: "2026.12.28",
   status: {
     title: "2027 청년창업사관학교는 3월 공고 예정입니다",
     text: "2027 창업지원사업 통합공고(제2026-693호)에 적힌 예정 월입니다. 입교생 모집공고는 아직 나오지 않았습니다. 아래 신청서와 예시는 2026 기본과정(제2026-60호) 연습용입니다.",
@@ -189,6 +190,8 @@ export const youthStartupAcademyGuide: GuidePage = {
         },
       ],
     },
+    // 채운 양식 예시. 2027 양식이 나오면 examples/youth-startup-academy.ts의 FORM부터 바꾼다.
+    youthStartupAcademyExample,
     {
       id: "psst",
       shortcutLabel: "작성 요령",
