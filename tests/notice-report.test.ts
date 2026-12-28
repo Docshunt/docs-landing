@@ -73,11 +73,11 @@ test("PDF에 독스헌트로 가는 링크를 넣는다", async () => {
   assert.ok(links.some((url) => url.startsWith("https://app.docshunt.ai/start?mode=basic&utm_source=notice_2027_pdf")));
 });
 
-test("독스헌트 소개는 PDF 끝에 한 번 들어가고 맞는 사업이 없으면 빠진다", async () => {
+test("독스헌트 소개는 맞는 사업이 있든 없든 PDF 끝에 한 번 들어간다", async () => {
   const count = async (conditions: Conditions) =>
     (await renderNoticeReport([], programs, details, conditions, now)).toString("latin1").split("utm_content=intro").length - 1;
   assert.equal(await count(base), 1);
-  assert.equal(await count({ ...base, age: 99, types: ["인력"] }), 0);
+  assert.equal(await count({ ...base, age: 99, types: ["인력"] }), 1);
 });
 
 test("모집 중인 공고를 못 불러와도 PDF가 만들어진다", async () => {

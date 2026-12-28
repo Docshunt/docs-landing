@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/notice-2027": [
       "./src/server/fonts/*.ttf",
+      "./src/server/pdf-intro/*.jpg",
       "./public/docshunt-assets/docshunt-logo.svg",
       "./public/docshunt-assets/k-startup-logo.png",
       "./public/docshunt-assets/bizinfo-logo.png",

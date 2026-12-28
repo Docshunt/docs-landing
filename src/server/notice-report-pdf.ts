@@ -326,6 +326,99 @@ function noticeEntry({ notice, reason }: MatchedNotice, link: string): Entry {
   };
 }
 
+const INTRO_PAGES = ["page-1.jpg", "page-2.jpg", "page-3.jpg", "page-4.jpg"];
+const INTRO_FEATURES = [
+  { title: "단번에 이해되는 시각 자료", body: "복잡한 사업 구조와 시장 규모를\n그림과 그래프로 보여줘요." },
+  { title: "클릭 한 번, 서식 일괄 적용", body: "글꼴과 간격을 하나씩 맞추지 않고\n문서 전체에 적용해요." },
+  { title: "기존 사업 정보 자동 반영", body: "저장한 사업 정보를\n새 공고 양식에 알아서 채워줘요." },
+];
+const INTRO_INTERVIEWS = [
+  {
+    photo: "park-junghyun.jpg",
+    author: "박중현, 스피노자 대표",
+    quote: "“독스헌트로 하루에 사업계획서\n4개까지 접수했고요. 기존엔 2~3일\n걸리던 것을 1시간 안에 할 수 있게\n됐습니다.”",
+    link: "https://www.youtube.com/watch?v=9a_QmMnxmOo",
+  },
+  {
+    photo: "ha-jungyeon.jpg",
+    author: "하정연, 크레센트 서울 대표",
+    quote: "“반복적인 작업들은 자동화하고,\n본질에 시간을 더 쓸 수 있었습니다.”",
+    link: "https://www.youtube.com/watch?v=OWhe63kWoBk",
+  },
+  {
+    photo: "kim-nayeon.jpg",
+    author: "김나연, 지구온어스 대표",
+    quote: "“독스헌트가 전체 문서를 한 번에\n만들어줬고, 문제 제기와 사업 설명은\n80% 이상 그대로 활용했습니다.”",
+    link: "https://www.youtube.com/watch?v=2pamKM3ZhCQ",
+  },
+];
+
+/** 마지막 한 쪽은 독스헌트 소개다. PDF만 전달받은 사람도 무엇을 하는 곳인지 알 수 있게 랜딩의 내용을 줄여 싣는다. */
+function introPage(doc: Doc, link: string) {
+  doc.addPage();
+  const pageWidth = doc.page.width;
+  const width = pageWidth - MARGIN * 2;
+  const image = (name: string) => join(process.cwd(), "src/server/pdf-intro", name);
+  const center = (text: string, y: number, size: number, color: string, bold = false) =>
+    doc
+      .font(bold ? "bold" : "regular")
+      .fontSize(size)
+      .fillColor(color)
+      .text(text, MARGIN, y, { width, align: "center", lineGap: 3 });
+
+  doc.rect(0, 0, pageWidth, 196).fill(COLOR.text);
+  center("모든 지원사업 사업계획서,", 36, 23, "#ffffff", true);
+  center("한 줄로 시작하세요", 66, 23, "#ffffff", true);
+  center("공고 분석부터 시장 조사, 표 만들기, 문장 쓰기까지 3분이면 초안이 나와요.", 104, 10, "#b0b8c1");
+  button(doc, "무료로 시작하기", link, pageWidth / 2 - 68, 134, 136, { fill: COLOR.brand, text: "#ffffff" });
+
+  center("표와 그래프까지 갖춘 사업계획서가 완성됩니다", 222, 15, COLOR.text, true);
+  const pageGap = 12;
+  const imageWidth = (width - pageGap * 3) / 4;
+  const imageHeight = (imageWidth * 792) / 560;
+  INTRO_PAGES.forEach((name, index) => {
+    const x = MARGIN + index * (imageWidth + pageGap);
+    doc.image(image(name), x, 254, { width: imageWidth, height: imageHeight });
+    doc.rect(x, 254, imageWidth, imageHeight).lineWidth(0.7).strokeColor(COLOR.line).stroke();
+  });
+
+  const gap = 14;
+  const cardWidth = (width - gap * 2) / 3;
+  INTRO_FEATURES.forEach(({ title, body }, index) => {
+    const x = MARGIN + index * (cardWidth + gap);
+    doc.font("bold").fontSize(10.5).fillColor(COLOR.text).text(title, x, 442, { width: cardWidth, lineBreak: false });
+    doc.font("regular").fontSize(9).fillColor(COLOR.hint).text(body, x, 460, { width: cardWidth, lineGap: 2.5 });
+  });
+
+  center("똑똑한 대표들은 독스헌트로 지원사업을 더 빠르게 준비합니다", 524, 15, COLOR.text, true);
+  const photoHeight = (cardWidth * 315) / 560;
+  const cardHeight = photoHeight + 124;
+  INTRO_INTERVIEWS.forEach(({ photo, author, quote, link: video }, index) => {
+    const x = MARGIN + index * (cardWidth + gap);
+    const y = 556;
+    doc.save().roundedRect(x, y, cardWidth, cardHeight, 10).clip();
+    doc.rect(x, y, cardWidth, cardHeight).fill(COLOR.surface);
+    doc.image(image(photo), x, y, { width: cardWidth, height: photoHeight });
+    doc.restore();
+    doc
+      .font("bold")
+      .fontSize(9.5)
+      .fillColor(COLOR.text)
+      .text(author, x + 12, y + photoHeight + 12, { width: cardWidth - 24, lineBreak: false });
+    doc
+      .font("regular")
+      .fontSize(9)
+      .fillColor(COLOR.body)
+      .text(quote, x + 12, y + photoHeight + 30, { width: cardWidth - 24, lineGap: 2.5 });
+    doc
+      .font("bold")
+      .fontSize(8.5)
+      .fillColor(COLOR.accent)
+      .text("인터뷰 보기 >", x + 12, y + cardHeight - 20, { lineBreak: false });
+    doc.link(x, y, cardWidth, cardHeight, video);
+  });
+}
+
 /** `notices`는 모집 중인 공고. 불러오지 못했으면 null */
 export async function renderNoticeReport(
   notices: readonly OpenNotice[] | null,
@@ -472,21 +565,13 @@ export async function renderNoticeReport(
     );
   }
 
-  // PDF만 전달받은 사람도 독스헌트가 무엇인지 알 수 있게 끝에 한 번 소개한다.
-  if (opened.length + upcomingCount > 0) {
-    doc.y += 10;
-    panel(doc, "마음에 드는 공고를 찾으셨나요?", "독스헌트에서 공고를 고르면 사업계획서 초안을 써드려요.", {
-      label: "독스헌트에서 초안 만들기",
-      link: links.intro,
-      width: 150,
-    });
-  }
-
   // 출처는 글이 끝난 자리에 한 번만 적는다. 자리가 모자라면 쪽을 늘리지 않고 쪽 번호 바로 위에 둔다.
   const source = "출처: K-Startup·기업마당·각 기관 공고, 2027 창업지원사업 통합공고. 일정과 자격은 바뀔 수 있어요.";
   const sourceY = Math.min(doc.y + 16, doc.page.height - 50);
   doc.font("regular").fontSize(8).fillColor(COLOR.hint).text(source, MARGIN, sourceY, { lineBreak: false });
   doc.link(MARGIN, sourceY - 2, doc.widthOfString(source), 14, NOTICE_URL);
+
+  introPage(doc, links.intro);
 
   const { start, count } = doc.bufferedPageRange();
   for (let index = start; index < start + count; index += 1) {
