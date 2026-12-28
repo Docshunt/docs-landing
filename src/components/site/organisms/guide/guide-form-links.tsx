@@ -5,6 +5,26 @@ import { useHasPassed } from "@/components/site/organisms/guide/guide-status";
 
 import type { GuideBlock } from "@/data/guides/types";
 
+type GuideInlineFormLinkProps = {
+  link: NonNullable<Extract<GuideBlock, { type: "filledForm" }>["formLink"]>;
+  appOrigin: string;
+  campaign: string;
+  passed: boolean;
+};
+
+/** 예시 표 바로 아래의 글 안 링크. 버튼이 아니라 본문 링크 모양이고, 끝 버튼과는 utm_content로 나눠 본다. */
+export function GuideInlineFormLink({ link, appOrigin, campaign, passed }: GuideInlineFormLinkProps) {
+  if (useHasPassed(link.until, passed)) return null;
+
+  return (
+    <p>
+      <GuideAppLink appUrl={`${appOrigin}${link.path}`} campaign={campaign} content="example_first_table">
+        {link.label}
+      </GuideAppLink>
+    </p>
+  );
+}
+
 type GuideFormLinksProps = {
   block: Extract<GuideBlock, { type: "formLinks" }>;
   appOrigin: string;

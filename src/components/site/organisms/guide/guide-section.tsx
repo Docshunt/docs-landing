@@ -3,7 +3,7 @@ import { GuideExample } from "@/components/site/molecules/guide/guide-example";
 import { GuideFilledForm } from "@/components/site/molecules/guide/filled-form/guide-filled-form";
 import { GuideRichText } from "@/components/site/molecules/guide/guide-rich-text";
 import { GuideTable } from "@/components/site/molecules/guide/guide-table";
-import { GuideFormLinks } from "@/components/site/organisms/guide/guide-form-links";
+import { GuideFormLinks, GuideInlineFormLink } from "@/components/site/organisms/guide/guide-form-links";
 import { GuideTrackCards } from "@/components/site/organisms/guide/guide-track-cards";
 
 import { hasPassed } from "@/components/site/molecules/guide/has-passed";
@@ -34,7 +34,13 @@ function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: stri
     case "example":
       return <GuideExample example={block} />;
     case "filledForm":
-      return <GuideFilledForm example={block} />;
+      return (
+        <GuideFilledForm example={block}>
+          {block.formLink ? (
+            <GuideInlineFormLink link={block.formLink} appOrigin={APP_URL} campaign={campaign} passed={hasPassed(block.formLink.until)} />
+          ) : null}
+        </GuideFilledForm>
+      );
     case "note":
       return (
         <div className="dh-note">

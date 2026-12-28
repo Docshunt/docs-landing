@@ -50,14 +50,21 @@
   word-break: keep-all;
 }
 
+/* 표 바로 아래 글 안 링크 */
+.example.example .paper + p {
+  margin: 12px 0 0;
+  padding: 0;
+}
+
 .notes {
   display: grid;
   gap: 14px;
   margin: 16px 0 0;
 }
 
+/* 본문 링크(#2563c4)와 헷갈리지 않게 항목 이름은 파란색을 쓰지 않는다. */
 .notes dt {
-  color: #1f5bbf;
+  color: #1a1a1a;
   font-size: 15px;
   font-weight: 750;
 }

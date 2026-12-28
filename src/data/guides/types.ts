@@ -17,17 +17,19 @@ export type GuideBlock =
       after: string;
       writingNotes?: { evidence: string; formLocation: string };
     }
-  /** 공고 양식의 한 칸을 채운 예시. AI 초안에서 고친 곳(fixed), 그렇게 쓴 까닭, 독자가 바꿀 곳을 함께 보여 준다. */
+  /** 공고 양식의 한 칸을 채운 예시. 누구나 틀리기 쉬운 점(check), 그렇게 쓴 까닭, 독자가 바꿀 곳을 함께 보여 준다. */
   | {
       type: "filledForm";
       title: string;
       content: (FilledFormPoints | Extract<GuideBlock, { type: "table" }>)[];
-      fixed?: string;
+      check?: string;
       why: string;
       swap: string;
+      /** 표 바로 아래에 두는 글 안 링크. 끝의 formLinks와 같은 값을 쓴다. */
+      formLink?: FormLink & { until: string };
     }
   /** 앱에서 공고 양식을 여는 링크 묶음. until(시간대까지 쓴 ISO 8601)이 지나면 배포 없이 사라진다. */
-  | { type: "formLinks"; text: string; until: string; links: { path: `/${string}`; label: string }[] }
+  | { type: "formLinks"; text: string; until: string; links: FormLink[] }
   /** 공고 트랙별 2단 CTA 카드(/start?notice=... + /support-programs/...). until이 지나면 작성 CTA만 숨긴다. */
   | {
       type: "trackCards";
@@ -45,6 +47,8 @@ export type GuideBlock =
         utmContent: string;
       }[];
     };
+
+export type FormLink = { path: `/${string}`; label: string };
 
 export type FilledFormPoints = { type: "points"; heading: string; items: string[] };
 
