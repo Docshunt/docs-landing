@@ -285,6 +285,7 @@ export const earlyStartupPackageGuide: GuidePage = {
         },
       ],
     },
+    // 채운 양식 예시. 2027 양식이 나오면 examples/early-startup-package.ts의 FORM부터 바꾼다.
     earlyStartupPackageExample,
     {
       id: "psst",

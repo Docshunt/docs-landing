@@ -67,14 +67,17 @@
   word-break: keep-all;
 }
 
-/* 금액 표가 핵심이라 휴대폰에서도 옆으로 밀지 않고 모든 칸이 보이게 한다. */
+/* 금액 표가 핵심이라 공통 최소 폭(.guide-table--wide)을 없애 휴대폰에서도 모든 칸이 보이게 한다. */
+.example.example.example .paper table {
+  min-width: 0;
+}
+
 @media (max-width: 640px) {
   .paper {
     padding: 14px 12px 16px;
   }
 
   .example.example .paper table {
-    min-width: 0;
     font-size: 14px;
     line-height: 1.5;
   }
