@@ -456,6 +456,12 @@ export async function renderNoticeReport(
     draftPanel(doc, links.draft);
   }
 
+  // 출처는 글이 끝난 자리에 한 번만 적는다. 자리가 모자라면 쪽을 늘리지 않고 쪽 번호 바로 위에 둔다.
+  const source = "출처: K-Startup·기업마당·각 기관 공고, 2027 창업지원사업 통합공고. 일정과 자격은 바뀔 수 있어요.";
+  const sourceY = Math.min(doc.y + 16, doc.page.height - 50);
+  doc.font("regular").fontSize(8).fillColor(COLOR.hint).text(source, MARGIN, sourceY, { lineBreak: false });
+  doc.link(MARGIN, sourceY - 2, doc.widthOfString(source), 14, NOTICE_URL);
+
   const { start, count } = doc.bufferedPageRange();
   for (let index = start; index < start + count; index += 1) {
     doc.switchToPage(index);
@@ -464,16 +470,13 @@ export async function renderNoticeReport(
       .font("regular")
       .fontSize(8)
       .fillColor(COLOR.hint)
-      .text(`출처: K-Startup·기업마당·각 기관 공고, 2027 창업지원사업 통합공고. ${today} 기준이며 바뀔 수 있어요.`, MARGIN, y, {
-        lineBreak: false,
-      })
-      .text(`독스헌트 docshunt.ai   ${index - start + 1} / ${count}`, doc.page.width - MARGIN - 170, y, {
-        width: 170,
+      .text("독스헌트 docshunt.ai", MARGIN, y, { lineBreak: false })
+      .text(`${index - start + 1} / ${count}`, pageWidth - MARGIN - 80, y, {
+        width: 80,
         align: "right",
         lineBreak: false,
       });
-    doc.link(MARGIN, y - 2, 300, 14, NOTICE_URL);
-    doc.link(pageWidth - MARGIN - 170, y - 2, 170, 14, links.home);
+    doc.link(MARGIN, y - 2, 90, 14, links.home);
     if (index === start) continue;
     drawLogo(doc, MARGIN, 26, 74, COLOR.brand);
     doc.link(MARGIN, 20, 80, 24, links.home);
