@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-import { WebinarStrip } from "@/components/site/molecules/webinar-strip/webinar-strip";
+import { StartupProgramsStrip } from "@/components/site/molecules/startup-programs-strip/startup-programs-strip";
 import { buildAppUrl } from "../../data";
 import { trackLanding } from "../../data/analytics";
 import { LandingBreak, LandingText } from "../../design-system/atoms";
@@ -98,7 +98,7 @@ export function HomeLanding() {
         onToggleMenu={() => setMenuOpen((open) => !open)}
         scrolled={onLight}
       />
-      <WebinarStrip />
+      <StartupProgramsStrip />
       <LandingPromotionBanner hidden={!pastHero} />
 
       <div ref={main} className={styles.content}>
