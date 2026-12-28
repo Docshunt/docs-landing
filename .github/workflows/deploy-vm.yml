@@ -99,7 +99,9 @@ jobs:
           IMAGE="${ACR_NAME}.azurecr.io/docs-landing:${IMAGE_TAG}"
           # VM 메모리가 1GB라 두 벌을 함께 켜지 않는다. 옛것을 docs-landing-prev로 멈춰 두고, 새것이 nginx를 거쳐 200을 못 주면 되살린다.
           # prev가 남아 있으면 지난 배포가 중간에 끊긴 것이다. nginx는 주소를 30초 기억하므로 바꿀 때마다 reload한다.
-          # run-command는 VM 스크립트가 실패해도 성공으로 끝날 수 있어, 끝까지 갔을 때만 찍는 줄로 판단한다.
+          # run-command는 VM 스크립트가 실패해도 성공으로 끝날 수 있어, 새것이 확인됐을 때만 찍는 줄로 판단한다.
+          # 성공한 뒤에만 옛 랜딩 이미지를 지운다. 지금 것과 직전 것, 컨테이너가 쓰는 것은 남기고, 같은 이미지를 다시 배포하면 지우지 않는다.
+          # run-command는 출력의 마지막 4KB만 돌려주므로 정리 단계는 짧게 찍는다.
           RESULT=$(az vm run-command invoke \
             --resource-group docshunt-prod \
             --name docshunt-frontend-prod \
@@ -125,6 +127,7 @@ jobs:
               fi
               echo "$ACR_PASS" | docker login "${ACR_NAME}.azurecr.io" -u "$ACR_USER" --password-stdin >/dev/null
               docker pull "$IMAGE" >/dev/null
+              OLD=$(docker inspect -f "{{.Image}}" $LIVE 2>/dev/null || true)
               if docker inspect $LIVE >/dev/null 2>&1; then
                 docker rename $LIVE $PREV
                 docker stop -t 3 $PREV >/dev/null
@@ -148,6 +151,16 @@ jobs:
               }
               docker rm -f $PREV >/dev/null 2>&1 || true
               echo LANDING_DEPLOY_OK
+              disk() { df -h /; timeout 60 docker system df; }
+              cleanup() {
+                USED=$(docker ps -aq) && USED=$(docker inspect -f "{{.Image}}" $USED) || return 1
+                [ -n "$OLD" ] && [ "$OLD" != "$(docker inspect -f "{{.Image}}" $LIVE)" ] || return 0
+                docker image ls --no-trunc --format "{{.ID}} {{.Repository}}:{{.Tag}}" "${IMAGE%:*}" | while read -r id ref; do
+                  case "$OLD $USED" in *"$id"*) continue ;; esac
+                  timeout 30 docker image rm "$ref" >/dev/null 2>&1 || timeout 30 docker image rm "$id" 2>&1 >/dev/null
+                done | tail -n 3 | cut -c1-200
+              }
+              (disk; cleanup; disk) 2>&1 || true
             ' \
             --parameters \
               "ACR_NAME=$ACR_NAME" \
