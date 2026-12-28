@@ -18,6 +18,9 @@ const NOTICE_GUIDES: [RegExp, string][] = [
   [/예비\s*창업\s*패키지|모두의\s*창업|초격차\s*스타트업/, "startup-integrated-notice"],
 ];
 
+/** 초기와 도약을 한 제목으로 묶은 공고. 초기 안내 옆에 도약 안내도 잇는다. */
+const EARLY_AND_LEAP = /초기\s*창업\s*(?:패키지\s*)?[·ㆍ]\s*창업\s*도약/;
+
 /**
  * 수출 사업은 지역과 다른 부처에도 같은 이름이 많아 주관기관이 중소벤처기업부나 그 사업의 운영기관인 공고만 잇는다.
  * '[전북] 수출물류비 지원'처럼 부처가 중소벤처기업부로 적힌 지역 공고도 있어 [지역]으로 시작하는 제목은 뺀다.
@@ -94,7 +97,7 @@ export function guideForNotice(title: string, agency?: string | null, noticeId?:
   const idGuideSlug = normalizedId ? NOTICE_ID_GUIDES.get(normalizedId) : undefined;
   if (idGuideSlug) {
     const guide = findGuidePage(idGuideSlug);
-    return guide ? { guide, forOperators: false } : undefined;
+    return guide ? { guide, secondGuide: undefined, forOperators: false } : undefined;
   }
 
   const name = title.replace(/\([^)]*\)/g, " ");
@@ -103,5 +106,6 @@ export function guideForNotice(title: string, agency?: string | null, noticeId?:
   const slug = programs.find(([pattern]) => pattern.test(name))?.[1];
   if (!slug || (GUIDES_WITHOUT_EVENTS.includes(slug) && EVENT_NOTICE.test(title))) return undefined;
   const guide = findGuidePage(slug);
-  return guide ? { guide, forOperators: OPERATOR_NOTICE.test(name) } : undefined;
+  const secondGuide = slug === "early-startup-package" && EARLY_AND_LEAP.test(name) ? findGuidePage("startup-leap-package") : undefined;
+  return guide ? { guide, secondGuide, forOperators: OPERATOR_NOTICE.test(name) } : undefined;
 }
