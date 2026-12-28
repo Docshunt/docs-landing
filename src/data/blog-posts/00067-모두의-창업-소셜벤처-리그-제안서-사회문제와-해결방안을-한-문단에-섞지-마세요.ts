@@ -1,4 +1,4 @@
-import { FORM_DRAFT_NOTE, MODOO_SOCIAL_VENTURE_FORM_URL } from "@/data/app-forms";
+import { APP_URL } from "@/seo/metadata";
 
 import type { BlogPost } from "./types";
 
@@ -105,9 +105,8 @@ export const post67 = {
   <p>2026년 접수는 8월 19일 18시에 마감됐고, 제출 뒤에는 수정할 수 없었습니다. 다음 모집에서도 최종 파일은 페이지 수, 선택과제 일치, 필수서류, 사실관계와 접수 상태까지 함께 확인하세요.</p>
 
   <div class="dh-cta">
-    <p class="dh-cta-lead">문제와 해결방안을 나눠 적었다면, AI로 제안서 초안을 써 보세요.</p>
-    <a class="dh-cta-button" href="${MODOO_SOCIAL_VENTURE_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-social-venture-solution-proposal&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 제안서 써 보기</a>
-    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
+    <p>네 개 항목의 질문을 분리한 뒤, 보유한 통계·인터뷰·실행 자료를 해당 질문의 근거로 연결해 초안을 작성해보세요.</p>
+    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-social-venture-solution-proposal&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 제안서 초안 만들기</a>
   </div>
 
   <section class="dh-sources">

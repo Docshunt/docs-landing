@@ -11,8 +11,6 @@ const formUrl = (noticeId: string) => `${APP_URL}/f/template?detailNoticeId=${no
 export const MODOO_APPLICATION_FORM_URL = formUrl("845b84d3-1aee-f5d5-b029-a33c8f3feda5");
 /** 2026년 모두의 창업 2차 일반트랙 1R 진출자가 내는 사업계획서 */
 export const MODOO_ROUND1_FORM_URL = formUrl("6041b241-62e5-255a-fbb3-82aca27734ba");
-/** 2026년 모두의 창업 소셜벤처 리그 솔루션 제안서 */
-export const MODOO_SOCIAL_VENTURE_FORM_URL = formUrl("555ab327-31ea-8fa0-f698-2511f5ec2a09");
 /** 2026년 초기창업패키지(일반형) 사업계획서 */
 export const EARLY_STARTUP_FORM_URL = formUrl("8a7e3c98-ca3e-cd3f-aa8c-2b726d11188f");
 

@@ -19,8 +19,6 @@ const otherForms = {
   "modoo-startup-item-change-after-selection": forms.MODOO_ROUND1_FORM_URL,
   "modoo-startup-business-registration-during-round": forms.MODOO_ROUND1_FORM_URL,
   "modoo-startup-outsourcing-advance-payment-limit": forms.MODOO_ROUND1_FORM_URL,
-  "modoo-social-venture-league-eligibility": forms.MODOO_SOCIAL_VENTURE_FORM_URL,
-  "modoo-social-venture-solution-proposal": forms.MODOO_SOCIAL_VENTURE_FORM_URL,
   "1783933805576x494076817525278100": forms.EARLY_STARTUP_FORM_URL,
 };
 const detailPath = (slug) => "/blog_detail/" + slug;
