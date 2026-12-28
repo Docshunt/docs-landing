@@ -57,6 +57,8 @@ export type ProgramNotice = {
   closesAt?: string;
   /** 마감일 대신 적힌 말. 예: 예산 소진 시까지 */
   closesText?: string;
+  /** 접수 기간 뒤에 붙일 짧은 안내 */
+  periodNote?: string;
   /** 공고 원문을 마지막으로 확인한 날(YYYY-MM-DD) */
   checkedAt: string;
 };

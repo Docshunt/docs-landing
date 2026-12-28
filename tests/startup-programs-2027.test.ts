@@ -144,9 +144,11 @@ test("창업도시 조성 프로젝트: 예비창업자는 빼고 신산업은 1
   assert.deepEqual(byStage("창업도시 조성 프로젝트"), expected);
 });
 
-test("청년 IP바우처: 바로 맞는다고 하지 않고 지역 제한을 확인하게 한다", () => {
+test("청년 IP바우처: 바로 맞는다고 하지 않고 지역·나이·업력 제한을 확인하게 한다", () => {
   assert.equal(status("청년 IP바우처 지원"), "check");
-  assert.match(reason("청년 IP바우처 지원") ?? "", /지역 제한/);
+  for (const patch of [{}, { age: 45 }, { stage: "7" }] as const) {
+    assert.equal(reason("청년 IP바우처 지원", patch), "지역, 나이, 업력 제한이 있는지 확인해 주세요");
+  }
   assert.equal(status("청년 IP바우처 지원", { stage: "pre" }), "none");
   assert.equal(status("청년 IP바우처 지원", { age: 50 }), "none");
 });
@@ -170,9 +172,19 @@ test("사회적기업 창업지원: 5년이 넘으면 법인인지 확인한다"
   assert.match(reason("사회적기업 창업지원", { stage: "5" }) ?? "", /법인/);
 });
 
-test("울진군 제안공모: 3~7년 기업도 보인다", () => {
+test("울진군 제안공모: 3~7년 기업도 보이고 청년(19~49세)만 받는다", () => {
   const expected = { pre: "check", 0: "check", 1: "check", 2: "check", 3: "check", 5: "check", 7: "none", 10: "none" };
-  assert.deepEqual(byStage("제안공모 채택자 창업 지원사업", { region: "경북", district: "울진군" }), expected);
+  const where = { region: "경북", district: "울진군" };
+  assert.deepEqual(byStage("제안공모 채택자 창업 지원사업", where), expected);
+  const ages = [18, 19, 49, 50].map((age) => status("제안공모 채택자 창업 지원사업", { ...where, age }));
+  assert.deepEqual(ages, ["none", "check", "check", "none"]);
+});
+
+test("재창업융자: 7년 미만은 맞고 신산업은 10년까지 확인한다", () => {
+  const expected = { pre: "fit", 0: "fit", 1: "fit", 2: "fit", 3: "fit", 5: "fit", 7: "check", 10: "none" };
+  assert.deepEqual(byStage("재창업융자", { restart: true }), expected);
+  assert.equal(reason("재창업융자", { restart: true, stage: "7" }), "신산업 분야면 10년까지 가능해요");
+  assert.equal(status("재창업융자"), "none");
 });
 
 test("업력 예외가 있어도 나이와 시·군·구 조건은 그대로 거른다", () => {
@@ -206,6 +218,8 @@ test("융자는 1월 4일 0시부터 모집 중이고 예산 소진 시까지다
     assert.equal(noticeLabel(loan, new Date("2027-01-04T00:00:00+09:00")), "모집 중 · 예산 소진 시까지");
     assert.ok(loan.notice);
     assert.equal(noticePeriod(loan.notice), "1월 4일부터 예산 소진 시까지");
+    // 재창업융자는 수시 접수라 지역별 신청일 안내가 없다.
+    assert.equal(Boolean(loan.notice.periodNote), name === "창업기업지원자금 융자");
   }
 });
 

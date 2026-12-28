@@ -31,7 +31,15 @@ function ProgramRow({ match: { program, status, reason }, now }: { match: Matche
           {period && (
             <>
               <dt>접수 기간</dt>
-              <dd>{period}</dd>
+              <dd>
+                {period}
+                {notice.periodNote && (
+                  <>
+                    <br />
+                    {notice.periodNote}
+                  </>
+                )}
+              </dd>
             </>
           )}
           {notice && (

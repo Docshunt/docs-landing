@@ -834,7 +834,7 @@
     "pre": false,
     "biz": true,
     "youth": true,
-    "check": "지역 제한이 있는지 확인해 주세요"
+    "check": "지역, 나이, 업력 제한이 있는지 확인해 주세요"
   },
   {
     "id": 68,
@@ -1311,6 +1311,7 @@
     "pre": true,
     "biz": true,
     "maxYears": 7,
+    "newIndustryYears": 10,
     "restart": true
   },
   {
@@ -1859,6 +1860,8 @@
     "biz": true,
     "district": "울진군",
     "maxYears": 7,
+    "ageMin": 19,
+    "ageMax": 49,
     "check": "울진군 제안공모에 뽑힌 아이디어여야 해요"
   },
   {
