@@ -336,7 +336,7 @@ const INTRO_INTERVIEWS = [
   {
     photo: "park-junghyun.jpg",
     author: "박중현, 스피노자 대표",
-    quote: "“독스헌트로 하루에 사업계획서\n4개까지 접수했고요. 기존엔 2~3일\n걸리던 것을 1시간 안에 할 수 있게\n됐습니다.”",
+    quote: "“독스헌트로 하루에 사업계획서\n4개까지 접수했고요. 기존엔\n2~3일 걸리던 것을 1시간 안에\n할 수 있게 됐습니다.”",
     link: "https://www.youtube.com/watch?v=9a_QmMnxmOo",
   },
   {
@@ -348,7 +348,7 @@ const INTRO_INTERVIEWS = [
   {
     photo: "kim-nayeon.jpg",
     author: "김나연, 지구온어스 대표",
-    quote: "“독스헌트가 전체 문서를 한 번에\n만들어줬고, 문제 제기와 사업 설명은\n80% 이상 그대로 활용했습니다.”",
+    quote: "“독스헌트가 전체 문서를 한 번에\n만들어줬고, 문제 제기와\n사업 설명은 80% 이상 그대로\n활용했습니다.”",
     link: "https://www.youtube.com/watch?v=2pamKM3ZhCQ",
   },
 ];
