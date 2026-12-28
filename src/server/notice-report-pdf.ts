@@ -296,15 +296,28 @@ function heading1(doc: Doc, title: string, note: string) {
 /** 지원 대상이 한 문단을 넘는 공고가 있어 앞부분만 싣는다. 전체는 링크에 있다. */
 const shorten = (text: string) => (text.length > 90 ? `${text.slice(0, 89).trimEnd()}…` : text);
 
+/** 글꼴에 없어 네모로 나오는 글자. 공고 제목에 가끔 섞여 있다. */
+const HANJA: Record<string, string> = {
+  "\u65b0": "신",
+  "\u7f8e": "미",
+  "\u97d3": "한",
+  "\u4e2d": "중",
+  "\u65e5": "일",
+  "\u524d": "전",
+  "\u73fe": "현",
+  "\u7121": "무",
+};
+const drawable = (text: string) => text.replace(/[\u2219\uff65\u302e]/g, "·").replace(/\p{Script=Han}/gu, (letter) => HANJA[letter] ?? "");
+
 function noticeEntry({ notice, reason }: MatchedNotice, link: string): Entry {
   return {
     when: [notice.closing, notice.closingTime].filter(Boolean).join("\n"),
-    title: notice.title,
+    title: drawable(notice.title),
     link,
-    description: shorten(notice.target ?? ""),
-    reason,
+    description: drawable(shorten(notice.target ?? "")),
+    reason: reason && drawable(reason),
     source: notice.source,
-    meta: [notice.regions.join("·") || "전국", notice.type, notice.agency].filter(Boolean).join(" · "),
+    meta: drawable([notice.regions.join("·") || "전국", notice.type, notice.agency].filter(Boolean).join(" · ")),
     amount: notice.amount?.replace(" · ", "\n"),
   };
 }

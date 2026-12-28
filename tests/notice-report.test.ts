@@ -84,3 +84,7 @@ test("조건이 맞는 사업이 없거나 많아도 PDF가 만들어진다", as
     assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
   }
 });
+
+test("통합공고 자료에 PDF 글꼴로 못 그리는 한자와 가운뎃점이 없다", () => {
+  assert.doesNotMatch(JSON.stringify([programs, details]), /[\p{Script=Han}\u2219\uff65\u302e]/u);
+});
