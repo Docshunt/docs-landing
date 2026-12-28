@@ -483,7 +483,7 @@ export async function renderNoticeReport(
       .font("regular")
       .fontSize(8)
       .fillColor(COLOR.hint)
-      .text(`${index - start + 1} / ${count}`, pageWidth - MARGIN - 80, y, {
+      .text(String(index - start + 1), pageWidth - MARGIN - 80, y, {
         width: 80,
         align: "right",
         lineBreak: false,
