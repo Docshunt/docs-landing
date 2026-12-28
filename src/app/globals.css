@@ -10562,6 +10562,12 @@ img {
   text-decoration: none;
 }
 
+/* 본문 링크는 안내 페이지(.guide-content)와 같은 색과 밑줄이다. 버튼, 목차, 표, 카드, 그림 링크는 그대로 둔다. */
+.blog-detail-page .dh-seo-post a:not(.dh-cta-button, .dh-document-slider-arrow, nav a, table a, .dh-card-columns a, .dh-image a) {
+  color: #2c6fd6;
+  text-decoration: underline;
+}
+
 .blog-detail-body .dh-seo-post .dh-emphasis {
   color: inherit;
   font-weight: 600;
