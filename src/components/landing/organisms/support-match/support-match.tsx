@@ -5,7 +5,14 @@ import { useMemo, useState } from "react";
 
 import { trackSupportMatch } from "@/components/landing/data/analytics";
 import { districtsOf, matchPrograms, type Conditions } from "@/data/startup-programs-2027/match";
-import { groupByClosing, matchNotices, noticeDistricts, withoutOpened, type OpenNotice } from "@/data/startup-programs-2027/open-notices";
+import {
+  closingTimeLabel,
+  groupByClosing,
+  matchNotices,
+  noticeDistricts,
+  withoutOpened,
+  type OpenNotice,
+} from "@/data/startup-programs-2027/open-notices";
 import { STARTUP_PROGRAMS } from "@/data/startup-programs-2027/programs";
 import { buildReport, canReport, reportQuery } from "@/data/startup-programs-2027/report";
 
@@ -145,7 +152,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
           <MatchList
             key={`open-${listKey}`}
             groups={open.groups}
-            renderItem={({ notice, reason }) => {
+            renderItem={({ notice, reason }, isToday) => {
               const href = `/support-programs/${encodeURIComponent(notice.id)}`;
               return (
                 <MatchRow
@@ -160,7 +167,8 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
                   meta={[notice.regions.join("·") || "전국", notice.type, notice.agency].filter(Boolean).join(" · ")}
                   reason={hasConditions ? reason : undefined}
                   amount={notice.amount}
-                  time={notice.closingTime}
+                  time={closingTimeLabel(notice)}
+                  isToday={isToday}
                   action={
                     <Link className={weekly.make} prefetch={false} href={href} aria-label={`${notice.title} 공고 보기`}>
                       공고 보기

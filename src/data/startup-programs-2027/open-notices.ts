@@ -118,3 +118,8 @@ export function withoutOpened(programs: readonly StartupProgram[], opened: reado
     .map(({ notice }) => ({ key: nameKey(notice.title), region: notice.regions.length === 0 ? "전국" : notice.regions.join() }));
   return programs.filter(({ name, region }) => !titles.some((title) => title.region === region && title.key.includes(nameKey(name))));
 }
+
+/** "18시까지" → "18시 마감". 날짜와 떨어져 있어도 마감 시각으로 읽히게 한다. */
+export function closingTimeLabel({ closingTime }: OpenNotice) {
+  return closingTime?.replace(/까지$/, " 마감");
+}

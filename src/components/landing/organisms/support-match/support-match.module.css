@@ -246,6 +246,11 @@ select.control {
   color: #6b7684;
 }
 
+.timeToday {
+  color: #e42939;
+  font-weight: 600;
+}
+
 .logo {
   display: inline-block;
   width: 52px;

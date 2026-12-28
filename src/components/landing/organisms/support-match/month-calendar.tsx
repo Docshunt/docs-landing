@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import type { MatchedNotice } from "@/data/startup-programs-2027/open-notices";
+import { closingTimeLabel, type MatchedNotice } from "@/data/startup-programs-2027/open-notices";
 
 import styles from "./month-calendar.module.css";
 
@@ -137,7 +137,7 @@ function ClosingDialog({ title, matches, onClose }: ClosingDialogProps) {
               <Link prefetch={false} href={`/support-programs/${encodeURIComponent(notice.id)}`}>
                 <strong>{notice.title}</strong>
                 <span>
-                  {[notice.closingTime, notice.regions.join("·") || "전국", notice.amount, notice.agency].filter(Boolean).join(" · ")}
+                  {[closingTimeLabel(notice), notice.regions.join("·") || "전국", notice.amount, notice.agency].filter(Boolean).join(" · ")}
                 </span>
               </Link>
             </li>

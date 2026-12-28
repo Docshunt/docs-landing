@@ -15,6 +15,7 @@ const SOURCE_LOGOS: Record<string, { src: string; width: number; height: number 
 type MatchRowProps = {
   action: ReactNode;
   amount?: string | undefined;
+  isToday?: boolean | undefined;
   meta: string;
   reason?: string | undefined;
   source?: string | undefined;
@@ -23,7 +24,7 @@ type MatchRowProps = {
   title: ReactNode;
 };
 
-export function MatchRow({ action, amount, meta, reason, source, target, time, title }: MatchRowProps) {
+export function MatchRow({ action, amount, isToday, meta, reason, source, target, time, title }: MatchRowProps) {
   const logo = source ? SOURCE_LOGOS[source] : undefined;
   return (
     <li className={weekly.item}>
@@ -32,14 +33,16 @@ export function MatchRow({ action, amount, meta, reason, source, target, time, t
         {target && <p className={weekly.who}>{target}</p>}
         <p className={weekly.meta}>
           {logo ? <img className={styles.logo} {...logo} alt={source} loading="lazy" /> : source && `${source} · `}
+          {time && (
+            <>
+              <span className={isToday ? styles.timeToday : undefined}>{time}</span> ·{" "}
+            </>
+          )}
           {meta}
         </p>
         {reason && <p className={styles.reason}>세부조건: {reason}</p>}
       </div>
-      <div className={weekly.side}>
-        {amount && <b>{amount}</b>}
-        {time && <span>{time}</span>}
-      </div>
+      <div className={weekly.side}>{amount && <b>{amount}</b>}</div>
       {action}
     </li>
   );
@@ -47,7 +50,7 @@ export function MatchRow({ action, amount, meta, reason, source, target, time, t
 
 type Group<Item> = { key: string; title: string; subtitle?: string; isToday?: boolean; items: readonly Item[] };
 
-type MatchListProps<Item> = { groups: ReadonlyArray<Group<Item>>; renderItem: (item: Item) => ReactNode };
+type MatchListProps<Item> = { groups: ReadonlyArray<Group<Item>>; renderItem: (item: Item, isToday: boolean) => ReactNode };
 
 /** 묶음 제목은 전체 개수를 보여 주고, 줄은 "더 보기"로 늘려 보인다. */
 export function MatchList<Item>({ groups, renderItem }: MatchListProps<Item>) {
@@ -76,7 +79,7 @@ export function MatchList<Item>({ groups, renderItem }: MatchListProps<Item>) {
               {subtitle && <span>{subtitle}</span>}
               <em>{items.length}</em>
             </h2>
-            <ul className={weekly.list}>{items.slice(0, room).map(renderItem)}</ul>
+            <ul className={weekly.list}>{items.slice(0, room).map((item) => renderItem(item, Boolean(isToday)))}</ul>
           </section>
         ) : null;
       })}
