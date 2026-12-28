@@ -30,8 +30,27 @@ const COLOR = {
   accent: "#1b64da",
   brand: "#1e6df6",
   tint: "#e8f1ff",
+  reason: "#b45309",
 };
-const fontPath = (weight: string) => join(process.cwd(), "src/server/fonts", `pyeojin-gothic-${weight}.ttf`);
+
+const fonts = new Map<string, Buffer>();
+
+/**
+ * 글꼴을 한 번만 읽어 둔다. 글자 모양을 바꾸는 표(GSUB·GPOS)는 한글 문서에 필요 없는데 글을 놓을 때마다 풀어서
+ * PDF 하나에 1초 넘게 걸리고 그동안 다른 화면도 멈춘다. 표 이름을 바꿔 두면 읽지 않는다.
+ */
+function fontFile(weight: "regular" | "bold") {
+  const loaded = fonts.get(weight);
+  if (loaded) return loaded;
+  const file = readFileSync(join(process.cwd(), "src/server/fonts", `pyeojin-gothic-${weight}.ttf`));
+  const tableCount = file.readUInt16BE(4);
+  for (let index = 0; index < tableCount; index += 1) {
+    const at = 12 + index * 16;
+    if (["GSUB", "GPOS"].includes(file.toString("latin1", at, at + 4))) file.write("x", at, "latin1");
+  }
+  fonts.set(weight, file);
+  return file;
+}
 
 const LOGO_WIDTH = 128;
 let logoPath: string | undefined;
@@ -70,7 +89,22 @@ function reportLinks(conditions: Conditions) {
 
 type Doc = InstanceType<typeof PDFDocument>;
 type Column = { title: string; width: number; bold?: boolean; color?: string };
-type Row = { cells: readonly string[]; link?: string };
+type Row = { cells: readonly string[] };
+type Entry = {
+  when: string;
+  title: string;
+  link: string;
+  description?: string | undefined;
+  reason?: string | undefined;
+  source?: string | undefined;
+  meta: string;
+  amount?: string | undefined;
+};
+
+const SOURCE_LOGOS: Record<string, { file: string; width: number; height: number; top: number }> = {
+  "K-Startup": { file: "k-startup-logo.png", width: 38, height: 8.5, top: 0.5 },
+  기업마당: { file: "bizinfo-logo.png", width: 30, height: 11, top: -1 },
+};
 
 function fits(doc: Doc, height: number) {
   return doc.y + height <= doc.page.height - BOTTOM;
@@ -124,7 +158,7 @@ function table(doc: Doc, columns: readonly Column[], rows: readonly Row[]) {
       .fillColor(color ?? COLOR.body);
 
   drawHeader();
-  for (const { cells: row, link } of rows) {
+  for (const { cells: row } of rows) {
     const height = Math.max(
       ...columns.map((column, index) => setCell(column).heightOfString(row[index] || " ", { width: column.width - pad * 2, lineGap: 2 })),
     );
@@ -136,10 +170,69 @@ function table(doc: Doc, columns: readonly Column[], rows: readonly Row[]) {
     let x = MARGIN;
     columns.forEach((column, index) => {
       setCell(column).text(row[index] ?? "", x + pad, y + 6, { width: column.width - pad * 2, lineGap: 2 });
-      if (link && column.bold) doc.link(x, y, column.width, height + 12, link);
       x += column.width;
     });
     doc.y = y + height + 12;
+    rule(doc, doc.y);
+  }
+}
+
+/** 웹 목록과 같은 모양. 긴 글이 좁은 칸에서 잘게 꺾이지 않게 한 사업이 줄 전체를 쓴다. */
+function entries(doc: Doc, items: readonly Entry[]) {
+  const whenWidth = 78;
+  const amountWidth = items.some(({ amount }) => amount) ? 92 : 0;
+  const left = MARGIN + whenWidth;
+  const width = doc.page.width - MARGIN - left - amountWidth;
+  rule(doc, doc.y);
+  for (const { when, title, link, description, reason, source, meta, amount } of items) {
+    const logo = source ? SOURCE_LOGOS[source] : undefined;
+    const indent = logo ? logo.width + 6 : 0;
+    const lines = [
+      { text: title, font: "bold", size: 10.5, color: COLOR.accent, indent: 0 },
+      { text: description, font: "regular", size: 9, color: COLOR.body, indent: 0 },
+      { text: reason && `세부조건: ${reason}`, font: "regular", size: 9, color: COLOR.reason, indent: 0 },
+      { text: !logo && source ? `${source} · ${meta}` : meta, font: "regular", size: 8.5, color: COLOR.hint, indent },
+    ].flatMap(({ text, ...line }) => {
+      if (!text) return [];
+      const options = { width: width - line.indent, lineGap: 1.5 };
+      return [{ ...line, text, options, height: doc.font(line.font).fontSize(line.size).heightOfString(text, options) + 2 }];
+    });
+    const whenHeight = doc
+      .font("regular")
+      .fontSize(9)
+      .heightOfString(when, { width: whenWidth - 10, lineGap: 2 });
+    const height = Math.max(
+      whenHeight,
+      lines.reduce((sum, line) => sum + line.height, 0),
+    );
+    if (!fits(doc, height + 15)) doc.addPage();
+    const top = doc.y;
+    let y = top + 7;
+    doc
+      .fontSize(9)
+      .fillColor(COLOR.body)
+      .font("regular")
+      .text(when, MARGIN, y + 1, { width: whenWidth - 10, lineGap: 2 });
+    if (amount) {
+      doc
+        .font("bold")
+        .fontSize(9.5)
+        .fillColor(COLOR.text)
+        .text(amount, left + width + 8, y + 0.5, { width: amountWidth - 8, align: "right", lineGap: 2 });
+    }
+    lines.forEach((line, index) => {
+      if (logo && index === lines.length - 1) {
+        doc.image(join(process.cwd(), "public/docshunt-assets", logo.file), left, y + logo.top, { width: logo.width, height: logo.height });
+      }
+      doc
+        .font(line.font)
+        .fontSize(line.size)
+        .fillColor(line.color)
+        .text(line.text, left + line.indent, y, line.options);
+      if (index === 0) doc.link(left, y, width, line.height, link);
+      y += line.height;
+    });
+    doc.y = top + height + 15;
     rule(doc, doc.y);
   }
 }
@@ -203,27 +296,17 @@ function heading1(doc: Doc, title: string, note: string) {
 /** 지원 대상이 한 문단을 넘는 공고가 있어 앞부분만 싣는다. 전체는 링크에 있다. */
 const shorten = (text: string) => (text.length > 90 ? `${text.slice(0, 89).trimEnd()}…` : text);
 
-function noticeTable(doc: Doc, matches: readonly MatchedNotice[], linkOf: (notice: OpenNotice) => string) {
-  table(
-    doc,
-    [
-      { title: "마감", width: 84 },
-      { title: "사업", width: 152, bold: true, color: COLOR.accent },
-      { title: "지원대상", width: 126 },
-      { title: "지원금", width: 62 },
-      { title: "기관", width: 83 },
-    ],
-    matches.map(({ notice, reason }) => ({
-      cells: [
-        [notice.closing, notice.closingTime].filter(Boolean).join("\n"),
-        notice.title,
-        [shorten(notice.target ?? ""), reason && `세부조건: ${reason}`].filter(Boolean).join("\n"),
-        notice.amount ?? "",
-        [notice.agency, notice.source].filter(Boolean).join(" · "),
-      ],
-      link: linkOf(notice),
-    })),
-  );
+function noticeEntry({ notice, reason }: MatchedNotice, link: string): Entry {
+  return {
+    when: [notice.closing, notice.closingTime].filter(Boolean).join("\n"),
+    title: notice.title,
+    link,
+    description: shorten(notice.target ?? ""),
+    reason,
+    source: notice.source,
+    meta: [notice.regions.join("·") || "전국", notice.type, notice.agency].filter(Boolean).join(" · "),
+    amount: notice.amount?.replace(" · ", "\n"),
+  };
 }
 
 /** `notices`는 모집 중인 공고. 불러오지 못했으면 null */
@@ -243,7 +326,8 @@ export async function renderNoticeReport(
     size: "A4",
     margins: { top: TOP, left: MARGIN, right: MARGIN, bottom: 0 },
     bufferPages: true,
-    font: fontPath("regular"),
+    // 기본 글꼴(Helvetica)을 읽지 않게 비워 두고 바로 아래에서 등록한 글꼴만 쓴다.
+    font: "",
     info: { Title: "내게 맞는 지원사업", Author: "독스헌트" },
   });
   const chunks: Buffer[] = [];
@@ -252,7 +336,7 @@ export async function renderNoticeReport(
     doc.on("end", () => resolve(Buffer.concat(chunks)));
     doc.on("error", reject);
   });
-  doc.registerFont("regular", fontPath("regular")).registerFont("bold", fontPath("bold"));
+  doc.registerFont("regular", fontFile("regular")).registerFont("bold", fontFile("bold"));
 
   const links = reportLinks(conditions);
   const pageWidth = doc.page.width;
@@ -280,7 +364,10 @@ export async function renderNoticeReport(
   );
   if (opened.length > 0) {
     doc.y += 8;
-    noticeTable(doc, opened, links.notice);
+    entries(
+      doc,
+      opened.map((match) => noticeEntry(match, links.notice(match.notice))),
+    );
   }
 
   heading1(
@@ -348,26 +435,17 @@ export async function renderNoticeReport(
   const rest = report.rest.flatMap(({ items }) => items);
   if (rest.length > 0) {
     heading(doc, `${report.picks.length > 0 ? "그 밖에 맞는 사업" : "맞는 사업"} ${rest.length}개`);
-    table(
+    entries(
       doc,
-      [
-        { title: "시기", width: 62 },
-        { title: "사업", width: 112, bold: true, color: COLOR.accent },
-        { title: "지원내용", width: 138 },
-        { title: "지원대상", width: 105 },
-        { title: "담당", width: 90 },
-      ],
       rest.map(({ program, reason }) => {
         const detail = details[program.id];
         return {
-          cells: [
-            whenLabel(program),
-            program.name,
-            detail?.support ?? "",
-            [program.target, reason && `세부조건: ${reason}`].filter(Boolean).join("\n"),
-            officeLabel(program, detail),
-          ],
+          when: whenLabel(program),
+          title: program.name,
           link: links.program(program),
+          description: detail?.support,
+          reason,
+          meta: [program.target, officeLabel(program, detail)].filter(Boolean).join(" · "),
         };
       }),
     );
