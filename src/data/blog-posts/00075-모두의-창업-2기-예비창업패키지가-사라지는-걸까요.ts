@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -148,8 +148,9 @@ export const post75 = {
   <p><strong class="dh-emphasis">정책 방향은 준비의 힌트이고, 모집공고는 신청의 기준입니다.</strong> 두 문서를 같은 효력으로 읽지 않아야 불필요한 재작업을 줄일 수 있습니다.</p>
 
   <div class="dh-cta">
-    <p>공고가 확정되기 전에는 고객 문제와 검증 기록을 먼저 모으고, 새 문항이 나오면 독스헌트에서 항목별 초안으로 옮겨보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-pre-startup-package-status&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 공통 근거 정리하기</a>
+    <p class="dh-cta-lead">다음 모집이 열리기 전에, 신청서 초안부터 써 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-pre-startup-package-status&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -96,8 +96,9 @@ export const post99 = {
     <p><strong><u>사업계획서는 독스헌트.</u></strong></p>
   </div>
   <div class="dh-cta">
-    <p>문제·고객·실행·검증이 보이는 사업계획서를 독스헌트와 함께 준비하세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-selection-minimum-criteria&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 사업계획서 준비하기</a>
+    <p class="dh-cta-lead">아이디어만 있다면, 신청서 빈칸은 AI로 먼저 채워 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-selection-minimum-criteria&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

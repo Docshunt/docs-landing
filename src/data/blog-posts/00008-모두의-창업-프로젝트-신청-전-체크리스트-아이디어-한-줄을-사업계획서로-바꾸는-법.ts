@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -161,11 +161,12 @@ export const post08 = {
 
   <h2>다음 모집 전에 자격도 다시 확인하기</h2>
   <p>탈락 뒤 사업자등록을 했다면 지원할 수 있는 트랙이 달라질 수 있습니다. 1기 공고에서 로컬 트랙은 공고일부터 선정일까지 본인 명의 사업자등록이 없는 예비창업자만 받았고(<a href="${FIRST_NOTICE_URL}" target="_blank" rel="noopener noreferrer">통합 모집공고</a>), 2차에서는 다른 업종으로 창업하려는 기창업자의 업력 기준이 7년 이내로 넓어지는 대신 선발의 80% 이상을 예비창업자로 뽑았습니다. 다음 공고의 자격 조항을 먼저 읽고 트랙을 정하세요.</p>
-  <p>도전신청서 문항별로 무엇을 써야 하는지는 <a href="/blog_detail/modoo-startup-challenge-application-one-page">도전 신청서 작성 글</a>에 정리해 두었습니다.</p>
+  <p>도전신청서 문항별로 무엇을 써야 하는지는 <a href="/blog_detail/modoo-startup-challenge-application-one-page">도전 신청서 작성 글</a>에 정리해 두었습니다. 초안은 내가 확인한 사실에 맞게 직접 고쳐 쓰세요.</p>
 
   <div class="dh-cta">
-    <p>심사 의견을 정리했다면 독스헌트에 아이디어와 바꾼 점을 넣어 고객 문제, 해결 방식, 실행 계획 순서로 신청서 초안을 다시 잡아 볼 수 있습니다. 초안은 내가 확인한 사실에 맞게 직접 고쳐 쓰세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777862024151x122956064282869310&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 재도전 초안 잡기</a>
+    <p class="dh-cta-lead">쓸 내용을 정했다면, AI로 신청서 초안을 써 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777862024151x122956064282869310&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

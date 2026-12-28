@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_ROUND1_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -106,8 +106,9 @@ export const post88 = {
   <p><strong class="dh-emphasis">중도포기 여부를 결정하기 전에 자신의 트랙과 현재 단계를 확인한 뒤 운영기관에 사실관계를 전달하세요.</strong></p>
 
   <div class="dh-cta">
-    <p>계속 참여할지 판단하려면 남은 일정과 검증 목표를 먼저 나눠보세요. 독스헌트에서 현재 근거와 다음 과업을 다시 정리할 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-withdrawal-track-difference&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 남은 과업 점검하기</a>
+    <p class="dh-cta-lead">계속하기로 했다면, 남은 일정부터 사업계획서에 적어 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_ROUND1_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-withdrawal-track-difference&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 사업계획서 쓰기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

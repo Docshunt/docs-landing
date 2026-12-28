@@ -252,6 +252,21 @@ test("links that name their own source stay as they are", () => {
   assert.equal(withCampaign(PRICING, {}), PRICING);
 });
 
+test("blog form buttons keep their own values unless the visitor arrived with a campaign", () => {
+  const form = "https://app.docshunt.ai/f/template?detailNoticeId=1";
+  const button = `${form}&utm_source=blog&utm_medium=owned&utm_campaign=some-post&utm_content=blog_form_cta`;
+  const press = () => withCampaign(button, currentCampaign());
+  assert.equal(visit([""], press, "https://www.google.com/"), button);
+  assert.equal(withCampaign(button, { atTrackId: "abc" }), button);
+
+  // Landing on the post from an ad, or reaching it from another page of the same visit.
+  const adPage = `?${new URLSearchParams(ad)}`;
+  assert.equal(visit([adPage], press), `${form}&${new URLSearchParams(ad)}`);
+  assert.equal(visit([adPage, ""], press), `${form}&${new URLSearchParams(ad)}`);
+  // pointerdown and click both run; the second pass changes nothing.
+  assert.equal(withCampaign(withCampaign(button, ad), ad), `${form}&${new URLSearchParams(ad)}`);
+});
+
 test("a search visit without a campaign adds nothing outside the home entry", () => {
   const google = "https://www.google.com/";
   assert.equal(

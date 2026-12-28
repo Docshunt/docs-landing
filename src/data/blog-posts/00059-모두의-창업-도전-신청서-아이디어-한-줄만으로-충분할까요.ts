@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -79,10 +79,12 @@ export const post59 = {
   <p>별도 공고였던 「모두의 창업:사회혁신 소셜벤처 리그」는 2026년 7월 30일부터 8월 19일 18시까지 기술보증기금 ONE플랫폼에서 받았고, 지금은 접수가 끝났습니다. 이름이 같아도 신청서 양식과 접수처가 달랐다는 점은 다음 모집에서도 확인할 부분입니다.</p>
   <p>다음 기수나 후속 모집, 지역별 프로그램은 반드시 중소벤처기업부와 해당 신청 플랫폼의 최신 공고를 기준으로 확인해야 합니다.</p>
   <p><strong class="dh-emphasis">모두의 창업 도전 신청서에서 중요한 것은 완성된 회사처럼 보이는 문장이 아니라, 멘토링을 통해 무엇을 검증할지 보이는 문장입니다.</strong></p>
+  <p>초안은 내가 확인한 사실에 맞게 직접 고쳐 쓰세요.</p>
 
   <div class="dh-cta">
-    <p>아이디어 한 줄을 고객·문제·현재 대안·검증 계획으로 나누고, 다음 지원사업 공고에 맞춰 초안을 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-challenge-application-one-page&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 신청서 준비하기</a>
+    <p class="dh-cta-lead">아이디어만 있다면, 신청서 빈칸은 AI로 먼저 채워 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-challenge-application-one-page&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

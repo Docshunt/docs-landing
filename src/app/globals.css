@@ -10869,6 +10869,11 @@ img {
   line-height: inherit;
 }
 
+.blog-detail-body .dh-seo-post .dh-cta .dh-cta-lead {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
 .blog-detail-body .dh-seo-post .dh-cta-button {
   display: inline-flex;
   min-height: 50px;

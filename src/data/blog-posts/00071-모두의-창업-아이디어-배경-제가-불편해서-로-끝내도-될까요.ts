@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -80,8 +80,9 @@ export const post71 = {
   <p><strong class="dh-emphasis">관찰한 장면, 반복을 확인한 기록, 다음에 물어볼 질문이 한 단락 안에서 순서대로 이어져야 합니다.</strong></p>
 
   <div class="dh-cta">
-    <p>아이디어 설명을 잠시 덮고 문제를 처음 본 장면, 반복을 확인한 기록, 다음에 물어볼 질문을 세 줄로 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-idea-background-story&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 배경 문장 다듬기</a>
+    <p class="dh-cta-lead">쓸 내용을 정했다면, AI로 신청서 초안을 써 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-idea-background-story&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

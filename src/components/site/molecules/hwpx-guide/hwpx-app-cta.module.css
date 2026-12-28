@@ -1,0 +1,52 @@
+.inline {
+  margin-top: 28px;
+}
+
+.boxed {
+  margin-top: 48px;
+  border: 1px solid #dbe8fb;
+  border-radius: 10px;
+  padding: 28px;
+  background: #eaf3ff;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.boxed p:first-child {
+  margin-top: 0;
+}
+
+.inline .button,
+.boxed .button {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  border-radius: 8px;
+  padding: 0 22px;
+  background: #2c81fc;
+  color: #ffffff;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.inline .note,
+.boxed .note {
+  margin-top: 10px;
+  color: #5b6577;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+@media (max-width: 720px) {
+  .boxed {
+    padding: 22px 18px;
+  }
+
+  .inline .button,
+  .boxed .button {
+    width: 100%;
+  }
+}

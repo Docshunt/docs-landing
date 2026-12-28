@@ -45,7 +45,7 @@
     "check": "npm run security:scan && npm run precommit && npm run build",
     "test:landing": "node --test tests/landing-attribution.test.ts tests/landing-start.test.ts tests/landing-analytics.test.ts tests/weekly-support-programs.test.ts tests/startup-programs-2027.test.ts tests/open-notices.test.ts tests/notice-report.test.ts",
     "test:pricing": "node --test scripts/tests/master-plan-schedule.test.mjs",
-    "test:seo": "node --test scripts/tests/support-program-sitemap.test.mjs scripts/tests/blog-feed.test.mjs scripts/tests/guide-app-url.test.mjs"
+    "test:seo": "node --test scripts/tests/support-program-sitemap.test.mjs scripts/tests/blog-feed.test.mjs scripts/tests/guide-app-url.test.mjs scripts/tests/modoo-blog-links.test.mjs"
   },
   "dependencies": {
     "next": "16.2.10",

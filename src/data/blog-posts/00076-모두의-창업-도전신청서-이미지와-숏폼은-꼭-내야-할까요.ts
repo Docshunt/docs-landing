@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -120,8 +120,9 @@ export const post76 = {
   <p><strong class="dh-emphasis">선택 자료는 빈칸을 채우는 용도가 아닙니다. 신청 문장의 한 부분을 더 빨리 이해시키는 데 쓰입니다.</strong></p>
 
   <div class="dh-cta">
-    <p>이미지를 고르기 전에 고객 문제와 현재 검증 내용을 문장으로 정리하고, 글만으로 부족한 한 장면만 선택 자료로 보완해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-application-image-shortform&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 도전신청서 정리하기</a>
+    <p class="dh-cta-lead">아이디어만 있다면, 신청서 빈칸은 AI로 먼저 채워 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-application-image-shortform&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">
