@@ -211,6 +211,14 @@ test("공고 제목으로 사업 안내 페이지를 찾는다(운영 공고 제
   assert.equal(found("[충북] 2026년 AX 수준진단ㆍ컨설팅 수요기업 수시 모집 공고"), undefined);
 });
 
+test("초기와 도약을 함께 뽑는 공고는 두 안내를 나란히 잇는다", () => {
+  const second = (title) => guideForNotice(title)?.secondGuide?.slug;
+  assert.equal(second("2027년도 초기창업·창업도약 패키지 사업 신규 주관기관 모집 공고"), "startup-leap-package");
+  assert.equal(second("2027년도 초기창업·창업도약 패키지 사업 신규 주관기관 모집 수정공고"), "startup-leap-package");
+  assert.equal(second("2026년 초기창업패키지(일반형) 사업계획서 양식"), undefined);
+  assert.equal(second("2026년 창업도약패키지(일반형) 창업기업 사업계획서 양식"), undefined);
+});
+
 test("중소벤처기업부와 운영기관의 수출 사업 공고만 수출 안내로 잇는다", () => {
   const MSS = "중소벤처기업부";
   assert.deepEqual(found("2026년 수출지원기반활용사업 참여기업 3차 모집공고", MSS), ["export-voucher", false]);
