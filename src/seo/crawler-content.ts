@@ -40,6 +40,7 @@ export function llmsTxt(origin: string) {
 - HWP를 HWPX로 변환하는 방법: ${siteUrl("/how_to_convert_hwpx")}
 - 독스헌트 사용자 후기: ${siteUrl("/review")}
 - 사업계획서·지원사업 가이드: ${siteUrl("/blog_list")}
+- 2027년 창업지원사업 통합공고에서 내 조건에 맞는 사업 찾기: ${siteUrl("/2027")}
 - 이번 주 마감 지원사업 공고: ${siteUrl("/this-week")}
 - 기존 창업자용 지원사업 공고 찾기: ${siteUrl("/companies")}
 - 최신 지원사업 공고: ${siteUrl("/support-programs")}

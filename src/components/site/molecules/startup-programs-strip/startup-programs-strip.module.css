@@ -31,16 +31,6 @@
   text-decoration: none;
 }
 
-.tag {
-  flex-shrink: 0;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: #2876ec;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
 .copy {
   display: flex;
   min-width: 0;
