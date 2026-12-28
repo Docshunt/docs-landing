@@ -7,7 +7,7 @@ import { APP_URL } from "@/seo/metadata";
 
 /**
  * Remembers the campaign a visitor arrived with and adds it to every app link they press,
- * including links inside blog HTML. Links that already carry a utm are left alone.
+ * including links inside blog HTML. Links that already carry a utm are left alone, except the blog form buttons.
  */
 export function AppLinkCampaign() {
   useEffect(() => {

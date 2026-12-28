@@ -172,10 +172,21 @@ export function subscribeLocationSearch(onChange: () => void): () => void {
   };
 }
 
-/** Adds the visit's campaign to an app link. A link that names its own source stays as it is. */
+/** utm_content of the blog buttons that open a specific form. Like guide buttons, their own utm is only a default. */
+const BLOG_FORM_BUTTON = "blog_form_cta";
+
+/**
+ * Adds the visit's campaign to an app link. A link that names its own source stays as it is,
+ * except the blog form buttons, which give way to a campaign the visitor arrived with.
+ */
 export function withCampaign(appUrl: string, campaign: Attribution): string {
-  const namesSource = [...new URL(appUrl).searchParams.keys()].some((key) => key.startsWith("utm_"));
-  return namesSource || !hasCampaign(campaign) ? appUrl : appendAttribution(appUrl, campaign);
+  const url = new URL(appUrl);
+  const ownUtmKeys = [...url.searchParams.keys()].filter((key) => key.startsWith("utm_"));
+  if (url.searchParams.get("utm_content") === BLOG_FORM_BUTTON && hasUtm(campaign)) {
+    for (const key of ownUtmKeys) url.searchParams.delete(key);
+    return appendAttribution(url.toString(), campaign);
+  }
+  return ownUtmKeys.length > 0 || !hasCampaign(campaign) ? appUrl : appendAttribution(appUrl, campaign);
 }
 
 export function currentAttribution(): Attribution {
