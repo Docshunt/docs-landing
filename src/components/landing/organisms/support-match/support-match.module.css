@@ -56,6 +56,37 @@
   color: #6b7684;
 }
 
+.pdfOff {
+  position: relative;
+}
+
+.pdfHint {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  right: 0;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: #333d4b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.pdfOff:focus-visible .pdfHint {
+  visibility: visible;
+}
+
+/* 손가락으로 누르는 화면에서는 바로 조건 고르기가 열리므로 띄우지 않는다. */
+@media (hover: hover) {
+  .pdfOff:hover .pdfHint {
+    visibility: visible;
+  }
+}
+
 .inBar {
   margin-left: auto;
 }
@@ -78,6 +109,11 @@
   .belowBar {
     display: flex;
     margin-top: 8px;
+  }
+
+  .belowBar .pdfHint {
+    right: auto;
+    left: 0;
   }
 }
 

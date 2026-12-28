@@ -58,14 +58,24 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
   const count = open.count + upcomingCount;
   const listKey = JSON.stringify(conditions);
 
+  const pdfHint = `${region ? "업력을" : stage ? "지역을" : "지역과 업력을"} 고르면 받을 수 있어요`;
+
   // 지역과 업력을 고르기 전에는 꺼진 모습으로 두고, 누르면 빠진 조건을 고르게 한다.
   const pdfButton = canReport(conditions) ? (
     <a className={styles.pdf} href={`/api/notice-2027?${reportQuery(conditions)}`} download onClick={() => trackSupportMatch("pdf_click")}>
       맞춤 공고 PDF 받기
     </a>
   ) : (
-    <button type="button" className={`${styles.pdf} ${styles.pdfOff}`} onClick={() => setOpenFilter(region ? "stage" : "region")}>
+    <button
+      type="button"
+      className={`${styles.pdf} ${styles.pdfOff}`}
+      aria-label={`맞춤 공고 PDF 받기, ${pdfHint}`}
+      onClick={() => setOpenFilter(region ? "stage" : "region")}
+    >
       맞춤 공고 PDF 받기
+      <span className={styles.pdfHint} aria-hidden="true">
+        {pdfHint}
+      </span>
     </button>
   );
 
