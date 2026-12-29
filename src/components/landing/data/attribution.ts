@@ -80,8 +80,12 @@ export function visitCampaign(input: { search: string; stored: Attribution }): A
   return isWeakTouch(fromUrl) && hasCampaign(input.stored) && !isWeakTouch(input.stored) ? input.stored : fromUrl;
 }
 
-const GOOGLE_CLICK = /(^|[?&])(gclid|gbraid|wbraid)=[^&]/;
-const META_CLICK = /(^|[?&])fbclid=[^&]/;
+// Added by the ad services we use: Google Ads, and Naver search ads with automatic tracking.
+const AD_CLICK = ["gclid", "gbraid", "wbraid", "n_media", "n_ad"];
+const META_CLICK = ["fbclid"];
+
+const hasParam = (search: string, names: string[]) =>
+  [...new URLSearchParams(search)].some(([key, value]) => names.includes(key.toLowerCase()) && Boolean(value.trim()));
 
 type EntryInput = { search: string; referrer: string; entry?: Attribution | null };
 
@@ -90,9 +94,9 @@ type EntryInput = { search: string; referrer: string; entry?: Attribution | null
  * even without a utm. Meta adds fbclid to unpaid links too, so the site it names is kept.
  */
 function entrySource({ search, referrer, entry }: EntryInput): Attribution {
-  if (GOOGLE_CLICK.test(search)) return {};
+  if (hasParam(search, AD_CLICK)) return {};
   const source = attributionFromReferrer(referrer);
-  if (META_CLICK.test(search)) return source.utm_medium === "organic" ? {} : source;
+  if (hasParam(search, META_CLICK)) return source.utm_medium === "organic" ? {} : source;
   return entry ?? source;
 }
 
@@ -110,9 +114,22 @@ export function appendAttribution(appUrl: string, attribution: Attribution): str
   return url.toString();
 }
 
+// Used only while storage is blocked, so moving inside the site does not read the referrer again.
+const pageMemory = new Map<string, string>();
+
+function store(key: string, value: Attribution) {
+  const raw = JSON.stringify(value);
+  try {
+    window.sessionStorage.setItem(key, raw);
+    pageMemory.delete(key);
+  } catch {
+    pageMemory.set(key, raw);
+  }
+}
+
 function readStored(key: string): Attribution | null {
   try {
-    const raw = window.sessionStorage.getItem(key);
+    const raw = pageMemory.get(key) ?? window.sessionStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
@@ -138,17 +155,11 @@ export function currentCampaign(): Attribution {
 /** Keeps the campaign and the first source of this visit after the visitor moves to another page here. */
 export function rememberLandingAttribution() {
   const campaign = currentCampaign();
+  if (hasCampaign(campaign)) return store(STORAGE_KEY, campaign);
   const { search } = window.location;
   const source = entrySource({ search, referrer: document.referrer, entry: readStored(ENTRY_KEY) });
-  try {
-    if (hasCampaign(campaign)) window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(campaign));
-    // An ad click is kept as an empty source: the referrer stays a search engine on the next pages.
-    if (hasCampaign(source) || GOOGLE_CLICK.test(search) || META_CLICK.test(search)) {
-      window.sessionStorage.setItem(ENTRY_KEY, JSON.stringify(source));
-    }
-  } catch {
-    // Storage can be blocked; the current URL and referrer still apply.
-  }
+  // An ad click is kept as an empty source: the referrer stays a search engine on the next pages.
+  if (hasCampaign(source) || hasParam(search, [...AD_CLICK, ...META_CLICK])) store(ENTRY_KEY, source);
 }
 
 /** The page's own query, or the campaign seen earlier in this visit when that one decides. */

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import type * as AttributionModule from "../src/components/landing/data/attribution.ts";
 import {
   appendAttribution,
   attributionFromReferrer,
@@ -15,6 +16,7 @@ import {
   withCampaign,
   withVisitSource,
 } from "../src/components/landing/data/attribution.ts";
+import { landingStartUrl } from "../src/components/landing/data/start-url.ts";
 import { buildGuideAppUrl } from "../src/components/site/molecules/guide/guide-app-url.ts";
 
 function replaceGlobal(name: "window" | "document", value: unknown) {
@@ -144,30 +146,6 @@ test("keeps entry campaign parameters after a client-side URL change", () => {
   );
 });
 
-test("falls back safely when session storage access is blocked", () => {
-  const blockedStorage = {
-    getItem(): string | null {
-      throw new DOMException("Blocked", "SecurityError");
-    },
-    setItem(): void {
-      throw new DOMException("Blocked", "SecurityError");
-    },
-  };
-
-  withBrowser(
-    {
-      search: "?utm_source=search-ad",
-      referrer: "https://www.partner.example/path?view=detail",
-      sessionStorage: blockedStorage,
-    },
-    (location) => {
-      assert.doesNotThrow(() => rememberLandingAttribution());
-      location.search = "";
-      assert.deepEqual(currentAttribution(), { utm_source: "partner.example", utm_medium: "referral" });
-    },
-  );
-});
-
 test("each campaign key works on its own in server and browser entry URLs", () => {
   for (const key of ATTRIBUTION_KEYS) {
     const expected = { [key]: "봄 & 여름" };
@@ -283,7 +261,9 @@ function pressAll(pages: Page[]) {
   for (const { search = "", referrer = "https://docshunt.ai/" } of pages) {
     withBrowser({ search, referrer, sessionStorage }, () => {
       // The composer renders before the entry page is remembered.
-      const composer = query(appendAttribution(form, currentAttribution()));
+      const composer = query(withVisitSource(landingStartUrl("https://app.docshunt.ai", "")))
+        .replace("?mode=basic", "")
+        .replace(/^&/, "?");
       rememberLandingAttribution();
       result = {
         top: query(withVisitSource(form)),
@@ -366,6 +346,103 @@ test("an ad click ID without a utm never turns into search", () => {
     pressAll([{ search: "?fbclid=raw", referrer: "https://l.instagram.com/" }, {}]).top,
     "?utm_source=l.instagram.com&utm_medium=referral",
   );
+});
+
+let moduleCount = 0;
+/** What a page load gets: a module that has not remembered anything yet. */
+const loadModule = () => import(`../src/components/landing/data/attribution.ts?load=${moduleCount++}`) as Promise<typeof AttributionModule>;
+
+const denied = () => {
+  throw new DOMException("Blocked", "SecurityError");
+};
+const blockedWindows: Record<string, () => object> = {
+  "reading and writing throw": () => ({ sessionStorage: { getItem: denied, setItem: denied } }),
+  "only writing throws": () => ({ sessionStorage: { getItem: () => null, setItem: denied } }),
+  "sessionStorage itself throws": () => Object.defineProperty({}, "sessionStorage", { get: denied }),
+};
+
+for (const [name, blockedWindow] of Object.entries(blockedWindows)) {
+  test(`blocked storage: the first source and an ad survive a move inside the site (${name})`, async () => {
+    for (const [search, referrer, expected] of [
+      ["?gclid=abc", GOOGLE, ""],
+      ["?fbclid=abc", GOOGLE, ""],
+      [`?${new URLSearchParams(ad)}&gclid=abc`, GOOGLE, `?${new URLSearchParams(ad)}`],
+      ["", NAVER, "?utm_source=naver&utm_medium=organic"],
+      ["", "", ""],
+    ] as const) {
+      const page = await loadModule();
+      const location = { search: search as string };
+      const restoreWindow = replaceGlobal("window", Object.assign(blockedWindow(), { location }));
+      const restoreDocument = replaceGlobal("document", { referrer });
+      try {
+        page.rememberLandingAttribution();
+        // A <Link> drops the query but keeps the document and its referrer.
+        location.search = "";
+        page.rememberLandingAttribution();
+        assert.equal(new URL(page.withVisitSource("https://app.docshunt.ai/")).search, expected, `${search} ${referrer}`);
+      } finally {
+        restoreDocument();
+        restoreWindow();
+      }
+    }
+  });
+}
+
+test("a value kept in memory gives way once storage works again", async () => {
+  const page = await loadModule();
+  const values = new Map<string, string>();
+  let setItem: (key: string, value: string) => void = denied;
+  const sessionStorage = {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => setItem(key, value),
+  };
+  withBrowser({ search: "", referrer: "", sessionStorage }, () => {
+    const press = (search: string) => {
+      Object.assign(window.location, { search });
+      page.rememberLandingAttribution();
+      return page.currentAttribution().utm_source;
+    };
+    assert.equal(press("?utm_source=first&utm_medium=cpc"), "first");
+    setItem = (key, value) => values.set(key, value);
+    assert.equal(press("?utm_source=second&utm_medium=cpc"), "second");
+    assert.equal(press(""), "second");
+  });
+});
+
+/** Everything one visit leaves in session storage, by key. */
+function storedAfter(pages: Page[]) {
+  const values = new Map<string, string>();
+  const sessionStorage = {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => values.set(key, value),
+  };
+  for (const { search = "", referrer = "" } of pages) withBrowser({ search, referrer, sessionStorage }, () => rememberLandingAttribution());
+  return Object.fromEntries(values);
+}
+
+test("a visit with a campaign is not also stored as search", () => {
+  const naverAd = { utm_source: "naver", utm_medium: "cpc" };
+  const entry = { search: `?${new URLSearchParams(naverAd)}`, referrer: NAVER };
+  for (const pages of [[entry], [entry, { referrer: NAVER }]]) {
+    assert.deepEqual(storedAfter(pages), { "docshunt:landing-attribution": JSON.stringify(naverAd) });
+  }
+});
+
+test("click IDs count in any case, but not when blank", () => {
+  const none = { top: "", composer: "", ...ownButtons };
+  for (const id of ["GCLID", "GclId", "FBCLID", "n_media", "N_AD"]) {
+    assert.deepEqual(pressAll([{ search: `?${id}=raw`, referrer: GOOGLE }, { referrer: GOOGLE }]), none, id);
+  }
+  for (const blank of ["gclid=", "gclid=%20", "gclid=+", "fbclid=%20", "n_media=%20", "xgclid=raw", "q=gclid"]) {
+    assert.equal(pressAll([{ search: `?${blank}`, referrer: GOOGLE }]).top, "?utm_source=google&utm_medium=organic", blank);
+  }
+});
+
+test("a return visit with only an fbclid and no referrer adds nothing of its own", () => {
+  const revisit = { search: "?fbclid=raw", referrer: "" };
+  assert.equal(pressAll([revisit, {}]).top, "");
+  assert.equal(pressAll([{ referrer: "" }, revisit, {}]).top, "");
+  assert.equal(pressAll([{ search: `?${new URLSearchParams(ad)}` }, revisit, {}]).top, `?${new URLSearchParams(ad)}`);
 });
 
 test("only the source name is stored, never the click ID, the path or the search words", () => {
@@ -517,6 +594,11 @@ test("same-page query change via history.pushState replaces stale campaign and a
       utm_source: "next",
       atTrackId: "new",
     });
+    // The address the home composer builds when it is submitted. The component itself is checked in the browser.
+    assert.equal(
+      withVisitSource(landingStartUrl("https://app.docshunt.ai", "")),
+      "https://app.docshunt.ai/start?mode=basic&utm_source=next&atTrackId=new",
+    );
     unsubscribe();
   } finally {
     restoreDocument();
