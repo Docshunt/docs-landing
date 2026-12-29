@@ -2,6 +2,7 @@ import { PageDocument } from "@/components/site/layout/page-document";
 import Link from "next/link";
 
 import { JsonLd } from "@/components/json-ld";
+import { HwpxAppCta } from "@/components/site/molecules/hwpx-guide/hwpx-app-cta";
 import { HWPX_GUIDE_DESCRIPTION, HWPX_GUIDE_TITLE, buildPageMetadata, webPageJsonLd } from "@/seo/metadata";
 
 export const metadata = buildPageMetadata({
@@ -42,6 +43,11 @@ export function HwpxGuidePageTemplate() {
             <li>&apos;파일 형식&apos;을 ‘한글 표준 문서(.hwpx)’로 선택하고 저장.</li>
             <li>저장한 HWPX 파일을 다시 열어 표와 쪽 번호 확인.</li>
           </ol>
+          <HwpxAppCta
+            text="지원사업 양식을 변환하고 있었다면, 독스헌트에 그 공고의 양식이 이미 있는지 먼저 확인해 보세요."
+            label="내 공고 양식 찾아보기"
+            content="hwpx_after_steps"
+          />
         </section>
         <section>
           <h2>2. 온라인 변환 사이트 이용</h2>
@@ -75,6 +81,13 @@ export function HwpxGuidePageTemplate() {
           사업계획서 작성 방법이 필요하다면 <Link href="/blog_list?category=business-plan-writing">사업계획서 작성법 아티클</Link>도 함께
           확인할 수 있습니다.
         </p>
+        <HwpxAppCta
+          text="공고 양식이 한글 파일인가요? 내용은 AI로 채워 보세요."
+          label="공고 양식으로 초안 쓰기"
+          note="양식 직접 올리기, 초안 전체 보기, AI 편집, 한글 파일 내려받기는 유료입니다."
+          content="hwpx_end"
+          boxed
+        />
       </article>
     </PageDocument>
   );

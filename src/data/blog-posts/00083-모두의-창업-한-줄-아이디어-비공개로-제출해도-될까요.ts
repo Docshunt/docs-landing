@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -106,8 +106,9 @@ export const post83 = {
   <p><strong class="dh-emphasis">한 줄 아이디어의 공개 여부는 선택할 수 있었습니다. 제출 전에 선택값과 공개 문장을 직접 확인하는 과정은 신청자의 몫입니다.</strong></p>
 
   <div class="dh-cta">
-    <p>공개할 한 줄과 심사용 세부 설명을 나눠 정리했다면, 독스헌트에서 고객 문제와 해결 방향이 한 흐름으로 이어지는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-one-line-idea-privacy&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 아이디어 정리하기</a>
+    <p class="dh-cta-lead">쓸 내용을 정했다면, AI로 신청서 초안을 써 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-one-line-idea-privacy&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

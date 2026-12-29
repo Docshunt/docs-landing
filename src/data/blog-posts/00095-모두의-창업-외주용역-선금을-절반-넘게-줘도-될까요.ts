@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_ROUND1_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -111,8 +111,9 @@ export const post95 = {
   <p><strong class="dh-emphasis">선금 비율을 맞추는 일은 계약서 맨 마지막에 고치는 숫자가 아닙니다. 산출물, 검수, 지급 시점, 심의 여부를 같이 설계해야 사업비 집행이 흔들리지 않습니다.</strong></p>
 
   <div class="dh-cta">
-    <p>외주 계약을 넣어야 한다면 독스헌트에서 과업, 산출물, 지급 시점과 사업비 항목을 먼저 정리해보세요. 계약서 문장과 사업계획서 실행계획이 어긋나는 부분을 줄일 수 있습니다.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-outsourcing-advance-payment-limit&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 외주 과업 정리하기</a>
+    <p class="dh-cta-lead">쓸 돈을 정했다면, 자금 계획 칸까지 한 번에 써 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_ROUND1_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-outsourcing-advance-payment-limit&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 사업계획서 쓰기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

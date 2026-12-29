@@ -13,6 +13,8 @@ const GUIDE_SLUG_BY_POST: Record<string, string> = {
   "youth-startup-academy-eligibility": "youth-startup-academy",
   "startup-central-university-region": "startup-central-university",
   "2026ai": "early-startup-package",
+  "government-grant-self-funding": "early-startup-package",
+  "startup-company-confirmation-certificate": "early-startup-package",
 };
 
 const SAMPLE_BY_POST: Partial<Record<string, { href: string; label: string }>> = {

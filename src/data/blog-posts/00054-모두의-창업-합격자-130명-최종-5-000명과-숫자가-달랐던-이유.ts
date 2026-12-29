@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -69,8 +69,9 @@ export const post54 = {
   <p>커뮤니티 글이나 캡처 화면에는 발표 제목과 날짜가 잘릴 수 있습니다. 개인의 선정 여부는 기사 속 인원보다 모두의 창업 플랫폼에서 안내된 본인 결과를 기준으로 확인하세요.</p>
 
   <div class="dh-cta">
-    <p>다음 지원사업을 찾을 때는 지난 결과 발표와 현재 모집 중인 공고를 구분해서 확인해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-fast-screening-final-selection&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 확인하기</a>
+    <p class="dh-cta-lead">다음 모집이 열리기 전에, 신청서 초안부터 써 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-fast-screening-final-selection&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

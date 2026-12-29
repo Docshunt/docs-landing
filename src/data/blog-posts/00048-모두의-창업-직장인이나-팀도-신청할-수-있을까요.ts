@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -81,8 +81,9 @@ export const post48 = {
   <p>직장인이나 팀이라는 이유만으로 먼저 포기할 필요는 없습니다. 다만 신청할 수 있다는 것과 선정 이후 프로그램을 실제로 수행할 수 있다는 것은 별개의 문제입니다.</p>
 
   <div class="dh-cta">
-    <p>신청자와 팀원의 역할, 현재 확인한 고객 문제를 먼저 정리해 하나의 사업계획서 흐름으로 연결해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-team-employee&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 역할 정리하기</a>
+    <p class="dh-cta-lead">아이디어만 있다면, 신청서 빈칸은 AI로 먼저 채워 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-team-employee&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

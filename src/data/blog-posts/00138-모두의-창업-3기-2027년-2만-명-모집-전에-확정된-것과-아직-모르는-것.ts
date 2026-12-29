@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -86,8 +86,9 @@ export const post138 = {
   <p>참여자 모집이 열리면 <a href="${MODOO_NOTICES_URL}" target="_blank" rel="noopener noreferrer"><u>모두의 창업 공식 공지</u></a>에서 접수 기간과 시각, 자격과 제외 대상, 트랙, 실제 입력 항목과 첨부 기준을 확인한 뒤 세 문장을 맞춰 쓰세요.</p>
 
   <div class="dh-cta">
-    <p>정리한 고객·문제·해결 방법을 독스헌트의 기본 사업계획서 초안으로 이어 쓸 수 있습니다. 로그인 후 Free 계정당 기본 초안을 최초 1회 만들 수 있습니다. 완성본 전체 열람·편집·HWPX 받기는 Pro부터 가능합니다. 실제 신청은 참여자 공고에 명시된 접수처에서 진행하세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/business-plan?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-3-2027-changes&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">기본 사업계획서 초안 시작하기</a>
+    <p class="dh-cta-lead">다음 모집이 열리기 전에, 신청서 초안부터 써 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-3-2027-changes&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 </div>`,
 } satisfies BlogPost;

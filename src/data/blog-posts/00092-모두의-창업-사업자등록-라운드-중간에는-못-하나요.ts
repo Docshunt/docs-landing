@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_ROUND1_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -108,8 +108,9 @@ export const post92 = {
   <p><strong class="dh-emphasis">사업자등록을 서두르기 전에 “지금 등록 가능한가”와 “다음 단계 지원 요건을 충족하는가”를 따로 적어보세요. 두 질문을 섞으면 운영기관에 물어야 할 핵심이 흐려집니다.</strong></p>
 
   <div class="dh-cta">
-    <p>등록 시점과 업종을 정해야 한다면 독스헌트에서 현재 라운드, 사업화 단계와 남은 실행 과업을 먼저 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-business-registration-during-round&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 등록 전 과업 점검하기</a>
+    <p class="dh-cta-lead">등록 시점을 정했다면, 추진 일정 칸에 바로 적어 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_ROUND1_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-business-registration-during-round&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 사업계획서 쓰기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

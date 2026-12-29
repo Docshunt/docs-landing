@@ -1,3 +1,4 @@
+import { youthStartupAcademyExample } from "./examples/youth-startup-academy";
 import type { GuidePage } from "./types";
 
 const K_STARTUP_NOTICE = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=";
@@ -18,7 +19,7 @@ export const youthStartupAcademyGuide: GuidePage = {
     "청년창업사관학교 2026 기본과정 신청서의 내수시장 진출 실적과 협약기간 성과 목표를 실제 문항별 예시로 확인하세요. 증빙을 맞추는 법, 업력·나이 조건, 2027 통합공고의 예산과 공고 예정 월도 정리했습니다.",
   keywords: ["청년창업사관학교", "청년창업사관학교 사업계획서", "청창사", "청년창업사관학교 2027", "청창사 사업계획서"],
   datePublished: "2026.12.15",
-  dateModified: "2026.12.23",
+  dateModified: "2026.12.28",
   status: {
     title: "2027 청년창업사관학교는 3월 공고 예정입니다",
     text: "2027 창업지원사업 통합공고(제2026-693호)에 적힌 예정 월입니다. 입교생 모집공고는 아직 나오지 않았습니다. 아래 신청서와 예시는 2026 기본과정(제2026-60호) 연습용입니다.",
@@ -189,6 +190,8 @@ export const youthStartupAcademyGuide: GuidePage = {
         },
       ],
     },
+    // 채운 양식 예시. 2027 양식이 나오면 examples/youth-startup-academy.ts의 FORM부터 바꾼다.
+    youthStartupAcademyExample,
     {
       id: "psst",
       shortcutLabel: "작성 요령",
@@ -267,12 +270,16 @@ export const youthStartupAcademyGuide: GuidePage = {
   ctaText:
     "독스헌트에서 지난 2026년 기본과정 신청서(사업계획서 포함) 양식을 열어 개발 동기와 성과 목표부터 정리해 보세요. 2027년 양식은 달라질 수 있으니 공고가 나오면 새 양식과 비교해 보세요. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
   verification: {
-    note: "조건, 금액, 일정, 신청서 구조는 2026 청년창업사관학교 기본과정 모집공고와 첨부 신청서, 자주 묻는 질문(FAQ) 원문에서 확인했습니다. 2027 예산, 지원 대상, 공고 예정 월은 2027 통합공고 원문 25쪽에서 확인했습니다. 2027 모집공고가 나오면 그 원문으로 다시 확인합니다.",
+    note: "조건, 금액, 일정, 신청서 구조는 2026 청년창업사관학교 기본과정 모집공고와 첨부 신청서, 자주 묻는 질문(FAQ) 원문에서, 외주와 대표자 인건비 기준은 창업지원사업 통합관리지침에서 확인했습니다. 2027 예산, 지원 대상, 공고 예정 월은 2027 통합공고 원문 25쪽에서 확인했습니다. 2027 모집공고가 나오면 그 원문으로 다시 확인합니다.",
     sources: [
       { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_NOTICE_2027 },
       {
         label: "K-Startup, 2026년 창업성공패키지 [청년창업사관학교] 기본과정 입교생 모집 공고(제2026-60호)와 첨부 신청서·FAQ",
         url: ACADEMY_NOTICE_2026,
+      },
+      {
+        label: "중소기업창업 지원사업 통합관리지침(2026 초기창업패키지 공고 별첨 7)",
+        url: `${K_STARTUP_NOTICE}176019`,
       },
       {
         label: "중소벤처기업부, 2026년 중앙부처 및 지자체 창업지원사업 통합공고(제2025-648호)",

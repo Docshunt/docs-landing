@@ -7,8 +7,8 @@ export const GUIDE_NAV_GROUPS = [
     title: "창업지원사업 안내",
     links: [
       { href: "/guides/startup-integrated-notice", label: "창업지원사업 통합공고 정리" },
-      { href: "/guides/early-startup-package", label: "초기창업패키지 사업계획서 작성법" },
-      { href: "/guides/startup-leap-package", label: "창업도약패키지 사업계획서 작성법" },
+      { href: "/guides/early-startup-package", label: "2027 초기창업패키지 일정·사업계획서" },
+      { href: "/guides/startup-leap-package", label: "2027 창업도약패키지 자격·사업계획서" },
       { href: "/guides/youth-startup-academy", label: "청년창업사관학교 사업계획서 작성법" },
       { href: "/guides/startup-central-university", label: "창업중심대학 사업계획서 작성법" },
       { href: "/guides/restart-success-package", label: "재도전성공패키지 자격·사업계획서 정리" },

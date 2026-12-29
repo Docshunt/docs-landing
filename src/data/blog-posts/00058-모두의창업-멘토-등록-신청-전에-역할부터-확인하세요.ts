@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -77,8 +77,9 @@ export const post58 = {
   <p><strong class="dh-emphasis">모두의창업 멘토 등록이라는 검색어가 헷갈리는 이유는 도전자, 멘토, 운영기관, 별도 리그 공고가 한 이름 아래 함께 움직이기 때문입니다.</strong> 내가 어떤 역할로 들어가는지 먼저 정하면 다음 화면에서 헤매는 시간을 줄일 수 있습니다.</p>
 
   <div class="dh-cta">
-    <p>지원사업 공고와 신청서 질문을 함께 확인하면서, 멘토링에서 검증받을 핵심 질문을 먼저 정리해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-mentor-registration-role&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 지원사업 준비하기</a>
+    <p class="dh-cta-lead">멘토에게 받고 싶은 도움이 있다면, 신청서에 먼저 적어 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-mentor-registration-role&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

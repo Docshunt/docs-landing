@@ -1,4 +1,4 @@
-import { APP_URL } from "@/seo/metadata";
+import { FORM_DRAFT_NOTE, MODOO_APPLICATION_FORM_URL } from "@/data/app-forms";
 
 import type { BlogPost } from "./types";
 
@@ -118,10 +118,12 @@ export const post80 = {
   <p>위 업데이트처럼 2차 모집은 끝났고 1라운드 진출자 1만 명이 선발됐습니다. 2차 심사에는 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">AI 생성률·표절률을 검사하는 AI 검증 모델</a>이 도입됐습니다. 이미 공개된 아이디어를 다시 낼 때의 제한은 해당 회차 공고에서 확인하세요.</p>
   <p>재신청을 준비한다면 <a href="${FIRST_COHORT_NOTICE_URL}" target="_blank" rel="noopener noreferrer">1기 공고</a>의 표현을 그대로 적용하지 말고 새 공고의 공개 아이디어·중복 제출·권리 조항과 문의처를 다시 확인하세요.</p>
   <p><strong class="dh-emphasis">제목을 바꾸는 데서 멈추지 말고 이전 수상작과 무엇이 실질적으로 달라졌는지 근거로 설명할 수 있어야 합니다.</strong></p>
+  <p>초안은 내가 확인한 사실에 맞게 직접 고쳐 쓰세요.</p>
 
   <div class="dh-cta">
-    <p>이전 아이디어와 달라진 고객·문제·해결 근거를 정리했다면, 독스헌트에서 사업 아이디어 초안이 한 방향으로 이어지는지 점검해보세요.</p>
-    <a class="dh-cta-button" href="${APP_URL}/f/template?utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-public-idea-reapplication&amp;utm_content=blog_cta" target="_blank" rel="noopener noreferrer">독스헌트에서 달라진 근거 정리하기</a>
+    <p class="dh-cta-lead">쓸 내용을 정했다면, AI로 신청서 초안을 써 보세요.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-public-idea-reapplication&amp;utm_content=blog_form_cta" target="_blank" rel="noopener noreferrer">지난 공고 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
 
   <section class="dh-sources">

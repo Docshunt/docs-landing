@@ -22,6 +22,12 @@ export function SupportProgramGuideLink({
   return (
     <p className="support-program-guide-link">
       {label}: <Link href={guidePath(match.guide.slug)}>{match.guide.heading}</Link>
+      {match.secondGuide ? (
+        <>
+          {" · "}
+          <Link href={guidePath(match.secondGuide.slug)}>{match.secondGuide.heading}</Link>
+        </>
+      ) : null}
     </p>
   );
 }

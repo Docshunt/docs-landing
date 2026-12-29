@@ -37,9 +37,12 @@ export function llmsTxt(origin: string) {
 - 요금제와 기능 비교: ${siteUrl("/pricing")}
 - 2026 지원사업 합격 환급 조건: ${siteUrl("/refund-event")}
 - 사업계획서 PSST 예시와 2026년 지원사업 양식 작성 예시: ${siteUrl("/sample")}
+- 2026년 초기창업패키지 양식을 일반현황부터 팀 구성까지 채운 사업계획서 가상 예시와 제출 전에 확인할 곳: ${siteUrl("/guides/early-startup-package#full-example")}
+- 2026년 청년창업사관학교 신청서를 과제 개요부터 팀 구성까지 채운 사업계획서 가상 예시와 제출 전에 확인할 곳: ${siteUrl("/guides/youth-startup-academy#full-example")}
 - HWP를 HWPX로 변환하는 방법: ${siteUrl("/how_to_convert_hwpx")}
 - 독스헌트 사용자 후기: ${siteUrl("/review")}
 - 사업계획서·지원사업 가이드: ${siteUrl("/blog_list")}
+- 모집 중인 공고와 2027년 창업지원사업 통합공고에서 내게 맞는 지원사업 찾기: ${siteUrl("/match")}
 - 이번 주 마감 지원사업 공고: ${siteUrl("/this-week")}
 - 기존 창업자용 지원사업 공고 찾기: ${siteUrl("/companies")}
 - 최신 지원사업 공고: ${siteUrl("/support-programs")}

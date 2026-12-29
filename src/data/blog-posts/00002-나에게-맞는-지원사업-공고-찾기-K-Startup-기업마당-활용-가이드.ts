@@ -7,7 +7,7 @@ const BIZINFO_LIST_URL = "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/7
 const BIZINFO_HOME_URL = "https://www.bizinfo.go.kr/web/index.do";
 const SBIZ24_URL = "https://www.sbiz24.kr/";
 const INTEGRATED_NOTICE_PRESS_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1064201&cbIdx=86&parentSeq=1064201";
-const GYEONGGI_WOMEN_BI_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179839";
+const GYEONGGI_WOMEN_BI_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=179839";
 const TIPS_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176076";
 const KSTARTUP_READING_POST = "/blog_detail/k-startup-application-guide";
 

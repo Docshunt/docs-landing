@@ -5,8 +5,8 @@ import type { BlogPost } from "./types";
 const ACT_URL = "https://www.law.go.kr/법령/1인창조기업육성에관한법률";
 const DECREE_URL = "https://www.law.go.kr/법령/1인창조기업육성에관한법률시행령";
 const DAEGU_DONGSEONGNO_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175849";
-const MIRAE_SERVICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178289";
-const MUNGYEONG_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179927";
+const MIRAE_SERVICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=178289";
+const MUNGYEONG_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=179927";
 const GYEONGGI_JOB_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=178792";
 const INCHEON_TP_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=179748";
 

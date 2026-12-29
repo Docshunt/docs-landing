@@ -1,5 +1,4 @@
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
-import { WEBINAR_POST_SLUG } from "@/components/site/molecules/webinar-strip/webinar-strip-config";
 import { BlogPostMeta } from "@/components/site/molecules/blog/blog-post-meta";
 import { BlogVerification } from "@/components/site/molecules/blog/blog-verification";
 import { GuidePostLink } from "@/components/site/molecules/guide-links/guide-post-link";
@@ -75,7 +74,7 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
   const topicHubs = BLOG_TOPIC_GROUPS.filter(({ hub }) => hub.slug !== post.slug);
 
   return (
-    <BlogPageShell mainClassName="blog-detail-main" pageClassName="blog-detail-page" showWebinarStrip={post.slug !== WEBINAR_POST_SLUG}>
+    <BlogPageShell mainClassName="blog-detail-main" pageClassName="blog-detail-page" showTopStrip>
       <JsonLd data={articleJsonLd(post)} />
       <JsonLd
         data={breadcrumbJsonLd([
