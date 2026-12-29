@@ -19,7 +19,7 @@ export const GUIDE_NAV_GROUPS = [
     title: "수출지원사업 안내",
     links: [
       { href: "/guides/export-support-programs", label: "중소기업 수출지원사업 통합공고 정리" },
-      { href: "/guides/export-voucher", label: "수출바우처 신청·사업계획서 정리" },
+      { href: "/guides/export-voucher", label: "수출바우처 신청·제출서류 정리" },
       { href: "/guides/global-strong-smes", label: "글로벌 강소기업 1,000+ 자격·혜택 정리" },
       { href: "/guides/global-corporate-collaboration", label: "글로벌 기업 협업(창구·엔업) 정리" },
     ],
