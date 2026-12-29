@@ -362,6 +362,7 @@ export const restartSuccessPackageGuide: GuidePage = {
     },
   ],
   relatedPostSlugs: [
+    "restart-vs-early-startup-package",
     "startup-business-age-criteria",
     "government-grant-self-funding",
     "business-plan-schedule-budget-alignment",

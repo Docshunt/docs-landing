@@ -20,6 +20,7 @@ const otherForms = {
   "modoo-startup-business-registration-during-round": forms.MODOO_ROUND1_FORM_URL,
   "modoo-startup-outsourcing-advance-payment-limit": forms.MODOO_ROUND1_FORM_URL,
   "1783933805576x494076817525278100": forms.EARLY_STARTUP_FORM_URL,
+  "restart-vs-early-startup-package": forms.RESTART_SUCCESS_FORM_URL,
 };
 const detailPath = (slug) => "/blog_detail/" + slug;
 const bodyLinks = (post) => [...post.contentHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href.replaceAll("&amp;", "&"));
