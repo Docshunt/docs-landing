@@ -8,8 +8,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/json-ld";
+import { topicGuidesFor } from "@/data/curated-topic-guides";
 import { BLOG_CONTENT_HTML } from "@/data/docshunt-blog-content";
-import { BLOG_POSTS, BLOG_TOPIC_GROUPS, decodeBlogSlug, findBlogPost, getRecommendedPosts } from "@/data/docshunt-blogs";
+import { BLOG_POSTS, decodeBlogSlug, findBlogPost, getRecommendedPosts } from "@/data/docshunt-blogs";
 import { APP_URL, articleJsonLd, BLOG_AUTHOR_NAME, breadcrumbJsonLd, buildPageMetadata, videoWatchPath } from "@/seo/metadata";
 
 type BlogDetailParams = {
@@ -71,7 +72,7 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
     title: recommended.title,
     href: detailHref(recommended.slug),
   }));
-  const topicHubs = BLOG_TOPIC_GROUPS.filter(({ hub }) => hub.slug !== post.slug);
+  const topicGuides = topicGuidesFor(post.slug);
 
   return (
     <BlogPageShell mainClassName="blog-detail-main" pageClassName="blog-detail-page" showTopStrip>
@@ -126,11 +127,11 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
         <nav className="blog-topic-hubs" aria-labelledby="topic-hubs-title">
           <h2 id="topic-hubs-title">주제별 핵심 가이드</h2>
           <ul>
-            {topicHubs.map((topic) => (
-              <li key={topic.name}>
-                <Link href={detailHref(topic.hub.slug)}>
+            {topicGuides.map((topic) => (
+              <li key={topic.href}>
+                <Link href={topic.href}>
                   <strong>{topic.name}</strong>
-                  <span>{topic.hub.title}</span>
+                  <span>{topic.title}</span>
                 </Link>
               </li>
             ))}

@@ -7,9 +7,12 @@ import { GuideFormLinks, GuideInlineFormLink } from "@/components/site/organisms
 import { GuideTrackCards } from "@/components/site/organisms/guide/guide-track-cards";
 
 import { hasPassed } from "@/components/site/molecules/guide/has-passed";
-import type { GuideBlock, GuideSection as GuideSectionData } from "@/data/guides/types";
+import type { FormLink, GuideBlock, GuideSection as GuideSectionData } from "@/data/guides/types";
 import { APP_URL } from "@/seo/metadata";
 import { supportProgramPath } from "@/server/support-programs";
+
+/** 브라우저로 내려가는 링크에는 앱 도메인까지 붙인 주소만 넘긴다. */
+const toAppFormLink = ({ path, label }: FormLink) => ({ appUrl: `${APP_URL}${path}`, label });
 
 function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: string }) {
   switch (block.type) {
@@ -33,14 +36,20 @@ function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: stri
       return <h3>{block.text}</h3>;
     case "example":
       return <GuideExample example={block} />;
-    case "filledForm":
+    case "filledForm": {
+      const { formLink } = block;
       return (
         <GuideFilledForm example={block}>
-          {block.formLink ? (
-            <GuideInlineFormLink link={block.formLink} appOrigin={APP_URL} campaign={campaign} passed={hasPassed(block.formLink.until)} />
+          {formLink ? (
+            <GuideInlineFormLink
+              link={{ ...toAppFormLink(formLink), until: formLink.until, note: formLink.note }}
+              campaign={campaign}
+              passed={hasPassed(formLink.until)}
+            />
           ) : null}
         </GuideFilledForm>
       );
+    }
     case "note":
       return (
         <div className="dh-note">
@@ -52,14 +61,24 @@ function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: stri
     case "table":
       return <GuideTable table={block} />;
     case "formLinks":
-      return <GuideFormLinks block={block} appOrigin={APP_URL} campaign={campaign} passed={hasPassed(block.until)} />;
+      return (
+        <GuideFormLinks
+          block={{ text: block.text, until: block.until, links: block.links.map(toAppFormLink) }}
+          campaign={campaign}
+          passed={hasPassed(block.until)}
+        />
+      );
     case "trackCards":
       return (
         <GuideTrackCards
-          cards={block.cards.map((card) => ({ ...card, detailHref: supportProgramPath(card.noticeId) }))}
+          cards={block.cards.map((card) => ({
+            ...card,
+            detailHref: supportProgramPath(card.noticeId),
+            startAppUrl: `${APP_URL}/start?notice=${encodeURIComponent(card.noticeId)}`,
+            attachmentAppUrl: `${APP_URL}/f/template?detailNoticeId=notice:${encodeURIComponent(card.noticeId)}`,
+          }))}
           until={block.until}
           pcNote={block.pcNote}
-          appOrigin={APP_URL}
           campaign={campaign}
           passed={hasPassed(block.until)}
         />

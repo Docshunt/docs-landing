@@ -11004,6 +11004,11 @@ img {
   text-underline-offset: 2px;
 }
 
+.guide-page .blog-detail-article > h1 {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
 .guide-page .guide-status .dh-callout-content {
   display: grid;
   gap: 4px;

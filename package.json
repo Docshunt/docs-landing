@@ -26,7 +26,7 @@
   "scripts": {
     "dev": "next dev --webpack -p 3001",
     "dev:host": "next dev --webpack -H 0.0.0.0 -p 3001",
-    "build": "next build --webpack && node scripts/prepare-standalone-assets.mjs",
+    "build": "next build --webpack && node scripts/prepare-standalone-assets.mjs && npm run test:build",
     "build:strict": "npm run validate && npm run build",
     "blog:check-numbers": "node .agents/skills/blog-writing/scripts/check-blog-numbering.mjs",
     "blog:check-copy": "node .agents/skills/docshunt-blog-editor/scripts/check-blog-copy.mjs",
@@ -44,6 +44,7 @@
     "prepare": "node scripts/install-git-hooks.mjs",
     "check": "npm run security:scan && npm run precommit && npm run build",
     "test:landing": "node --test tests/landing-attribution.test.ts tests/landing-start.test.ts tests/landing-analytics.test.ts tests/weekly-support-programs.test.ts tests/startup-programs-2027.test.ts tests/open-notices.test.ts tests/notice-report.test.ts",
+    "test:build": "node --test scripts/tests/built-app-links.test.mjs",
     "test:pricing": "node --test scripts/tests/master-plan-schedule.test.mjs",
     "test:seo": "node --test scripts/tests/support-program-sitemap.test.mjs scripts/tests/blog-feed.test.mjs scripts/tests/guide-app-url.test.mjs scripts/tests/modoo-blog-links.test.mjs"
   },
