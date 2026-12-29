@@ -29,7 +29,7 @@ export const earlyStartupPackageGuide: GuidePage = {
     "초기창업패키지 자부담",
   ],
   datePublished: "2026.12.14",
-  dateModified: "2026.12.28",
+  dateModified: "2026.12.29",
   status: {
     title: "2027 초기창업패키지는 1월 공고 예정입니다",
     text: "창업기업 모집공고는 아직 나오지 않았습니다.",

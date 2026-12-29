@@ -71,8 +71,13 @@ test("참여자와 멘토기관의 공고 원문이 각각 본문과 검색 인�
   const urls = bodyLinks(post);
   const citation = articleJsonLd(post).citation;
 
-  for (const noticeId of ["1070586", "1073396"]) {
-    const source = urls.find((href) => href.startsWith("https://www.mss.go.kr/") && new URL(href).searchParams.get("bcIdx") === noticeId);
+  for (const [host, key, noticeId] of [
+    ["www.mss.go.kr", "bcIdx", "1070586"],
+    ["www.k-startup.go.kr", "pbancSn", "180030"],
+  ]) {
+    const source = urls.find(
+      (href) => URL.canParse(href) && new URL(href).host === host && new URL(href).searchParams.get(key) === noticeId,
+    );
     assert.ok(source, noticeId);
     assert.ok(citation.includes(source), noticeId);
   }

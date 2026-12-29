@@ -13,8 +13,8 @@ const INTEGRATED_NOTICE_2027 = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?c
  */
 export const youthStartupAcademyGuide: GuidePage = {
   slug: "youth-startup-academy",
-  title: "2027 청년창업사관학교 공고 3월 예정, 지원 대상·예산 | 신청서와 사업계획서 예시",
-  heading: "2027 청년창업사관학교 공고 일정과 사업계획서 작성 예시",
+  title: "2027 청년창업사관학교 3월 공고 예정 | 신청서·사업계획서 예시",
+  heading: "2027 청년창업사관학교 일정과 사업계획서 예시",
   description:
     "2027 청년창업사관학교는 2027년 3월 공고 예정입니다. 통합공고에 적힌 지원 대상은 39세 이하, 창업 3년 이내(딥테크 분야 7년 이내) 청년창업자이고 예산은 300억 원입니다. 2026년 신청서의 판매 실적과 성과 목표 작성 예시도 정리했습니다.",
   keywords: ["청년창업사관학교 2027", "청년창업사관학교", "청년창업사관학교 사업계획서", "청창사 2027", "청창사 사업계획서"],

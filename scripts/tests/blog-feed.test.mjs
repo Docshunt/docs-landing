@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { register } from "node:module";
 import test from "node:test";
 
@@ -11,7 +10,7 @@ const { GET } = await import("../../src/app/(crawler)/(blog)/feed.xml/route.ts")
 const { FULL_CONTENT_SLUGS, feedContentHtml } = await import("../../src/seo/blog-feed.ts");
 const { BLOG_POSTS } = await import("../../src/data/docshunt-blogs.ts");
 const { GUIDE_PAGES } = await import("../../src/data/guides/index.ts");
-const { CURATED_TOPIC_GUIDES } = await import("../../src/data/curated-topic-guides.ts");
+const { CURATED_TOPIC_GUIDES, topicGuidesFor } = await import("../../src/data/curated-topic-guides.ts");
 const { GUIDE_NAV } = await import("../../src/data/guides/nav.ts");
 
 const MAX_FEED_BYTES = 600_000;
@@ -131,7 +130,7 @@ test("핵심 가이드 일곱 칸은 새 글이 올라와도 사람이 고른 �
     CURATED_TOPIC_GUIDES.map(({ title, href }) => `- ${title}: https://docshunt.ai${href}`),
   );
 
-  const template = await readFile(new URL("../../src/components/site/templates/blog/blog-detail-template.tsx", import.meta.url), "utf8");
-  assert.match(template, /CURATED_TOPIC_GUIDES\.filter/);
-  assert.doesNotMatch(template, /BLOG_TOPIC_GROUPS|BLOG_TOPIC_HUBS/);
+  const shownOn = (slug) => topicGuidesFor(slug).map(({ href }) => href);
+  assert.deepEqual(shownOn("1777343094612x229953857115337000"), picked.slice(0, 6));
+  assert.deepEqual(shownOn("modoo-startup-3-2027-changes"), picked);
 });

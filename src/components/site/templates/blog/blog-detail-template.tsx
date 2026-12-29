@@ -8,7 +8,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/json-ld";
-import { CURATED_TOPIC_GUIDES } from "@/data/curated-topic-guides";
+import { topicGuidesFor } from "@/data/curated-topic-guides";
 import { BLOG_CONTENT_HTML } from "@/data/docshunt-blog-content";
 import { BLOG_POSTS, decodeBlogSlug, findBlogPost, getRecommendedPosts } from "@/data/docshunt-blogs";
 import { APP_URL, articleJsonLd, BLOG_AUTHOR_NAME, breadcrumbJsonLd, buildPageMetadata, videoWatchPath } from "@/seo/metadata";
@@ -72,7 +72,7 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
     title: recommended.title,
     href: detailHref(recommended.slug),
   }));
-  const topicGuides = CURATED_TOPIC_GUIDES.filter(({ href }) => href !== detailHref(post.slug));
+  const topicGuides = topicGuidesFor(post.slug);
 
   return (
     <BlogPageShell mainClassName="blog-detail-main" pageClassName="blog-detail-page" showTopStrip>

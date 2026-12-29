@@ -11,7 +11,7 @@ type CuratedChoice = { name: string; summary: string } & ({ guide: string } | { 
  */
 const CHOICES: CuratedChoice[] = [
   {
-    name: "사업별 공고 시기",
+    name: "사업별 공고 시기·예비창업",
     summary: "창업지원사업마다 모집공고가 나오는 달과 예산, 지원 대상을 한곳에서 비교합니다.",
     guide: "startup-integrated-notice",
   },
@@ -59,3 +59,6 @@ function pageOf(choice: CuratedChoice) {
 }
 
 export const CURATED_TOPIC_GUIDES = CHOICES.map((choice) => ({ name: choice.name, summary: choice.summary, ...pageOf(choice) }));
+
+/** 글 아래에 보일 핵심 가이드. 지금 보고 있는 글은 뺀다. */
+export const topicGuidesFor = (postSlug: string) => CURATED_TOPIC_GUIDES.filter(({ href }) => href !== `/blog_detail/${postSlug}`);
