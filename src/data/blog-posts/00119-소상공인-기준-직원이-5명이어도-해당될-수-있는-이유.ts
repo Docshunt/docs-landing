@@ -10,6 +10,8 @@ const SBA_DECREE_ARTICLE4_URL =
   "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8%EA%B8%B0%EB%B3%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C4%EC%A1%B0";
 const SME_DECREE_URL =
   "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EA%B8%B0%EB%B3%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9";
+const KOSME_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073534";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post119 = {
   page: 1,
@@ -29,15 +31,17 @@ export const post119 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.11.29",
-  modifiedDate: "2026.11.29",
+  modifiedDate: "2026.12.29",
   verification: {
-    date: "2026.11.29",
-    note: "소상공인의 정의와 3년 유예는 소상공인기본법(2026년 6월 3일 시행본) 제2조에서, 업종별 상시 근로자 기준과 제외 대상, 단시간 근로자 0.5명 계산, 창업 시기별 산정 방법, 임원의 범위는 같은 법 시행령(2026년 2월 1일 시행본) 제2조·제3조에서, 유예가 적용되지 않는 경우는 같은 시행령 제4조에서, 주된 업종과 평균매출액등 산정은 중소기업기본법 시행령(2026년 1월 2일 시행본) 제4조·제7조에서, 소기업의 업종별 평균매출액등 기준은 같은 시행령 제8조와 별표 3에서 2026년 11월 29일 확인했습니다. 인원 계산 예시는 설명을 위한 가정입니다.",
+    date: "2026.12.29",
+    note: "소상공인의 정의와 3년 유예는 소상공인기본법(2026년 6월 3일 시행본) 제2조에서, 업종별 상시 근로자 기준과 제외 대상, 단시간 근로자 0.5명 계산, 창업 시기별 산정 방법, 임원의 범위는 같은 법 시행령(2026년 2월 1일 시행본) 제2조·제3조에서, 유예가 적용되지 않는 경우는 같은 시행령 제4조에서, 주된 업종과 평균매출액등 산정은 중소기업기본법 시행령(2026년 1월 2일 시행본) 제4조·제7조에서, 소기업의 업종별 평균매출액등 기준은 같은 시행령 제8조와 별표 3에서 2026년 12월 29일 확인했습니다. 2027년 3월 30일과 4월 21일에 시행될 소상공인기본법 개정(법률 제22037호, 제22110호)에도 제2조를 바꾸는 내용은 없습니다. 중소벤처기업진흥공단 정책자금의 소상공인 제외와 예외는 2027년도 중소기업 정책자금 융자계획 공고(제2026-686호) 8쪽에서, 모두의 창업 공고 예정 시기는 2027년 창업지원사업 통합공고(제2026-693호)에서 확인했습니다. 인원 계산 예시는 설명을 위한 가정입니다.",
     sources: [
       { label: "국가법령정보센터, 소상공인기본법 제2조", url: SBA_ARTICLE2_URL },
       { label: "국가법령정보센터, 소상공인기본법 시행령 제3조", url: SBA_DECREE_ARTICLE3_URL },
       { label: "국가법령정보센터, 소상공인기본법 시행령 제4조", url: SBA_DECREE_ARTICLE4_URL },
       { label: "국가법령정보센터, 중소기업기본법 시행령 제8조·별표 3", url: SME_DECREE_URL },
+      { label: "중소벤처기업부, 2027년도 중소기업 정책자금 융자계획 공고(제2026-686호)", url: KOSME_NOTICE_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00119-small-business-owner-criteria-list.jpg",
@@ -51,7 +55,7 @@ export const post119 = {
   ],
   contentHtml: `<div class="dh-seo-post">
   <p>소상공인 기준은 <strong>소기업이면서 주된 사업의 상시 근로자가 5명 미만</strong>인 기업입니다. 광업·제조업·건설업·운수업은 <strong>10명 미만</strong>까지 소상공인입니다. 여기서 '상시 근로자'는 회사에서 일하는 사람 수가 아니라 법이 정한 방식으로 센 숫자라서, 직원이 다섯 명인 가게도 소상공인일 수 있습니다.</p>
-  <p>첫 직원을 뽑거나 아르바이트를 늘릴 때, 소상공인 전용 지원사업에 신청하기 전에 이 계산을 한 번 해 두면 자격을 잘못 판단하는 일을 줄일 수 있습니다. 조문은 <a href="${SBA_ARTICLE2_URL}" target="_blank" rel="noopener noreferrer">소상공인기본법 제2조</a>와 <a href="${SBA_DECREE_ARTICLE3_URL}" target="_blank" rel="noopener noreferrer">같은 법 시행령 제3조</a>를 2026년 11월 29일에 확인했습니다.</p>
+  <p>첫 직원을 뽑거나 아르바이트를 늘릴 때, 소상공인 전용 지원사업에 신청하기 전에 이 계산을 한 번 해 두면 자격을 잘못 판단하는 일을 줄일 수 있습니다. 조문은 <a href="${SBA_ARTICLE2_URL}" target="_blank" rel="noopener noreferrer">소상공인기본법 제2조</a>와 <a href="${SBA_DECREE_ARTICLE3_URL}" target="_blank" rel="noopener noreferrer">같은 법 시행령 제3조</a>를 2026년 12월 29일에 확인했습니다.</p>
 
   <h2>두 관문: 소기업인지, 인원이 기준 아래인지</h2>
   <p>법 제2조 제1항은 소상공인을 「중소기업기본법」상 소기업 중 상시 근로자 수가 10명 미만이고 업종별 기준에 맞는 기업으로 정합니다. 시행령 제3조 제1항이 업종별 기준을 나눴습니다.</p>
@@ -138,7 +142,7 @@ export const post119 = {
     <li><strong>창업한 지 12개월이 안 된 경우:</strong> 창업한 달부터 판단하는 날까지 매월 말일 인원을 더해 개월 수로 나눕니다.</li>
     <li><strong>직전 사업연도나 올해 창업해 12개월 이상 지난 경우:</strong> 판단하는 날이 속한 달부터 거꾸로 12개월 동안의 월말 인원 평균입니다.</li>
   </ul>
-  <p>그래서 한두 달 인원이 기준을 넘었다고 곧바로 소상공인에서 벗어나지는 않습니다. 대신 연말에 채용을 몰아 했다면 다음 해에는 그 인원이 열두 달 내내 평균에 들어간다는 점을 계산에 넣어 두세요.</p>
+  <p>그래서 한두 달 인원이 기준을 넘었다고 곧바로 소상공인에서 벗어나지는 않습니다. 예를 들어 2025년 이전에 창업한 회사가 2026년 12월에 직원을 늘렸다면, 2027년에는 2026년 평균을 쓰므로 12월 한 달 치만 들어갑니다. 그 인원을 2027년 내내 유지하면 2028년 판단 때 열두 달이 모두 들어갑니다.</p>
 
   <h2>소기업 매출 기준은 업종마다 다릅니다</h2>
   <p>인원 기준을 맞춰도 먼저 중소기업이면서 소기업이어야 합니다. 소기업은 주된 업종별 평균매출액등이 <a href="${SME_DECREE_URL}" target="_blank" rel="noopener noreferrer">중소기업기본법 시행령</a> 별표 3의 기준 이하인 기업입니다(제8조 제1항). 초기 창업자가 많이 고르는 업종만 추리면 다음과 같습니다.</p>
@@ -195,6 +199,7 @@ export const post119 = {
   <h2>신청 전에 할 일</h2>
   <ol>
     <li>지원사업 공고의 신청 대상 칸에서 '소상공인'이 어느 법 기준을 말하는지 확인합니다. 공고가 따로 정한 조건이 있으면 그 조건이 우선합니다.</li>
+    <li>대출을 알아본다면 소상공인인지부터 정합니다. <a href="${KOSME_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2027년 중소벤처기업진흥공단 정책자금</a>은 소상공인을 융자 대상에서 제외합니다. 단, 제조업이나 신산업 분야를 하는 소상공인, 사회적기업, 3년 유예를 받는 기업 등은 예외입니다. 어느 기관으로 갈지는 <a href="/blog_detail/startup-loan-conditions">창업자금 대출 조건 글</a>에서 볼 수 있습니다.</li>
     <li>사업자등록증의 업종과 직전 사업연도 업종별 매출로 인원 기준의 주된 업종을 정하고, 인원 기준(5명 또는 10명 미만)을 적어 둡니다.</li>
     <li>매출 기준의 주된 업종은 평균매출액등(원칙적으로 직전 3개 사업연도 평균)으로 따로 정하고, 그 업종의 소기업 매출 기준을 적어 둡니다.</li>
     <li>함께 일하는 사람을 위 예시 표처럼 한 줄씩 적고, 대표·임원·단기·단시간 여부를 표시해 월말 인원을 계산합니다.</li>
@@ -203,8 +208,9 @@ export const post119 = {
   <p>근로계약 형태가 애매한 사람이 있거나 계산 결과가 기준 바로 근처라면, 공고 문의처나 확인서 발급 문의처에 위 표를 들고 물어보는 것이 가장 빠릅니다.</p>
 
   <h2>자주 묻는 질문</h2>
+  <p><strong>2027년에 소상공인 기준이 바뀌나요?</strong><br />2026년 12월 29일까지 공포된 법령에는 기준을 바꾸는 내용이 없습니다. 2027년 3월 30일과 4월 21일에 시행될 소상공인기본법 개정에서도 소상공인의 정의와 3년 유예는 그대로입니다.</p>
   <p><strong>대표 혼자 운영하면 소상공인인가요?</strong><br />상시 근로자가 0명이므로 인원 기준은 맞습니다. 업종별 소기업 매출 기준과 중소기업 요건을 함께 충족하면 소상공인입니다.</p>
-  <p><strong>예비창업자도 소상공인인가요?</strong><br />소상공인 판단은 사업을 하는 기업을 대상으로 합니다. 시행령은 창업일을 법인은 설립등기일, 개인사업자는 사업자등록일로 정하고 있어, 사업자등록 전이라면 소상공인 전용 사업보다 예비창업자 대상 사업을 먼저 보는 것이 맞습니다. 업력 계산은 <a href="/blog_detail/startup-business-age-criteria">창업 업력 기준 글</a>에 정리했습니다.</p>
+  <p><strong>예비창업자도 소상공인인가요?</strong><br />소상공인 판단은 사업을 하는 기업을 대상으로 합니다. 시행령은 창업일을 법인은 설립등기일, 개인사업자는 사업자등록일로 정하고 있어, 사업자등록 전이라면 소상공인 전용 사업보다 예비창업자 대상 사업을 먼저 보는 것이 맞습니다. <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 따르면 <a href="/blog_detail/modoo-startup-3-2027-changes">모두의 창업</a>이 2월 또는 3월에 공고될 예정입니다. 업력 계산은 <a href="/blog_detail/startup-business-age-criteria">창업 업력 기준 글</a>에 정리했습니다.</p>
   <p><strong>주 15시간 일하는 아르바이트는 몇 명으로 세나요?</strong><br />기준은 주가 아니라 한 달 소정근로시간입니다. 한 달 소정근로시간이 60시간 미만이면 세지 않고, 60시간 이상이면 0.5명으로 셉니다. 근로계약서에 적힌 소정근로시간으로 확인하세요.</p>
 
   <div class="dh-cta">
@@ -215,10 +221,12 @@ export const post119 = {
   <section class="dh-sources">
     <h2>참고자료</h2>
     <ul>
-      <li><a href="${SBA_ARTICLE2_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 소상공인기본법 제2조 (2026.11.29 확인)</a></li>
-      <li><a href="${SBA_DECREE_ARTICLE3_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 소상공인기본법 시행령 제2·3조 (2026.11.29 확인)</a></li>
-      <li><a href="${SBA_DECREE_ARTICLE4_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 소상공인기본법 시행령 제4조 (2026.11.29 확인)</a></li>
-      <li><a href="${SME_DECREE_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 중소기업기본법 시행령 제4·7·8조·별표 3 (2026.11.29 확인)</a></li>
+      <li><a href="${SBA_ARTICLE2_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 소상공인기본법 제2조 (2026.12.29 확인)</a></li>
+      <li><a href="${SBA_DECREE_ARTICLE3_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 소상공인기본법 시행령 제2·3조 (2026.12.29 확인)</a></li>
+      <li><a href="${SBA_DECREE_ARTICLE4_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 소상공인기본법 시행령 제4조 (2026.12.29 확인)</a></li>
+      <li><a href="${SME_DECREE_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 중소기업기본법 시행령 제4·7·8조·별표 3 (2026.12.29 확인)</a></li>
+      <li><a href="${KOSME_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년도 중소기업 정책자금 융자계획 공고(제2026-686호) (2026.12.29 확인)</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,
