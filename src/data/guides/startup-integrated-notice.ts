@@ -219,7 +219,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
               links: [
                 { label: "상세 안내", href: "/guides/startup-central-university" },
                 { label: "양식 문항", href: "/guides/startup-central-university#form" },
-                { label: "작성 예시", href: "/guides/startup-central-university#evidence" },
+                { label: "작성 예시", href: "/guides/startup-central-university#full-example" },
               ],
             },
           ],

@@ -52,7 +52,7 @@ export const BUSINESS_INFO_TITLE = "독스헌트 사업자 정보 | 사업자등
 export const BUSINESS_INFO_DESCRIPTION = "주식회사 사페레아우데의 사업자등록, 대표자, 주소, 통신판매업 신고 정보를 확인할 수 있습니다.";
 export const TERMS_TITLE = "독스헌트 서비스 이용약관 | 회원·결제·콘텐츠 기준";
 export const TERMS_DESCRIPTION = "독스헌트 서비스 이용 조건, 회원의 권리와 의무, 결제·환불 및 콘텐츠 관리 기준을 안내합니다.";
-export const SAMPLE_TITLE = "사업계획서 예시와 PSST 작성법 · 지원사업 양식 2종 비교 | 독스헌트";
+export const SAMPLE_TITLE = "사업계획서 예시와 PSST 작성법 · 지원사업 양식 4종 비교 | 독스헌트";
 export const SAMPLE_DESCRIPTION =
   "숙소 공유 서비스의 사업계획서 예시를 PSST 네 문항으로 읽어보세요. 2026년 초기창업패키지 일정표와 청년창업사관학교 매출 목표 작성 예시, 영문 PDF 2종을 제공합니다.";
 export const MARKETING_CONSENT_TITLE = "마케팅 정보 수집 및 이용동의 | 독스헌트";
