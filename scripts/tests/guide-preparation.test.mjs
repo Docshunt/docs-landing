@@ -46,7 +46,8 @@ test("the server HTML connects the six preparation paths to the correct form and
   const choices = section(html, "choose");
   for (const [slug, noticeId] of guides) {
     const path = `/guides/${slug}`;
-    for (const href of [path, `${path}#form`, `${path}#evidence`]) requireLink(choices, href);
+    const example = slug === "startup-central-university" ? "#full-example" : "#evidence";
+    for (const href of [path, `${path}#form`, path + example]) requireLink(choices, href);
     const detail = await page(path);
     requireLink(section(detail, "form"), noticeUrl(noticeId));
     requireLink(section(detail, "evidence"), noticeUrl(noticeId));
@@ -75,7 +76,10 @@ test("each comparison row renders its summary before separately named links", as
     ["초기창업패키지 일반형", ["early-startup-package"]],
     ["청년창업사관학교 기본과정", ["youth-startup-academy"]],
     ["창업도약패키지 일반형", ["startup-leap-package"]],
-    ["창업중심대학", ["startup-central-university"]],
+    [
+      "창업중심대학",
+      ["/guides/startup-central-university", "/guides/startup-central-university#form", "/guides/startup-central-university#full-example"],
+    ],
   ]);
 
   const rows = [...choices.matchAll(/<li>([\s\S]*?)<\/li>/g)];
