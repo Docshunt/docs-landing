@@ -1,3 +1,4 @@
+import { startupLeapPackageExample } from "./examples/startup-leap-package";
 import type { GuidePage } from "./types";
 
 const K_STARTUP_NOTICE = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=";
@@ -313,6 +314,8 @@ export const startupLeapPackageGuide: GuidePage = {
         },
       ],
     },
+    // 채운 양식 예시. 2027 양식이 나오면 examples/startup-leap-package.ts의 FORM부터 바꾼다.
+    startupLeapPackageExample,
     {
       id: "psst",
       shortcutLabel: "작성 요령",
@@ -446,7 +449,10 @@ export const startupLeapPackageGuide: GuidePage = {
     note: "조건, 금액, 일정, 양식 구조, 가점, 패스트트랙은 2026 창업도약패키지(일반형) 모집공고와 첨부 사업계획서 양식 원문에서 확인했습니다. 2027 예산, 지원 대상, 공고 예정 월은 2027 통합공고 원문 9쪽에서, 2027 유형·규모·한도 계획(안)은 주관기관 모집 공고 원문 1~2쪽과 수정공고에서 확인했습니다. 2027 창업기업 모집 공고가 나오면 그 원문으로 다시 확인합니다.",
     sources: [
       { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_NOTICE_2027 },
-      { label: "K-Startup, 2026년도 창업도약패키지(일반형) 창업기업 모집공고(제2026-39호)와 첨부 양식", url: LEAP_NOTICE_2026 },
+      {
+        label: "K-Startup, 2026년도 창업도약패키지(일반형) 창업기업 모집공고(제2026-39호)와 첨부 양식, 창업지원사업 통합관리지침(별첨 5)",
+        url: LEAP_NOTICE_2026,
+      },
       { label: "K-Startup, 2026년도 창업도약패키지(딥테크 특화형) 창업기업 모집공고와 첨부 양식", url: `${K_STARTUP_NOTICE}175856` },
       { label: "K-Startup, 2027년도 초기창업·창업도약 패키지 사업 신규 주관기관 모집 공고(제2026-621호)", url: HOST_NOTICE_2027 },
       {

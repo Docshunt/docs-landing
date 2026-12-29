@@ -81,6 +81,50 @@ export function SampleWritingGuide() {
           2026년 공고 원문 · 첨부 3 (새 탭)
         </a>
       </section>
+      <section className={styles.item}>
+        <h3>2026년 창업도약패키지 일반형&nbsp;· 매출 실적과 추정 매출 나누기</h3>
+        <p>
+          이미 번 돈은 2-2의 매출 실적 표에, 협약기간에 벌 돈은 3-1의 추정 매출 표에 적습니다. 두 표의 가격과 고객 이름을 똑같이 씁니다.
+        </p>
+        <dl className={styles.tip}>
+          <dt>2-2 매출 실적</dt>
+          <dd>숙소 관리 구독 50곳 × 12개월 × 월 5만 원 = 3,000만 원</dd>
+          <dt>3-1 추정 매출</dt>
+          <dd>기존 50곳 × 10개월 × 월 5만 원 = 2,500만 원, 새 숙소 20곳 × 4개월 × 월 5만 원 = 400만 원</dd>
+        </dl>
+        <GuideLink
+          href="/guides/startup-leap-package#full-example"
+          label="일반현황부터 기업 구성까지 채운 창업도약패키지 사업계획서 예시 보기"
+        />
+        <a
+          href="https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176065"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          2026년 공고 원문 · 별첨 1 (새 탭)
+        </a>
+      </section>
+      <section className={styles.item}>
+        <h3>2026년 창업중심대학 지역기반&nbsp;· 산출물과 완료일 맞추기</h3>
+        <p>2-2의 단기 산출물은 최종 점검의 기준입니다. 형태, 수량, 완료일을 적고 3-3-2의 일정표에도 같은 날짜를 씁니다.</p>
+        <dl className={styles.tip}>
+          <dt>2-2 최종 산출물(단기)</dt>
+          <dd>숙소 출입 단말기 시제품 10대, 9월 30일까지</dd>
+          <dt>3-3-2 추진 일정</dt>
+          <dd>5~6월 설계, 7~9월 시제품 10대 제작, 10~11월 숙소 5곳에서 시험</dd>
+        </dl>
+        <GuideLink
+          href="/guides/startup-central-university#full-example"
+          label="일반현황부터 외부 네트워크까지 채운 창업중심대학 사업계획서 예시 보기"
+        />
+        <a
+          href="https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176503"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          2026년 공고 원문 · 별첨 1 (새 탭)
+        </a>
+      </section>
       <p className={styles.related}>
         첫 문장에 쓸 근거가 필요하다면{" "}
         <Link href="/blog_detail/customer-interview-evidence-business-plan">고객 인터뷰를 근거 문장으로 바꾸는 법</Link>을 참고하세요.

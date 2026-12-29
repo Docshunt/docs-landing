@@ -1,3 +1,4 @@
+import { startupCentralUniversityExample } from "./examples/startup-central-university";
 import type { GuidePage } from "./types";
 
 const K_STARTUP_NOTICE = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=";
@@ -29,7 +30,7 @@ export const startupCentralUniversityGuide: GuidePage = {
     "2027 창업중심대학",
   ],
   datePublished: "2026.12.16",
-  dateModified: "2026.12.23",
+  dateModified: "2026.12.28",
   status: {
     title: "2027 창업중심대학은 2월 공고 예정입니다",
     text: "2027 창업지원사업 통합공고(제2026-693호)에 적힌 예정 월입니다. 창업기업 모집공고는 아직 나오지 않았습니다. 아래 내용은 2026년 3월 모집공고 기준입니다.",
@@ -163,6 +164,7 @@ export const startupCentralUniversityGuide: GuidePage = {
     },
     {
       id: "schedule",
+      shortcutLabel: "모집 일정",
       heading: "2026년 일정과 평가",
       blocks: [
         {
@@ -208,6 +210,7 @@ export const startupCentralUniversityGuide: GuidePage = {
     },
     {
       id: "form",
+      shortcutLabel: "사업계획서 양식",
       heading: "사업계획서 양식 구조 (2026 양식)",
       blocks: [
         {
@@ -254,6 +257,7 @@ export const startupCentralUniversityGuide: GuidePage = {
     },
     {
       id: "evidence",
+      shortcutLabel: "협력기관 예시",
       heading: "4-2. 지역·대학 협력기관 활용 계획 작성 예시",
       blocks: [
         {
@@ -269,8 +273,11 @@ export const startupCentralUniversityGuide: GuidePage = {
         },
       ],
     },
+    // 채운 양식 예시. 2027 양식이 나오면 examples/startup-central-university.ts의 FORM부터 바꾼다.
+    startupCentralUniversityExample,
     {
       id: "write",
+      shortcutLabel: "작성 요령",
       heading: "항목별로 무엇을 쓰나요",
       blocks: [
         { type: "subheading", text: "1-1. 배경: 시장의 문제와 내가 겪은 일을 나눠서" },
@@ -391,10 +398,14 @@ export const startupCentralUniversityGuide: GuidePage = {
   ctaText:
     "독스헌트에서 지난 2026년 공고의 지역기반 양식을 열어 항목별로 무엇을 채워야 하는지 살펴보세요. 대학발로 신청한다면 위 '사업계획서 양식 구조'에서 대학발 양식을 고르세요. 2027년 양식은 달라질 수 있으니 공고가 나오면 새 양식과 비교해 보세요. 초안 전체 보기와 한글(HWPX) 파일은 Pro 이상 유료 요금제에서 이용할 수 있습니다.",
   verification: {
-    note: "조건, 금액, 일정, 주력산업, 양식 구조는 2026년 지역기반·대학발 모집 수정 공고와 첨부 사업계획서 양식 원문에서 확인했습니다. 2025년 양식과의 차이는 2025년 권역 내 일반형 모집공고의 첨부 양식과 비교했습니다. 2027년 예산, 지원 대상, 공고 예정 월은 2027 통합공고 원문 19쪽에서 확인했습니다. 예시의 회사와 숫자는 설명을 위한 가상 사례입니다.",
+    note: "조건, 금액, 일정, 주력산업, 양식 구조는 2026년 지역기반·대학발 모집 수정 공고와 첨부 사업계획서 양식 원문에서, 작성 예시의 외주·금형·재료비 기준은 지역기반 공고의 통합관리지침에서 확인했습니다. 2025년 양식과의 차이는 2025년 권역 내 일반형 모집공고의 첨부 양식과 비교했습니다. 2027년 예산, 지원 대상, 공고 예정 월은 2027 통합공고 원문 19쪽에서 확인했습니다. 예시의 회사와 숫자는 설명을 위한 가상 사례입니다.",
     sources: [
       { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_NOTICE_2027 },
-      { label: "K-Startup, 2026년도 창업중심대학 지역기반 (예비)창업기업 모집공고(제2026-205호)와 첨부 양식", url: REGION_NOTICE_2026 },
+      {
+        label:
+          "K-Startup, 2026년도 창업중심대학 지역기반 (예비)창업기업 모집공고(제2026-205호)와 첨부 양식, 창업지원사업 통합관리지침(별첨 7)",
+        url: REGION_NOTICE_2026,
+      },
       { label: "K-Startup, 2026년도 창업중심대학 대학발 (예비)창업기업 모집공고(제2026-206호)와 첨부 양식", url: UNIVERSITY_NOTICE_2026 },
       { label: "K-Startup, 2026년도 딥테크 특화 창업중심대학 창업기업 모집공고", url: DEEPTECH_NOTICE_2026 },
       { label: "K-Startup, 2026년도 방산 특화 창업중심대학 창업기업 모집공고", url: DEFENSE_NOTICE_2026 },
