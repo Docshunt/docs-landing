@@ -4,7 +4,7 @@ import type { MouseEvent } from "react";
 
 import { APP_START_URL } from "@/seo/metadata";
 
-import { appendAttribution, currentCampaign } from "./attribution";
+import { withVisitSource } from "./attribution";
 
 export const assets = "/docshunt-assets";
 export const startPath = APP_START_URL;
@@ -546,7 +546,7 @@ export function youtubeEmbedSrc(id: string) {
 }
 
 export function buildAppUrl() {
-  return appendAttribution(startPath, currentCampaign());
+  return withVisitSource(startPath);
 }
 
 export const draftMemoryChatMessages = [
