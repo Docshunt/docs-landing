@@ -98,7 +98,7 @@ export const post145 = {
     </tbody>
   </table>
   <p>업종은 <a href="/blog_detail/business-registration-industry-code">표준산업분류 5자리 코드</a>가 모두 같을 때 같은 업종으로 봅니다. 세금 체납이나 채무불이행이 있으면 공고가 정한 예외에 해당해야 두 사업에 신청할 수 있습니다.</p>
-  <p>성실경영 심층평가는 <a href="${IN_DEPTH_EVALUATION_URL}" target="_blank" rel="noopener noreferrer">재도전응원본부</a>(rechallenge.or.kr)에 신청합니다. 2026년 12월에 신청했다면 2027년 심사위원회에서 다룹니다. 일정이 아직 나오지 않아 1월 공고 전에 끝나지 않을 수 있습니다.</p>
+  <p>성실경영 심층평가는 <a href="${IN_DEPTH_EVALUATION_URL}" target="_blank" rel="noopener noreferrer">재도전응원본부</a>(rechallenge.or.kr)에 신청합니다. 2026년 12월에 신청했다면 서류평가를 통과한 뒤 2027년 심사위원회에서 다룹니다. 일정이 아직 나오지 않아 1월 공고 전에 끝나지 않을 수 있습니다.</p>
   <p><strong>예전에 지원사업에 선정된 적이 있다면</strong> 그 이력도 확인하세요. 2026년 재도전성공패키지는 전에 재도전성공패키지로 협약한 적이 있으면 신청할 수 없었습니다. 초기창업패키지는 제외 범위가 더 넓었습니다. 아래 사업에 선정돼 협약한 적이 있으면 신청할 수 없었습니다. 두 사업 모두 중간에 그만둔 협약도 이력에 넣었습니다.</p>
   <ul>
     <li><strong>초기창업패키지:</strong> 실험실특화형도 포함합니다.</li>
