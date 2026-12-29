@@ -7,6 +7,7 @@ import { trackSupportMatch } from "@/components/landing/data/analytics";
 import { districtsOf, matchPrograms, type Conditions } from "@/data/startup-programs-2027/match";
 import {
   closingTimeLabel,
+  grantTotalLabel,
   groupByClosing,
   matchNotices,
   noticeDistricts,
@@ -45,7 +46,12 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
     const openMatches = matchNotices(notices ?? [], conditions, now);
     const upcoming = withoutOpened(STARTUP_PROGRAMS, openMatches);
     return {
-      open: { matches: openMatches, count: openMatches.length, groups: groupByClosing(openMatches, now) },
+      open: {
+        matches: openMatches,
+        count: openMatches.length,
+        groups: groupByClosing(openMatches, now),
+        grant: grantTotalLabel(openMatches),
+      },
       report: buildReport(upcoming, conditions, now),
       upcomingCount: matchPrograms(upcoming, conditions).length,
     };
@@ -89,6 +95,12 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
       <h1 className={weekly.title}>
         내게 맞는 지원사업 <em>{count}개</em>
       </h1>
+      {open.grant && (
+        <p className={styles.grant}>
+          지금 신청할 수 있는 지원금 <em>최대 {open.grant}</em>
+          <small>대출·보증 제외, 기업당 최대 금액 합계</small>
+        </p>
+      )}
 
       <nav className={styles.jump} aria-label="바로 가기">
         {notices && (
