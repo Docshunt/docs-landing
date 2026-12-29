@@ -13,6 +13,7 @@ import {
   resolveAttribution,
   subscribeLocationSearch,
   withCampaign,
+  withVisitSource,
 } from "../src/components/landing/data/attribution.ts";
 import { buildGuideAppUrl } from "../src/components/site/molecules/guide/guide-app-url.ts";
 
@@ -267,13 +268,113 @@ test("blog form buttons keep their own values unless the visitor arrived with a 
   assert.equal(withCampaign(withCampaign(button, ad), ad), `${form}&${new URLSearchParams(ad)}`);
 });
 
-test("a search visit without a campaign adds nothing outside the home entry", () => {
-  const google = "https://www.google.com/";
+type Page = { search?: string; referrer?: string };
+
+/** Opens pages with their own referrer in one tab and returns what a plain app link, the blog buttons and a guide button open. */
+function pressAll(pages: Page[]) {
+  const values = new Map<string, string>();
+  const sessionStorage = {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => values.set(key, value),
+  };
+  const query = (href: string) => new URL(href).search;
+  const form = "https://app.docshunt.ai/f/template";
+  let result!: Record<"top" | "composer" | "blog" | "blogForm" | "guide", string>;
+  for (const { search = "", referrer = "https://docshunt.ai/" } of pages) {
+    withBrowser({ search, referrer, sessionStorage }, () => {
+      // The composer renders before the entry page is remembered.
+      const composer = query(appendAttribution(form, currentAttribution()));
+      rememberLandingAttribution();
+      result = {
+        top: query(withVisitSource(form)),
+        composer,
+        blog: query(withVisitSource(`${form}?utm_source=blog&utm_medium=owned`)),
+        blogForm: query(withVisitSource(`${form}?utm_source=blog&utm_medium=owned&utm_content=blog_form_cta`)),
+        guide: query(buildGuideAppUrl(form, "some-guide", campaignSearch())),
+      };
+    });
+  }
+  return result;
+}
+
+const ownButtons = {
+  blog: "?utm_source=blog&utm_medium=owned",
+  blogForm: "?utm_source=blog&utm_medium=owned&utm_content=blog_form_cta",
+  guide: "?utm_source=guide&utm_medium=owned&utm_campaign=some-guide",
+};
+const GOOGLE = "https://www.google.com/";
+const NAVER = "https://search.naver.com/search.naver?query=private";
+
+test("search and other sites reach every plain app link, on the first page and later ones, but not our own buttons", () => {
+  for (const [referrer, expected] of [
+    [GOOGLE, "?utm_source=google&utm_medium=organic"],
+    [NAVER, "?utm_source=naver&utm_medium=organic"],
+    ["https://chatgpt.com/", "?utm_source=chatgpt.com&utm_medium=referral"],
+  ] as const) {
+    const all = { top: expected, composer: expected, ...ownButtons };
+    assert.deepEqual(pressAll([{ referrer }]), all);
+    // Client navigation keeps the referrer; a full page load replaces it with this site.
+    assert.deepEqual(pressAll([{ referrer }, { referrer }]), all);
+    assert.deepEqual(pressAll([{ referrer }, {}, {}]), all);
+    // The first source stays when the visitor comes back from another one in the same tab.
+    assert.deepEqual(pressAll([{ referrer }, {}, { referrer: "https://www.bing.com/" }]), all);
+  }
+});
+
+test("a direct visit adds nothing on any page", () => {
+  assert.deepEqual(pressAll([{ referrer: "" }, {}, {}]), { top: "", composer: "", ...ownButtons });
+});
+
+test("a later visit in the same tab adds its source after a direct one, and an fbclid visit is not counted as the earlier search", () => {
+  assert.equal(pressAll([{ referrer: "" }, { referrer: GOOGLE }, {}]).top, "?utm_source=google&utm_medium=organic");
+  assert.equal(pressAll([{ referrer: NAVER }, { search: "?fbclid=raw", referrer: "" }, {}]).top, "");
   assert.equal(
-    visit([""], () => withCampaign(PRICING, currentCampaign()), google),
-    PRICING,
+    pressAll([{ referrer: NAVER }, { search: "?fbclid=raw", referrer: "https://l.instagram.com/" }, {}]).top,
+    "?utm_source=l.instagram.com&utm_medium=referral",
   );
-  assert.equal(visit([""], campaignSearch, google), "");
+});
+
+test("an ad with a utm and a click ID keeps the ad on every link except the blog's own", () => {
+  const meta = "utm_source=ig&utm_medium=paid&utm_campaign=1";
+  for (const [search, click, referrer] of [
+    [`?${new URLSearchParams(ad)}`, "&gclid=raw", GOOGLE],
+    [`?${meta}`, "&fbclid=raw", "https://l.instagram.com/"],
+    ["?utm_source=ig&utm_medium=dm&utm_campaign=1", "", ""],
+  ] as const) {
+    const all = { top: search, composer: search, blog: ownButtons.blog, blogForm: search, guide: search };
+    const entry = { search: `${search}${click}`, referrer };
+    assert.deepEqual(pressAll([entry]), all);
+    assert.deepEqual(pressAll([entry, { referrer }]), all);
+    assert.deepEqual(pressAll([entry, {}, { referrer: NAVER }]), all);
+    assert.deepEqual(pressAll([{ referrer: NAVER }, entry, {}]), all);
+  }
+});
+
+test("an ad click ID without a utm never turns into search", () => {
+  const none = { top: "", composer: "", ...ownButtons };
+  for (const id of ["gclid", "gbraid", "wbraid", "fbclid"]) {
+    const entry = { search: `?${id}=raw`, referrer: GOOGLE };
+    assert.deepEqual(pressAll([entry]), none);
+    assert.deepEqual(pressAll([entry, { referrer: GOOGLE }]), none);
+    assert.deepEqual(pressAll([{ referrer: GOOGLE }, entry, {}]), none);
+  }
+  // A display ad names the site it was shown on, which is not a referral. An empty click ID is not an ad.
+  assert.deepEqual(pressAll([{ search: "?gclid=raw", referrer: "https://news.example/" }]), none);
+  assert.equal(pressAll([{ search: "?gclid=", referrer: GOOGLE }]).top, "?utm_source=google&utm_medium=organic");
+  // Meta adds fbclid to unpaid links too, so the site stays.
+  assert.equal(
+    pressAll([{ search: "?fbclid=raw", referrer: "https://l.instagram.com/" }, {}]).top,
+    "?utm_source=l.instagram.com&utm_medium=referral",
+  );
+});
+
+test("only the source name is stored, never the click ID, the path or the search words", () => {
+  const values = new Map<string, string>();
+  const sessionStorage = { getItem: () => null, setItem: (key: string, value: string) => values.set(key, value) };
+  withBrowser({ search: "", referrer: NAVER, sessionStorage }, () => rememberLandingAttribution());
+  assert.deepEqual([...values.values()], ['{"utm_source":"naver","utm_medium":"organic"}']);
+  withBrowser({ search: "?gclid=raw", referrer: GOOGLE, sessionStorage }, () => rememberLandingAttribution());
+  assert.deepEqual([...values.values()], ["{}"]);
 });
 
 test("guide links use the page's own query first, then the campaign of this visit", () => {

@@ -7,6 +7,7 @@
 export const ATTRIBUTION_KEYS = ["atTrackId", "utm_id", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
 
 const STORAGE_KEY = "docshunt:landing-attribution";
+const ENTRY_KEY = "docshunt:landing-entry-source";
 
 export type Attribution = Record<string, string>;
 
@@ -79,10 +80,26 @@ export function visitCampaign(input: { search: string; stored: Attribution }): A
   return isWeakTouch(fromUrl) && hasCampaign(input.stored) && !isWeakTouch(input.stored) ? input.stored : fromUrl;
 }
 
-/** The visit's campaign, then the external referrer. A direct visit adds nothing. */
-export function resolveAttribution(input: { search: string; stored: Attribution; referrer: string }): Attribution {
+const GOOGLE_CLICK = /(^|[?&])(gclid|gbraid|wbraid)=[^&]/;
+const META_CLICK = /(^|[?&])fbclid=[^&]/;
+
+type EntryInput = { search: string; referrer: string; entry?: Attribution | null };
+
+/**
+ * The search engine or site this visit first came from. An address with an ad click ID never counts as search,
+ * even without a utm. Meta adds fbclid to unpaid links too, so the site it names is kept.
+ */
+function entrySource({ search, referrer, entry }: EntryInput): Attribution {
+  if (GOOGLE_CLICK.test(search)) return {};
+  const source = attributionFromReferrer(referrer);
+  if (META_CLICK.test(search)) return source.utm_medium === "organic" ? {} : source;
+  return entry ?? source;
+}
+
+/** The visit's campaign, then the site it first came from. A direct visit adds nothing. */
+export function resolveAttribution(input: EntryInput & { stored: Attribution }): Attribution {
   const campaign = visitCampaign(input);
-  return hasCampaign(campaign) ? campaign : attributionFromReferrer(input.referrer);
+  return hasCampaign(campaign) ? campaign : entrySource(input);
 }
 
 export function appendAttribution(appUrl: string, attribution: Attribution): string {
@@ -93,12 +110,12 @@ export function appendAttribution(appUrl: string, attribution: Attribution): str
   return url.toString();
 }
 
-function readStored(): Attribution {
+function readStored(key: string): Attribution | null {
   try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
+    const raw = window.sessionStorage.getItem(key);
+    if (!raw) return null;
     const parsed = JSON.parse(raw) as Record<string, unknown>;
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
     const result: Attribution = {};
     for (const [key, value] of Object.entries(parsed)) {
       if (isAttributionKey(key) && typeof value === "string") {
@@ -108,22 +125,27 @@ function readStored(): Attribution {
     }
     return result;
   } catch {
-    return {};
+    return null;
   }
 }
 
 /** The campaign this visit arrived with. Unlike currentAttribution, it never guesses from the referrer. */
 export function currentCampaign(): Attribution {
   if (typeof window === "undefined") return {};
-  return visitCampaign({ search: window.location.search, stored: readStored() });
+  return visitCampaign({ search: window.location.search, stored: readStored(STORAGE_KEY) ?? {} });
 }
 
-/** Keeps a campaign from the entry URL after the visitor moves to another page here. */
+/** Keeps the campaign and the first source of this visit after the visitor moves to another page here. */
 export function rememberLandingAttribution() {
   const campaign = currentCampaign();
-  if (!hasCampaign(campaign)) return;
+  const { search } = window.location;
+  const source = entrySource({ search, referrer: document.referrer, entry: readStored(ENTRY_KEY) });
   try {
-    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(campaign));
+    if (hasCampaign(campaign)) window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(campaign));
+    // An ad click is kept as an empty source: the referrer stays a search engine on the next pages.
+    if (hasCampaign(source) || GOOGLE_CLICK.test(search) || META_CLICK.test(search)) {
+      window.sessionStorage.setItem(ENTRY_KEY, JSON.stringify(source));
+    }
   } catch {
     // Storage can be blocked; the current URL and referrer still apply.
   }
@@ -131,7 +153,7 @@ export function rememberLandingAttribution() {
 
 /** The page's own query, or the campaign seen earlier in this visit when that one decides. */
 export function campaignSearch(): string {
-  const stored = readStored();
+  const stored = readStored(STORAGE_KEY) ?? {};
   const { search } = window.location;
   return hasCampaign(stored) && visitCampaign({ search, stored }) === stored ? new URLSearchParams(stored).toString() : search;
 }
@@ -176,24 +198,31 @@ export function subscribeLocationSearch(onChange: () => void): () => void {
 const BLOG_FORM_BUTTON = "blog_form_cta";
 
 /**
- * Adds the visit's campaign to an app link. A link that names its own source stays as it is,
- * except the blog form buttons, which give way to a campaign the visitor arrived with.
+ * Adds where the visit came from to an app link: its campaign, or else the attribution guessed from the referrer.
+ * A link that names its own source stays as it is, except the blog form buttons, which give way to a campaign
+ * the visitor arrived with.
  */
-export function withCampaign(appUrl: string, campaign: Attribution): string {
+export function withCampaign(appUrl: string, campaign: Attribution, attribution = campaign): string {
   const url = new URL(appUrl);
   const ownUtmKeys = [...url.searchParams.keys()].filter((key) => key.startsWith("utm_"));
   if (url.searchParams.get("utm_content") === BLOG_FORM_BUTTON && hasUtm(campaign)) {
     for (const key of ownUtmKeys) url.searchParams.delete(key);
     return appendAttribution(url.toString(), campaign);
   }
-  return ownUtmKeys.length > 0 || !hasCampaign(campaign) ? appUrl : appendAttribution(appUrl, campaign);
+  return ownUtmKeys.length > 0 || !hasCampaign(attribution) ? appUrl : appendAttribution(appUrl, attribution);
 }
 
 export function currentAttribution(): Attribution {
   if (typeof window === "undefined") return {};
   return resolveAttribution({
     search: window.location.search,
-    stored: readStored(),
+    stored: readStored(STORAGE_KEY) ?? {},
     referrer: document.referrer,
+    entry: readStored(ENTRY_KEY),
   });
+}
+
+/** The one rule for every button and link that opens the app, except the guide buttons, which add their own source. */
+export function withVisitSource(appUrl: string): string {
+  return withCampaign(appUrl, currentCampaign(), currentAttribution());
 }
