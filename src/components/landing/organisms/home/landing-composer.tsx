@@ -4,26 +4,21 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 
 import { APP_URL } from "@/seo/metadata";
 import { trackLanding } from "../../data/analytics";
-import { appendAttribution, attributionFromSearch, currentAttribution } from "../../data/attribution";
+import { subscribeLocationSearch, withVisitSource } from "../../data/attribution";
 import { businessExamples } from "../../data/business-examples";
 import { landingStartUrl, limitBusinessLine } from "../../data/start-url";
 import styles from "./landing-composer.module.css";
 
-function subscribeToLocation(onChange: () => void) {
-  window.addEventListener("popstate", onChange);
-  return () => window.removeEventListener("popstate", onChange);
-}
-
-const browserAttribution = () => new URLSearchParams(currentAttribution()).toString();
-const serverAttribution = () => "";
+const startUrl = (text: string) => withVisitSource(landingStartUrl(APP_URL, text));
+const emptyStartUrl = () => startUrl("");
+const serverStartUrl = () => landingStartUrl(APP_URL, "");
 
 export function LandingComposer({ placement }: { placement: "hero" | "final" }) {
   const input = useRef<HTMLTextAreaElement>(null);
   const composing = useRef(false);
   const inputId = useId();
   const [line, setLine] = useState("");
-  const attribution = attributionFromSearch(useSyncExternalStore(subscribeToLocation, browserAttribution, serverAttribution));
-  const startUrl = (text: string) => appendAttribution(landingStartUrl(APP_URL, text), attribution);
+  const uploadUrl = useSyncExternalStore(subscribeLocationSearch, emptyStartUrl, serverStartUrl);
   const empty = !line;
 
   // The hint types out example businesses while the field is empty.
@@ -93,7 +88,7 @@ export function LandingComposer({ placement }: { placement: "hero" | "final" }) 
         <div className={styles.controls}>
           <a
             className={styles.upload}
-            href={startUrl("")}
+            href={uploadUrl}
             onClick={(event) => {
               trackLanding("upload_click", { placement });
               // A new tab or window opens the href, without the line.

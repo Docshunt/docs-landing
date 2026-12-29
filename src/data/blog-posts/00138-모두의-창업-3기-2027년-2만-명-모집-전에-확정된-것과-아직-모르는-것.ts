@@ -6,7 +6,7 @@ const STRATEGY_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bc
 const BUDGET_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148977261";
 const ROUND2_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070586&cbIdx=310";
 
-const MENTOR_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073396&parentSeq=1073396";
+const MENTOR_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180030";
 const MODOO_NOTICES_URL = "https://www.modoo.or.kr/notice/list";
 const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
@@ -15,8 +15,8 @@ export const post138 = {
   index: 1,
   slug: "modoo-startup-3-2027-changes",
   sourceUrl: "https://docshunt.ai/blog_detail/modoo-startup-3-2027-changes",
-  title: "2027년 모두의 창업 참여자 모집은 언제? 공고 전 준비",
-  titleLines: ["2027년 모두의 창업", "참여자 모집은 언제?", "공고 전 준비"],
+  title: "2027년 모두의 창업(3기) 참여자 모집 일정",
+  titleLines: ["2027년 모두의 창업(3기)", "참여자 모집 일정"],
   titleLineBreaks: "always",
   description:
     "2027년 모두의 창업 참여자 모집공고는 2027년 2월 또는 3월에 나올 예정입니다. 1월 14일 16시 마감인 멘토기관 공고를 구분하고, 2026년 도전신청서 사례와 공고 전 준비할 세 문장을 확인하세요.",
@@ -27,12 +27,12 @@ export const post138 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.12.12",
-  modifiedDate: "2026.12.23",
+  modifiedDate: "2026.12.29",
   verification: {
-    date: "2026.12.23",
-    note: "중소벤처기업부의 공개 공고와 정책 발표를 기준으로 확인했습니다. 2027년 참여자 모집공고의 예정 월은 2027년 창업지원사업 통합공고(제2026-693호)에서 2026년 12월 23일 확인했습니다. 2027년 참여자 요건은 새 모집공고를 확인하세요.",
+    date: "2026.12.29",
+    note: "중소벤처기업부의 공개 공고와 정책 발표를 기준으로 확인했습니다. 2027년 참여자 모집공고의 예정 월은 2027년 창업지원사업 통합공고(제2026-693호)에서 2026년 12월 29일 확인했습니다. 2027년 참여자 요건은 새 모집공고를 확인하세요.",
     sources: [
-      { label: "중소벤처기업부, 2027년 멘토기관 모집공고(제2026-678호)", url: MENTOR_NOTICE_URL },
+      { label: "중소벤처기업부, 2027년 멘토기관 모집 수정공고(제2026-696호)", url: MENTOR_NOTICE_URL },
       { label: "중소벤처기업부, 2026년 모두의 창업 2차 통합 모집공고(제2026-511호)", url: ROUND2_NOTICE_URL },
       { label: "대한민국 정책브리핑, 2027년 중기부 예산 확정", url: BUDGET_URL },
       { label: "중소벤처기업부, 국가창업시대Plus 추진전략", url: STRATEGY_URL },
@@ -43,7 +43,7 @@ export const post138 = {
   image: "/docshunt-assets/blog-covers/00138-modoo-startup-3-2027-changes-list.jpg",
   heroImage: "/docshunt-assets/blog-covers/00138-modoo-startup-3-2027-changes-hero.jpg",
   paragraphs: [
-    "2027년 모두의 창업 참여자 모집공고는 2027년 2월 또는 3월에 나올 예정입니다. 2027년 1월 14일 16시는 제2026-678호 멘토기관 모집 마감입니다.",
+    "2027년 모두의 창업 참여자 모집공고는 2027년 2월 또는 3월에 나올 예정입니다. 2027년 1월 14일 16시는 제2026-696호 멘토기관 모집 마감입니다.",
     "2026년 2차 참여자는 최초 신청 때 공식 플랫폼에 도전신청서를 직접 입력했습니다. 선정 후에는 단계와 트랙에 따라 사업계획서 등 별도 자료가 필요했습니다.",
     "공고 전에는 고객의 문제, 해결 방법, 검증 계획을 세 문장으로 준비하고 실제 접수 기간과 자격, 양식은 새 공고에서 확인하세요.",
   ],
@@ -52,10 +52,10 @@ export const post138 = {
 
   <h2>지금 본 공고가 내게 해당하는지 확인하세요</h2>
   <ul>
-    <li><strong>새로 도전하려는 예비·기창업자</strong>는 공고 제목과 신청 대상에서 ‘참여자’ 또는 ‘도전자’ 모집을 확인하세요. ‘3기’는 검색에 쓰이는 표현입니다. 공식 공지는 ‘모두의 창업 프로젝트’로 찾아보세요.</li>
+    <li><strong>새로 도전하려는 예비·기창업자</strong>는 공고 제목과 신청 대상에서 ‘참여자’ 또는 ‘도전자’ 모집을 확인하세요. ‘3기’는 공식 이름이 아니라 검색할 때 많이 쓰는 말입니다. 공식 공지는 ‘모두의 창업 프로젝트’로 찾아보세요.</li>
     <li><strong>2026년 모집에서 이미 선정된 사람</strong>은 해당 라운드의 운영기관 안내를 확인하세요. 사업계획서, 활동 보고서, 협약·사업비 관련 서류는 선발 이후 단계에서 요구될 수 있습니다.</li>
     <li><strong>개인 멘토로 활동하려는 사람</strong>은 운영기관의 별도 멘토 모집·위촉 안내에서 자격과 신청 방법을 확인하세요.</li>
-    <li><strong>보육 프로그램을 운영할 기관</strong>을 대상으로 한 <a href="${MENTOR_NOTICE_URL}" target="_blank" rel="noopener noreferrer"><u>제2026-678호 멘토기관 모집공고</u></a>는 공공기관·대학·연구기관·민간기관 등 <strong>118개 내외 기관</strong>을 모집하며, <strong>2027년 1월 14일 16시</strong>에 접수를 마감합니다.</li>
+    <li><strong>보육 프로그램을 운영할 기관</strong>을 대상으로 한 <a href="${MENTOR_NOTICE_URL}" target="_blank" rel="noopener noreferrer"><u>제2026-696호 멘토기관 모집 수정공고</u></a>는 공공기관·대학·연구기관·민간기관 등 <strong>118개 내외 기관</strong>을 모집하며, <strong>2027년 1월 14일 16시</strong>에 접수를 마감합니다.</li>
   </ul>
 
   <h2>예산과 정책 발표에서 확인할 수 있는 범위</h2>

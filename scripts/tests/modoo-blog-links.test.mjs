@@ -20,6 +20,7 @@ const otherForms = {
   "modoo-startup-business-registration-during-round": forms.MODOO_ROUND1_FORM_URL,
   "modoo-startup-outsourcing-advance-payment-limit": forms.MODOO_ROUND1_FORM_URL,
   "1783933805576x494076817525278100": forms.EARLY_STARTUP_FORM_URL,
+  "restart-vs-early-startup-package": forms.RESTART_SUCCESS_FORM_URL,
 };
 const detailPath = (slug) => "/blog_detail/" + slug;
 const bodyLinks = (post) => [...post.contentHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href.replaceAll("&amp;", "&"));
@@ -70,9 +71,45 @@ test("참여자와 멘토기관의 공고 원문이 각각 본문과 검색 인�
   const urls = bodyLinks(post);
   const citation = articleJsonLd(post).citation;
 
-  for (const noticeId of ["1070586", "1073396"]) {
-    const source = urls.find((href) => href.startsWith("https://www.mss.go.kr/") && new URL(href).searchParams.get("bcIdx") === noticeId);
+  for (const [host, key, noticeId] of [
+    ["www.mss.go.kr", "bcIdx", "1070586"],
+    ["www.k-startup.go.kr", "pbancSn", "180030"],
+  ]) {
+    const source = urls.find(
+      (href) => URL.canParse(href) && new URL(href).host === host && new URL(href).searchParams.get(key) === noticeId,
+    );
     assert.ok(source, noticeId);
     assert.ok(citation.includes(source), noticeId);
   }
+});
+
+test("지난 모집을 찾아온 분은 2027년에 낼 곳으로 잇고, 이미 선정된 분의 글은 잇지 않는다", async () => {
+  const { writingLinkForPost } = await import("../../src/data/guides/blog-links.ts");
+  const { findGuidePage } = await import("../../src/data/guides/index.ts");
+
+  const next = writingLinkForPost("modoo-startup-deadline-track-check");
+  assert.deepEqual(next, { href: detailPath(hub), label: `다음 모집 안내: ${findBlogPost(hub).title}` });
+  assert.equal(writingLinkForPost(hub), undefined);
+  for (const slug of priorPosts) assert.equal(writingLinkForPost(slug), undefined, `${slug}: 본문에서 이미 잇는다`);
+
+  const section = findGuidePage("startup-integrated-notice").sections.find(({ id }) => id === "pre-startup");
+  const preStartup = { href: "/guides/startup-integrated-notice#pre-startup", label: section.heading };
+  for (const slug of ["modoo-startup-2-pre-startup-package-status", "2026d6023", "2026qa-4"])
+    assert.deepEqual(writingLinkForPost(slug), preStartup, slug);
+
+  for (const slug of [
+    "modoo-startup-activity-fund-eligible-expenses",
+    "modoo-startup-withdrawal-track-difference",
+    "modoo-social-venture-league-eligibility",
+    "modoo-startup-mentor-registration-role",
+    "pre-startup-package-payroll-family-restriction",
+    "pre-startup-package-review-objection-six-days",
+  ])
+    assert.equal(writingLinkForPost(slug), undefined, slug);
+});
+
+test("2027 글은 제목에 3기를 쓰고, 공식 이름이 아니라는 것을 본문에서 알린다", () => {
+  const post = findBlogPost(hub);
+  assert.equal(post.title, "2027년 모두의 창업(3기) 참여자 모집 일정");
+  assert.equal(post.contentHtml.match(/‘3기’는 공식 이름이 아니/g)?.length, 1);
 });
