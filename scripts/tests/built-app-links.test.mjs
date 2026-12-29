@@ -14,15 +14,17 @@ const { GUIDE_PAGES } = await import("../../src/data/guides/index.ts");
 const { APP_URL } = await import("../../src/seo/metadata.ts");
 
 // 앱에만 있는 주소가 도메인 없이 따옴표 안에 남은 곳. 검색 로봇이 docshunt.ai 주소로 읽어 404를 만난다.
-const SHORT_APP_PATH = /["'](\/(?:f\/|start[?"'\\]|business-plan[?"'\\])[^"'\\\s<]*)/g;
-const shortAppPaths = (text) => [...text.matchAll(SHORT_APP_PATH)].map(([, found]) => found);
+const SHORT_APP_PATH = /(?<=["'])\/(?:f|start|business-plan)(?=[/?"'\\])[^"'\\\s<]*/g;
+const shortAppPaths = (text) => text.match(SHORT_APP_PATH) ?? [];
 
 test("짧은 앱 주소를 HTML과 RSC 모양 모두에서 찾아낸다", () => {
-  const link = "/f/template?detailNoticeId=1";
-  assert.deepEqual(shortAppPaths(`<a href="${link}">`), [link]);
-  assert.deepEqual(shortAppPaths(`{"path":"${link}"}`), [link]);
-  assert.deepEqual(shortAppPaths(`self.__next_f.push([1,"{\\"path\\":\\"${link}\\"}"])`), [link]);
-  assert.deepEqual(shortAppPaths(`<a href="${APP_URL}${link}"> <a href="/blog_detail/business-plan-first-page">`), []);
+  for (const link of ["/f/template?detailNoticeId=1", "/start?notice=1", "/business-plan"]) {
+    assert.deepEqual(shortAppPaths(`<a href="${link}">`), [link]);
+    assert.deepEqual(shortAppPaths(`{"path":"${link}"}`), [link]);
+    assert.deepEqual(shortAppPaths(`self.__next_f.push([1,"{\\"path\\":\\"${link}\\"}"])`), [link]);
+    assert.deepEqual(shortAppPaths(`<a href="${APP_URL}${link}">`), []);
+  }
+  assert.deepEqual(shortAppPaths(`<a href="/blog_detail/business-plan-first-page"> <a href="/feed.xml">`), []);
 });
 
 test("만들어진 HTML과 RSC 자료에 도메인 없는 앱 주소가 없다", async () => {
@@ -38,14 +40,22 @@ test("만들어진 HTML과 RSC 자료에 도메인 없는 앱 주소가 없다",
   assert.deepEqual(left, []);
 });
 
-test("안내의 양식 버튼은 앱 주소와 유입 값을 그대로 담는다", async () => {
+test("안내의 기본 버튼, 양식 링크, 트랙 카드는 앱 주소와 유입 값을 그대로 담는다", async () => {
   let checked = 0;
   for (const guide of GUIDE_PAGES) {
     const html = await readFile(path.join(builtApp, "guides", `${guide.slug}.html`), "utf8");
     const hrefs = [...html.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(([, href]) => href.replaceAll("&amp;", "&"));
     const blocks = guide.sections.flatMap((section) => section.blocks);
     const expected = [
-      ...(guide.startButton ? [[guide.startButton.path]] : []),
+      [guide.startButton?.path ?? "/business-plan"],
+      ...blocks.flatMap((block) =>
+        block.type === "trackCards"
+          ? block.cards.flatMap(({ noticeId, utmContent, attachmentLinkLabel }) => [
+              ...(hasPassed(block.until) ? [] : [[`/start?notice=${noticeId}`, utmContent]]),
+              ...(attachmentLinkLabel ? [[`/f/template?detailNoticeId=notice:${noticeId}`, `${utmContent}_attachments`]] : []),
+            ])
+          : [],
+      ),
       ...blocks.flatMap((block) => (block.type === "formLinks" && !hasPassed(block.until) ? block.links.map((link) => [link.path]) : [])),
       ...blocks.flatMap((block) =>
         block.type === "filledForm" && block.formLink && !hasPassed(block.formLink.until)

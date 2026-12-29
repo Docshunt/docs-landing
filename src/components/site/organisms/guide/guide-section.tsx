@@ -71,10 +71,14 @@ function GuideBlockView({ block, campaign }: { block: GuideBlock; campaign: stri
     case "trackCards":
       return (
         <GuideTrackCards
-          cards={block.cards.map((card) => ({ ...card, detailHref: supportProgramPath(card.noticeId) }))}
+          cards={block.cards.map((card) => ({
+            ...card,
+            detailHref: supportProgramPath(card.noticeId),
+            startAppUrl: `${APP_URL}/start?notice=${encodeURIComponent(card.noticeId)}`,
+            attachmentAppUrl: `${APP_URL}/f/template?detailNoticeId=notice:${encodeURIComponent(card.noticeId)}`,
+          }))}
           until={block.until}
           pcNote={block.pcNote}
-          appOrigin={APP_URL}
           campaign={campaign}
           passed={hasPassed(block.until)}
         />
