@@ -114,8 +114,8 @@ test("priority examples keep their proof and official form together in server HT
     const html = await page(`/guides/${slug}`);
     const shortcuts = html.match(/<nav class="guide-shortcuts"[^>]*>([\s\S]*?)<\/nav>/);
     assert.ok(shortcuts, slug);
-    // 준비 목록(#checklist)만 예시보다 앞에 올 수 있다.
-    const [firstExample] = anchorHrefs(shortcuts[1]).filter((href) => href !== "#checklist");
+    // 올해 공고(#2027)와 준비 목록(#checklist)만 예시보다 앞에 올 수 있다.
+    const [firstExample] = anchorHrefs(shortcuts[1]).filter((href) => !["#2027", "#checklist"].includes(href));
     assert.equal(firstExample, "#evidence", slug);
     const definitionList = section(html, "evidence").match(/<dl>([\s\S]*?)<\/dl>/);
     assert.ok(definitionList, slug);
