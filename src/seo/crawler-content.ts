@@ -1,4 +1,5 @@
-import { BLOG_CATEGORIES, BLOG_TOPIC_GROUPS } from "@/data/docshunt-blogs";
+import { CURATED_TOPIC_GUIDES } from "@/data/curated-topic-guides";
+import { BLOG_CATEGORIES } from "@/data/docshunt-blogs";
 import { GUIDE_PAGES, guidePath } from "@/data/guides";
 
 import { APP_URL, CHANNEL_URL, DEFAULT_DESCRIPTION } from "./metadata";
@@ -24,8 +25,8 @@ Sitemap: ${absoluteOriginUrl(origin, SITEMAP_INDEX_PATH)}
 
 export function llmsTxt(origin: string) {
   const siteUrl = (path: string) => absoluteOriginUrl(origin, path);
-  const topicGuides = BLOG_TOPIC_GROUPS.map(
-    ({ name, summary, hub }) => `### ${name}\n\n${summary}\n\n- ${hub.title}: ${siteUrl(hub.sourceUrl)}`,
+  const topicGuides = CURATED_TOPIC_GUIDES.map(
+    ({ name, summary, title, href }) => `### ${name}\n\n${summary}\n\n- ${title}: ${siteUrl(href)}`,
   ).join("\n\n");
   const body = `# 독스헌트
 
