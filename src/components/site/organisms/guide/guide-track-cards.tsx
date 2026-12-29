@@ -8,21 +8,23 @@ import type { GuideBlock } from "@/data/guides/types";
 
 import styles from "./guide-track-cards.module.css";
 
+/** 앱 주소는 guide-form-links와 같은 까닭으로 서버에서 완성한 것만 받는다. */
 type TrackCardItem = Extract<GuideBlock, { type: "trackCards" }>["cards"][number] & {
   detailHref: string;
+  startAppUrl: string;
+  attachmentAppUrl: string;
 };
 
 type GuideTrackCardsProps = {
   cards: TrackCardItem[];
   until: string;
   pcNote?: string | undefined;
-  appOrigin: string;
   campaign: string;
   passed: boolean;
 };
 
 /** 공고 트랙별 2단 CTA 카드. 마감 시각이 지나면 양식 작성 CTA를 숨기고 공고 상세 링크만 남긴다. */
-export function GuideTrackCards({ cards, until, pcNote, appOrigin, campaign, passed }: GuideTrackCardsProps) {
+export function GuideTrackCards({ cards, until, pcNote, campaign, passed }: GuideTrackCardsProps) {
   const closed = useHasPassed(until, passed);
 
   return (
@@ -46,7 +48,7 @@ export function GuideTrackCards({ cards, until, pcNote, appOrigin, campaign, pas
                 {card.attachmentLinkLabel ? (
                   <p className={styles.attachmentRow}>
                     <GuideAppLink
-                      appUrl={`${appOrigin}/f/template?detailNoticeId=notice:${encodeURIComponent(card.noticeId)}`}
+                      appUrl={card.attachmentAppUrl}
                       campaign={campaign}
                       content={`${card.utmContent}_attachments`}
                       className={styles.attachmentLink}
@@ -59,12 +61,7 @@ export function GuideTrackCards({ cards, until, pcNote, appOrigin, campaign, pas
             ) : null}
             <div className={styles.actions}>
               {!closed ? (
-                <GuideAppLink
-                  appUrl={`${appOrigin}/start?notice=${encodeURIComponent(card.noticeId)}`}
-                  campaign={campaign}
-                  content={card.utmContent}
-                  className={styles.primary}
-                >
+                <GuideAppLink appUrl={card.startAppUrl} campaign={campaign} content={card.utmContent} className={styles.primary}>
                   이 양식으로 초안 만들기
                 </GuideAppLink>
               ) : null}

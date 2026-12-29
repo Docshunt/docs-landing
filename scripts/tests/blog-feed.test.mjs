@@ -10,6 +10,7 @@ const { GET } = await import("../../src/app/(crawler)/(blog)/feed.xml/route.ts")
 const { FULL_CONTENT_SLUGS, feedContentHtml } = await import("../../src/seo/blog-feed.ts");
 const { BLOG_POSTS } = await import("../../src/data/docshunt-blogs.ts");
 const { GUIDE_PAGES } = await import("../../src/data/guides/index.ts");
+const { CURATED_TOPIC_GUIDES, topicGuidesFor } = await import("../../src/data/curated-topic-guides.ts");
 const { GUIDE_NAV } = await import("../../src/data/guides/nav.ts");
 
 const MAX_FEED_BYTES = 600_000;
@@ -105,4 +106,31 @@ test("AI 안내에서 각 사업의 주소와 연도별 적용 범위를 함께 
     assert.equal(links.length, 1, slug);
     assert.ok(description && links[0].includes(description), slug);
   }
+});
+
+test("핵심 가이드 일곱 칸은 새 글이 올라와도 사람이 고른 쪽을 가리킨다", async () => {
+  const picked = [
+    "/guides/startup-integrated-notice",
+    "/guides/early-startup-package",
+    "/guides/startup-leap-package",
+    "/guides/startup-central-university",
+    "/guides/youth-startup-academy",
+    "/guides/restart-success-package",
+    "/blog_detail/1777343094612x229953857115337000",
+  ];
+  assert.deepEqual(
+    CURATED_TOPIC_GUIDES.map(({ href }) => href),
+    picked,
+  );
+
+  const body = await getLlms(new Request("https://docshunt.ai/llms.txt")).text();
+  const section = body.split("## 주제별 핵심 가이드\n")[1].split("\n## ")[0];
+  assert.deepEqual(
+    section.split("\n").filter((line) => line.startsWith("- ")),
+    CURATED_TOPIC_GUIDES.map(({ title, href }) => `- ${title}: https://docshunt.ai${href}`),
+  );
+
+  const shownOn = (slug) => topicGuidesFor(slug).map(({ href }) => href);
+  assert.deepEqual(shownOn("1777343094612x229953857115337000"), picked.slice(0, 6));
+  assert.deepEqual(shownOn("modoo-startup-3-2027-changes"), picked);
 });
