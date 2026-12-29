@@ -12,6 +12,7 @@ const SME_DECREE_URL =
   "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EA%B8%B0%EB%B3%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9";
 const KOSME_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073534";
 const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
+const SMALL_BIZ_2027_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073760";
 
 export const post119 = {
   page: 1,
@@ -42,6 +43,7 @@ export const post119 = {
       { label: "국가법령정보센터, 중소기업기본법 시행령 제8조·별표 3", url: SME_DECREE_URL },
       { label: "중소벤처기업부, 2027년도 중소기업 정책자금 융자계획 공고(제2026-686호)", url: KOSME_NOTICE_URL },
       { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
+      { label: "중소벤처기업부, 2027년 소상공인 지원사업 통합 공고(제2026-702호)", url: SMALL_BIZ_2027_NOTICE_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00119-small-business-owner-criteria-list.jpg",
@@ -227,6 +229,7 @@ export const post119 = {
       <li><a href="${SME_DECREE_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 중소기업기본법 시행령 제4·7·8조·별표 3 (2026.12.29 확인)</a></li>
       <li><a href="${KOSME_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년도 중소기업 정책자금 융자계획 공고(제2026-686호) (2026.12.29 확인)</a></li>
       <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) (2026.12.29 확인)</a></li>
+      <li><a href="${SMALL_BIZ_2027_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 소상공인 지원사업 통합 공고(제2026-702호) (2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,

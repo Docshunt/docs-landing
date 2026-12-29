@@ -8,6 +8,8 @@ const BROKER_TF_URL = "https://www.korea.kr/multi/visualNewsView.do?newsId=14897
 const REPORT_CARD_URL = "https://www.korea.kr/multi/visualNewsView.do?newsId=148976045";
 const BILL_URL = "https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2223730/detailRP";
 const EARLY_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176019";
+const SEMAS_2027_NOTICE_URL = "https://ols.semas.or.kr/ols/man/SMAN052M/page.do?bltwtrSeq=430&bbsTypeCd=01";
+const SMALL_BIZ_BILL_URL = "https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2223725/detailRP";
 
 export const post136 = {
   page: 1,
@@ -41,6 +43,11 @@ export const post136 = {
       { label: "정책브리핑, 정책자금 불법 브로커, 차단부터 예방까지!(중소벤처기업부, 2026.11.9)", url: BROKER_TF_URL },
       { label: "정책브리핑, 제3자 부당개입, 의심된다면 신고해주세요(중소벤처기업부, 2026.11.19)", url: REPORT_CARD_URL },
       { label: "법제처 국민참여입법센터, 중소기업진흥에 관한 법률 일부개정법률안(대안)(제2223730호) 국회 진행상황", url: BILL_URL },
+      { label: "소상공인시장진흥공단, 2027년 소상공인 정책자금 융자사업 공고", url: SEMAS_2027_NOTICE_URL },
+      {
+        label: "법제처 국민참여입법센터, 소상공인 보호 및 지원에 관한 법률 일부개정법률안(대안)(제2223725호) 국회 진행상황",
+        url: SMALL_BIZ_BILL_URL,
+      },
     ],
   },
   image: "/docshunt-assets/blog-covers/00136-policy-fund-broker-consulting-fee-list.jpg",
@@ -173,6 +180,8 @@ export const post136 = {
       <li><a href="${BROKER_TF_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 정책자금 불법 브로커, 차단부터 예방까지!(중소벤처기업부, 2026.11.9) (2026.12.29 확인)</a></li>
       <li><a href="${REPORT_CARD_URL}" target="_blank" rel="noopener noreferrer">정책브리핑, 제3자 부당개입, 의심된다면 신고해주세요(중소벤처기업부, 2026.11.19) (2026.12.29 확인)</a></li>
       <li><a href="${BILL_URL}" target="_blank" rel="noopener noreferrer">법제처 국민참여입법센터, 중소기업진흥에 관한 법률 일부개정법률안(대안)(제2223730호) 국회 진행상황 (2026.12.29 확인)</a></li>
+      <li><a href="${SEMAS_2027_NOTICE_URL}" target="_blank" rel="noopener noreferrer">소상공인시장진흥공단, 2027년 소상공인 정책자금 융자사업 공고 (2026.12.29 공고, 2026.12.29 확인)</a></li>
+      <li><a href="${SMALL_BIZ_BILL_URL}" target="_blank" rel="noopener noreferrer">법제처 국민참여입법센터, 소상공인 보호 및 지원에 관한 법률 일부개정법률안(대안)(제2223725호) 국회 진행상황 (2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,

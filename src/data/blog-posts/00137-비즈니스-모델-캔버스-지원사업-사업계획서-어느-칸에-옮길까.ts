@@ -11,6 +11,7 @@ const RESTART_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-de
 const YOUTH_ACADEMY_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176107";
 const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 const MODOO2_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1070586";
+const LEANSPARK_URL = "https://leanspark.ai/leancanvas";
 
 export const post137 = {
   page: 1,
@@ -50,6 +51,7 @@ export const post137 = {
       },
       { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
       { label: "중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고 2차(공고 제2026-511호)", url: MODOO2_NOTICE_URL },
+      { label: "LEANSpark, Lean Canvas", url: LEANSPARK_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00137-business-model-canvas-grant-plan-list.jpg",
@@ -245,6 +247,7 @@ export const post137 = {
       <li><a href="${YOUTH_ACADEMY_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 창업성공패키지 청년창업사관학교 기본과정 입교생 모집 공고(제2026-60호) 신청서(2026.12.29 확인)</a></li>
       <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)(2026.12.29 확인)</a></li>
       <li><a href="${MODOO2_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고 2차(공고 제2026-511호)(2026.12.29 확인)</a></li>
+      <li><a href="${LEANSPARK_URL}" target="_blank" rel="noopener noreferrer">LEANSpark, Lean Canvas(2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,

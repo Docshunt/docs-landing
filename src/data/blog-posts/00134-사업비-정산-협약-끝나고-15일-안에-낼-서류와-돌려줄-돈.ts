@@ -6,6 +6,7 @@ const EARLY_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-dead
 const PRE_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176458";
 const OPERATION_RULE_URL =
   "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EC%B0%BD%EC%97%85%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85%EC%9A%B4%EC%98%81%EC%9A%94%EB%A0%B9";
+const PRE_DETAIL_RULE_URL = "https://www.k-startup.go.kr/web/contents/webRFRR.do?schM=view&id=176453";
 
 export const post134 = {
   page: 1,
@@ -38,6 +39,7 @@ export const post134 = {
         url: PRE_NOTICE_URL,
       },
       { label: "국가법령정보센터, 중소기업창업 지원사업 운영요령", url: OPERATION_RULE_URL },
+      { label: "K-Startup, 2026년 예비창업패키지 세부관리기준 안내", url: PRE_DETAIL_RULE_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00134-grant-budget-settlement-list.jpg",
@@ -187,6 +189,7 @@ export const post134 = {
       <li><a href="${EARLY_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 초기창업패키지(일반형) 창업기업 모집공고(공고문, (별첨7) 중소기업창업 지원사업 통합관리지침 제14차, 2025.12.23 개정본 포함, 2026.12.29 확인)</a></li>
       <li><a href="${PRE_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)(공고 제2026-207호, 공고문·[별첨 4] 주요 질의응답 포함, 2026.12.29 확인)</a></li>
       <li><a href="${OPERATION_RULE_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 중소기업창업 지원사업 운영요령 제23·26조 (2026.10.8 시행본, 2026.12.29 확인)</a></li>
+      <li><a href="${PRE_DETAIL_RULE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 예비창업패키지 세부관리기준 안내 (2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,

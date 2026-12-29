@@ -8,6 +8,8 @@ const VAT_DECREE_URL =
 const COMMERCIAL_ACT_URL = "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%83%81%EB%B2%95";
 const LOCAL_TAX_ACT_URL = "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95";
 const TAX_SPECIAL_ACT_URL = "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95";
+const PRE_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176458";
+const MODOO2_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1070586";
 
 export const post131 = {
   page: 1,
@@ -37,6 +39,8 @@ export const post131 = {
       { label: "국가법령정보센터, 상법", url: COMMERCIAL_ACT_URL },
       { label: "국가법령정보센터, 지방세법", url: LOCAL_TAX_ACT_URL },
       { label: "국가법령정보센터, 조세특례제한법", url: TAX_SPECIAL_ACT_URL },
+      { label: "K-Startup, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)", url: PRE_NOTICE_URL },
+      { label: "중소벤처기업부, 2026년 모두의 창업 2차 통합 모집공고", url: MODOO2_NOTICE_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00131-shared-office-business-registration-list.jpg",
@@ -119,6 +123,8 @@ export const post131 = {
       <li><a href="${COMMERCIAL_ACT_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 상법 제182·317·635조 (2026.12.29 확인)</a></li>
       <li><a href="${LOCAL_TAX_ACT_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 지방세법 제13조 제2항·제28조 제2항 (2026.7.1 시행본, 2026.12.29 확인)</a></li>
       <li><a href="${TAX_SPECIAL_ACT_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 조세특례제한법 제6조 (2027.1.1 시행본, 2026.12.29 확인)</a></li>
+      <li><a href="${PRE_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)(제2026-207호) (2026.12.29 확인)</a></li>
+      <li><a href="${MODOO2_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 모두의 창업 2차 통합 모집공고(제2026-511호) (2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,

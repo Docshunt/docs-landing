@@ -11,6 +11,8 @@ const BUDGET_FINAL_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148
 const SMALL_BIZ_2027_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073760";
 const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 const MENTOR_2027_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180030";
+const SEMAS_2027_NOTICE_URL = "https://ols.semas.or.kr/ols/man/SMAN052M/page.do?bltwtrSeq=430&bbsTypeCd=01";
+const SEMAS_2026_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072683";
 
 export const post135 = {
   page: 1,
@@ -46,6 +48,8 @@ export const post135 = {
         label: "중소벤처기업부, 2027년 「모두의 창업 프로젝트」 멘토기관 모집 수정공고(제2026-696호, K-Startup)",
         url: MENTOR_2027_NOTICE_URL,
       },
+      { label: "소상공인시장진흥공단, 2027년 소상공인 정책자금 융자사업 공고", url: SEMAS_2027_NOTICE_URL },
+      { label: "중소벤처기업부, 2026년 소상공인 정책자금 융자사업 공고(변경)(제2026-616호)", url: SEMAS_2026_NOTICE_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00135-new-business-startup-academy-modoo-local-track-list.jpg",
@@ -190,6 +194,8 @@ export const post135 = {
       <li><a href="${SMALL_BIZ_2027_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 소상공인 지원사업 통합 공고(공고 제2026-702호, 첨부 공고문, 2026.12.29 확인)</a></li>
       <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호, 첨부 공고문, 2026.12.29 확인)</a></li>
       <li><a href="${MENTOR_2027_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 「모두의 창업 프로젝트」 멘토기관 모집 수정공고(제2026-696호, K-Startup, 2026.12.29 확인)</a></li>
+      <li><a href="${SEMAS_2027_NOTICE_URL}" target="_blank" rel="noopener noreferrer">소상공인시장진흥공단, 2027년 소상공인 정책자금 융자사업 공고 (2026.12.29 공고, 2026.12.29 확인)</a></li>
+      <li><a href="${SEMAS_2026_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 소상공인 정책자금 융자사업 공고(변경)(제2026-616호) (2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,

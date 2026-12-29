@@ -7,6 +7,7 @@ const KOSMES_PROCESS_URL = "https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI003M0.do";
 const KOSMES_SCHEDULE_URL = "https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI099M0.do";
 const SEMAS_FUND_URL = "https://ols.semas.or.kr/ols/man/SMAN010M/page.do";
 const SMALL_BIZ_ACT_URL = "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8%EA%B8%B0%EB%B3%B8%EB%B2%95";
+const SEMAS_2027_NOTICE_URL = "https://ols.semas.or.kr/ols/man/SMAN052M/page.do?bltwtrSeq=430&bbsTypeCd=01";
 
 export const post108 = {
   page: 1,
@@ -36,6 +37,7 @@ export const post108 = {
       { label: "중소벤처기업진흥공단, 정책자금 신청일정", url: KOSMES_SCHEDULE_URL },
       { label: "소상공인시장진흥공단, 소상공인정책자금", url: SEMAS_FUND_URL },
       { label: "국가법령정보센터, 소상공인기본법 제2조", url: SMALL_BIZ_ACT_URL },
+      { label: "소상공인시장진흥공단, 2027년 소상공인 정책자금 융자사업 공고", url: SEMAS_2027_NOTICE_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00108-startup-loan-conditions-list.jpg",
@@ -170,6 +172,7 @@ export const post108 = {
       <li><a href="${KOSMES_SCHEDULE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업진흥공단, 정책자금 신청일정 (2026.12.29 확인)</a></li>
       <li><a href="${SEMAS_FUND_URL}" target="_blank" rel="noopener noreferrer">소상공인시장진흥공단, 소상공인정책자금 (2026.12.29 확인)</a></li>
       <li><a href="${SMALL_BIZ_ACT_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 소상공인기본법 제2조 (2026.12.29 확인)</a></li>
+      <li><a href="${SEMAS_2027_NOTICE_URL}" target="_blank" rel="noopener noreferrer">소상공인시장진흥공단, 2027년 소상공인 정책자금 융자사업 공고 (2026.12.29 공고, 2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,

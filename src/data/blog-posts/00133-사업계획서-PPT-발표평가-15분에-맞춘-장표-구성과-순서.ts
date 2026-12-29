@@ -6,6 +6,8 @@ const EARLY_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1
 const LEAP_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176065";
 const YOUTH_ACADEMY_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176107";
 const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
+const PRE_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176458";
+const RESTART_NOTICE_URL = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=175869";
 
 export const post133 = {
   page: 1,
@@ -39,6 +41,8 @@ export const post133 = {
       { label: "K-Startup, 2026년 창업도약패키지(일반형) 창업기업 모집공고(제2026-39호)", url: LEAP_NOTICE_URL },
       { label: "K-Startup, 2026년 창업성공패키지 청년창업사관학교 기본과정 입교생 모집공고(제2026-60호)", url: YOUTH_ACADEMY_NOTICE_URL },
       { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
+      { label: "K-Startup, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)(제2026-207호)", url: PRE_NOTICE_URL },
+      { label: "K-Startup, 2026년 재도전성공패키지 예비재창업자 및 재창업기업 모집공고", url: RESTART_NOTICE_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00133-business-plan-ppt-presentation-evaluation-list.jpg",
@@ -224,6 +228,8 @@ export const post133 = {
       <li><a href="${LEAP_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 창업도약패키지(일반형) 창업기업 모집공고(제2026-39호)(2026.12.29 확인)</a></li>
       <li><a href="${YOUTH_ACADEMY_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 창업성공패키지 청년창업사관학교 기본과정 입교생 모집공고(제2026-60호)(2026.12.29 확인)</a></li>
       <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)(2026.12.29 확인)</a></li>
+      <li><a href="${PRE_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 예비창업패키지 예비창업자 모집 수정 공고(2차)(제2026-207호)(2026.12.29 확인)</a></li>
+      <li><a href="${RESTART_NOTICE_URL}" target="_blank" rel="noopener noreferrer">K-Startup, 2026년 재도전성공패키지 예비재창업자 및 재창업기업 모집공고(2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,

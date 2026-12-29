@@ -13,6 +13,10 @@ const VENTURE_DECREE_URL =
 const VENTURE_RULE_URL =
   "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%ED%99%95%EC%9D%B8%EC%9A%94%EB%A0%B9";
 const TAX_SPECIAL_ACT_URL = "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95";
+const VENTURE_FEE_NOTICE_URL = "https://www.smes.go.kr/venturein/board/viewNotiBoard?menuId=4060000&bbsSvcDvsnCd=&bbsSn=6188";
+const VENTURE_OPERATION_NOTICE_URL = "https://www.smes.go.kr/venturein/board/viewNotiBoard?menuId=4060000&bbsSvcDvsnCd=&bbsSn=5933";
+const VENTURE_ENFORCEMENT_RULE_URL =
+  "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EC%9C%A1%EC%84%B1%EC%97%90%EA%B4%80%ED%95%9C%ED%8A%B9%EB%B3%84%EB%B2%95%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99";
 
 export const post109 = {
   page: 1,
@@ -45,6 +49,9 @@ export const post109 = {
       { label: "국가법령정보센터, 벤처기업육성에 관한 특별법 시행령", url: VENTURE_DECREE_URL },
       { label: "국가법령정보센터, 벤처기업확인요령", url: VENTURE_RULE_URL },
       { label: "국가법령정보센터, 조세특례제한법", url: TAX_SPECIAL_ACT_URL },
+      { label: "벤처기업확인기관, 벤처확인 수수료 지원체계 변경 안내", url: VENTURE_FEE_NOTICE_URL },
+      { label: "벤처기업확인기관, 2026년 하반기 벤처기업확인제도 운영 변경 안내", url: VENTURE_OPERATION_NOTICE_URL },
+      { label: "국가법령정보센터, 벤처기업육성에 관한 특별법 시행규칙 제8조", url: VENTURE_ENFORCEMENT_RULE_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00109-venture-company-certification-requirements-list.jpg",
@@ -197,10 +204,13 @@ export const post109 = {
       <li><a href="${VENTURE_PROCESS_URL}" target="_blank" rel="noopener noreferrer">벤처확인종합관리시스템, 확인절차 (2026.11.24 확인)</a></li>
       <li><a href="${VENTURE_PREFER_URL}" target="_blank" rel="noopener noreferrer">벤처확인종합관리시스템, 우대지원제도 (2026.11.24 확인)</a></li>
       <li><a href="${VENTURE_NOTICE_URL}" target="_blank" rel="noopener noreferrer">벤처기업확인기관, 벤처기업확인서 유효기간 산정기준 변경 안내 (2026.9.28 공지, 2026.11.24 확인)</a></li>
-      <li><a href="${VENTURE_ACT_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 벤처기업육성에 관한 특별법 제2조의2·제3조·제25조의5 (2026.11.24 확인)</a></li>
+      <li><a href="${VENTURE_ACT_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 벤처기업육성에 관한 특별법 제2조의2·제3조·제16조의3·제25조의5 (2026.12.29 확인)</a></li>
       <li><a href="${VENTURE_DECREE_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 벤처기업육성에 관한 특별법 시행령 제2조의3·제18조의4 (2026.11.24 확인)</a></li>
       <li><a href="${VENTURE_RULE_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 벤처기업확인요령 제19조·제22조 (2026.11.24 확인)</a></li>
       <li><a href="${TAX_SPECIAL_ACT_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 조세특례제한법 제6조와 부칙 제40조 (2027.1.1 시행본, 2026.12.29 확인)</a></li>
+      <li><a href="${VENTURE_FEE_NOTICE_URL}" target="_blank" rel="noopener noreferrer">벤처기업확인기관, 벤처확인 수수료 지원체계 변경 안내 (2026.12.1 공지, 2026.12.29 확인)</a></li>
+      <li><a href="${VENTURE_OPERATION_NOTICE_URL}" target="_blank" rel="noopener noreferrer">벤처기업확인기관, 2026년 하반기 벤처기업확인제도 운영 변경 안내 (2026.6.5 공지, 2026.12.29 확인)</a></li>
+      <li><a href="${VENTURE_ENFORCEMENT_RULE_URL}" target="_blank" rel="noopener noreferrer">국가법령정보센터, 벤처기업육성에 관한 특별법 시행규칙 제8조 (2026.12.29 확인)</a></li>
     </ul>
   </section>
 </div>`,
