@@ -43,8 +43,8 @@ export const exportSupportProgramsGuide: GuidePage = {
       text: "신청처는 두 사업 모두 고비즈코리아(gobizkorea.kr)입니다. 2026년 12월 29일에 나온 모집공고(제2026-700호, 제2026-701호) 기준이며, 두 사업은 사업계획서를 따로 내지 않습니다. 신성장 분야 혁신기업 육성은 2026년 12월 30일 18시에 마감했습니다. 다른 사업은 아래 표의 신청 월을 확인하세요.",
     },
   },
-  // 앱에 있는 수출 사업 양식은 신성장 분야 4개뿐이라 공통 버튼은 기본 사업계획서로 두고, 분야별 링크는 growth-fields의 formLinks에 둔다.
-  startButton: { path: "/business-plan", label: "기본 사업계획서 시작하기" },
+  // 앱에 있는 수출 사업 양식은 신성장 분야 4개뿐이라 공통 버튼은 기본 사업계획서로 두고(신청서만 내는 사업용으로 읽히지 않게 이름에 밝힌다), 분야별 링크는 growth-fields의 formLinks에 둔다.
+  startButton: { path: "/business-plan", label: "사업계획서를 내는 사업용 초안 시작하기" },
   summary: {
     type: "table",
     caption: "2027년 수출지원사업 요약",
