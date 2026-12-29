@@ -1,3 +1,28 @@
+.grant {
+  margin: 8px 0 0;
+  color: #191f28;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 34px;
+  word-break: keep-all;
+}
+
+.grant em {
+  color: #1b64da;
+  font-style: normal;
+}
+
+.grant small {
+  display: block;
+  margin-top: 2px;
+  color: #6b7684;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 21px;
+}
+
 .jump {
   display: flex;
   margin-top: 8px;
@@ -117,54 +142,6 @@
   }
 }
 
-.partHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.views {
-  display: flex;
-  flex: none;
-  padding: 4px;
-  border-radius: 14px;
-  background: #f2f4f6;
-}
-
-.views button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 10px;
-  background: none;
-  color: #6b7684;
-  cursor: pointer;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.views svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.views button[aria-pressed="true"] {
-  background: #fff;
-  color: #191f28;
-}
-
 /* 위에 붙어 있는 메뉴와 조건 줄에 제목이 가리지 않게 한다. */
 .part {
   scroll-margin-top: 150px;
@@ -260,14 +237,10 @@ select.control {
 }
 
 @media (max-width: 760px) {
-  .partHeader {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .views button {
-    flex: 1;
+  .grant {
+    margin-top: 4px;
+    font-size: 18px;
+    line-height: 27px;
   }
 
   .belowBar .pdf {

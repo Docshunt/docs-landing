@@ -123,3 +123,21 @@ export function withoutOpened(programs: readonly StartupProgram[], opened: reado
 export function closingTimeLabel({ closingTime }: OpenNotice) {
   return closingTime?.replace(/까지$/, " 마감");
 }
+
+/** 이보다 큰 지원금(만원)은 여러 기관이 함께 맡는 국가 과제다. 한 건이 합계의 대부분이 되어 세지 않는다. */
+const MAX_GRANT = 200_000;
+
+/** 기업 한 곳이 받을 수 있는 최대 금액(만원). 갚아야 하는 돈과 사업 전체 예산("총")은 세지 않는다. */
+function grantOf({ amount, type }: OpenNotice) {
+  const [, value, unit] = /최대 ([\d,.]+)(억|만)원/.exec(amount ?? "") ?? [];
+  if (!value || type === "융자·보증") return 0;
+  const grant = Number(value.replaceAll(",", "")) * (unit === "억" ? 10_000 : 1);
+  return grant > MAX_GRANT ? 0 : grant;
+}
+
+/** 맞는 공고의 지원금을 모두 더한 "142억원". 부풀리지 않게 억 아래는 버린다. 금액이 적힌 공고가 없으면 빈 글자 */
+export function grantTotalLabel(matches: readonly MatchedNotice[]) {
+  const total = Math.floor(matches.reduce((sum, { notice }) => sum + grantOf(notice), 0));
+  if (total === 0) return "";
+  return total >= 10_000 ? `${Math.floor(total / 10_000).toLocaleString("ko-KR")}억원` : `${total.toLocaleString("ko-KR")}만원`;
+}

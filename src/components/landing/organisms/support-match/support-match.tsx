@@ -7,6 +7,7 @@ import { trackSupportMatch } from "@/components/landing/data/analytics";
 import { districtsOf, matchPrograms, type Conditions } from "@/data/startup-programs-2027/match";
 import {
   closingTimeLabel,
+  grantTotalLabel,
   groupByClosing,
   matchNotices,
   noticeDistricts,
@@ -19,7 +20,6 @@ import { buildReport, canReport, reportQuery } from "@/data/startup-programs-202
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import { MatchFilters, type FilterKey } from "./match-filters";
 import { MatchList, MatchRow } from "./match-list";
-import { ClosingCalendar } from "./month-calendar";
 import { ProgramReportView } from "./program-report";
 import reportStyles from "./program-report.module.css";
 import styles from "./support-match.module.css";
@@ -37,7 +37,6 @@ type SupportMatchProps = {
 
 export function SupportMatch({ initialConditions, notices, now: nowMs }: SupportMatchProps) {
   const [conditions, setConditions] = useState(initialConditions ?? EMPTY);
-  const [view, setView] = useState<"list" | "calendar">("list");
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null);
   const { region, stage, age, field, types } = conditions;
   const hasConditions = Boolean(region || stage || age !== null || field || types.length > 0);
@@ -47,7 +46,12 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
     const openMatches = matchNotices(notices ?? [], conditions, now);
     const upcoming = withoutOpened(STARTUP_PROGRAMS, openMatches);
     return {
-      open: { matches: openMatches, count: openMatches.length, groups: groupByClosing(openMatches, now) },
+      open: {
+        matches: openMatches,
+        count: openMatches.length,
+        groups: groupByClosing(openMatches, now),
+        grant: grantTotalLabel(openMatches),
+      },
       report: buildReport(upcoming, conditions, now),
       upcomingCount: matchPrograms(upcoming, conditions).length,
     };
@@ -91,6 +95,12 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
       <h1 className={weekly.title}>
         내게 맞는 지원사업 <em>{count}개</em>
       </h1>
+      {open.grant && (
+        <p className={styles.grant}>
+          지금 신청할 수 있는 지원금 <em>최대 {open.grant}</em>
+          <small>대출·보증 제외, 기업당 최대 금액 합계</small>
+        </p>
+      )}
 
       <nav className={styles.jump} aria-label="바로 가기">
         {notices && (
@@ -121,25 +131,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
       <div className={styles.belowBar}>{pdfButton}</div>
 
       <section className={styles.part} id="open">
-        <header className={styles.partHeader}>
-          <h2 className={reportStyles.title}>지금 신청할 수 있는 사업{notices && ` ${open.count}개`}</h2>
-          {open.count > 0 && (
-            <div className={styles.views} role="group" aria-label="보기 방식">
-              <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M3 5h.01M7 5h10M3 10h.01M7 10h10M3 15h.01M7 15h10" />
-                </svg>
-                리스트
-              </button>
-              <button type="button" aria-pressed={view === "calendar"} onClick={() => setView("calendar")}>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M5 4h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 8.5h14M7 2.5v3M13 2.5v3" />
-                </svg>
-                캘린더
-              </button>
-            </div>
-          )}
-        </header>
+        <h2 className={reportStyles.title}>지금 신청할 수 있는 사업{notices && ` ${open.count}개`}</h2>
         {!notices && (
           <div className={weekly.empty}>
             모집 중인 공고를 불러오지 못했어요.
@@ -147,8 +139,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
             잠시 뒤 새로고침해 주세요.
           </div>
         )}
-        {open.count > 0 && view === "calendar" && <ClosingCalendar key={`calendar-${listKey}`} matches={open.matches} now={nowMs} />}
-        {notices && (open.count === 0 || view === "list") && (
+        {notices && (
           <MatchList
             key={`open-${listKey}`}
             groups={open.groups}

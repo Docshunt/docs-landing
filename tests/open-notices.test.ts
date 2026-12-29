@@ -5,6 +5,7 @@ import type { Conditions, StartupProgram } from "../src/data/startup-programs-20
 import {
   matchNotice,
   matchNotices,
+  grantTotalLabel,
   groupByClosing,
   withoutOpened,
   type OpenNotice,
@@ -99,6 +100,14 @@ test("지역·시기·나이·분야가 다르면 빼고, 시·군·구를 모�
   assert.equal(status({ regions: ["서울"], districts: ["서초구"], type: "공간·입주" }, { district: "종로구" }), "check");
   assert.equal(status({ biz: null, target: "음식점" }), "fit");
   assert.equal(status({ pre: null, target: "음식점" }, { stage: "pre" }), "check");
+});
+
+test("지원금 합계는 기업당 최대 금액만 더하고 대출·보증, 전체 예산, 대형 과제는 뺀다", () => {
+  const total = (...items: Partial<OpenNotice>[]) => grantTotalLabel(items.map((patch) => ({ notice: { ...notice, ...patch } })));
+  assert.equal(total({ amount: "총 105억원 · 최대 1.2억원" }, { amount: "최대 9,500만원" }), "2억원");
+  assert.equal(total({ amount: "최대 9,500만원" }, { amount: "최대 4,000억원", type: "융자·보증" }), "9,500만원");
+  assert.equal(total({ amount: "최대 12억원" }, { amount: "총 330억원 · 최대 330억원", type: "R&D" }), "12억원");
+  assert.equal(total({ amount: "총 2억원" }, {}), "");
 });
 
 test("마감이 지난 공고는 빼고 마감일로 묶는다", () => {
