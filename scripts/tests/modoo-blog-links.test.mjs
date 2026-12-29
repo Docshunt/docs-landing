@@ -77,3 +77,34 @@ test("참여자와 멘토기관의 공고 원문이 각각 본문과 검색 인�
     assert.ok(citation.includes(source), noticeId);
   }
 });
+
+test("지난 모집을 찾아온 분은 2027년에 낼 곳으로 잇고, 이미 선정된 분의 글은 잇지 않는다", async () => {
+  const { writingLinkForPost } = await import("../../src/data/guides/blog-links.ts");
+  const { findGuidePage } = await import("../../src/data/guides/index.ts");
+
+  const next = writingLinkForPost("modoo-startup-deadline-track-check");
+  assert.deepEqual(next, { href: detailPath(hub), label: `다음 모집 안내: ${findBlogPost(hub).title}` });
+  assert.equal(writingLinkForPost(hub), undefined);
+  for (const slug of priorPosts) assert.equal(writingLinkForPost(slug), undefined, `${slug}: 본문에서 이미 잇는다`);
+
+  const section = findGuidePage("startup-integrated-notice").sections.find(({ id }) => id === "pre-startup");
+  const preStartup = { href: "/guides/startup-integrated-notice#pre-startup", label: section.heading };
+  for (const slug of ["modoo-startup-2-pre-startup-package-status", "2026d6023", "2026qa-4"])
+    assert.deepEqual(writingLinkForPost(slug), preStartup, slug);
+
+  for (const slug of [
+    "modoo-startup-activity-fund-eligible-expenses",
+    "modoo-startup-withdrawal-track-difference",
+    "modoo-social-venture-league-eligibility",
+    "modoo-startup-mentor-registration-role",
+    "pre-startup-package-payroll-family-restriction",
+    "pre-startup-package-review-objection-six-days",
+  ])
+    assert.equal(writingLinkForPost(slug), undefined, slug);
+});
+
+test("2027 글은 제목에 3기를 쓰고, 공식 이름이 아니라는 것을 본문에서 알린다", () => {
+  const post = findBlogPost(hub);
+  assert.equal(post.title, "2027년 모두의 창업(3기) 참여자 모집 일정");
+  assert.equal(post.contentHtml.match(/‘3기’는 공식 이름이 아니/g)?.length, 1);
+});
