@@ -85,8 +85,8 @@ if (!backgroundInput || !heroOutputInput || !listOutputInput || !titleLines.leng
   process.exit(1);
 }
 
-if (titleLines.length < 2 || titleLines.length > 3) {
-  throw new Error("Use two or three title lines separated by |.");
+if (titleLines.length < 1 || titleLines.length > 3) {
+  throw new Error("Use one to three title lines separated by |.");
 }
 
 if (accentLine < 1 || accentLine > titleLines.length) {
