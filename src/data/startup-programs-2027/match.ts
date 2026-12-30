@@ -190,17 +190,14 @@ export function upcomingMonth(now: Date) {
   return new Date(now.getTime() + (9 + 24 * 10) * 3_600_000).toISOString().slice(0, 7);
 }
 
-function score({ program }: MatchedProgram) {
+/** 사업화 자금, 고른 분야만 받는 사업, 예산이 큰 사업을 앞에 둔다. 분야를 고르지 않았으면 분야로 앞세우지 않는다. */
+export function programScore({ type, region, fields, budget }: StartupProgram, field: Conditions["field"]) {
   return (
-    (TYPE_WEIGHT[program.type] ?? 0) +
-    (program.region === "전국" ? 20 : 10) +
-    (program.fields?.length ? 15 : 0) +
-    Math.min(30, Math.log10(1 + program.budget) * 10)
+    (TYPE_WEIGHT[type] ?? 0) +
+    (region === "전국" ? 20 : 10) +
+    (field && fields?.length ? 15 : 0) +
+    Math.min(30, Math.log10(1 + budget) * 10)
   );
-}
-
-function byScore(a: MatchedProgram, b: MatchedProgram) {
-  return Number(Boolean(a.reason)) - Number(Boolean(b.reason)) || score(b) - score(a) || a.program.id - b.program.id;
 }
 
 export type ProgramGroup = { key: string; title: string; items: MatchedProgram[] };
@@ -210,7 +207,11 @@ export function monthLabel(month: string) {
 }
 
 /** 공고가 나올 달 순서로 묶고, 이미 나왔을 것과 시기를 모르는 것은 뒤에 둔다. */
-export function groupByMonth(matches: readonly MatchedProgram[], now: Date): ProgramGroup[] {
+export function groupByMonth(matches: readonly MatchedProgram[], field: Conditions["field"], now: Date): ProgramGroup[] {
+  const byScore = (a: MatchedProgram, b: MatchedProgram) =>
+    Number(Boolean(a.reason)) - Number(Boolean(b.reason)) ||
+    programScore(b.program, field) - programScore(a.program, field) ||
+    a.program.id - b.program.id;
   const from = upcomingMonth(now);
   const groups = new Map<string, MatchedProgram[]>();
   for (const match of matches) {

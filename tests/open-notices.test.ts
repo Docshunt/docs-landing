@@ -10,7 +10,7 @@ import {
   withoutOpened,
   type OpenNotice,
 } from "../src/data/startup-programs-2027/open-notices.ts";
-import { parseAge, parseRegion, parseYears, toOpenNotice } from "../src/server/open-notices-model.ts";
+import { parseAge, parseRegion, parseYears, sameNoticeKey, toOpenNotice } from "../src/server/open-notices-model.ts";
 import type { SupportProgram } from "../src/server/support-programs.ts";
 
 const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false, types: [] };
@@ -40,6 +40,10 @@ test("업력 문구를 비교할 수 있는 값으로 바꾼다", () => {
   assert.deepEqual(parseYears("1년 이상", ""), { pre: false, biz: true, minYears: 1 });
   assert.deepEqual(parseYears("예비창업자", ""), { pre: true, biz: false });
   assert.deepEqual(parseYears("기창업 기업(예비창업자 제외)", ""), { pre: false, biz: true });
+  assert.deepEqual(parseYears("예비창업자(공고일 기준 사업자등록 없음)", ""), { pre: true, biz: false });
+  assert.deepEqual(parseYears("창업 7년 이내(2019.12.30.~2026.12.30. 창업)", ""), { pre: false, biz: true, maxYears: 7 });
+  const history = "물기술 관련 사업 이력 7년 이상";
+  assert.deepEqual(parseYears(history, ""), { pre: false, biz: true, minYears: 7, check: `업력(${history})` });
   assert.equal(parseYears("자금별 상이: 7년 미만·7년 이상 등", "중소기업").check, "업력(자금별 상이: 7년 미만·7년 이상 등)");
 });
 
@@ -48,6 +52,37 @@ test("업력이 없으면 지원 대상 문구로 예비창업자 여부를 가�
   assert.deepEqual(parseYears(undefined, "창업을 마친 중소기업만 신청 가능. 예비창업자는 신청 불가"), { pre: false, biz: true });
   assert.deepEqual(parseYears(undefined, "상품을 만드는 (예비)사회적기업"), { pre: false, biz: true });
   assert.deepEqual(parseYears(undefined, ""), { pre: null, biz: null });
+  for (const target of [
+    "해상풍력 발전사업 허가 보유자",
+    "지정 국내 인바운드 여행사",
+    "식품위생영업소 및 대상 업소",
+    "농업경영체의 등록 농지",
+  ]) {
+    assert.equal(parseYears(undefined, target).pre, false, target);
+  }
+  assert.equal(parseYears(undefined, "산업소재 연구자").pre, null);
+  assert.deepEqual(parseYears(undefined, "예비창업팀(사업자등록이 없는 예비창업자)"), { pre: true, biz: false });
+  assert.deepEqual(parseYears(undefined, "사업자 미등록 예비창업자 또는 7년 미만 기업"), { pre: true, biz: true });
+  assert.equal(parseYears(undefined, "여행사 또는 예비창업자").pre, true);
+});
+
+test("지원 대상이 비어 있으면 컨소시엄·자격 조건만 대신 읽는다", () => {
+  assert.equal(withConditions({ "컨소시엄 구성": "같은 권역의 중소기업 2개사 이상" })?.pre, false);
+  assert.equal(withConditions({ "제외 업종": "공해 유발 업체 제외" })?.pre, null);
+  assert.equal(withConditions({ "지원 대상": "예비창업자", 컨소시엄: "참여기업 1곳" })?.pre, true);
+});
+
+test("신청서 양식만 올려 둔 항목은 뺀다", () => {
+  const form = { source: "manual_template", deadline: null };
+  assert.equal(withConditions({ "지원 대상": "운영 희망자 참고용 서식 공유" }, form), undefined);
+  assert.ok(withConditions({ "지원 대상": "대학 소속 예비창업팀" }, form));
+});
+
+test("연도 표기와 문장 부호만 다른 제목은 같은 공고로, 회차나 지역이 다르면 다른 공고로 본다", () => {
+  const key = (title: string, regions: string[] = []) => sameNoticeKey({ title, regions });
+  assert.equal(key("2027년도 『신제품 인증(특례)』 모집 공고"), key("2027년 신제품 인증(특례) 모집 공고"));
+  assert.notEqual(key("2027년 신제품 인증(1차)"), key("2027년 신제품 인증(2차)"));
+  assert.notEqual(key("입주기업 모집 공고", ["서울"]), key("입주기업 모집 공고", ["부산"]));
 });
 
 test("나이 문구는 확실할 때만 값으로 바꾼다", () => {
@@ -103,11 +138,18 @@ test("지역·시기·나이·분야가 다르면 빼고, 시·군·구를 모�
 });
 
 test("지원금 합계는 기업당 최대 금액만 더하고 대출·보증, 전체 예산, 대형 과제는 뺀다", () => {
-  const total = (...items: Partial<OpenNotice>[]) => grantTotalLabel(items.map((patch) => ({ notice: { ...notice, ...patch } })));
+  const total = (...items: Partial<OpenNotice>[]) =>
+    grantTotalLabel(
+      items.map((patch) => ({ notice: { ...notice, ...patch } })),
+      "",
+    );
   assert.equal(total({ amount: "총 105억원 · 최대 1.2억원" }, { amount: "최대 9,500만원" }), "2억원");
   assert.equal(total({ amount: "최대 9,500만원" }, { amount: "최대 4,000억원", type: "융자·보증" }), "9,500만원");
   assert.equal(total({ amount: "최대 12억원" }, { amount: "총 330억원 · 최대 330억원", type: "R&D" }), "12억원");
   assert.equal(total({ amount: "총 2억원" }, {}), "");
+  const unknown = [{ notice: { ...notice, amount: "최대 5억원", pre: null } }, { notice: { ...notice, amount: "최대 250만원" } }];
+  assert.equal(grantTotalLabel(unknown, "pre"), "250만원");
+  assert.equal(grantTotalLabel(unknown, "2"), "5억원");
 });
 
 test("마감이 지난 공고는 빼고 마감일로 묶는다", () => {

@@ -88,7 +88,7 @@ test("달 순서로 묶고 이미 나왔을 것과 미정은 뒤에 둔다", () 
   assert.equal(upcomingMonth(new Date("2027-01-15T10:00:00+09:00")), "2027-01");
   assert.equal(upcomingMonth(new Date("2027-01-31T10:00:00+09:00")), "2027-02");
   const matches = matchPrograms(programs, base);
-  const groups = groupByMonth(matches, now);
+  const groups = groupByMonth(matches, "", now);
   assert.equal(groups[0]?.title, "1월 공고 예정");
   assert.deepEqual(
     groups

@@ -37,6 +37,13 @@ test("추린 문서에는 맞는 사업이 빠지거나 겹치지 않는다", ()
   );
 });
 
+test("분야를 고르지 않으면 특정 분야만 받는 사업을 앞세우지 않는다", () => {
+  const names = (field: Conditions["field"]) =>
+    buildReport(programs, { ...base, stage: "pre", age: null, field }, now).picks.map(({ program }) => program.name);
+  assert.ok(names("").includes("모두의 창업"));
+  assert.ok(names("food").includes("농식품 벤처육성지원"));
+});
+
 test("지역과 업력을 고르기 전에는 추천하지 않고 목록에는 남긴다", () => {
   const conditions = { ...base, stage: "" as const };
   const { picks, rest } = buildReport(programs, conditions, now);

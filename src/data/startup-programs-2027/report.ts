@@ -2,6 +2,7 @@ import {
   FIELDS,
   groupByMonth,
   matchPrograms,
+  programScore,
   REGIONS,
   STAGES,
   SUPPORT_TYPES,
@@ -20,7 +21,7 @@ export type ProgramDetails = Readonly<Record<string, ProgramDetail>>;
 export const NOTICE_PAGES = 131;
 export const NOTICE_URL = "https://www.k-startup.go.kr/web/s/7GYEpiYhmL";
 const PICK_COUNT = 5;
-/** 추천 기준(`pickScore`)을 화면과 PDF에 알리는 말 */
+/** 추천 기준(`programScore`)을 화면과 PDF에 알리는 말 */
 export const PICK_NOTE = "사업화 자금·예산 큰 사업 위주";
 
 export type ProgramReport = {
@@ -37,23 +38,11 @@ export function canReport({ region, stage }: Conditions) {
   return Boolean(region && stage);
 }
 
-const TYPE_WEIGHT: Record<string, number> = {
-  "사업화 자금": 100,
-  "R&D": 60,
-  "융자·보증": 40,
-  "해외 진출": 40,
-  "공간·입주": 30,
-  "교육·멘토링": 20,
-};
-
-/** 사업화 자금, 우리 지역·분야만 받는 사업, 예산이 큰 사업을 앞에 둔다. */
-function pickScore({ type, region, fields, budget }: StartupProgram) {
-  return (TYPE_WEIGHT[type] ?? 0) + (region === "전국" ? 20 : 10) + (fields?.length ? 15 : 0) + Math.min(30, Math.log10(1 + budget) * 10);
-}
-
 export function buildReport(programs: readonly StartupProgram[], conditions: Conditions, now: Date): ProgramReport {
   const matches = matchPrograms(programs, conditions);
   const from = upcomingMonth(now);
+  const { field } = conditions;
+  const pickScore = (program: StartupProgram) => programScore(program, field);
   const picks = matches
     .filter(({ program, reason }) => !reason && (program.month ?? "") >= from && program.type !== "행사·네트워킹")
     .sort((a, b) => pickScore(b.program) - pickScore(a.program) || a.program.id - b.program.id)
@@ -61,10 +50,11 @@ export function buildReport(programs: readonly StartupProgram[], conditions: Con
     .sort((a, b) => (a.program.month ?? "").localeCompare(b.program.month ?? "") || pickScore(b.program) - pickScore(a.program));
   const picked = new Set(picks.map(({ program }) => program.id));
   return {
-    calendar: groupByMonth(matches, now),
+    calendar: groupByMonth(matches, field, now),
     picks,
     rest: groupByMonth(
       matches.filter(({ program }) => !picked.has(program.id)),
+      field,
       now,
     ),
   };
