@@ -4,6 +4,7 @@ import type { BlogPost } from "./types";
 
 const MODOO2_RECRUIT_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148970279";
 const MODOO2_ROUND1_URL = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156785521";
+const MODOO2_ROUND2_URL = "https://eiec.kdi.re.kr/policy/materialView.do?num=291605";
 const ROUND2_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070586&cbIdx=310";
 
 const NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066642&cbIdx=310";
@@ -36,6 +37,7 @@ export const post48 = {
       { label: "중소벤처기업부, 모두의 창업 2기 모집 일정 조정 설명", url: STATUS_URL },
       { label: "대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집", url: MODOO2_RECRUIT_URL },
       { label: "대한민국 정책브리핑, 2차 '모두의 창업' 1라운드 진출자 선발", url: MODOO2_ROUND1_URL },
+      { label: "중소벤처기업부, 2차 모두의 창업 프로젝트 2라운드 진출자 선정 보도자료(KDI 경제교육·정보센터)", url: MODOO2_ROUND2_URL },
       { label: "중소벤처기업부, 2026년 모두의 창업 2차 통합 모집공고(제2026-511호)", url: ROUND2_NOTICE_URL },
     ],
   },
@@ -49,7 +51,7 @@ export const post48 = {
   ],
   contentHtml: `<div class="dh-seo-post">
   <p><strong>모두의 창업 1기 FAQ 기준으로 직장인도 신청할 수 있었고, 팀과 함께 도전하는 것도 가능했습니다.</strong> 다만 팀 법인이나 팀 이름으로 접수하는 방식은 아니었습니다. 대표 신청자가 개인으로 신청하고 팀원 정보를 함께 입력하는 구조였습니다.</p>
-  <div class="dh-note"><p><strong>2026년 12월 30일 업데이트</strong><br>이 글은 2026년 1기 공고와 FAQ를 기준으로 썼습니다. 이후 2차 모두의 창업은 2026년 8월 20일부터 9월 17일까지 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">모집</a>했고, 10월 15일 <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">1라운드 진출자 1만 명</a>(일반·기술 8천 명, 로컬 2천 명)이 발표됐습니다. 2차 진출자라면 2차 공고와 운영기관 안내를 최종 기준으로 확인하세요.</p></div>
+  <div class="dh-note"><p><strong>2026년 12월 30일 업데이트</strong><br>이 글은 2026년 1기 공고와 FAQ를 기준으로 썼습니다. 이후 2차 모두의 창업은 2026년 8월 20일부터 9월 17일까지 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">모집</a>했고, 10월 15일 <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">1라운드 진출자 1만 명</a>(일반·기술 8천 명, 로컬 2천 명)이 발표됐습니다. 12월 17일에는 <a href="${MODOO2_ROUND2_URL}" target="_blank" rel="noopener noreferrer">2라운드 진출자 2,200명</a>이 발표됐습니다. 2차 진출자라면 2차 공고와 운영기관 안내를 최종 기준으로 확인하세요.</p></div>
   <p>아래 내용은 1기 일반·기술 분야 기준입니다. 2기(2차) 모집도 끝났으므로 새 접수가 열리면 신청 주체와 재직자 조건을 다시 확인해야 합니다.</p>
 
   <h2>팀이 있어도 신청자는 개인이었습니다</h2>
@@ -96,6 +98,7 @@ export const post48 = {
       <li><a href="${STATUS_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 모두의 창업 2기 모집 일정 조정 설명</a></li>
       <li><a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집 (2026.12.30 확인)</a></li>
       <li><a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 2차 '모두의 창업' 1라운드 진출자 선발 (2026.12.30 확인)</a></li>
+      <li><a href="${MODOO2_ROUND2_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2차 모두의 창업 프로젝트 2라운드 진출자 선정 보도자료(KDI 경제교육·정보센터) 1쪽 (2026.12.18, 2026.12.30 확인)</a></li>
       <li><a href="${ROUND2_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 모두의 창업 2차 통합 모집공고(제2026-511호) 2~3쪽, 6쪽 (2026.12.30 확인)</a></li>
     </ul>
   </section>

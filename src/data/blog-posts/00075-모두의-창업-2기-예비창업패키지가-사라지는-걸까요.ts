@@ -5,6 +5,7 @@ import type { BlogPost } from "./types";
 const POLICY_STATUS_URL = "https://www.korea.kr/briefing/actuallyView.do?newsId=148968906";
 const SECOND_COHORT_BRIEFING_URL = "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156772942";
 const BUDGET_BRIEFING_URL = "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156775671";
+const BUDGET_PASSED_URL = "https://eiec.kdi.re.kr/policy/materialView.do?num=290745";
 const MODOO2_RECRUIT_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148970279";
 const MODOO2_ROUND1_URL = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156785521";
 const MODOO2_ROUND2_URL = "https://eiec.kdi.re.kr/policy/materialView.do?num=291605";
@@ -39,6 +40,7 @@ export const post75 = {
       { label: "중소벤처기업부, 모두의 창업 프로젝트 관련 브리핑", url: SECOND_COHORT_BRIEFING_URL },
       { label: "중소벤처기업부, 모두의 창업 프로젝트 1기 통합 모집공고", url: FIRST_COHORT_NOTICE_URL },
       { label: "대한민국 정책브리핑, 재정운용전략협의회 안건 사전 브리핑", url: BUDGET_BRIEFING_URL },
+      { label: "중소벤처기업부, 2027년 중기부 예산 국회 통과 보도자료(KDI 경제교육·정보센터)", url: BUDGET_PASSED_URL },
       { label: "중소벤처기업부, 2027년도 초기창업·창업도약 패키지 사업 신규 주관기관 모집 공고", url: PACKAGE_2027_HOST_URL },
       { label: "대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집", url: MODOO2_RECRUIT_URL },
       { label: "대한민국 정책브리핑, 2차 '모두의 창업' 1라운드 진출자 선발", url: MODOO2_ROUND1_URL },
@@ -59,7 +61,7 @@ export const post75 = {
   ],
   contentHtml: `<div class="dh-seo-post">
   <p><strong>정부는 2027년 예산안에서 예비창업패키지를 포함한 예비창업 사업을 모두의 창업으로 일원화할 계획을 밝혔습니다.</strong> 12월에 나온 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 중소벤처기업부의 예비창업패키지는 없습니다. 예비창업자와 다른 업종으로 창업하려는(이종창업) 기창업자가 대상인 모두의 창업 프로젝트는 2027년 2월 또는 3월 공고 예정입니다.</p>
-  <div class="dh-note"><p><strong>2026년 12월 30일 업데이트</strong><br>이 글은 2026년 8월 11일에 처음 썼고, 그 뒤 세 가지가 바뀌었습니다. 첫째, 8월 27일 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">재정운용전략협의회 안건 사전 브리핑</a>에서 일원화 계획이 발표됐습니다. 둘째, 2차 모두의 창업이 8월 20일부터 9월 17일까지 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">모집</a>을 마쳤습니다. 10월 15일에는 <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">1라운드 진출자 1만 명</a>, 12월 17일에는 <a href="${MODOO2_ROUND2_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2라운드 진출자 2,200명</a>이 발표됐습니다. 셋째, 12월 23일 중소벤처기업부 누리집에 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>가 올라왔고, 중소벤처기업부의 예비창업패키지는 그 공고에 없습니다. 아래 8월 기준 내용은 당시 상황으로 읽어 주세요.</p></div>
+  <div class="dh-note"><p><strong>2026년 12월 30일 업데이트</strong><br>이 글은 2026년 8월 11일에 처음 썼고, 그 뒤 세 가지가 바뀌었습니다. 첫째, 8월 27일 <a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">재정운용전략협의회 안건 사전 브리핑</a>에서 일원화 계획이 발표됐습니다. 둘째, 2차 모두의 창업이 8월 20일부터 9월 17일까지 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">모집</a>을 마쳤습니다. 10월 15일에는 <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">1라운드 진출자 1만 명</a>, 12월 17일에는 <a href="${MODOO2_ROUND2_URL}" target="_blank" rel="noopener noreferrer">2라운드 진출자 2,200명</a>이 발표됐습니다. 셋째, 12월 23일 중소벤처기업부 누리집에 <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>가 올라왔고, 중소벤처기업부의 예비창업패키지는 그 공고에 없습니다. 아래 8월 기준 내용은 당시 상황으로 읽어 주세요.</p></div>
 
   <h2>8월 27일 브리핑: 예비창업 사업을 모두의 창업으로 일원화할 계획</h2>
   <p><a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">브리핑</a>에서 정부는 지원 목적과 대상이 같은 사업을 일원화하겠다며, 그 예로 중기부가 도전 K-스타트업, 예비창업패키지 등 여러 예비창업 사업을 모두의 창업 지원사업으로 일원화해 운영비 등 764억 원을 절감할 계획이라고 밝혔습니다.</p>
@@ -166,6 +168,7 @@ export const post75 = {
       <li><a href="${SECOND_COHORT_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 모두의 창업 프로젝트 관련 브리핑</a></li>
       <li><a href="${FIRST_COHORT_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 모두의 창업 프로젝트 1기 통합 모집공고</a></li>
       <li><a href="${BUDGET_BRIEFING_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 재정운용전략협의회 안건 사전 브리핑 (2026.12.30 확인)</a></li>
+      <li><a href="${BUDGET_PASSED_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중기부 예산 국회 통과 보도자료(KDI 경제교육·정보센터) 1쪽 (2026.12.3, 2026.12.30 확인)</a></li>
       <li><a href="${PACKAGE_2027_HOST_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년도 초기창업·창업도약 패키지 사업 신규 주관기관 모집 공고 (2026.11.23 확인)</a></li>
       <li><a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집 (2026.12.30 확인)</a></li>
       <li><a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 2차 '모두의 창업' 1라운드 진출자 선발 (2026.12.30 확인)</a></li>
