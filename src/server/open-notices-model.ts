@@ -37,9 +37,9 @@ const PRE = /예비(?!\)?\s*(사회적|마을))/;
 const PRE_REJECTED = /예비창업자[^,.]*(불가|제외)/;
 const YEARS =
   /^(예비창업자 또는 )?(?:(?:사업 ?개시일부터|창업 후|창업|업력) )?(\d+)년 (미만|이내|이하|이상)(?: (?:창업)?기업)?(?:\([\d.~ ]+창업\))?$/;
-/** 창업한 햇수가 아니라 그 분야에서 사업한 햇수다. 적어도 그만큼은 된 기업이어야 한다. */
-const HISTORY = /사업 이력 (\d+)년 이상$/;
-const PRE_ONLY = /^예비창업자(?:\([^)]*사업자 ?등록[^)]*없[^)]*\))?$/;
+/** 창업한 햇수가 아니라 그 분야에서 사업한 햇수다. 적어도 그만큼은 된 기업이어야 한다. 다른 자격이 함께 적힌 문구에는 쓰지 않는다. */
+const HISTORY = /^(?!.*(?:또는|혹은|예비|미만|이내|이하)).*사업 이력 (\d+)년 이상$/;
+const PRE_ONLY = /^(?!.*(?:또는|혹은|초기|기창업))예비창업자(?:\([^)]*사업자 ?등록[^)]*없[^)]*\))?$/;
 const UNREGISTERED = /사업자 ?등록[이을]? ?없는|사업자 ?미등록/;
 const PRE_AND_BUSINESS = /^(전체|예비창업자 또는 기창업자)$/;
 const BUSINESS_ONLY = /^(기창업|창업기업$|기존 사업자$|사업자등록)/;
@@ -70,7 +70,11 @@ export function parseYears(value: string | undefined, target: string): Eligibili
   const history = value.match(HISTORY);
   if (history) return { pre: false, biz: true, minYears: Number(history[1]), check: `업력(${value})` };
   const audience = audienceOf(target);
-  return { pre: PRE.test(value) && !PRE_REJECTED.test(value) ? true : audience.pre, biz: audience.biz, check: `업력(${value})` };
+  return {
+    pre: PRE.test(value) && !PRE_REJECTED.test(value) ? true : audience.pre,
+    biz: audience.biz || audienceOf(value).biz,
+    check: `업력(${value})`,
+  };
 }
 
 export function parseAge(value: string | undefined): Pick<OpenNotice, "ageMin" | "ageMax" | "check"> {
@@ -138,22 +142,23 @@ function closingDate(program: SupportProgram, closesAt: number) {
   return closesAt - Date.now() < 180 * 86_400_000 ? date.replace(/^\d+년 /, "") : date;
 }
 
-/** 같은 공고를 여러 곳에서 가져오면 "2027년도 『…』"처럼 연도 표기와 문장 부호만 다르다. 지역이 다르면 다른 공고로 본다. */
-export function sameNoticeKey({ title, regions }: Pick<OpenNotice, "title" | "regions">) {
-  return `${title.replace(/(20\d\d)년도/g, "$1년").replace(/[^0-9a-z가-힣Ⅰ-ⅿ①-⑳]/gi, "")} ${regions.join()}`;
+/** 같은 공고를 여러 곳에서 가져오면 "2027년도 『…』"처럼 연도 표기와 문장 부호만 다르다. 지역이나 시·군·구가 다르면 다른 공고로 본다. */
+export function sameNoticeKey({ title, regions, districts = [] }: Pick<OpenNotice, "title" | "regions" | "districts">) {
+  return `${title.replace(/(20\d\d)년도/g, "$1년").replace(/[^0-9a-z가-힣\p{Script=Han}Ⅰ-ⅿ①-⑳]/giu, "")} ${regions.join()} ${districts.join()}`;
 }
 
 /** `detail`은 아직 못 읽었을 수 있다. 그때는 목록에 있는 지역·분야만으로 고른다. */
 export function toOpenNotice(program: SupportProgram, detail: Pick<SupportProgram, "conditions"> | undefined): OpenNotice | undefined {
   const title = program.title.trim();
   const condition = (label: string) => detail?.conditions?.find((item) => item.label === label)?.value;
-  // 지원 대상이 비어 있으면 컨소시엄이나 신청 자격 조건에 누가 신청하는지 적혀 있다. 다른 조건은 자격이 아닌 말이 많아 읽지 않는다.
-  const target = condition("지원 대상") ?? detail?.conditions?.find(({ label }) => /컨소시엄|자격/.test(label))?.value ?? "";
+  const target = condition("지원 대상") ?? "";
+  // 지원 대상이 비어 있으면 컨소시엄이나 신청 자격 조건에 누가 신청하는지 적혀 있다. 예비창업자·기업 여부에만 쓰고 분야·지역·기관 판단에는 쓰지 않는다.
+  const applicant = target || (detail?.conditions?.find(({ label }) => /컨소시엄|자격/.test(label))?.value ?? "");
   if (isForInstitution(title, target)) return undefined;
   // 공고 없이 신청서 양식만 올려 둔 항목
-  if (detail && program.source === "manual_template" && !program.deadline && (!target || /서식|양식/.test(target))) return undefined;
+  if (detail && program.source === "manual_template" && !program.deadline && (!applicant || /서식|양식/.test(target))) return undefined;
 
-  const { check: yearsCheck, ...eligibility } = parseYears(condition("업력"), target);
+  const { check: yearsCheck, ...eligibility } = parseYears(condition("업력"), applicant);
   const { check: ageCheck, ...age } = parseAge(condition("창업자 연령"));
   const regionText = condition("지역");
   const { known, ...region } = parseRegion(program.region, [regionText ?? "", title, target]);
@@ -169,7 +174,7 @@ export function toOpenNotice(program: SupportProgram, detail: Pick<SupportProgra
         : undefined;
   const check = regionCheck ?? yearsCheck ?? ageCheck;
   const deadline = parseDeadlineKst(program.deadline, program.deadlineDateOnly);
-  const fields = parseFields(program.businessFields, condition("지원 대상") ?? "");
+  const fields = parseFields(program.businessFields, target);
   const agency = program.organizingAgency?.trim();
   const source = supportProgramSourceLabel(program.source);
   const amount = program.supportAmount?.trim();
@@ -181,7 +186,7 @@ export function toOpenNotice(program: SupportProgram, detail: Pick<SupportProgra
     ...(source && { source }),
     ...(type && { type }),
     ...(amount && amount !== "-" && { amount }),
-    ...(target && { target }),
+    ...(applicant && { target: applicant }),
     ...(deadline && { closesAt: deadline.epochMs }),
     closing: deadline ? closingDate(program, deadline.epochMs) : (program.applicationPeriodLabel ?? "마감일 미정"),
     ...(deadline?.timeLabel && { closingTime: deadline.timeLabel }),

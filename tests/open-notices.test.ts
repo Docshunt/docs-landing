@@ -44,6 +44,10 @@ test("업력 문구를 비교할 수 있는 값으로 바꾼다", () => {
   assert.deepEqual(parseYears("창업 7년 이내(2019.12.30.~2026.12.30. 창업)", ""), { pre: false, biz: true, maxYears: 7 });
   const history = "물기술 관련 사업 이력 7년 이상";
   assert.deepEqual(parseYears(history, ""), { pre: false, biz: true, minYears: 7, check: `업력(${history})` });
+  assert.equal(parseYears("예비창업자 또는 사업 이력 3년 이상", "").pre, true);
+  assert.equal(parseYears("창업 3년 미만 또는 사업 이력 7년 이상", "").minYears, undefined);
+  assert.equal(parseYears("예비창업자(사업자등록이 없는 자 또는 초기창업자)", "").biz, true);
+  assert.equal(parseYears("예비창업자 및 초기창업자", "사업자등록이 없는 예비창업자").biz, null);
   assert.equal(parseYears("자금별 상이: 7년 미만·7년 이상 등", "중소기업").check, "업력(자금별 상이: 7년 미만·7년 이상 등)");
 });
 
@@ -63,6 +67,8 @@ test("업력이 없으면 지원 대상 문구로 예비창업자 여부를 가�
   assert.equal(parseYears(undefined, "산업소재 연구자").pre, null);
   assert.deepEqual(parseYears(undefined, "예비창업팀(사업자등록이 없는 예비창업자)"), { pre: true, biz: false });
   assert.deepEqual(parseYears(undefined, "사업자등록이 없는 예비창업자 또는 창업 3년 이내 창업자"), { pre: true, biz: true });
+  assert.deepEqual(parseYears(undefined, "사업자등록이 없는 예비창업자 및 초기창업자"), { pre: true, biz: true });
+  assert.deepEqual(parseYears(undefined, "사업자 미등록 예비창업자, 기창업자"), { pre: true, biz: true });
   assert.deepEqual(parseYears(undefined, "사업자 미등록 예비창업자 또는 7년 미만 기업"), { pre: true, biz: true });
   assert.equal(parseYears(undefined, "여행사 또는 예비창업자").pre, true);
 });
@@ -71,6 +77,9 @@ test("지원 대상이 비어 있으면 컨소시엄·자격 조건만 대신 �
   const consortium = withConditions({ "컨소시엄 구성": "같은 권역의 중소기업 2개사 이상. 권역 내 부품 제조기업" });
   assert.equal(consortium?.pre, false);
   assert.equal(consortium?.fields, undefined);
+  // 기관이 참여하는 컨소시엄이라고 기관 전용 공고는 아니고, 그 문구의 지역도 신청 지역이 아니다.
+  const research = withConditions({ "컨소시엄 구성": "강원 소재 대학 또는 연구기관 참여" }, { region: "-" });
+  assert.deepEqual(research?.regions, []);
   assert.equal(withConditions({ "제외 업종": "공해 유발 업체 제외" })?.pre, null);
   assert.equal(withConditions({ "지원 대상": "예비창업자", 컨소시엄: "참여기업 1곳" })?.pre, true);
 });
@@ -99,11 +108,13 @@ test("신청서 양식만 올려 둔 항목은 뺀다", () => {
 });
 
 test("연도 표기와 문장 부호만 다른 제목은 같은 공고로, 회차나 지역이 다르면 다른 공고로 본다", () => {
-  const key = (title: string, regions: string[] = []) => sameNoticeKey({ title, regions });
+  const key = (title: string, regions: string[] = [], districts: string[] = []) => sameNoticeKey({ title, regions, districts });
   assert.equal(key("2027년도 『신제품 인증(특례)』 모집 공고"), key("2027년 신제품 인증(특례) 모집 공고"));
   assert.notEqual(key("2027년 신제품 인증(1차)"), key("2027년 신제품 인증(2차)"));
   assert.notEqual(key("2027년 신제품 인증 Ⅰ유형"), key("2027년 신제품 인증 Ⅱ유형"));
+  assert.notEqual(key("2027년 日本 진출 지원"), key("2027년 中國 진출 지원"));
   assert.notEqual(key("입주기업 모집 공고", ["서울"]), key("입주기업 모집 공고", ["부산"]));
+  assert.notEqual(key("입주기업 모집 공고", ["서울"], ["동작구"]), key("입주기업 모집 공고", ["서울"], ["마포구"]));
 });
 
 test("나이 문구는 확실할 때만 값으로 바꾼다", () => {
