@@ -42,7 +42,7 @@ export function GuidePageTemplate({ guide }: { guide: GuidePage }) {
               </section>
             ) : null}
             {guide.summary && <GuideTable table={guide.summary} />}
-            {!guide.hideTopCta ? <GuideTopCta campaign={guide.slug} button={guide.startButton} /> : null}
+            {!guide.hideTopCta ? <GuideTopCta campaign={guide.slug} button={guide.startButton} link={guide.topLink} /> : null}
             <GuideBlockList blocks={guide.lead.map((text) => ({ type: "paragraph", text }))} keyPrefix="lead" campaign={guide.slug} />
             {guide.sections.map((section) => (
               <GuideSection key={section.id} section={section} campaign={guide.slug} />
