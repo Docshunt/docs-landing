@@ -40,16 +40,27 @@ test("만들어진 HTML과 RSC 자료에 도메인 없는 앱 주소가 없다",
   assert.deepEqual(left, []);
 });
 
-test("첫 표 아래 버튼은 topLink가 있는 안내에서만 우리 사이트 페이지로 가고, 나머지는 앱으로 간다", async () => {
+test("첫 표 아래 버튼은 topLink가 있는 안내에서만 우리 사이트 페이지로 가고, 앱으로 가는 작은 링크를 함께 둔다", async () => {
   const { STATIC_SITEMAP_URLS } = await import("../../src/seo/sitemap-xml.ts");
-  for (const { slug, topLink, hideTopCta } of GUIDE_PAGES) {
+  for (const { slug, topLink, hideTopCta, startButton } of GUIDE_PAGES) {
     const html = await readFile(path.join(builtApp, "guides", `${slug}.html`), "utf8");
-    const [, href, label] = html.match(/<p class="guide-top-cta"><a\b[^>]* href="([^"]+)"[^>]*>([^<]+)</) ?? [];
+    const linkIn = (name) => html.match(new RegExp(`<p class="${name}"><a\\b[^>]* href="([^"]+)"[^>]*>([^<]+)<`))?.slice(1) ?? [];
+    const [href, label] = linkIn("guide-top-cta");
+    const [startHref, startLabel] = linkIn("guide-top-start");
+    assert.equal(startLabel, hideTopCta ? undefined : topLink?.startLabel, slug);
     if (hideTopCta) assert.equal(href, undefined, slug);
     else if (topLink) {
       assert.deepEqual([href, label], [topLink.href, topLink.label], slug);
-      const exists = STATIC_SITEMAP_URLS.some(({ loc }) => loc === topLink.href);
-      assert.ok(exists, `${slug}: 없는 페이지 ${topLink.href}`);
+      const [topPath] = topLink.href.split("#");
+      assert.ok(
+        STATIC_SITEMAP_URLS.some(({ loc }) => loc === topPath),
+        `${slug}: 없는 페이지 ${topPath}`,
+      );
+      const start = new URL(APP_URL + (startButton?.path ?? "/business-plan"));
+      start.searchParams.set("utm_source", "guide");
+      start.searchParams.set("utm_medium", "owned");
+      start.searchParams.set("utm_campaign", slug);
+      assert.equal(startHref.replaceAll("&amp;", "&"), start.toString(), slug);
     } else assert.ok(href?.startsWith(`${APP_URL}/`), `${slug}: ${href}`);
   }
 });
