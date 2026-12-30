@@ -111,7 +111,7 @@ export const post146 = {
 
   <h2>3단계. 개인사업자라면 간이과세자 vs 일반과세자</h2>
   <p>법인사업자는 간이과세자가 될 수 없어 모두 일반과세자로 등록됩니다. 개인사업자를 골랐다면 <strong>간이과세자</strong>와 <strong>일반과세자</strong> 중 하나를 선택해야 합니다.</p>
-  <p>기본적으로는 부가세 부담이 적은 <strong>간이과세자</strong>가 유리합니다. <a href="${VAT_ACT_URL}" target="_blank" rel="noopener noreferrer">부가가치세법</a>과 <a href="${VAT_DECREE_ARTICLE109_URL}" target="_blank" rel="noopener noreferrer">시행령 제109조</a>에 따라 직전 연도 공급대가(부가세 포함 매출)가 <strong>1억 400만 원 미만</strong>이면 간이과세 대상이며(부동산임대업·과세유흥장소 등 일부 업종은 4,800만 원 미만), 연 매출 <strong>4,800만 원 미만</strong>이면 부가세 납부 의무가 면제됩니다. <em>단, 매출이 0원이어도 신고 자체는 반드시 해야 합니다.</em></p>
+  <p>기본적으로는 부가세 부담이 적은 <strong>간이과세자</strong>가 유리합니다. <a href="${VAT_ACT_URL}" target="_blank" rel="noopener noreferrer">부가가치세법</a>과 <a href="${VAT_DECREE_ARTICLE109_URL}" target="_blank" rel="noopener noreferrer">시행령 제109조</a>에 따라 기존 사업자는 직전 연도 공급대가(부가세 포함 매출)가 <strong>1억 400만 원 미만</strong>이면 간이과세 대상이고(부동산임대업·과세유흥장소 등 일부 업종은 4,800만 원 미만), <strong>신규 개인사업자는 사업 개시 연도의 예상 공급대가가 기준(1억 400만 원) 미만일 것으로 예상될 때 등록 시 간이과세 적용을 신고합니다.</strong> 첫해 예상 매출이 기준 이상이면 처음부터 일반과세자로 등록합니다. 간이과세자라도 연 매출 <strong>4,800만 원 미만</strong>이면 부가세 납부 의무가 면제되지만, <em>매출이 0원이어도 신고 자체는 반드시 해야 합니다.</em></p>
   <p><strong>하지만 아래 3가지 중 하나라도 해당하면 처음부터 일반과세자로 내세요.</strong></p>
   <ol>
     <li><strong>기업 거래가 많고, 시작하자마자 세금계산서를 끊어야 하는 경우:</strong> 가장 많이 하는 실수입니다. 연 매출 4,800만 원 이상인 기존 간이과세자는 세금계산서를 발급할 수 있지만, <strong>새로 등록한 신규 간이과세자는 사업 개시일부터 다음 해 6월 30일까지 세금계산서 대신 영수증만 발급할 수 있습니다.</strong> 기업 거래처가 세금계산서를 요구하면 거래가 막힐 수 있습니다.</li>
