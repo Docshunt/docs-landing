@@ -123,8 +123,8 @@ For every blog post change:
 - Every post must be reachable through a crawlable `<a href>` from blog pagination or a contextual internal link.
 - Time-sensitive verification sources shown on the page must match JSON-LD `citation`.
 
-- Title length: 30–60 characters when natural; over 60 fails the copy check.
-- Description length: aim for 100–150 characters; under 70 or over 160 fails the copy check.
+- Title length: up to 60 characters (short, natural titles are welcome; over 60 fails the copy check).
+- Description length: 70–160 characters (under 70 or over 160 fails the copy check).
 
 Run:
 
@@ -148,7 +148,7 @@ node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 - For source-led posts, build a complete argument rather than a short source summary: show the source case's sequence and limitation, connect it to Korean evidence, include one worked example, and state when the advice does not apply. One overseas anchor plus one or two supporting sources is enough.
 - Include a practical next step or Docshunt CTA when appropriate.
 - Do not invent policy dates, program names, funding amounts, or eligibility rules. Verify current facts before writing time-sensitive public guidance.
-- Cite source links in body copy when referring to external programs or public notices.
+- Keep body copy uncluttered: collect official program and law links in the bottom `참고자료` section aligned with `verification.sources`, and avoid scattering unnecessary mid-article links that pull readers away from the flow.
 - For time-sensitive support-program posts, state the verification date, distinguish confirmed notice facts from prior-year references and Docshunt guidance, and remind readers to check the final official notice.
 - After a notice closes, prefix the description with `[지난 공고]`, add a `지난 공고 안내` note box at the top of the body, and replace any cover that still says the notice is open. Follow the legacy rewrite steps in `.agents/skills/docshunt-blog-editor/SKILL.md`.
 - Check numerical or deadline claims in the title, description, body, CTA, and image pixels together. Do not leave a corrected claim in an old cover image.
