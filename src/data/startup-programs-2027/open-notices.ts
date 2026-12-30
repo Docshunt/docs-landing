@@ -135,9 +135,13 @@ function grantOf({ amount, type }: OpenNotice) {
   return grant > MAX_GRANT ? 0 : grant;
 }
 
-/** 맞는 공고의 지원금을 모두 더한 "142억원". 부풀리지 않게 억 아래는 버린다. 금액이 적힌 공고가 없으면 빈 글자 */
-export function grantTotalLabel(matches: readonly MatchedNotice[]) {
-  const total = Math.floor(matches.reduce((sum, { notice }) => sum + grantOf(notice), 0));
+/**
+ * 맞는 공고의 지원금을 모두 더한 "142억원". 부풀리지 않게 억 아래는 버린다. 금액이 적힌 공고가 없으면 빈 글자.
+ * 예비창업자가 신청할 수 있는지 아직 모르는 공고는 예비창업자의 합계에 넣지 않는다.
+ */
+export function grantTotalLabel(matches: readonly MatchedNotice[], stage: Conditions["stage"]) {
+  const counted = matches.filter(({ notice }) => stage !== "pre" || notice.pre);
+  const total = Math.floor(counted.reduce((sum, { notice }) => sum + grantOf(notice), 0));
   if (total === 0) return "";
   return total >= 10_000 ? `${Math.floor(total / 10_000).toLocaleString("ko-KR")}억원` : `${total.toLocaleString("ko-KR")}만원`;
 }

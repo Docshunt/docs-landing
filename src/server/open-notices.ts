@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 
 import type { OpenNotice } from "@/data/startup-programs-2027/open-notices";
 import { APP_URL } from "@/seo/metadata";
-import { toOpenNotice } from "./open-notices-model";
+import { sameNoticeKey, toOpenNotice } from "./open-notices-model";
 import snapshot from "./open-notices-snapshot.json";
 import { fetchAllSupportPrograms, fetchSupportProgramDetail, supportProgramId, type SupportProgram } from "./support-programs";
 
@@ -57,6 +57,6 @@ export async function getOpenNotices(): Promise<OpenNotice[]> {
   void fillDetails(programs.map(supportProgramId));
   const notices = programs.flatMap((program) => toOpenNotice(program, details.get(supportProgramId(program))?.program) ?? []);
   // 같은 공고가 두 번 수집되기도 한다. 목록이 최신순이라 먼저 나온 것을 남긴다.
-  const titles = new Set<string>();
-  return notices.filter(({ title }) => !titles.has(title) && titles.add(title));
+  const keys = new Set<string>();
+  return notices.filter((notice) => !keys.has(sameNoticeKey(notice)) && keys.add(sameNoticeKey(notice)));
 }
