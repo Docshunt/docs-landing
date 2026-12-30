@@ -50,7 +50,7 @@ export function SupportMatch({ initialConditions, notices, now: nowMs }: Support
         matches: openMatches,
         count: openMatches.length,
         groups: groupByClosing(openMatches, now),
-        grant: grantTotalLabel(openMatches),
+        grant: grantTotalLabel(openMatches, conditions.stage),
       },
       report: buildReport(upcoming, conditions, now),
       upcomingCount: matchPrograms(upcoming, conditions).length,
