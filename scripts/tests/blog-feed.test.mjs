@@ -8,12 +8,15 @@ const { GET: getLlms } = await import("../../src/app/(crawler)/(ai)/llms.txt/rou
 const { GET: getAi } = await import("../../src/app/(crawler)/(ai)/ai.txt/route.ts");
 const { GET } = await import("../../src/app/(crawler)/(blog)/feed.xml/route.ts");
 const { FULL_CONTENT_SLUGS, feedContentHtml } = await import("../../src/seo/blog-feed.ts");
+const { guideContentHtml } = await import("../../src/seo/guide-feed.ts");
 const { BLOG_POSTS } = await import("../../src/data/docshunt-blogs.ts");
 const { GUIDE_PAGES } = await import("../../src/data/guides/index.ts");
 const { CURATED_TOPIC_GUIDES, topicGuidesFor } = await import("../../src/data/curated-topic-guides.ts");
 const { GUIDE_NAV } = await import("../../src/data/guides/nav.ts");
 
-const MAX_FEED_BYTES = 600_000;
+// 네이버 서치어드바이저는 10MB 이상인 RSS를 받지 않는다(https://searchadvisor.naver.com/guide/request-feed).
+// 그 한도보다 훨씬 낮게 두어 본문이 갑자기 불어나면 알아챈다.
+const MAX_FEED_BYTES = 1_000_000;
 
 function items(xml) {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => ({
@@ -38,7 +41,7 @@ function assertWellFormedXml(xml) {
   assert.doesNotMatch(markup.replace(/<[^<>]*>/g, ""), /[<>]/);
 }
 
-test("RSS 본문 전체를 핵심 글과 최근 글에 넣고, XML이 올바르며 크기를 잰다", async () => {
+test("RSS 본문 전체를 안내, 핵심 글, 최근 글에 넣고, XML이 올바르며 크기를 잰다", async () => {
   const xml = await (await GET(new Request("https://docshunt.ai/feed.xml"))).text();
   const feedItems = items(xml);
   const bytes = Buffer.byteLength(xml);
@@ -53,7 +56,7 @@ test("RSS 본문 전체를 핵심 글과 최근 글에 넣고, XML이 올바르�
   assert.equal(byLink.size, feedItems.length);
   for (const guide of GUIDE_PAGES) {
     const item = byLink.get(`https://docshunt.ai/guides/${guide.slug}`);
-    assert.ok(item && !item.content, `guide ${guide.slug} must be in the feed as a summary`);
+    assert.ok(item?.content, `missing full content for guide ${guide.slug}`);
   }
   assert.deepEqual(
     feedItems.map((item) => item.time),
@@ -70,6 +73,61 @@ test("RSS 본문 전체를 핵심 글과 최근 글에 넣고, XML이 올바르�
   for (const { content } of feedItems.filter((item) => item.content)) {
     assert.doesNotMatch(content, /<style|\sstyle=|dh-cta|app\.docshunt\.ai|\$\{/);
     for (const [, url] of content.matchAll(/\s(?:href|src)="([^"]*)"/g)) assert.match(url, /^https:\/\/docshunt\.ai\//);
+  }
+});
+
+const tablesIn = (guide) =>
+  [
+    guide.summary,
+    ...guide.sections.flatMap(({ blocks }) => blocks.flatMap((block) => (block.type === "filledForm" ? block.content : [block]))),
+  ].filter((block) => block?.type === "table");
+
+test("안내 본문의 표, 질문과 답, 링크가 빠지거나 깨지지 않는다", () => {
+  for (const guide of GUIDE_PAGES) {
+    const html = guideContentHtml(guide);
+    assertWellFormedXml(html);
+    assert.doesNotMatch(html, /\]\(|undefined|\[object/, guide.slug);
+
+    const tables = [...html.matchAll(/<table>.*?<\/table>/g)].map(([table]) => table);
+    const expected = tablesIn(guide);
+    assert.equal(tables.length, expected.length, guide.slug);
+    expected.forEach(({ rows, columns, caption }, index) => {
+      const cells = tables[index].match(/<t[hd][ >]/g).length;
+      assert.equal(cells, columns.length + rows.flat().length, `${guide.slug}: ${caption}`);
+    });
+    const faq = html.split('<h2 id="faq">')[1].split("<h2")[0];
+    assert.equal(faq.match(/<h3>/g).length, guide.faqs.length, guide.slug);
+
+    // 같은 쪽 안의 #주소는 그 제목이 본문에 있어야 한다.
+    const page = `https://docshunt.ai/guides/${guide.slug}`;
+    for (const [, id] of feedContentHtml(html, "https://docshunt.ai", page).matchAll(new RegExp(`href="${page}#([^"]+)"`, "g")))
+      assert.ok(html.includes(`<h2 id="${id}">`), `${page}#${id}`);
+  }
+});
+
+test("마감 때 바뀌는 상태 문구는 마감 뒤에만 싣는다", () => {
+  const at = "2027-01-15T17:00:00+09:00";
+  const deadline = Date.parse(at);
+  const open = { title: "시험용 마감 전 제목", text: "시험용 마감 전 문구", checkedAt: "2026-12-29" };
+  const after = { at, title: "시험용 R&D 마감 뒤 제목", text: "시험용 마감 뒤 문구" };
+  const testWords = (status, now) => guideContentHtml({ ...GUIDE_PAGES[0], status }, now).match(/시험용 [^<]*/g);
+
+  assert.equal(testWords({ ...open, after }, deadline - 1), null);
+  assert.deepEqual(testWords({ ...open, after }, deadline), ["시험용 R&amp;D 마감 뒤 제목", "시험용 마감 뒤 문구 "]);
+  assert.deepEqual(testWords(open, deadline), ["시험용 마감 전 제목", "시험용 마감 전 문구 "]);
+});
+
+test("앱 양식 버튼과 그 설명은 싣지 않는다", () => {
+  const unescape = (html) => html.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  for (const guide of GUIDE_PAGES) {
+    const html = unescape(guideContentHtml(guide));
+    const buttons = guide.sections
+      .flatMap((section) => section.blocks)
+      .flatMap((block) => {
+        if (block.type === "formLinks") return [block.text, ...block.links.map(({ label }) => label)];
+        return block.type === "trackCards" ? block.cards.flatMap(({ attachmentLinkLabel }) => attachmentLinkLabel ?? []) : [];
+      });
+    for (const words of [guide.ctaText, ...buttons]) assert.ok(!html.includes(words), `${guide.slug}: ${words}`);
   }
 });
 
