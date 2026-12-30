@@ -4,6 +4,7 @@ import type { BlogPost } from "./types";
 
 const MODOO2_RECRUIT_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148970279";
 const MODOO2_ROUND1_URL = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156785521";
+const ROUND2_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070586&cbIdx=310";
 
 const NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066642&cbIdx=310";
 const FAQ_URL = "https://ec.jnu.ac.kr/bbs/ec/237/835571/download.do";
@@ -77,7 +78,7 @@ export const post48 = {
   <p>신청서에는 화려한 직함보다 실제로 누가 무엇을 맡을지 쓰는 편이 읽기 쉽습니다. “공동창업자 3명”보다 “신청자는 고객 인터뷰와 사업 운영, 팀원 A는 시제품 개발, 팀원 B는 디자인 테스트를 맡는다”가 구체적입니다.</p>
 
   <h2>다음 모집에서는 네 항목을 다시 확인하세요</h2>
-  <p>2차 모집에서는 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">이종창업을 원하는 기창업자의 참여 자격이 업력 3년 이내에서 7년 이내로 넓어졌고</a>, 전체 선발 인원의 80% 이상을 예비창업자로 뽑는다고 안내됐습니다. 팀원 입력 방식, 직장인 제한, 선정 이후 의무가 1기와 같은지는 해당 회차 공고를 기준으로 판단하세요.</p>
+  <p>2차 모집에서는 <a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">이종창업을 원하는 기창업자의 참여 자격이 업력 3년 이내에서 7년 이내로 넓어졌고</a>, 전체 선발 인원의 80% 내외를 예비창업자로 뽑는다고 <a href="${ROUND2_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2차 모집공고</a>에 안내됐습니다. 팀원 입력 방식, 직장인 제한, 선정 이후 의무가 1기와 같은지는 해당 회차 공고를 기준으로 판단하세요.</p>
   <p>직장인이나 팀이라는 이유만으로 먼저 포기할 필요는 없습니다. 다만 신청할 수 있다는 것과 선정 이후 프로그램을 실제로 수행할 수 있다는 것은 별개의 문제입니다.</p>
 
   <div class="dh-cta">

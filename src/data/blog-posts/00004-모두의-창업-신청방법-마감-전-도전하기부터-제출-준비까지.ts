@@ -8,6 +8,7 @@ const FIRST_NOTICE_PDF_URL =
 const MODOO2_RECRUIT_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148970279";
 const MODOO2_ROUND1_URL = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156785521";
 const MSS_NOTICE_LIST_URL = "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310";
+const ROUND2_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070586&cbIdx=310";
 const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post04 = {
@@ -31,13 +32,14 @@ export const post04 = {
   modifiedDate: "2026.12.30",
   verification: {
     date: "2026.12.30",
-    note: "신청 절차(플랫폼 회원가입과 본인인증, 트랙 하나 선택, '도전하기'에서 도전신청서 직접 입력, 이미지·숏폼 선택 제출, 운영기관 선택, 알림톡과 홈페이지 접수 확인, 마감 전 수정 재제출)와 트랙별 신청 자격은 2026년 11월 23일 중소벤처기업부 「모두의 창업 프로젝트」 통합 모집공고(제2026-208호) 첨부 PDF 원문으로 확인했습니다. 2차 모집 기간과 바뀐 점은 2026년 8월 19일 정책브리핑 기사로, 2차 신청 인원과 1라운드 선발 결과는 2026년 10월 16일 중소벤처기업부 보도자료로 확인했습니다. 2026년 12월 30일 중소벤처기업부 사업공고 목록에 새 모두의 창업 참여자 모집공고는 없었습니다. 다음 모집공고가 2027년 2월 또는 3월 예정이라는 것은 2027년 창업지원사업 통합공고(제2026-693호) 5쪽에서 같은 날 확인했습니다. 1기 작성 화면의 단계 이름은 2026년 5월 이 글을 처음 쓸 때 기록한 화면 기준이며, 다음 모집에서는 바뀔 수 있습니다. 이 글은 2026년 5월 12일 1기 신청 안내로 처음 쓰고 11월 23일 다음 모집 준비용 신청 절차 가이드로 다시 썼으며, 12월 30일 다음 모집 시기를 고쳤습니다.",
+    note: "신청 절차(플랫폼 회원가입과 본인인증, 트랙 하나 선택, '도전하기'에서 도전신청서 직접 입력, 이미지·숏폼 선택 제출, 운영기관 선택, 알림톡과 홈페이지 접수 확인, 마감 전 수정 재제출)와 트랙별 신청 자격은 2026년 11월 23일 중소벤처기업부 「모두의 창업 프로젝트」 통합 모집공고(제2026-208호) 첨부 PDF 원문으로 확인했습니다. 2차 모집 기간과 바뀐 점은 2026년 8월 19일 정책브리핑 기사로, 2차 신청 인원과 1라운드 선발 결과는 2026년 10월 16일 중소벤처기업부 보도자료로 확인했습니다. 예비창업자 80% 내외 선정 비율은 2차 통합 모집공고(제2026-511호) 2쪽에서 확인했습니다. 2026년 12월 30일 중소벤처기업부 사업공고 목록에 새 모두의 창업 참여자 모집공고는 없었습니다. 다음 모집공고가 2027년 2월 또는 3월 예정이라는 것은 2027년 창업지원사업 통합공고(제2026-693호) 5쪽에서 같은 날 확인했습니다. 1기 작성 화면의 단계 이름은 2026년 5월 이 글을 처음 쓸 때 기록한 화면 기준이며, 다음 모집에서는 바뀔 수 있습니다. 이 글은 2026년 5월 12일 1기 신청 안내로 처음 쓰고 11월 23일 다음 모집 준비용 신청 절차 가이드로 다시 썼으며, 12월 30일 다음 모집 시기를 고쳤습니다.",
     sources: [
       { label: "중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고(제2026-208호)", url: FIRST_NOTICE_URL },
       { label: "중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고 첨부 PDF", url: FIRST_NOTICE_PDF_URL },
       { label: "대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집", url: MODOO2_RECRUIT_URL },
       { label: "중소벤처기업부, 2차 '모두의 창업' 1라운드 진출자 선발", url: MODOO2_ROUND1_URL },
       { label: "중소벤처기업부, 사업공고 목록", url: MSS_NOTICE_LIST_URL },
+      { label: "중소벤처기업부, 2026년 모두의 창업 2차 통합 모집공고(제2026-511호)", url: ROUND2_NOTICE_URL },
       { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
@@ -178,7 +180,7 @@ export const post04 = {
       <tr>
         <td>다른 업종으로 창업하려는 기창업자</td>
         <td>업력 3년 이내</td>
-        <td>업력 7년 이내, 단 전체 선발의 80% 이상은 예비창업자</td>
+        <td>업력 7년 이내, 단 전체 선발의 80% 내외는 예비창업자(<a href="${ROUND2_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2차 모집공고</a>)</td>
       </tr>
       <tr>
         <td>도전신청서</td>
@@ -223,6 +225,7 @@ export const post04 = {
       <li><a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집 (2026.8.19, 2026.12.30 확인)</a></li>
       <li><a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2차 '모두의 창업' 1라운드 진출자 선발 (2026.10.16, 2026.12.30 확인)</a></li>
       <li><a href="${MSS_NOTICE_LIST_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 사업공고 목록 (2026.12.30 확인)</a></li>
+      <li><a href="${ROUND2_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2026년 모두의 창업 2차 통합 모집공고(제2026-511호) 2~3쪽 (2026.12.30 확인)</a></li>
       <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) 5쪽 (2026.12.24, 2026.12.30 확인)</a></li>
     </ul>
   </section>
