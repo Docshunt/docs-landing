@@ -107,8 +107,7 @@ Keep title rules minimal so headlines sound like a real founder speaking, not an
 - Use the main keyword naturally in the title, opening, and meta description.
 - Write for the searcher's question, not a target keyword count.
 - Keep the description within 70–160 Korean characters and state the problem, intended reader, and practical outcome concisely.
-- Link factual claims about dates, money, eligibility, organizations, or performance to the exact primary source.
-- Put the source list at the bottom and keep `verification.sources` aligned with visible citations.
+- Keep body paragraphs clean and readable: collect official source links in the bottom `참고자료` section and keep `verification.sources` aligned with them, rather than scattering distracting inline links through every paragraph.
 - Mark fabricated teaching examples as hypothetical and never mix them with product claims.
 - Mention DocsHunt only after the useful part, with exactly one primary CTA. A Free account can draft one notice form and read its opening; full view, AI editing, and HWPX need Pro.
 
