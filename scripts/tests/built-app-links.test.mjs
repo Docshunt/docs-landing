@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import { register } from "node:module";
 import path from "node:path";
 import test from "node:test";
@@ -11,6 +11,7 @@ const builtApp = process.env.BUILT_APP_DIR ?? ".next/server/app";
 
 register("./src-alias-loader.mjs", import.meta.url);
 const { GUIDE_PAGES } = await import("../../src/data/guides/index.ts");
+const { guideContentHtml } = await import("../../src/seo/guide-feed.ts");
 const { APP_URL } = await import("../../src/seo/metadata.ts");
 
 // 앱에만 있는 주소가 도메인 없이 따옴표 안에 남은 곳. 검색 로봇이 docshunt.ai 주소로 읽어 404를 만난다.
@@ -74,4 +75,58 @@ test("안내의 기본 버튼, 양식 링크, 트랙 카드는 앱 주소와 유
     }
   }
   assert.ok(checked > 0);
+});
+
+// 태그 사이의 글 조각. React가 글 사이에 넣는 주석은 글을 나누지 않는다.
+const textParts = (html) =>
+  html
+    .replace(/<script\b[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, "")
+    .split(/<[^>]+>/)
+    .map((part) =>
+      part
+        .replace(/&quot;/g, '"')
+        .replace(/&#x27;/g, "'")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&")
+        .trim(),
+    )
+    .filter(Boolean);
+
+test("안내의 RSS 본문이 화면의 글과 같고, 빠진 글은 앱 버튼과 마감 전 상태 문구뿐이다", async () => {
+  for (const guide of GUIDE_PAGES) {
+    const file = path.join(builtApp, "guides", `${guide.slug}.html`);
+    const page = await readFile(file, "utf8");
+    // 마감 문구는 화면을 만든 때를 기준으로 견준다.
+    const { mtimeMs } = await stat(file);
+    const article = page.match(/<div class="dh-seo-post guide-content">[\s\S]*<\/article>/)[0].replace(/<nav\b[\s\S]*?<\/nav>/, "");
+    // "·"는 RSS에서 나란히 놓인 링크를 나누는 표시고, 마지막 문단은 RSS에만 있는 안내다.
+    const parts = (html) => textParts(html).filter((part) => part !== "·");
+    const feed = parts(guideContentHtml(guide, mtimeMs).replace(/<p>공고 원문 링크는 .*?<\/p>$/, ""));
+
+    const { status } = guide;
+    const canBeMissing = new Set([
+      ...(status.after ? [status.title, status.text, status.after.title, status.after.text, `마지막 확인 ${status.checkedAt}`] : []),
+      guide.startButton?.label ?? "기본 사업계획서 시작하기",
+      guide.ctaText,
+      guide.ctaNote,
+      "이 양식으로 초안 만들기",
+      ...guide.sections
+        .flatMap((section) => section.blocks)
+        .flatMap((block) => {
+          if (block.type === "formLinks") return [block.text, ...block.links.map(({ label }) => label)];
+          if (block.type === "trackCards") return [block.pcNote, ...block.cards.map((card) => card.attachmentLinkLabel)];
+          return block.type === "filledForm" && block.formLink ? [block.formLink.label, `(${block.formLink.note})`] : [];
+        }),
+    ]);
+
+    let next = 0;
+    const missing = [];
+    for (const part of parts(article)) {
+      if (part === feed[next]) next += 1;
+      else if (!canBeMissing.has(part)) missing.push(part);
+    }
+    assert.deepEqual(missing, [], `${guide.slug}: RSS에 없는 화면 글`);
+    assert.equal(next, feed.length, `${guide.slug}: 화면에 없는 RSS 글 "${feed[next]}"`);
+  }
 });

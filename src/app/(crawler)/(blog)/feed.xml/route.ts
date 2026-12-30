@@ -1,6 +1,7 @@
 import { BLOG_POSTS } from "@/data/docshunt-blogs";
 import { GUIDE_PAGES, guidePath } from "@/data/guides";
 import { feedContentHtml, feedPosts } from "@/seo/blog-feed";
+import { guideContentHtml } from "@/seo/guide-feed";
 import { BLOG_LIST_DESCRIPTION, dateToIso } from "@/seo/metadata";
 import { requestOrigin, absoluteOriginUrl } from "@/seo/request-origin";
 import { escapeXml } from "@/seo/sitemap-xml";
@@ -34,7 +35,7 @@ export function GET(request: Request) {
   const items = [
     ...GUIDE_PAGES.map((guide) => ({
       date: guide.dateModified,
-      xml: item(guide.heading, url(guidePath(guide.slug)), guide.dateModified, guide.description),
+      xml: item(guide.heading, url(guidePath(guide.slug)), guide.dateModified, guide.description, guideContentHtml(guide)),
     })),
     ...feedPosts().map(({ post, html }) => ({
       date: post.date,
