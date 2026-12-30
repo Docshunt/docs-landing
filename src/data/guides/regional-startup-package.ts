@@ -38,7 +38,7 @@ export const regionalStartupPackageGuide: GuidePage = {
     rows: [
       [
         "창업도시",
-        "지금 4곳. 1월에 6곳 추가 예정. 공모 대상 시·도는 강원, 경남, 경북, 부산, 세종, 전남, 전북, 제주, 충남, 충북. 부산과 세종 말고는 그 안에서 정한 도시만 해당",
+        "지금 4곳. 1월에 6곳 추가 예정 [후보\u00a0지역](/guides/regional-startup-package#before-notice)",
         "광주(나주 포함)·대구·대전·울산",
       ],
       ["언제", "2월 공고 예정. 접수 기간 미정", "6월 22일 ~ 7월 7일 15시 (K-Startup)"],
@@ -50,12 +50,7 @@ export const regionalStartupPackageGuide: GuidePage = {
       [
         "얼마",
         "미정. 2월 공고에서 확인 [자세히\u00a0보기](/guides/regional-startup-package#money)",
-        "일반 최대 2억 5,000만 원, 신산업 최대 4억 원. 자부담은 총사업비의 30% 이상",
-      ],
-      [
-        "지금 할 일",
-        "1월에 우리 지역이 뽑히는지 보고, [공고 전 준비](/guides/regional-startup-package#before-notice) 시작",
-        "[2026년 양식 구조](/guides/regional-startup-package#form)를 보고 미리 써 보기",
+        "일반 2억 5,000만 원, 신산업 4억 원까지. 자부담은 총사업비의 30% 이상",
       ],
     ],
   },
@@ -339,6 +334,10 @@ export const regionalStartupPackageGuide: GuidePage = {
       heading: "공고 전에 할 일",
       blocks: [
         {
+          type: "paragraph",
+          text: "중소벤처기업부는 충북, 충남, 세종, 경북, 부산, 경남, 전남(이미 창업도시인 광주 5개 구와 나주는 제외), 강원, 전북, 제주 가운데 6곳을 2027년 1월에 창업도시로 더 뽑을 계획입니다. 본사가 이 지역에 있다면 선정 결과를 먼저 확인하세요. 뽑히더라도 부산과 세종은 시 전체가, 다른 곳은 그 안에서 정한 대표·협력도시만 대상입니다. 네 도시와 새 창업도시 어디에도 해당하지 않고 옮길 계획도 없다면 [초기창업패키지](/guides/early-startup-package)나 [창업도약패키지](/guides/startup-leap-package)를 먼저 보세요.",
+        },
+        {
           type: "list",
           ordered: true,
           items: [
@@ -356,10 +355,6 @@ export const regionalStartupPackageGuide: GuidePage = {
         {
           type: "paragraph",
           text: "다른 창업 지원사업의 예산과 공고 순서는 [창업지원사업 통합공고 정리](/guides/startup-integrated-notice)에서 볼 수 있습니다. 도시, 자격, 제출서류는 2027년 공고에서 바뀔 수 있습니다.",
-        },
-        {
-          type: "paragraph",
-          text: "중소벤처기업부는 충북, 충남, 세종, 경북, 부산, 경남, 전남(이미 창업도시인 광주 5개 구와 나주는 제외), 강원, 전북, 제주 가운데 6곳을 2027년 1월에 창업도시로 더 뽑을 계획입니다. 본사가 이 지역에 있다면 선정 결과를 먼저 확인하세요. 뽑히더라도 부산과 세종은 시 전체가, 다른 곳은 그 안에서 정한 대표·협력도시만 대상입니다. 네 도시와 새 창업도시 어디에도 해당하지 않고 옮길 계획도 없다면 [초기창업패키지](/guides/early-startup-package)나 [창업도약패키지](/guides/startup-leap-package)를 먼저 보세요.",
         },
       ],
     },
