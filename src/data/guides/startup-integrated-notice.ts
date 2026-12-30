@@ -45,7 +45,7 @@ export const startupIntegratedNoticeGuide: GuidePage = {
   topLink: {
     href: "/match",
     label: "내 조건에 맞는 지원사업 찾기",
-    startLabel: "낼 사업을 정했다면 기본 사업계획서 바로 시작하기",
+    startLabel: "사업을 정했다면 기본 사업계획서 먼저 쓰기",
   },
   lead: [
     `중소벤처기업부가 [2027년 중앙부처 및 지방정부 창업지원사업 통합공고](${INTEGRATED_NOTICE_2027})를 냈습니다. 112개 기관의 521개 사업이 담겼고, 전체 사업예산은 4조 6,943억 원입니다. 이 가운데 새로 모집하는 공고예산은 3조 7,544억 원입니다.`,
