@@ -143,6 +143,7 @@ import { post142 } from "./00142-손익분기점-계산-사업계획서에-월-�
 import { post143 } from "./00143-시제품-제작-비용-지원금으로-내려면-업체-계약-전에-볼-것";
 import { post144 } from "./00144-2027년-5극3특-성장엔진-사업화-지원사업-신청요건-7개-권역-RFP-서식1-작성-가이드";
 import { post145 } from "./00145-폐업-후-재창업-재도전성공패키지와-초기창업패키지-중-어디에-낼까";
+import { post146 } from "./00146-2027년-사업자등록-언제-어떤-유형으로-내야-할까";
 import type { BlogCategory, CategorizedBlogPost } from "./types";
 
 type BlogPostPlacement = {
@@ -153,6 +154,7 @@ type BlogPostPlacement = {
 };
 
 const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
+  "business-registration-2027-timing-and-type-guide": { category: "support-programs" },
   "restart-vs-early-startup-package": { category: "startup-programs" },
   "5geuk3teuk-growth-engine-2027": { category: "support-programs" },
   "prototype-cost-startup-grant": { category: "support-programs" },
@@ -337,6 +339,7 @@ const BLOG_POST_PLACEMENTS: Record<string, BlogPostPlacement> = {
 
 // Keep stable post IDs ordered here; the public list is sorted by publication date below.
 const BLOG_POST_SOURCE = [
+  post146,
   post145,
   post144,
   post143,
