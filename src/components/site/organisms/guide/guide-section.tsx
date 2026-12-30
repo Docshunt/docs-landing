@@ -108,7 +108,7 @@ export function GuideSection({ section, campaign }: { section: GuideSectionData;
 }
 
 const sectionLabels: Record<string, string> = {
-  "growth-fields": "신성장 4개 분야 공고·양식",
+  "growth-fields": "신성장 4개 분야 접수 마감",
   "plan-or-not": "사업계획서 제출 여부",
   order: "신청 월",
   choose: "사업 고르기",
