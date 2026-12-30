@@ -40,6 +40,20 @@ test("만들어진 HTML과 RSC 자료에 도메인 없는 앱 주소가 없다",
   assert.deepEqual(left, []);
 });
 
+test("첫 표 아래 버튼은 topLink가 있는 안내에서만 우리 사이트 페이지로 가고, 나머지는 앱으로 간다", async () => {
+  const { STATIC_SITEMAP_URLS } = await import("../../src/seo/sitemap-xml.ts");
+  for (const { slug, topLink, hideTopCta } of GUIDE_PAGES) {
+    const html = await readFile(path.join(builtApp, "guides", `${slug}.html`), "utf8");
+    const [, href, label] = html.match(/<p class="guide-top-cta"><a\b[^>]* href="([^"]+)"[^>]*>([^<]+)</) ?? [];
+    if (hideTopCta) assert.equal(href, undefined, slug);
+    else if (topLink) {
+      assert.deepEqual([href, label], [topLink.href, topLink.label], slug);
+      const exists = STATIC_SITEMAP_URLS.some(({ loc }) => loc === topLink.href);
+      assert.ok(exists, `${slug}: 없는 페이지 ${topLink.href}`);
+    } else assert.ok(href?.startsWith(`${APP_URL}/`), `${slug}: ${href}`);
+  }
+});
+
 test("안내의 기본 버튼, 양식 링크, 트랙 카드는 앱 주소와 유입 값을 그대로 담는다", async () => {
   let checked = 0;
   for (const guide of GUIDE_PAGES) {

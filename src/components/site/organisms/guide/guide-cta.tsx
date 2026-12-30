@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { GuideAppLink } from "@/components/site/molecules/guide/guide-app-link";
 
 import type { GuidePage } from "@/data/guides/types";
@@ -15,11 +17,19 @@ function GuideStartLink({ campaign, button = DEFAULT_START_BUTTON }: { campaign:
   );
 }
 
-/** 상태 상자 바로 아래 버튼 */
-export function GuideTopCta({ campaign, button }: { campaign: string; button: StartButton | undefined }) {
+type GuideTopCtaProps = { campaign: string; button: StartButton | undefined; link: GuidePage["topLink"] };
+
+/** 상태 상자 바로 아래 버튼. link가 있으면 앱 대신 우리 사이트 페이지로 보낸다. */
+export function GuideTopCta({ campaign, button, link }: GuideTopCtaProps) {
   return (
     <p className="guide-top-cta">
-      <GuideStartLink campaign={campaign} button={button} />
+      {link ? (
+        <Link className="dh-cta-button" href={link.href} prefetch={false}>
+          {link.label}
+        </Link>
+      ) : (
+        <GuideStartLink campaign={campaign} button={button} />
+      )}
     </p>
   );
 }

@@ -91,6 +91,8 @@ export type GuidePage = {
   };
   /** 시작 버튼의 앱 안 도착지("/business-plan")와 글자. 없으면 앱 기본 사업계획서 버튼을 쓴다. */
   startButton?: { path: `/${string}`; label: string };
+  /** 첫 표 바로 아래 버튼만 우리 사이트의 다른 페이지로 보낼 때 쓴다. 본문 끝 버튼은 startButton을 그대로 쓴다. */
+  topLink?: { href: `/${string}`; label: string };
   /** 상단 기본 시작 버튼을 숨기고 본문 트랙 카드 CTA로 집중할 때 true */
   hideTopCta?: boolean;
   /** 상태 상자 아래에 두는 3초 자가 분기 묶음 */
