@@ -26,7 +26,7 @@ function printUsage() {
     --hero-output <1200x750 jpg> \\
     --list-output <384x240 jpg> \\
     [--accent-line 2] [--accent #2f80ed] [--background-position center] \\
-    [--font-size 62] [--minimum-font-size 42]`);
+    [--font-size 86] [--minimum-font-size 52]`);
 }
 
 function escapeHtml(value) {
@@ -77,8 +77,8 @@ const listOutputInput = readArg("--list-output");
 const accentLine = Number(readArg("--accent-line", String(titleLines.length)));
 const accent = readArg("--accent", "#ffffff");
 const backgroundPosition = readArg("--background-position", "center");
-const fontSize = Number(readArg("--font-size", "62"));
-const minimumFontSize = Number(readArg("--minimum-font-size", "42"));
+const fontSize = Number(readArg("--font-size", "86"));
+const minimumFontSize = Number(readArg("--minimum-font-size", "52"));
 
 if (!backgroundInput || !heroOutputInput || !listOutputInput || !titleLines.length) {
   printUsage();
@@ -190,16 +190,16 @@ const html = `<!doctype html>
     .copy {
       position: absolute;
       z-index: 2;
-      left: 72px;
-      bottom: 62px;
-      width: 660px;
+      left: 64px;
+      bottom: 58px;
+      width: 780px;
     }
     .title {
-      width: 660px;
+      width: 780px;
       font-size: ${fontSize}px;
-      line-height: 1.14;
+      line-height: 1.15;
       font-weight: 700;
-      letter-spacing: 0;
+      letter-spacing: -0.02em;
     }
     .title-line { display: block; white-space: nowrap; }
     .title-line + .title-line { margin-top: 7px; }
