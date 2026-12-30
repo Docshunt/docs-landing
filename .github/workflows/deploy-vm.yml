@@ -172,3 +172,32 @@ jobs:
             --query "value[0].message" -o tsv)
           echo "$RESULT"
           grep -qx LANDING_DEPLOY_OK <<<"$RESULT"
+
+  # deploy는 새 컨테이너가 운영 주소로 200을 준 뒤에만 성공한다. 여기서 실패하거나 멈춰도 배포 결과는 바뀌지 않는다.
+  # 이 작업이 끝나야 다음 배포나 되돌리기가 시작되므로 짧게 끊는다. 스크립트는 길어도 80초(공개 확인 50초, 전송 30초)다.
+  notify-indexnow:
+    needs: deploy
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        timeout-minutes: 1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Notify IndexNow of changed pages
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-vm.yml/runs?event=release&per_page=50" > "$RUNNER_TEMP/runs.json"
+          node scripts/indexnow-changed-posts.mjs "--runs=$RUNNER_TEMP/runs.json" "$RELEASE_TAG"
