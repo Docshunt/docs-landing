@@ -15,10 +15,10 @@ const STARTUP_STRATEGY_NEWS = "https://www.korea.kr/news/policyNewsView.do?newsI
  */
 export const regionalStartupPackageGuide: GuidePage = {
   slug: "regional-startup-package",
-  title: "지역창업패키지 신청 자격과 사업계획서 작성법 | 2027년 2월 공고 예정",
-  heading: "지역창업패키지 자격과 사업계획서 작성법",
+  title: "2027 지역창업패키지 신청 지역·자격·공고 시기 | 2월 공고 예정",
+  heading: "2027 지역창업패키지 신청 지역과 자격, 사업계획서 작성법",
   description:
-    "2027 지역창업패키지는 2월 공고 예정입니다. 2026 창업도시 공고와 양식을 기준으로 지역성장·지역이전 트랙 차이, 최대 4억 원 지원금과 자부담, 평가 배점, 지역 안착 계획 쓰는 법을 정리했습니다.",
+    "2027 지역창업패키지는 2월 공고 예정입니다. 지금 창업도시는 광주·대구·대전·울산이고 1월에 6곳을 더 뽑을 예정입니다. 후보 지역, 신청 자격, 2026년 지원금과 자부담, 사업계획서 쓰는 법을 확인하세요.",
   keywords: ["지역창업패키지", "지역창업패키지 사업계획서", "2027 지역창업패키지", "창업도시", "창업도시 조성 프로젝트"],
   datePublished: "2026.12.16",
   dateModified: "2026.12.30",
