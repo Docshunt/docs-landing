@@ -111,6 +111,7 @@ test("안내의 RSS 본문이 화면의 글과 같고, 빠진 글은 앱 버튼�
       guide.ctaText,
       guide.ctaNote,
       guide.topLink?.label,
+      guide.topLink?.startLabel,
       "이 양식으로 초안 만들기",
       ...guide.sections
         .flatMap((section) => section.blocks)
