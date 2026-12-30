@@ -223,11 +223,11 @@ Run every command from the repository root. All must pass.
    - `release`: bump the patch number of `$latest`, for example `v5.1.8` → `v5.1.9`, and run `gh release create <tag> --target "$merge_sha" --title <tag> --generate-notes`. If the tag already exists because another session released, run the decision again.
    - `included`: another session already released this post. Create no release and use `$latest` as the tag below.
    - `lookup_failed` or `diverged`: create no release. Treat it as a failed deploy with the reason `릴리스 조회 실패` or `릴리스 갈라짐` and `-` as the tag.
-   - Watch the `Vercel` workflow run for that tag until it finishes, up to 20 minutes. If it fails, never re-run it and do not create another release in this run.
+   - Watch the `Deploy Landing (Azure VM)` workflow run for that tag until it finishes, up to 20 minutes. If it fails, never re-run it and do not create another release in this run.
    - A post, new or refreshed, is deployed only when the newest successful production release contains its merge commit. An HTTP 200 does not prove it, because a refreshed page existed before:
 
      ```bash
-     live=$(gh run list --workflow Vercel --event release --status success -L 1 --json headSha --jq '.[0].headSha')
+     live=$(gh run list --workflow deploy-vm.yml --event release --status success -L 1 --json headSha --jq '.[0].headSha')
      git fetch origin main --tags
      git merge-base --is-ancestor "$merge_sha" "$live" && echo deployed
      ```
@@ -239,7 +239,7 @@ Run every command from the repository root. All must pass.
 6. Live check:
    - `https://docshunt.ai/blog_detail/<slug>` returns 200 with the new title.
    - The URL appears in `https://docshunt.ai/sitemap-blog_detail.xml`.
-7. Search engine notice: the `notify-indexnow` job of `deploy-vm.yml` sends every changed post, `/blog_list`, and changed `/guides` page to IndexNow, which forwards to Naver and Bing. Check that job's log, because its failure does not fail the deployment. Preview the list without sending with `node scripts/indexnow-changed-posts.mjs <previous tag> <tag> --dry-run`. Only if the job failed or was skipped, run `npm run indexnow:submit -- /blog_detail/<slug> /blog_list`. A post that waited after a failed deploy is included in the next one, because the job compares with the last release that was actually deployed. Google reads the sitemap.
+7. Search engine notice: the `notify-indexnow` job of `deploy-vm.yml` sends every changed post, `/blog_list`, and changed `/guides` page to IndexNow, which forwards to Naver and Bing. Check that job's log, because its failure does not fail the deployment. Preview the list without sending with `node scripts/indexnow-changed-posts.mjs <previous tag> <tag> --dry-run`. The job also succeeds with only a warning when more than 50 URLs changed (nothing is sent) or a URL was not public (that URL is left out). Only if it failed, was skipped, or left this post out with a warning, confirm the post returns 200 and run `npm run indexnow:submit -- /blog_detail/<slug> /blog_list`. Send by hand only what the maintainer has approved; in an unattended run that is the posts this run publishes or finishes. Report any other unsent URL instead of sending it. A post that waited after a failed deploy is included in the next one, because the job compares with the last release that was actually deployed. Google reads the sitemap.
 8. Optional Google request:
    - Only if the ego-browser profile "독스헌트 업무" is signed in to Search Console, run URL inspection for the new URL and click 색인 생성 요청.
    - Stop at any CAPTCHA or quota message.

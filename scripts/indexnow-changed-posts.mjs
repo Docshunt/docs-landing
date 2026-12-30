@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const SITE_ORIGIN = "https://docshunt.ai";
 const MAX_PAGES = 50;
+/** 서버가 작아 한 번에 다섯 쪽씩만 확인한다. 50쪽이 모두 5초를 넘겨도 50초에 끝난다. */
+const CHECKS_AT_ONCE = 5;
 const git = (...args) => execFileSync("git", ["-c", "core.quotePath=false", ...args], { encoding: "utf8", maxBuffer: 2 ** 26 });
 
 /** 이 실행 바로 앞에 배포에 성공한 릴리스 태그. 더 나중 릴리스가 이미 배포를 시도했다면 옛 태그로 되돌리는 중이므로 없다. */
@@ -34,7 +36,7 @@ export function changedPaths(diff, readSource) {
 /** 지금 200이고 검색에 막아 두지 않은 주소인지 본다. 다른 주소로 넘기는 것도 뺀다. */
 export async function isPublic(path, fetchPage = fetch) {
   try {
-    const response = await fetchPage(new URL(path, SITE_ORIGIN), { redirect: "manual", signal: AbortSignal.timeout(10_000) });
+    const response = await fetchPage(new URL(path, SITE_ORIGIN), { redirect: "manual", signal: AbortSignal.timeout(5_000) });
     return response.status === 200 && !/<meta name="robots" content="[^"]*noindex/.test(await response.text());
   } catch {
     return false;
@@ -60,13 +62,15 @@ async function main([from, to, flag]) {
     if (flag !== "--dry-run") return;
   }
   const live = [];
-  for (const path of paths) {
-    if (await isPublic(path)) live.push(path);
-    else console.log(`::warning::지금 공개되어 있지 않아 뺐습니다: ${path}`);
+  for (let i = 0; i < paths.length; i += CHECKS_AT_ONCE) {
+    const batch = paths.slice(i, i + CHECKS_AT_ONCE);
+    const results = await Promise.all(batch.map((path) => isPublic(path)));
+    live.push(...batch.filter((_, index) => results[index]));
   }
+  for (const path of paths) if (!live.includes(path)) console.log(`::warning::지금 공개되어 있지 않아 뺐습니다: ${path}`);
   console.log(`${base} → ${to} IndexNow 대상 ${live.length}개\n${live.join("\n")}`);
   if (flag === "--dry-run" || !live.some((path) => path !== "/blog_list")) return;
-  execFileSync("node", ["scripts/submit-indexnow.mjs", ...live], { stdio: "inherit", timeout: 60_000 });
+  execFileSync("node", ["scripts/submit-indexnow.mjs", ...live], { stdio: "inherit", timeout: 30_000 });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main(process.argv.slice(2));

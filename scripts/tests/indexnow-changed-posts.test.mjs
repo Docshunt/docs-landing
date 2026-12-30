@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -68,23 +68,56 @@ test("200이고 검색에 막지 않은 주소만 공개로 본다", async () =>
   assert.equal(await isPublic("/guides/a", () => Promise.reject(new Error("timeout"))), false);
 });
 
-test("바뀐 주소가 50개를 넘거나 기준 태그가 없거나 앞뒤가 바뀌면 경고만 남긴다", (t) => {
+/** 임시 저장소에서 스크립트를 끝까지 돌린다. 공개 확인과 전송은 가짜라서 외부에 접속하지 않는다. */
+function sandbox(t) {
   const cwd = mkdtempSync(join(tmpdir(), "indexnow-"));
   t.after(() => rmSync(cwd, { recursive: true }));
+  const write = (file, text) => {
+    mkdirSync(dirname(join(cwd, file)), { recursive: true });
+    writeFileSync(join(cwd, file), text);
+  };
   const git = (...args) =>
     execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...args], { cwd, env });
-  const posts = join(cwd, "src/data/blog-posts");
-  mkdirSync(posts, { recursive: true });
+  const release = (tag) => {
+    git("add", "src");
+    git("commit", "-q", "-m", tag);
+    git("tag", tag);
+  };
+  const post = (i, text = "") => write(`src/data/blog-posts/${i}.ts`, `  slug: "post-${i}",\n${text}`);
   git("init", "-q");
-  git("commit", "-q", "--allow-empty", "-m", "1");
-  git("tag", "v1");
-  for (let i = 0; i < 51; i += 1) writeFileSync(join(posts, `${i}.ts`), `  slug: "post-${i}",\n`);
-  git("add", ".");
-  git("commit", "-q", "-m", "2");
-  git("tag", "v2");
-  const output = (...args) => execFileSync("node", [SCRIPT, ...args], { cwd, env, encoding: "utf8" });
-  // 이 폴더에는 보내는 스크립트가 없어, 보내려고 하면 오류로 끝난다.
-  assert.match(output("v1", "v2"), /^::warning::.*52개로 너무 많습니다/);
-  assert.match(output("v0", "v2"), /^::warning::.*v0가 없거나/);
-  assert.match(output("v2", "v1"), /^::warning::.*앞선 버전이 아닙니다/);
+  post(0);
+  release("v1");
+  for (let i = 1; i <= 51; i += 1) post(i);
+  release("v2");
+  post(1, "고침");
+  post(2, "고침");
+  write("src/data/guides/voucher.ts", '  slug: "voucher",\n');
+  release("v3");
+  // post-2만 404로 답한다.
+  write("fake-fetch.mjs", 'globalThis.fetch = async (url) => new Response("", { status: url.pathname.endsWith("/post-2") ? 404 : 200 });');
+  write("scripts/submit-indexnow.mjs", 'console.log("가짜 전송 " + process.argv.slice(2).join(" "));');
+  return (...args) => execFileSync("node", ["--import", "./fake-fetch.mjs", SCRIPT, ...args], { cwd, env, encoding: "utf8" });
+}
+
+test("공개가 확인된 주소만 보내고, --dry-run이면 목록만 보여 준다", (t) => {
+  const output = sandbox(t);
+  const list = /대상 3개\n\/blog_detail\/post-1\n\/guides\/voucher\n\/blog_list\n/;
+  const sent = output("v2", "v3");
+  assert.match(sent, list);
+  assert.match(sent, /^::warning::.*뺐습니다: \/blog_detail\/post-2$/m);
+  assert.match(sent, /^가짜 전송 \/blog_detail\/post-1 \/guides\/voucher \/blog_list$/m);
+  const preview = output("v2", "v3", "--dry-run");
+  assert.match(preview, list);
+  assert.doesNotMatch(preview, /가짜 전송/);
+});
+
+test("바뀐 주소가 50개를 넘거나 기준 태그가 없거나 앞뒤가 바뀌면 경고 한 줄만 남기고 보내지 않는다", (t) => {
+  const output = sandbox(t);
+  assert.match(output("v1", "v2"), /^::warning::.*52개로 너무 많습니다\.\n$/);
+  assert.match(output("v0", "v2"), /^::warning::.*v0가 없거나.*\n$/);
+  assert.match(output("v2", "v1"), /^::warning::.*앞선 버전이 아닙니다\.\n$/);
+  // 목록 보기는 50개를 넘어도 다 보여 준다.
+  const preview = output("v1", "v2", "--dry-run");
+  assert.match(preview, /대상 51개/);
+  assert.doesNotMatch(preview, /가짜 전송/);
 });
