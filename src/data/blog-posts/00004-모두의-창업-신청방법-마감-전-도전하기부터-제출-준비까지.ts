@@ -8,6 +8,7 @@ const FIRST_NOTICE_PDF_URL =
 const MODOO2_RECRUIT_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148970279";
 const MODOO2_ROUND1_URL = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156785521";
 const MSS_NOTICE_LIST_URL = "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post04 = {
   page: 1,
@@ -27,22 +28,23 @@ export const post04 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.05.12",
-  modifiedDate: "2026.11.23",
+  modifiedDate: "2026.12.30",
   verification: {
-    date: "2026.11.23",
-    note: "신청 절차(플랫폼 회원가입과 본인인증, 트랙 하나 선택, '도전하기'에서 도전신청서 직접 입력, 이미지·숏폼 선택 제출, 운영기관 선택, 알림톡과 홈페이지 접수 확인, 마감 전 수정 재제출)와 트랙별 신청 자격은 2026년 11월 23일 중소벤처기업부 「모두의 창업 프로젝트」 통합 모집공고(제2026-208호) 첨부 PDF 원문으로 확인했습니다. 2차 모집 기간과 바뀐 점은 2026년 8월 19일 정책브리핑 기사로, 2차 신청 인원과 1라운드 선발 결과는 2026년 10월 16일 중소벤처기업부 보도자료로 확인했습니다. 같은 날 중소벤처기업부 사업공고 목록에 새 모두의 창업 도전자 모집공고는 없었습니다. 1기 작성 화면의 단계 이름은 2026년 5월 이 글을 처음 쓸 때 기록한 화면 기준이며, 다음 모집에서는 바뀔 수 있습니다. 이 글은 2026년 5월 12일 1기 신청 안내로 처음 쓰고 11월 23일 다음 모집 준비용 신청 절차 가이드로 다시 썼습니다.",
+    date: "2026.12.30",
+    note: "신청 절차(플랫폼 회원가입과 본인인증, 트랙 하나 선택, '도전하기'에서 도전신청서 직접 입력, 이미지·숏폼 선택 제출, 운영기관 선택, 알림톡과 홈페이지 접수 확인, 마감 전 수정 재제출)와 트랙별 신청 자격은 2026년 11월 23일 중소벤처기업부 「모두의 창업 프로젝트」 통합 모집공고(제2026-208호) 첨부 PDF 원문으로 확인했습니다. 2차 모집 기간과 바뀐 점은 2026년 8월 19일 정책브리핑 기사로, 2차 신청 인원과 1라운드 선발 결과는 2026년 10월 16일 중소벤처기업부 보도자료로 확인했습니다. 2026년 12월 30일 중소벤처기업부 사업공고 목록에 새 모두의 창업 참여자 모집공고는 없었습니다. 다음 모집공고가 2027년 2월 또는 3월 예정이라는 것은 2027년 창업지원사업 통합공고(제2026-693호) 5쪽에서 같은 날 확인했습니다. 1기 작성 화면의 단계 이름은 2026년 5월 이 글을 처음 쓸 때 기록한 화면 기준이며, 다음 모집에서는 바뀔 수 있습니다. 이 글은 2026년 5월 12일 1기 신청 안내로 처음 쓰고 11월 23일 다음 모집 준비용 신청 절차 가이드로 다시 썼으며, 12월 30일 다음 모집 시기를 고쳤습니다.",
     sources: [
       { label: "중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고(제2026-208호)", url: FIRST_NOTICE_URL },
       { label: "중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고 첨부 PDF", url: FIRST_NOTICE_PDF_URL },
       { label: "대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집", url: MODOO2_RECRUIT_URL },
       { label: "중소벤처기업부, 2차 '모두의 창업' 1라운드 진출자 선발", url: MODOO2_ROUND1_URL },
       { label: "중소벤처기업부, 사업공고 목록", url: MSS_NOTICE_LIST_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00004-modoo-startup-application-five-steps-list.jpg",
   heroImage: "/docshunt-assets/blog-covers/00004-modoo-startup-application-five-steps-hero.jpg",
   paragraphs: [
-    "2026년 모두의 창업 모집은 1기(5월 15일 마감), 사회혁신 소셜벤처 리그(8월 19일 마감), 2차(9월 17일 마감)까지 모두 끝났습니다. 11월 23일 기준 중소벤처기업부 사업공고에 새 도전자 모집은 없습니다.",
+    "2026년 모두의 창업 모집은 1기(5월 15일 마감), 사회혁신 소셜벤처 리그(8월 19일 마감), 2차(9월 17일 마감)까지 모두 끝났습니다. 2027년 창업지원사업 통합공고에 따르면 다음 참여자 모집공고는 2027년 2월 또는 3월에 나올 예정입니다.",
     "모두의 창업 신청방법은 1기 공고 기준으로 다섯 단계였습니다. 모두의 창업 플랫폼에 회원가입하고, 트랙 하나를 고르고, '도전하기'에서 도전신청서를 직접 입력하고, 운영기관을 고른 뒤, 본인인증을 거쳐 최종 제출하고 알림톡과 홈페이지로 접수를 확인합니다.",
     "신청서 외 별도 제출 서류는 없었고, 이미지 5장 이내와 30~60초 숏폼 URL은 선택이었습니다. 제출한 신청서는 마감 전까지 고쳐 다시 낼 수 있었지만, 모집이 끝나면 수정과 삭제가 막혔습니다.",
     "운영기관별 1라운드 선발 인원은 그 기관에 접수된 규모에 비례해 정해졌습니다. 기관은 가까운 곳보다 보육·선발 계획과 멘토 구성을 보고 고르는 편이 낫습니다.",
@@ -50,7 +52,7 @@ export const post04 = {
     "다음 모집 전에는 플랫폼 가입과 본인인증 수단을 미리 확인하고, 트랙과 신청 자격을 정하고, 도전신청서 답변을 직접 써 둔 초안과 운영기관 후보 두세 곳을 준비해 두세요.",
   ],
   contentHtml: `<div class="dh-seo-post">
-  <div class="dh-note"><p><strong>지난 공고 안내</strong><br>2026년 모두의 창업 모집은 모두 끝났습니다. 1기 통합 모집은 5월 15일 16시, 사회혁신 소셜벤처 리그는 8월 19일 18시, 2차 모집은 9월 17일 16시에 마감했습니다. 2026년 11월 23일 기준 <a href="${MSS_NOTICE_LIST_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부 사업공고</a>에 새 도전자 모집공고는 없습니다. 회차별 일정은 <a href="/blog_detail/modoo-startup-deadline-track-check">모두의 창업 마감일 정리</a>에서 볼 수 있습니다.</p></div>
+  <div class="dh-note"><p><strong>지난 공고 안내</strong><br>2026년 모두의 창업 모집은 모두 끝났습니다. 1기 통합 모집은 5월 15일 16시, 사회혁신 소셜벤처 리그는 8월 19일 18시, 2차 모집은 9월 17일 16시에 마감했습니다. <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 창업지원사업 통합공고</a>에 따르면 다음 참여자 모집공고는 2027년 2월 또는 3월에 나올 예정입니다. 접수 기간은 아직 나오지 않았습니다. 회차별 일정은 <a href="/blog_detail/modoo-startup-deadline-track-check">모두의 창업 마감일 정리</a>에서 볼 수 있습니다.</p></div>
 
   <p><strong>모두의 창업 신청방법</strong>은 2026년 1기 공고 기준으로 다섯 단계였습니다. 모두의 창업 플랫폼(modoo.or.kr)에 가입하고, 트랙 하나를 고르고, 도전신청서를 화면에 직접 입력하고, 운영기관을 고른 뒤, 본인인증으로 최종 제출하고 접수 결과를 확인합니다(<a href="${FIRST_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부 통합 모집공고</a>). 사업계획서 파일을 올리는 방식이 아니고, 신청서 외 제출 서류도 없었습니다.</p>
   <p>절차 자체는 짧습니다. 막히는 곳은 트랙과 운영기관을 정하는 단계, 그리고 마감 당일 접속입니다. 아래는 다음 모집을 준비하는 예비창업자가 미리 알아 둘 순서와, 2차 모집에서 실제로 바뀐 점입니다.</p>
@@ -218,9 +220,10 @@ export const post04 = {
     <ul>
       <li><a href="${FIRST_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고(제2026-208호) (2026.3.26, 2026.11.23 확인)</a></li>
       <li><a href="${FIRST_NOTICE_PDF_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 「모두의 창업 프로젝트」 통합 모집공고 첨부 PDF (2026.11.23 확인)</a></li>
-      <li><a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집 (2026.8.19, 2026.11.23 확인)</a></li>
-      <li><a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2차 '모두의 창업' 1라운드 진출자 선발 (2026.10.16, 2026.11.23 확인)</a></li>
-      <li><a href="${MSS_NOTICE_LIST_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 사업공고 목록 (2026.11.23 확인)</a></li>
+      <li><a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집 (2026.8.19, 2026.12.30 확인)</a></li>
+      <li><a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2차 '모두의 창업' 1라운드 진출자 선발 (2026.10.16, 2026.12.30 확인)</a></li>
+      <li><a href="${MSS_NOTICE_LIST_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 사업공고 목록 (2026.12.30 확인)</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) 5쪽 (2026.12.24, 2026.12.30 확인)</a></li>
     </ul>
   </section>
 </div>`,

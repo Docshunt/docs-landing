@@ -6,6 +6,7 @@ const MSS_FIRST_NOTICE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcI
 const MSS_SOCIAL_VENTURE_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070161&cbIdx=310";
 const MODOO2_RECRUIT_URL = "https://www.korea.kr/news/policyNewsView.do?newsId=148970279";
 const MODOO2_ROUND1_URL = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156785521";
+const INTEGRATED_2027_URL = "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556";
 
 export const post62 = {
   page: 1,
@@ -24,26 +25,27 @@ export const post62 = {
   },
   author: "독스헌트 마케팅팀",
   date: "2026.08.07",
-  modifiedDate: "2026.11.23",
+  modifiedDate: "2026.12.30",
   verification: {
-    date: "2026.11.23",
-    note: "1기 통합 모집기간(2026.3.26~5.15 16시)과 사회혁신 소셜벤처 리그 모집기간(2026.7.30~8.19 18시)은 중소벤처기업부 공고로, 2차 모집기간(2026.8.20 9시~9.17 16시)과 선발 규모는 2026년 8월 19일 정책브리핑 기사로, 2차 1라운드 진출자 1만 명 선발과 재도전 멘토링 일정은 2026년 10월 16일 중소벤처기업부 보도자료로 확인했습니다. 2026년 11월 23일 중소벤처기업부 사업공고 목록에서 새 도전자 모집공고는 보이지 않았습니다. 이 글은 2026년 8월 7일 처음 작성하고 11월 23일 회차별 일정 정리로 다시 썼습니다.",
+    date: "2026.12.30",
+    note: "1기 통합 모집기간(2026.3.26~5.15 16시)과 사회혁신 소셜벤처 리그 모집기간(2026.7.30~8.19 18시)은 중소벤처기업부 공고로, 2차 모집기간(2026.8.20 9시~9.17 16시)과 선발 규모는 2026년 8월 19일 정책브리핑 기사로, 2차 1라운드 진출자 1만 명 선발과 재도전 멘토링 일정은 2026년 10월 16일 중소벤처기업부 보도자료로 확인했습니다. 2026년 12월 30일 중소벤처기업부 사업공고 목록에서 새 참여자 모집공고는 보이지 않았습니다. 다음 모집공고가 2027년 2월 또는 3월 예정이라는 것은 2027년 창업지원사업 통합공고(제2026-693호) 5쪽에서 같은 날 확인했습니다. 이 글은 2026년 8월 7일 처음 작성하고 11월 23일 회차별 일정 정리로 다시 썼으며, 12월 30일 끝난 재도전 멘토링 안내와 다음 모집 시기를 고쳤습니다.",
     sources: [
       { label: "중소벤처기업부, 모두의 창업 프로젝트 통합 모집공고", url: MSS_FIRST_NOTICE_URL },
       { label: "중소벤처기업부, 모두의 창업:사회혁신 소셜벤처 리그 모집공고", url: MSS_SOCIAL_VENTURE_URL },
       { label: "대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집", url: MODOO2_RECRUIT_URL },
       { label: "대한민국 정책브리핑, 2차 '모두의 창업' 1라운드 진출자 선발", url: MODOO2_ROUND1_URL },
+      { label: "중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호)", url: INTEGRATED_2027_URL },
     ],
   },
   image: "/docshunt-assets/blog-covers/00062-modoo-startup-deadline-schedule-list.jpg",
   heroImage: "/docshunt-assets/blog-covers/00062-modoo-startup-deadline-schedule-hero.jpg",
   paragraphs: [
     "모두의 창업은 2026년에 세 번 접수를 받았습니다. 1기 통합 모집은 5월 15일 16시, 사회혁신 소셜벤처 리그는 8월 19일 18시, 2차 모집은 9월 17일 16시에 마감했습니다.",
-    "2차는 9만 3천여 명이 신청해 10월 15일 1라운드 진출자 1만 명을 선발했고, 미선정자에게는 12월 14일까지 재도전 멘토링을 운영합니다.",
-    "2026년 11월 23일 기준 중소벤처기업부 사업공고에는 새 도전자 모집이 올라와 있지 않습니다. 다음 모집은 중소벤처기업부 사업공고와 모두의 창업 플랫폼 공지로 확인하세요.",
+    "2차는 9만 3천여 명이 신청해 10월 15일 1라운드 진출자 1만 명을 선발했고, 미선정자를 위한 재도전 멘토링은 2026년 12월 14일에 끝났습니다.",
+    "2027년 창업지원사업 통합공고에 따르면 다음 참여자 모집공고는 2027년 2월 또는 3월에 나올 예정입니다. 접수 기간은 아직 나오지 않았습니다. 새 공고는 중소벤처기업부 사업공고와 모두의 창업 플랫폼 공지로 확인하세요.",
   ],
   contentHtml: `<div class="dh-seo-post">
-  <p><strong>모두의 창업 마감일</strong>은 회차마다 달랐습니다. 2026년에는 1기 통합 모집(5월 15일 16시), 사회혁신 소셜벤처 리그(8월 19일 18시), 2차 모집(9월 17일 16시) 세 번 접수를 받았고 <strong>세 모집 모두 끝났습니다.</strong> 11월 23일 기준 중소벤처기업부 사업공고에는 새 도전자 모집이 보이지 않습니다.</p>
+  <p><strong>모두의 창업 마감일</strong>은 회차마다 달랐습니다. 2026년에는 1기 통합 모집(5월 15일 16시), 사회혁신 소셜벤처 리그(8월 19일 18시), 2차 모집(9월 17일 16시) 세 번 접수를 받았고 <strong>세 모집 모두 끝났습니다.</strong> <a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 창업지원사업 통합공고</a>에 따르면 다음 참여자 모집공고는 2027년 2월 또는 3월에 나올 예정입니다. 접수 기간은 아직 나오지 않았습니다.</p>
   <p>이 글은 8월에 "8월 19일이 모든 트랙의 마감일인가"라는 질문으로 처음 썼고, 2차 모집과 선발이 끝난 뒤 회차별 일정 정리로 다시 썼습니다.</p>
 
   <h2>2026년 모두의 창업 회차별 일정</h2>
@@ -84,8 +86,8 @@ export const post62 = {
     <li><strong>창업활동자금:</strong> 사용 범위가 온라인 결제대행(PG) 업종까지 넓어졌고, <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">1라운드 진출자 전원</a>에게 2백만 원이 지원됩니다.</li>
   </ul>
 
-  <h2>지금 할 수 있는 것: 재도전 멘토링과 다음 모집 확인</h2>
-  <p>2차에서 선정되지 않은 8만 3천여 명에게는 10월 26일부터 12월 14일까지 오프라인 재도전 멘토링이 운영됩니다. 2차 1라운드 진출자 가운데 40.4%가 1차 재도전자였다고 <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">중기부가 밝혔습니다</a>. 2차에서 재도전자의 개선·보완 사항과 재도전 멘토링 참여 이력을 평가에 반영했던 만큼, 다음 모집을 노린다면 멘토링 의견을 기록해 두는 편이 좋습니다.</p>
+  <h2>지금 할 수 있는 것: 다음 모집 확인</h2>
+  <p>2차에서 선정되지 않은 8만 3천여 명을 위한 오프라인 재도전 멘토링은 2026년 10월 26일에 시작해 12월 14일에 끝났습니다. 2차 1라운드 진출자 가운데 40.4%가 1차 재도전자였다고 <a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">중기부가 밝혔습니다</a>. 2차에서 재도전자의 개선·보완 사항과 재도전 멘토링 참여 이력을 평가에 반영했던 만큼, 멘토링을 받았다면 그때 들은 의견을 기록해 두는 편이 좋습니다.</p>
   <p>다음 모집 일정은 아래 순서로 확인하세요.</p>
   <ol>
     <li><strong>공고 원문:</strong> 중소벤처기업부 사업공고에서 공고 전체 이름과 공고번호를 확인합니다.</li>
@@ -106,8 +108,9 @@ export const post62 = {
     <ul>
       <li><a href="${MSS_FIRST_NOTICE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 모두의 창업 프로젝트 통합 모집공고 (2026.11.23 확인)</a></li>
       <li><a href="${MSS_SOCIAL_VENTURE_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 모두의 창업:사회혁신 소셜벤처 리그 모집공고 (2026.11.23 확인)</a></li>
-      <li><a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집 (2026.11.23 확인)</a></li>
-      <li><a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 2차 '모두의 창업' 1라운드 진출자 선발 (2026.11.23 확인)</a></li>
+      <li><a href="${MODOO2_RECRUIT_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 아이디어 있으면 누구나 도전…내달 17일까지 '모두의 창업' 2차 모집 (2026.12.30 확인)</a></li>
+      <li><a href="${MODOO2_ROUND1_URL}" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑, 2차 '모두의 창업' 1라운드 진출자 선발 (2026.12.30 확인)</a></li>
+      <li><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">중소벤처기업부, 2027년 중앙부처 및 지방정부 창업지원사업 통합공고(제2026-693호) 5쪽 (2026.12.24, 2026.12.30 확인)</a></li>
     </ul>
   </section>
 </div>`,
