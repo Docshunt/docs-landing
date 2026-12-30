@@ -20,14 +20,14 @@ export const post146 = {
   index: 1,
   slug: "business-registration-2027-timing-and-type-guide",
   sourceUrl: "https://docshunt.ai/blog_detail/business-registration-2027-timing-and-type-guide",
-  title: "2027년 사업자등록, 언제·어떤 유형으로 내야 할까?",
-  titleLines: ["2027년 사업자등록", "언제·어떤 유형으로", "내야 할까?"],
+  title: "예비창업자 사업자등록 어떻게 하지?",
+  titleLines: ["예비창업자 사업자등록", "어떻게 하지?"],
   titleLineBreaks: "always",
   description:
-    "2027년 사업자등록을 언제, 어떤 유형으로 낼지 고민하는 예비창업자를 위해 2027년 통합공고 기준 1월 등록 시기와 개인·법인, 간이·일반과세자 선택 기준을 1분 만에 정리했습니다.",
+    "예비창업자 사업자등록을 언제, 어떤 유형으로 낼지 고민된다면 2027년 1월 등록 기준과 개인·법인, 간이·일반과세자 선택법을 1분 만에 확인하세요.",
   seo: {
-    mainKeyword: "2027년 사업자등록",
-    supportKeywords: ["사업자등록 시기", "개인사업자 법인사업자 차이", "간이과세자 일반과세자 선택", "2027 창업지원사업 통합공고"],
+    mainKeyword: "예비창업자 사업자등록",
+    supportKeywords: ["2027년 사업자등록", "사업자등록 시기", "개인사업자 법인사업자 차이", "간이과세자 일반과세자 선택"],
     searchIntent:
       "예비창업자가 2027년 지원사업과 세법 기준으로 사업자등록을 언제, 어떤 유형(개인·법인·간이·일반)으로 내야 하는지 한눈에 결정하고 싶다.",
   },

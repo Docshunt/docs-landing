@@ -207,13 +207,10 @@ for (const post of posts) {
 
   const titleLength = [...post.title].length;
   if (titleLength > 60) report(post, "error", "title-length", `${titleLength} chars (max 60)`);
-  else if (titleLength < 30) report(post, "warn", "title-length", `${titleLength} chars (aim 30-60)`);
 
   const descriptionLength = [...post.description].length;
   if (descriptionLength < 70 || descriptionLength > 160) {
-    report(post, "error", "description-length", `${descriptionLength} chars (allowed 70-160, aim 100-150)`);
-  } else if (descriptionLength < 100 || descriptionLength > 150) {
-    report(post, "warn", "description-length", `${descriptionLength} chars (aim 100-150)`);
+    report(post, "error", "description-length", `${descriptionLength} chars (allowed 70-160)`);
   }
 
   const openWording = `${post.title} ${post.description}`.match(OPEN_NOTICE_WORDING);

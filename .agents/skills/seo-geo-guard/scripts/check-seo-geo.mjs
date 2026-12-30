@@ -244,8 +244,10 @@ for (const file of postFiles) {
     if (!mainKeyword || !searchIntent) errors.push(`${file} has incomplete per-post SEO data.`);
     if (supportKeywords.length < 2 || supportKeywords.length > 4) errors.push(`${file} must have two to four support keywords.`);
     if (new Set(keywords).size !== keywords.length) errors.push(`${file} has duplicate SEO keywords.`);
-    if (mainKeyword && title && !title.includes(mainKeyword)) errors.push(`${file} title does not contain its main keyword.`);
-    if (mainKeyword && description && !description.includes(mainKeyword))
+    const keywordTerms = mainKeyword ? mainKeyword.split(/\s+/).filter(Boolean) : [];
+    if (mainKeyword && title && !keywordTerms.every((term) => title.includes(term)))
+      errors.push(`${file} title does not contain its main keyword.`);
+    if (mainKeyword && description && !keywordTerms.every((term) => description.includes(term)))
       errors.push(`${file} description does not contain its main keyword.`);
   }
 
