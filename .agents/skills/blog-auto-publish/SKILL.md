@@ -239,7 +239,7 @@ Run every command from the repository root. All must pass.
 6. Live check:
    - `https://docshunt.ai/blog_detail/<slug>` returns 200 with the new title.
    - The URL appears in `https://docshunt.ai/sitemap-blog_detail.xml`.
-7. Search engine notice: the release workflow's `Notify IndexNow of changed blog posts` step sends every changed post and `/blog_list` to IndexNow, which forwards to Naver and Bing. Check that step's log; only if it failed or was skipped, run `npm run indexnow:submit -- /blog_detail/<slug> /blog_list`. Always run it for a post that waited after a failed deploy, because the step only compares with the previous tag. Google reads the sitemap.
+7. Search engine notice: the `notify-indexnow` job of `deploy-vm.yml` sends every changed post, `/blog_list`, and changed `/guides` page to IndexNow, which forwards to Naver and Bing. Check that job's log, because its failure does not fail the deployment. Preview the list without sending with `node scripts/indexnow-changed-posts.mjs <previous tag> <tag> --dry-run`. Only if the job failed or was skipped, run `npm run indexnow:submit -- /blog_detail/<slug> /blog_list`. A post that waited after a failed deploy is included in the next one, because the job compares with the last release that was actually deployed. Google reads the sitemap.
 8. Optional Google request:
    - Only if the ego-browser profile "독스헌트 업무" is signed in to Search Console, run URL inspection for the new URL and click 색인 생성 요청.
    - Stop at any CAPTCHA or quota message.
