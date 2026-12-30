@@ -196,7 +196,7 @@ Run every command from the repository root. All must pass.
    - the source ledger
    - which checks ran
    - that this is an automatic run under `blog-auto-publish`
-3. Wait up to 25 minutes for `precommit-and-build`, the Vercel preview, and CodeRabbit.
+3. Wait up to 25 minutes for `precommit-and-build` and CodeRabbit. There is no preview deployment; the local page checks in section 3 replace it. The `Vercel – …` checks fail because that account is blocked and are not required: do not wait for them, try to fix them, or count them as a failed check.
    - Fix valid review findings in a new commit; never amend.
    - For findings you decline, reply with the reason.
    - Resolve every thread.
