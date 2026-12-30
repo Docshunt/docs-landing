@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { FIELDS, REGIONS, STAGES, SUPPORT_TYPES, type Conditions } from "@/data/startup-programs-2027/match";
 
+import { FilterPop, isOutsideFilters } from "../weekly-notices/filter-pop";
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import styles from "./support-match.module.css";
 
@@ -48,8 +49,7 @@ export function MatchFilters({
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: MouseEvent) => {
-      if (event.target instanceof Node && bar.current?.contains(event.target)) return;
-      setOpen(null);
+      if (isOutsideFilters(event.target, bar.current)) setOpen(null);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
@@ -145,7 +145,12 @@ export function MatchFilters({
           placeholder="만 나이"
           value={ageText}
           onChange={(event) => changeAge(event.target.value)}
-          onKeyDown={(event) => event.key === "Enter" && setOpen(null)}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter") return;
+            // 창이 닫히며 초점이 조건 단추로 돌아가므로, 같은 엔터가 단추를 다시 누르지 않게 한다.
+            event.preventDefault();
+            setOpen(null);
+          }}
         />
       ),
     },
@@ -186,8 +191,7 @@ export function MatchFilters({
   ];
 
   return (
-    <div ref={bar} className={`${weekly.bar} ${styles.filters} ${open ? weekly.barOpen : ""}`} role="group" aria-label="조건">
-      {open && <div className={weekly.backdrop} aria-hidden="true" onClick={() => setOpen(null)} />}
+    <div ref={bar} className={`${weekly.bar} ${styles.filters}`} role="group" aria-label="조건">
       {filters.map(({ key, name, value, content }) => (
         <div key={key} className={`${weekly.filterGroup} ${value ? weekly.filterOn : ""}`}>
           <button
@@ -200,13 +204,9 @@ export function MatchFilters({
             <span>{value || name}</span>
           </button>
           {open === key && (
-            <div className={weekly.pop} role="dialog" aria-label={name}>
-              <div className={weekly.popTitle}>{name}</div>
+            <FilterPop label={name} title={name} okLabel={resultLabel} onClose={() => setOpen(null)}>
               {content}
-              <button type="button" className={weekly.okBtn} onClick={() => setOpen(null)}>
-                {resultLabel}
-              </button>
-            </div>
+            </FilterPop>
           )}
         </div>
       ))}

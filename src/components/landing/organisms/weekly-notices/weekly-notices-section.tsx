@@ -11,6 +11,7 @@ import {
   type WeeklyNoticeItem,
   type WeeklyNoticesData,
 } from "@/server/weekly-support-programs-model";
+import { FilterPop, isOutsideFilters } from "./filter-pop";
 import styles from "./weekly-notices-section.module.css";
 
 type FilterKey = "w" | "r" | "t";
@@ -111,8 +112,7 @@ export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false,
   useEffect(() => {
     if (!openFilter) return;
     const onPointerDown = (event: MouseEvent) => {
-      if (event.target instanceof Node && barRef.current?.contains(event.target)) return;
-      setOpenFilter(null);
+      if (isOutsideFilters(event.target, barRef.current)) setOpenFilter(null);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpenFilter(null);
@@ -171,9 +171,7 @@ export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false,
         <p className={styles.lead}>{customHeading.leadSuffix}</p>
       ) : null}
 
-      <div ref={barRef} className={`${styles.bar} ${openFilter ? styles.barOpen : ""}`} role="group" aria-label="공고 조건 고르기">
-        {openFilter ? <div className={styles.backdrop} aria-hidden="true" onClick={() => setOpenFilter(null)} /> : null}
-
+      <div ref={barRef} className={styles.bar} role="group" aria-label="공고 조건 고르기">
         <div className={`${styles.filterGroup} ${audience ? styles.filterOn : ""}`}>
           <button
             type="button"
@@ -184,8 +182,7 @@ export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false,
             <span>{audienceLabel}</span>
           </button>
           {openFilter === "w" ? (
-            <div className={styles.pop} role="dialog" aria-label="신청 대상 고르기">
-              <div className={styles.popTitle}>신청 대상</div>
+            <FilterPop label="신청 대상 고르기" title="신청 대상" okLabel={okLabel} onClose={() => setOpenFilter(null)}>
               <div className={styles.opts}>
                 {AUDIENCE_OPTIONS.map((opt) => (
                   <button
@@ -199,10 +196,7 @@ export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false,
                   </button>
                 ))}
               </div>
-              <button type="button" className={styles.okBtn} onClick={() => setOpenFilter(null)}>
-                {okLabel}
-              </button>
-            </div>
+            </FilterPop>
           ) : null}
         </div>
 
@@ -216,8 +210,7 @@ export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false,
             <span>{regionLabel}</span>
           </button>
           {openFilter === "r" ? (
-            <div className={styles.pop} role="dialog" aria-label="지역 고르기">
-              <div className={styles.popTitle}>지역</div>
+            <FilterPop label="지역 고르기" title="지역" okLabel={okLabel} onClose={() => setOpenFilter(null)}>
               <div className={styles.opts}>
                 <button type="button" className={styles.optBtn} aria-pressed={regions.length === 0} onClick={() => setRegions([])}>
                   전체
@@ -234,10 +227,7 @@ export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false,
                   </button>
                 ))}
               </div>
-              <button type="button" className={styles.okBtn} onClick={() => setOpenFilter(null)}>
-                {okLabel}
-              </button>
-            </div>
+            </FilterPop>
           ) : null}
         </div>
 
@@ -251,8 +241,7 @@ export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false,
             <span>{typeLabel}</span>
           </button>
           {openFilter === "t" ? (
-            <div className={styles.pop} role="dialog" aria-label="지원 종류 고르기">
-              <div className={styles.popTitle}>지원 종류</div>
+            <FilterPop label="지원 종류 고르기" title="지원 종류" okLabel={okLabel} onClose={() => setOpenFilter(null)}>
               <div className={styles.opts}>
                 <button type="button" className={styles.optBtn} aria-pressed={types.length === 0} onClick={() => setTypes([])}>
                   전체
@@ -269,10 +258,7 @@ export function WeeklyNoticesSection({ data, headingAs = "h1", embedded = false,
                   </button>
                 ))}
               </div>
-              <button type="button" className={styles.okBtn} onClick={() => setOpenFilter(null)}>
-                {okLabel}
-              </button>
-            </div>
+            </FilterPop>
           ) : null}
         </div>
 

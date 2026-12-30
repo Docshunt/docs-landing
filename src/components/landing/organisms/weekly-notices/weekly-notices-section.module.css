@@ -10,8 +10,18 @@
   letter-spacing: -0.02em;
 }
 
-.wk * {
+.wk *,
+.sheet * {
   box-sizing: border-box;
+}
+
+/* 조건 줄 밖에 그리는 휴대폰 조건 창. .wk의 글자 모양을 그대로 쓴다. */
+.sheet {
+  color: #191f28;
+  word-break: keep-all;
+  letter-spacing: -0.02em;
+  /* 창을 밀 때 뒤 화면이 따라 움직이지 않게 한다. */
+  touch-action: pinch-zoom;
 }
 
 .wkEmbedded {
@@ -51,7 +61,8 @@
   background: #ffffff;
 }
 
-.bar button {
+.bar button,
+.sheet button {
   font: inherit;
   border: 0;
   cursor: pointer;
@@ -401,9 +412,14 @@
   background: #1558d6;
 }
 
-.wk :focus-visible {
+.wk :focus-visible,
+.sheet :focus-visible {
   outline: 2px solid #1e6df6;
   outline-offset: 2px;
+}
+
+.sheet .pop:focus-visible {
+  outline: none;
 }
 
 @media (max-width: 760px) {
@@ -437,10 +453,6 @@
 
   .bar::-webkit-scrollbar {
     display: none;
-  }
-
-  .barOpen {
-    z-index: 200;
   }
 
   .filterGroup {
