@@ -23,7 +23,8 @@ const TARGET_FIELDS: ReadonlyArray<[RegExp, readonly FieldId[]]> = [
   [/의료기기|디지털헬스/, ["bio", "make", "it"]],
   [/제조\s*(업|기업|사업)/, ["make", "bio", "food", "env", "sea", "defense", "etc"]],
   [/영화|드라마|영상물|방송사|콘텐츠/, ["cult"]],
-  [/소재|부품|로봇|디스플레이/, ["make"]],
+  // "서울 소재 기업"의 소재는 재료가 아니라 위치다.
+  [/(?:첨단|친환경|나노|바이오|탄소|복합) ?소재|신소재|소재[·ㆍ] ?장비|부품|로봇|디스플레이/, ["make"]],
   [/여행사|여행업|관광/, ["tour"]],
   [/농업|농지|농식품/, ["food"]],
 ];
@@ -47,9 +48,13 @@ type Eligibility = Pick<OpenNotice, "pre" | "biz" | "minYears" | "maxYears"> & {
 
 function audienceOf(target: string): Pick<OpenNotice, "pre" | "biz"> {
   const pre = PRE.test(target) && !PRE_REJECTED.test(target);
-  const biz = BUSINESS.test(target.replace(/예비\s*창업기업/g, "").replace(UNREGISTERED, "")) || PRE_REJECTED.test(target);
+  const unregistered = UNREGISTERED.test(target);
+  const biz =
+    BUSINESS.test(target.replace(/예비\s*창업기업/g, "").replace(UNREGISTERED, "")) ||
+    PRE_REJECTED.test(target) ||
+    (unregistered && /창업자|\d+년/.test(target.replace(/예비\s*창업자/g, "")));
   if (!pre && !biz) return { pre: null, biz: null };
-  return { pre, biz: biz || (UNREGISTERED.test(target) ? false : null) };
+  return { pre, biz: biz || (unregistered ? false : null) };
 }
 
 export function parseYears(value: string | undefined, target: string): Eligibility {
@@ -135,7 +140,7 @@ function closingDate(program: SupportProgram, closesAt: number) {
 
 /** 같은 공고를 여러 곳에서 가져오면 "2027년도 『…』"처럼 연도 표기와 문장 부호만 다르다. 지역이 다르면 다른 공고로 본다. */
 export function sameNoticeKey({ title, regions }: Pick<OpenNotice, "title" | "regions">) {
-  return `${title.replace(/(20\d\d)년도/g, "$1년").replace(/[^0-9a-z가-힣]/gi, "")} ${regions.join()}`;
+  return `${title.replace(/(20\d\d)년도/g, "$1년").replace(/[^0-9a-z가-힣Ⅰ-ⅿ①-⑳]/gi, "")} ${regions.join()}`;
 }
 
 /** `detail`은 아직 못 읽었을 수 있다. 그때는 목록에 있는 지역·분야만으로 고른다. */
@@ -164,7 +169,7 @@ export function toOpenNotice(program: SupportProgram, detail: Pick<SupportProgra
         : undefined;
   const check = regionCheck ?? yearsCheck ?? ageCheck;
   const deadline = parseDeadlineKst(program.deadline, program.deadlineDateOnly);
-  const fields = parseFields(program.businessFields, target);
+  const fields = parseFields(program.businessFields, condition("지원 대상") ?? "");
   const agency = program.organizingAgency?.trim();
   const source = supportProgramSourceLabel(program.source);
   const amount = program.supportAmount?.trim();
