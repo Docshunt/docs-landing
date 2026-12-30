@@ -96,23 +96,17 @@ Read every sentence as a reader encountering the topic for the first time.
 
 ## Title Rules
 
-- Put the reader's own search phrase, including the main keyword, at the beginning. Search fit comes before the hook.
-- Optionally add one truthful curiosity gap using a risk, mistake, loss, or question. Do not repeat a title pattern used in the last five posts.
+Keep title rules minimal so headlines sound like a real founder speaking, not an SEO template:
+
+- Write a natural, conversational Korean title the way a founder actually asks or searches (short 15–30 char titles are welcome; never stretch a title to pad length).
+- Include the main keyword naturally so the topic and search intent are immediately clear.
 - Avoid unsupported guarantees such as `이것만 하면 합격`, automatic rejection, or fixed ranking claims.
-- Keep the title readable in one breath and suitable for a two- or three-line 1200×750 cover.
-- Make the opening prove the title's implied risk within the first two paragraphs. If it cannot, weaken or replace the title.
-
-Run three checks:
-
-1. **Search:** Does the main keyword and search intent appear naturally?
-2. **Click:** Is there one specific reason to continue without revealing the full answer?
-3. **Proof:** Can the article support the implied risk without guessing evaluator behavior?
 
 ## SEO and Evidence
 
-- Use the main keyword naturally in the title, opening, one heading when useful, and meta description.
+- Use the main keyword naturally in the title, opening, and meta description.
 - Write for the searcher's question, not a target keyword count.
-- Keep the description roughly 100–150 Korean characters and state the problem, intended reader, and practical outcome.
+- Keep the description within 70–160 Korean characters and state the problem, intended reader, and practical outcome concisely.
 - Link factual claims about dates, money, eligibility, organizations, or performance to the exact primary source.
 - Put the source list at the bottom and keep `verification.sources` aligned with visible citations.
 - Mark fabricated teaching examples as hypothetical and never mix them with product claims.
@@ -147,7 +141,7 @@ See [references/visual-production.md](references/visual-production.md) for the p
 
 Do not call a draft publish-ready until all are true:
 
-- The title is interesting without making a false promise.
+- The title reads naturally and makes no false promise.
 - The opening gives the reader a concrete reason to continue.
 - The article solves one problem without repeating itself.
 - At least one concrete example or verified source supports the advice.

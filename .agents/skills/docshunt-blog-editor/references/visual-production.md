@@ -14,17 +14,17 @@ Use only company-owned screenshots, newly generated assets, or images with expli
 
 ## Cover Workflow
 
-1. Finalize the article intent and truthful hook before making the image.
-2. Reduce the cover copy to two or three short lines. It may be shorter than the HTML title but must make the same claim.
-3. Choose one visual metaphor or subject. Do not combine several objects, badges, labels, or feature lists.
-4. When using image generation, request a **text-free** 16:10 background with a clear subject and enough negative space for the title.
+1. Finalize the article intent and natural title before making the image.
+2. Keep the cover copy to one to three short lines (1–2 concise lines are preferred over forced 3-line splits). It may be shorter than the HTML title but must make the same point.
+3. Choose one clear visual subject or explanatory graphic that fits the post. Avoid combining unrelated badges, logos, or cluttered feature lists.
+4. When using image generation, request a **text-free** 16:10 background with a clean visual focus and room for copy if text will be overlaid. Bright editorial photography, clean studio objects, or clear diagrams are all acceptable—do not force the same gray layout on every post.
 5. Compose the Korean copy over the full-bleed visual with `scripts/compose-blog-cover.mjs`.
 6. Inspect both 1200×750 and 384×240 output. The list image must remain readable without a separate layout.
 7. Open the actual `/blog_list` and `/blog_detail/[slug]` routes at 390, 768, and 1440 pixels.
 
-## Image Generation Prompt Pattern
+## Image Generation Prompt Pattern (Optional Baseline)
 
-Use a prompt shaped like this and adapt the subject to the article:
+Treat this as one starting example, not a mandatory single look—adapt the palette, lighting, and framing to fit the article:
 
 ```text
 Create a restrained editorial photograph for a Korean business-plan article.
@@ -54,7 +54,7 @@ node .agents/skills/docshunt-blog-editor/scripts/compose-blog-cover.mjs \
 Rules:
 
 - Separate deliberate line breaks with `|`.
-- Use two or three lines only.
+- Use one to three lines.
 - The title is white. `--accent-line` works only with `--accent`.
 - The compositor uses the repository Pyeojin Gothic font.
 - It crops the source visual with `object-fit: cover`; it never changes the source aspect ratio.
