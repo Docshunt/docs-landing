@@ -5,7 +5,7 @@ import { findBlogPost } from "@/data/docshunt-blogs";
 import { findGuidePage } from "@/data/guides";
 import { STATIC_SITEMAP_URLS } from "@/seo/sitemap-xml";
 
-const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+import { INLINE_LINK } from "./inline-link";
 
 /** 없는 페이지로 가는 내부 링크는 404가 되므로 빌드에서 막는다. 안내 페이지는 사이트맵 목록에 들어 있다. */
 function assertInternalHref(href: string) {

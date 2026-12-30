@@ -360,8 +360,8 @@ test("정해진 시각부터 상태 문구를 바꾸고 신규 가이드 2종의
   assert.equal(hasPassed(undefined), false);
   assert.equal(hasPassed(at, Date.parse("2026-12-30T08:59:59Z")), false);
   assert.equal(hasPassed(at, Date.parse("2026-12-30T09:00:00Z")), true);
-  const growthNotice = GUIDE_PAGES.find(({ slug }) => slug === "export-support-programs");
-  assert.equal(Date.parse(growthNotice.status.after.at), Date.parse(at));
+  const exportNotice = GUIDE_PAGES.find(({ slug }) => slug === "export-support-programs");
+  assert.equal(Date.parse(exportNotice.status.after.at), Date.parse("2027-01-15T17:00:00+09:00"));
 
   const sfGuide = GUIDE_PAGES.find(({ slug }) => slug === "smart-factory-2027");
   const sfCutoff = Date.parse("2027-01-06T08:00:00Z");
