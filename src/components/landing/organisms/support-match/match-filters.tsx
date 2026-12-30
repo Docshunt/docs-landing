@@ -145,7 +145,12 @@ export function MatchFilters({
           placeholder="만 나이"
           value={ageText}
           onChange={(event) => changeAge(event.target.value)}
-          onKeyDown={(event) => event.key === "Enter" && setOpen(null)}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter") return;
+            // 창이 닫히며 초점이 조건 단추로 돌아가므로, 같은 엔터가 단추를 다시 누르지 않게 한다.
+            event.preventDefault();
+            setOpen(null);
+          }}
         />
       ),
     },

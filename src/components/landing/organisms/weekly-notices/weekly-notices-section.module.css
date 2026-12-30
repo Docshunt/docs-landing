@@ -21,7 +21,7 @@
   word-break: keep-all;
   letter-spacing: -0.02em;
   /* 창을 밀 때 뒤 화면이 따라 움직이지 않게 한다. */
-  touch-action: none;
+  touch-action: pinch-zoom;
 }
 
 .wkEmbedded {
@@ -416,6 +416,10 @@
 .sheet :focus-visible {
   outline: 2px solid #1e6df6;
   outline-offset: 2px;
+}
+
+.sheet .pop:focus-visible {
+  outline: none;
 }
 
 @media (max-width: 760px) {
