@@ -1,3 +1,4 @@
+import { EARLY_STARTUP_FORM_URL, FORM_DRAFT_NOTE } from "@/data/app-forms";
 import { APP_URL } from "@/seo/metadata";
 
 import type { BlogPost } from "./types";
@@ -100,6 +101,12 @@ export const post10 = {
     </tbody>
   </table>
   <p>'권장 시점' 칸은 공고가 정한 일정이 아니라 접수 기간을 3주로 잡았을 때의 권고입니다. 2026년 초기창업패키지도 1월 23일부터 2월 13일까지 3주 동안 접수했습니다. 공고가 나오기 전부터 준비할 수 있다면 3단계는 미리 시작해 두는 편이 훨씬 편합니다.</p>
+
+  <div class="dh-cta dh-cta--top">
+    <p class="dh-cta-lead">접수는 끝났지만, 양식은 미리 써 볼 수 있습니다.</p>
+    <a class="dh-cta-button" href="${EARLY_STARTUP_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=1777343094612x229953857115337000&amp;utm_content=blog_form_top" target="_blank" rel="noopener noreferrer">2026년 초기창업패키지 양식에 바로 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
+  </div>
 
   <h2>1단계: 공고문에서 먼저 표시할 다섯 곳</h2>
   <p>공고문은 처음부터 끝까지 읽되, 아래 다섯 곳은 형광펜으로 표시해 두세요. 2026년 초기창업패키지 공고에는 이렇게 적혀 있었습니다.</p>

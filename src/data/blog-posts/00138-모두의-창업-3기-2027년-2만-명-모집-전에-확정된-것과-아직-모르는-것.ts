@@ -50,6 +50,12 @@ export const post138 = {
   contentHtml: `<div class="dh-seo-post">
   <p><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 따르면 <strong>2027년 모두의 창업 참여자 모집공고는 2027년 2월 또는 3월에 나올 예정입니다.</strong> 참여자의 접수 일정·지원 자격·제출 양식은 새 공고에서 확인해야 합니다. 2027년 1월 14일 16시 마감은 중소벤처기업부가 <strong>멘토기관</strong>을 모집하는 일정입니다.</p>
 
+  <div class="dh-cta dh-cta--top">
+    <p class="dh-cta-lead">2027년 문항은 새 공고에서 달라질 수 있습니다.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-3-2027-changes&amp;utm_content=blog_form_top" target="_blank" rel="noopener noreferrer">공고 나오기 전에 지난 2차 양식으로 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
+  </div>
+
   <h2>지금 본 공고가 내게 해당하는지 확인하세요</h2>
   <ul>
     <li><strong>새로 도전하려는 예비·기창업자</strong>는 공고 제목과 신청 대상에서 ‘참여자’ 또는 ‘도전자’ 모집을 확인하세요. ‘3기’는 공식 이름이 아니라 검색할 때 많이 쓰는 말입니다. 공식 공지는 ‘모두의 창업 프로젝트’로 찾아보세요.</li>
