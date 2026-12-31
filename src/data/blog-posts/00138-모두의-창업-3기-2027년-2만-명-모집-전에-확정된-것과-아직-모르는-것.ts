@@ -58,6 +58,12 @@ export const post138 = {
     <li><strong>보육 프로그램을 운영할 기관</strong>을 대상으로 한 <a href="${MENTOR_NOTICE_URL}" target="_blank" rel="noopener noreferrer"><u>제2026-696호 멘토기관 모집 수정공고</u></a>는 공공기관·대학·연구기관·민간기관 등 <strong>118개 내외 기관</strong>을 모집하며, <strong>2027년 1월 14일 16시</strong>에 접수를 마감합니다.</li>
   </ul>
 
+  <div class="dh-cta dh-cta--top">
+    <p class="dh-cta-lead">2027년 문항은 달라질 수 있지만, 독스헌트에서 미리 써 볼 수 있습니다.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-3-2027-changes&amp;utm_content=blog_form_top" target="_blank" rel="noopener noreferrer">마감된 2026년 2차 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
+  </div>
+
   <h2>예산과 정책 발표에서 확인할 수 있는 범위</h2>
   <p>2027년 중기부 예산 발표에는 모두의 창업 예산 <strong>4,411억 원</strong>과 <strong>연 2회·총 2만 명</strong> 규모가 담겼습니다. <a href="${BUDGET_URL}" target="_blank" rel="noopener noreferrer"><u>2027년 중기부 예산 확정 발표</u></a></p>
   <p>12월 10일 공개한 추진전략에는 라운드별 창업활동자금 500만 원과 사업화 자금 3천만 원으로의 확대 계획이 나왔습니다. 트랙별 대상, 지급 시점과 조건은 참여자 모집공고에서 확인하세요. <a href="${STRATEGY_URL}" target="_blank" rel="noopener noreferrer"><u>국가창업시대Plus 추진전략</u></a></p>

@@ -46,6 +46,6 @@ Reference posts:
 - Claims involving dates, money, eligibility, performance, or named organizations have a source.
 - `paragraphs` remains a useful plain-text fallback.
 - Each inline image is local, descriptive, compressed, and has useful `alt` text.
-- Exactly one primary Docshunt CTA appears.
+- Exactly one primary Docshunt CTA appears, apart from the top-button exception in `../SKILL.md`.
 - Avoid generic phrases such as “혁신적인 솔루션” unless evidence immediately follows.
 - Prefer observed customer behavior, constraints, examples, and next actions over adjectives.

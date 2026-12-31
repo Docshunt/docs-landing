@@ -10912,6 +10912,14 @@ img {
     width: 100%;
   }
 
+  /* 글 위쪽 버튼은 글자가 길어 두 줄이 되므로 줄 길이를 맞추고 위아래 여백을 둔다. */
+  .blog-detail-body .dh-seo-post .dh-cta--top .dh-cta-button {
+    padding-block: 11px;
+    line-height: 1.45;
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+
   .blog-detail-body .dh-seo-post .dh-image--portrait img {
     max-height: 600px;
   }

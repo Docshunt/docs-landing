@@ -244,6 +244,11 @@ test("blog form buttons keep their own values unless the visitor arrived with a 
   assert.equal(visit([adPage, ""], press), `${form}&${new URLSearchParams(ad)}`);
   // pointerdown and click both run; the second pass changes nothing.
   assert.equal(withCampaign(withCampaign(button, ad), ad), `${form}&${new URLSearchParams(ad)}`);
+
+  // The button near the top of a post follows the same rule.
+  const top = button.replace("blog_form_cta", "blog_form_top");
+  assert.equal(withCampaign(top, {}), top);
+  assert.equal(withCampaign(top, ad), `${form}&${new URLSearchParams(ad)}`);
 });
 
 type Page = { search?: string; referrer?: string };

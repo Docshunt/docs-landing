@@ -118,6 +118,7 @@ For every blog post change:
 - Blog JSON-LD must receive the new post through `blogListJsonLd` and `articleJsonLd`.
 - Visible author, JSON-LD author, and `/about#editorial-policy` must identify the same editorial team.
 - Keep exactly one primary Docshunt CTA near the end of each post. When rich HTML already contains `.dh-cta-button`, do not render the generic detail-page CTA again.
+  - Exception: a post listed in `topButtonPosts` of `scripts/tests/modoo-blog-links.test.mjs` also has one `dh-cta dh-cta--top` button near the top, because its end button comes too late on a phone. It opens the same form as the end button, uses `utm_content=blog_form_top`, and keeps the `FORM_DRAFT_NOTE` line. Do not remove it as a duplicate. Add one to another post only when the maintainer asks; auto-published posts keep one CTA.
 - Give every inline content image a descriptive `alt` attribute.
 - Do not let imported legacy HTML inject global `body`, heading, paragraph, or link styles. Legacy posts must use the shared `.dh-seo-post-legacy` CSS boundary.
 - Every post must be reachable through a crawlable `<a href>` from blog pagination or a contextual internal link.

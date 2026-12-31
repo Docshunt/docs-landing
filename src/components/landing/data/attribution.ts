@@ -205,8 +205,11 @@ export function subscribeLocationSearch(onChange: () => void): () => void {
   };
 }
 
-/** utm_content of the blog buttons that open a specific form. Like guide buttons, their own utm is only a default. */
-const BLOG_FORM_BUTTON = "blog_form_cta";
+/**
+ * utm_content of the blog buttons that open a specific form: the one near the end of the post and the one near the top.
+ * Like guide buttons, their own utm is only a default.
+ */
+const BLOG_FORM_BUTTONS = ["blog_form_cta", "blog_form_top"];
 
 /**
  * Adds where the visit came from to an app link: its campaign, or else the attribution guessed from the referrer.
@@ -216,7 +219,7 @@ const BLOG_FORM_BUTTON = "blog_form_cta";
 export function withCampaign(appUrl: string, campaign: Attribution, attribution = campaign): string {
   const url = new URL(appUrl);
   const ownUtmKeys = [...url.searchParams.keys()].filter((key) => key.startsWith("utm_"));
-  if (url.searchParams.get("utm_content") === BLOG_FORM_BUTTON && hasUtm(campaign)) {
+  if (BLOG_FORM_BUTTONS.includes(url.searchParams.get("utm_content") ?? "") && hasUtm(campaign)) {
     for (const key of ownUtmKeys) url.searchParams.delete(key);
     return appendAttribution(url.toString(), campaign);
   }

@@ -64,7 +64,7 @@ Many posts dated 2025.08–2026.03 were drafted with a general-purpose model and
    - put a `dh-note` box titled `지난 공고 안내` at the top of the body with the closing date and where to check the next notice
    - keep the facts in past tense and do not invent next year's dates
 6. Remove unverifiable first-person stories, customer numbers, and performance claims. If the founder may want to keep one, list it in the PR notes and ask instead of guessing.
-7. Rebuild the body as `contentHtml` with the shared `.dh-seo-post` blocks, keep plain `paragraphs` as fallback, and keep exactly one CTA.
+7. Rebuild the body as `contentHtml` with the shared `.dh-seo-post` blocks, keep plain `paragraphs` as fallback, and keep exactly one CTA, apart from the top-button exception in `.agents/skills/blog-writing/SKILL.md`.
 8. Update `modifiedDate` and `verification.date` to the rewrite date. This also opts the post into the strict copy check.
 9. If the cover pixels carry an outdated or retracted claim (for example `공고 오픈` after the deadline, or a removed number), make a new cover with the compositor and a new descriptive filename. Leave the old Bubble-mapped file in place.
 10. Record the before/after title, description, and removed claims in the PR notes.
@@ -109,7 +109,7 @@ Keep title rules minimal so headlines sound like a real founder speaking, not an
 - Keep the description within 70–160 Korean characters and state the problem, intended reader, and practical outcome concisely.
 - Keep body paragraphs clean and readable: collect official source links in the bottom `참고자료` section and keep `verification.sources` aligned with them, rather than scattering distracting inline links through every paragraph.
 - Mark fabricated teaching examples as hypothetical and never mix them with product claims.
-- Mention DocsHunt only after the useful part, with exactly one primary CTA. A Free account can draft one notice form and read its opening; full view, AI editing, and HWPX need Pro.
+- Mention DocsHunt only after the useful part, with exactly one primary CTA (apart from the top-button exception in `.agents/skills/blog-writing/SKILL.md`). A Free account can draft one notice form and read its opening; full view, AI editing, and HWPX need Pro.
 
 ## Independent Review
 
@@ -147,7 +147,7 @@ Do not call a draft publish-ready until all are true:
 - Every factual source link has been opened and supports the exact nearby claim; unverified Korean dates, amounts, eligibility rules, and program facts are omitted or clearly labeled.
 - The prose does not rely on generic AI phrases, and `npm run blog:check-copy` reports no error and no unread warning for the post.
 - A closed notice is marked as `[지난 공고]` in the description and in the opening note box.
-- The CTA follows naturally and appears once.
+- The CTA follows naturally and appears once, apart from the top-button exception in `.agents/skills/blog-writing/SKILL.md`.
 - Hero pixels, visible title, metadata, and article intent agree.
 
 After this editorial gate passes, hand the post to `.agents/skills/blog-writing/SKILL.md` for data integration and publication QA. That skill and the repository-wide landing, SEO/GEO, and submit-PR skills own security checks, builds, route smoke, and responsive screenshots.
