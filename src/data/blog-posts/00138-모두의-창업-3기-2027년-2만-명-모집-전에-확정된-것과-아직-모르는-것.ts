@@ -50,12 +50,6 @@ export const post138 = {
   contentHtml: `<div class="dh-seo-post">
   <p><a href="${INTEGRATED_2027_URL}" target="_blank" rel="noopener noreferrer">2027년 통합공고</a>에 따르면 <strong>2027년 모두의 창업 참여자 모집공고는 2027년 2월 또는 3월에 나올 예정입니다.</strong> 참여자의 접수 일정·지원 자격·제출 양식은 새 공고에서 확인해야 합니다. 2027년 1월 14일 16시 마감은 중소벤처기업부가 <strong>멘토기관</strong>을 모집하는 일정입니다.</p>
 
-  <div class="dh-cta dh-cta--top">
-    <p class="dh-cta-lead">2027년 문항은 새 공고에서 달라질 수 있습니다.</p>
-    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-3-2027-changes&amp;utm_content=blog_form_top" target="_blank" rel="noopener noreferrer">공고 나오기 전에 지난 2차 양식으로 써 보기</a>
-    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
-  </div>
-
   <h2>지금 본 공고가 내게 해당하는지 확인하세요</h2>
   <ul>
     <li><strong>새로 도전하려는 예비·기창업자</strong>는 공고 제목과 신청 대상에서 ‘참여자’ 또는 ‘도전자’ 모집을 확인하세요. ‘3기’는 공식 이름이 아니라 검색할 때 많이 쓰는 말입니다. 공식 공지는 ‘모두의 창업 프로젝트’로 찾아보세요.</li>
@@ -63,6 +57,12 @@ export const post138 = {
     <li><strong>개인 멘토로 활동하려는 사람</strong>은 운영기관의 별도 멘토 모집·위촉 안내에서 자격과 신청 방법을 확인하세요.</li>
     <li><strong>보육 프로그램을 운영할 기관</strong>을 대상으로 한 <a href="${MENTOR_NOTICE_URL}" target="_blank" rel="noopener noreferrer"><u>제2026-696호 멘토기관 모집 수정공고</u></a>는 공공기관·대학·연구기관·민간기관 등 <strong>118개 내외 기관</strong>을 모집하며, <strong>2027년 1월 14일 16시</strong>에 접수를 마감합니다.</li>
   </ul>
+
+  <div class="dh-cta dh-cta--top">
+    <p class="dh-cta-lead">2027년 문항은 달라질 수 있지만, 독스헌트에서 미리 써 볼 수 있습니다.</p>
+    <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-3-2027-changes&amp;utm_content=blog_form_top" target="_blank" rel="noopener noreferrer">마감된 2026년 2차 양식으로 신청서 써 보기</a>
+    <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
+  </div>
 
   <h2>예산과 정책 발표에서 확인할 수 있는 범위</h2>
   <p>2027년 중기부 예산 발표에는 모두의 창업 예산 <strong>4,411억 원</strong>과 <strong>연 2회·총 2만 명</strong> 규모가 담겼습니다. <a href="${BUDGET_URL}" target="_blank" rel="noopener noreferrer"><u>2027년 중기부 예산 확정 발표</u></a></p>

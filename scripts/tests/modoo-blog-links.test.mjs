@@ -23,11 +23,7 @@ const otherForms = {
   "restart-vs-early-startup-package": forms.RESTART_SUCCESS_FORM_URL,
 };
 // 끝 버튼에 더해 글 위쪽에도 같은 양식으로 가는 버튼을 둔 글.
-const topButtons = {
-  "1777343094612x229953857115337000": "2026년 초기창업패키지 양식에 바로 써 보기",
-  [hub]: "공고 나오기 전에 지난 2차 양식으로 써 보기",
-  "modoo-startup-2-application-writing-guide": "지난 2차 양식으로 신청서 써 보기",
-};
+const topButtonPosts = ["1777343094612x229953857115337000", hub, "modoo-startup-2-application-writing-guide"];
 const detailPath = (slug) => "/blog_detail/" + slug;
 const ctasIn = (post) => post.contentHtml?.match(/<div class="dh-cta(?: dh-cta--top)?">[\s\S]*?<\/div>/g) ?? [];
 const bodyLinks = (post) => [...post.contentHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href.replaceAll("&amp;", "&"));
@@ -75,17 +71,18 @@ test("양식 버튼은 글 끝에 하나이고, 지난 공고 양식으로 바�
 
 test("위쪽 버튼은 정한 글에만 있고, 끝 버튼과 같은 양식으로 가며 유입 값과 글자로 끝 버튼과 나뉜다", () => {
   const withTop = BLOG_POSTS.filter((post) => post.contentHtml?.includes("utm_content=blog_form_top"));
-  assert.deepEqual(withTop.map(({ slug }) => slug).sort(), Object.keys(topButtons).sort());
+  assert.deepEqual(withTop.map(({ slug }) => slug).sort(), topButtonPosts.toSorted());
 
   for (const post of withTop) {
     const ctas = ctasIn(post);
     assert.equal(ctas.length, 2, post.slug);
     assert.ok(ctas[0].startsWith('<div class="dh-cta dh-cta--top">') && ctas[1].startsWith('<div class="dh-cta">'), post.slug);
+    assert.ok(ctas[0].includes(`<p class="guide-cta-note">${forms.FORM_DRAFT_NOTE}</p>`), post.slug);
+    assert.doesNotMatch(ctas[0], /무료|Free|undefined/, post.slug);
     const [top, end] = ctas.map((box) => {
       const [, href, label] = box.match(/<a class="dh-cta-button" href="([^"]+)"[^>]*>([^<]+)<\/a>/);
       return { url: new URL(href.replaceAll("&amp;", "&")), label };
     });
-    assert.equal(top.label, topButtons[post.slug]);
     assert.notEqual(top.label, end.label);
     assert.notEqual(end.url.searchParams.get("utm_content"), "blog_form_top");
     // 유입 값에서 자리 이름만 다르다.

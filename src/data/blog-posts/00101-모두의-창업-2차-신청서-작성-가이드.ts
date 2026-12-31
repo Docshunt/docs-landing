@@ -71,7 +71,7 @@ export const post101 = {
   <div class="dh-callout"><p><span class="dh-callout-icon" aria-hidden="true">✅</span><span class="dh-callout-content">이 문서를 읽으며 내 아이디어의 사실과 경험을 먼저 적어보세요. 좋은 문장은 그다음입니다. 근거가 없는 숫자, 성과, 경력은 넣지 않습니다.</span></p></div>
 
   <div class="dh-cta dh-cta--top">
-    <p class="dh-cta-lead">다섯 가지 답을 지난 2차 신청 문항에 옮겨 보세요.</p>
+    <p class="dh-cta-lead">아이디어를 정리했다면, 독스헌트에서 초안을 미리 써 볼 수 있습니다.</p>
     <a class="dh-cta-button" href="${MODOO_APPLICATION_FORM_URL}&amp;utm_source=blog&amp;utm_medium=owned&amp;utm_campaign=modoo-startup-2-application-writing-guide&amp;utm_content=blog_form_top" target="_blank" rel="noopener noreferrer">지난 2차 양식으로 신청서 써 보기</a>
     <p class="guide-cta-note">${FORM_DRAFT_NOTE}</p>
   </div>
