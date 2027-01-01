@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { JsonLd } from "@/components/json-ld";
+import { landingStartUrl } from "@/components/landing/data/start-url";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { GuideAppLink } from "@/components/site/molecules/guide/guide-app-link";
 import { SupportProgramGuideLink } from "@/components/site/organisms/support-programs/support-program-guide-link";
@@ -36,6 +37,23 @@ function summaryBlocks(markdown: string | null | undefined): SummaryBlock[] {
   return blocks;
 }
 
+/** 공고를 이미 읽고 누르므로 앱의 공고 상세를 거치지 않고 바로 그 공고의 작성 화면을 연다. */
+function draftCta({ hasApplicationForm }: SupportProgram, id: string, deadline: string | undefined) {
+  const until = deadline ? `${deadline} 마감 · ` : "";
+  if (hasApplicationForm === false) {
+    return {
+      appUrl: landingStartUrl(APP_URL, ""),
+      title: "기본 사업계획서 초안 만들기",
+      note: `${until}이 공고에는 사업계획서 양식이 없어요`,
+    };
+  }
+  return {
+    appUrl: `${APP_URL}/start?notice=${encodeURIComponent(id)}`,
+    title: "이 공고로 사업계획서 초안 만들기",
+    note: `${until}공고 양식 그대로 채워 드려요`,
+  };
+}
+
 export function SupportProgramDetailTemplate({ program }: { program: SupportProgram }) {
   const id = supportProgramId(program);
   const path = supportProgramPath(id);
@@ -49,7 +67,8 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
   const conditions = program.conditions ?? [];
   const attachmentNames = program.attachmentNames ?? [];
   const summary = summaryBlocks(program.announcementSummary?.markdown);
-  const draftAppUrl = `${APP_URL}/f/template?detailNoticeId=${encodeURIComponent(id)}`;
+  const cta = draftCta(program, id, deadline);
+  const hasForm = program.hasApplicationForm !== false;
 
   return (
     <BlogPageShell mainClassName="support-program-detail-main" pageClassName="support-programs-page">
@@ -170,14 +189,36 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
           </div>
         ) : null}
       </article>
-      <aside className="support-program-floating-cta" aria-label="초안 만들기 바로가기">
-        <div className="support-program-floating-copy">
-          <strong>이 공고로 사업계획서 초안 만들기</strong>
-          <span>{deadline ? `${deadline} 마감 · ` : ""}공고 양식 그대로 채워 드려요</span>
-        </div>
-        <GuideAppLink className="support-program-floating-btn" appUrl={draftAppUrl} source="support_program" campaign={id}>
-          초안 만들기
-        </GuideAppLink>
+      <aside className="support-program-floating-cta" aria-label={closed ? "모집 중인 공고 바로가기" : "초안 만들기 바로가기"}>
+        {closed ? (
+          <>
+            <div className="support-program-floating-copy">
+              <strong>접수가 끝난 공고예요</strong>
+              <GuideAppLink
+                className="support-program-floating-link"
+                appUrl={cta.appUrl}
+                source="support_program"
+                campaign={id}
+                content="closed"
+              >
+                {hasForm ? "이 양식으로 초안 만들기" : "기본 사업계획서 초안 만들기"}
+              </GuideAppLink>
+            </div>
+            <Link className="support-program-floating-btn" href="/match">
+              모집 중 공고 보기
+            </Link>
+          </>
+        ) : (
+          <>
+            <div className="support-program-floating-copy">
+              <strong>{cta.title}</strong>
+              <span>{cta.note}</span>
+            </div>
+            <GuideAppLink className="support-program-floating-btn" appUrl={cta.appUrl} source="support_program" campaign={id}>
+              초안 만들기
+            </GuideAppLink>
+          </>
+        )}
       </aside>
     </BlogPageShell>
   );
