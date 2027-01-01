@@ -19,7 +19,7 @@ const read = (name: string) =>
 const programs = read("programs") as StartupProgram[];
 const details = read("details") as ProgramDetails;
 const now = new Date("2026-12-28T10:00:00+09:00");
-const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, fields: ["it"], restart: false, types: [] };
+const base: Conditions = { region: "서울", district: "", stage: "0", age: 35, fields: ["it"], restart: false, types: [] };
 const notice: OpenNotice = { id: "n1", title: "서울 창업기업 모집", closing: "1월 10일(일)", regions: ["서울"], pre: false, biz: true };
 
 test("추린 문서에는 맞는 사업이 빠지거나 겹치지 않는다", () => {
@@ -70,6 +70,10 @@ test("PDF 주소에 실은 조건이 그대로 돌아오고 모르는 값은 받
   assert.equal(parseReportQuery(new URLSearchParams("region=서울&stage=2&district=<b>"))?.district, "");
   const old = parseReportQuery(new URLSearchParams("region=서울&stage=2&field=it"));
   assert.deepEqual(old?.fields, ["it"], "분야를 하나만 담은 예전 주소");
+  const stages = ["pre", "0", "1", "2", "3", "5", "7", "10", "4"].map(
+    (stage) => parseReportQuery(new URLSearchParams({ region: "서울", stage }))?.stage,
+  );
+  assert.deepEqual(stages, ["pre", "0", "0", "0", "3", "5", "7", "7", undefined], "업력이 8단계이던 예전 주소");
 });
 
 test("모든 사업에 상세 내용이 있고 공고 시기를 읽을 수 있다", () => {

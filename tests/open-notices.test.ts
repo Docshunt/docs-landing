@@ -12,7 +12,7 @@ import {
 import { parseAge, parseRegion, parseYears, sameNoticeKey, toOpenNotice } from "../src/server/open-notices-model.ts";
 import type { SupportProgram } from "../src/server/support-programs.ts";
 
-const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, fields: ["it"], restart: false, types: [] };
+const base: Conditions = { region: "서울", district: "", stage: "0", age: 35, fields: ["it"], restart: false, types: [] };
 const notice: OpenNotice = { id: "a", title: "공고", closing: "1월 10일(일)", regions: [], pre: true, biz: true };
 const status = (patch: Partial<OpenNotice>, conditions: Partial<Conditions> = {}) => {
   const match = matchNotice({ ...notice, ...patch }, { ...base, ...conditions });
@@ -166,6 +166,9 @@ test("지역·시기·나이·분야가 다르면 빼고, 시·군·구를 모�
   assert.equal(status({ pre: false }, { stage: "pre" }), "none");
   assert.equal(status({ maxYears: 7 }, { stage: "7" }), "none");
   assert.equal(status({ maxYears: 7 }, { stage: "5" }), "fit");
+  assert.equal(status({ maxYears: 1 }), "check");
+  assert.equal(status({ maxYears: 10 }, { stage: "7" }), "check");
+  assert.equal(status({ minYears: 3 }), "none");
   assert.equal(status({ ageMax: 39 }, { age: 40 }), "none");
   assert.equal(status({ fields: ["bio"] }), "none");
   assert.equal(status({ fields: ["bio"] }, { fields: ["it", "bio"] }), "fit");
@@ -189,7 +192,7 @@ test("지원금 합계는 기업당 최대 금액만 더하고 대출·보증, �
   assert.equal(total({ amount: "총 2억원" }, {}), "");
   const unknown = [{ notice: { ...notice, amount: "최대 5억원", pre: null } }, { notice: { ...notice, amount: "최대 250만원" } }];
   assert.equal(grantTotalLabel(unknown, "pre"), "250만원");
-  assert.equal(grantTotalLabel(unknown, "2"), "5억원");
+  assert.equal(grantTotalLabel(unknown, "0"), "5억원");
 });
 
 test("마감이 지난 공고는 빼고 마감이 빠른 순서로 둔다", () => {
