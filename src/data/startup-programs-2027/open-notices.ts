@@ -1,3 +1,4 @@
+import { isSameDistrict } from "./listing/districts.ts";
 import { yearsOf, type Conditions, type FieldId, type StartupProgram } from "./match.ts";
 
 /** 지금 모집 중인 공고 하나. 서버가 공고 문구를 읽어 비교할 수 있는 값으로 바꿔 보낸다. */
@@ -8,6 +9,8 @@ export type OpenNotice = {
   /** 공고를 가져온 곳. 직접 올린 양식이면 없다. */
   source?: string;
   type?: string;
+  /** 기업만이 아니라 대학·연구소 같은 연구개발기관이 함께 신청하는 연구과제 */
+  isJointResearch?: boolean;
   amount?: string;
   target?: string;
   /** 마감 시각(ms). 예산 소진·모집 완료 시까지면 없다. */
@@ -34,7 +37,7 @@ export type OpenNotice = {
 export type MatchedNotice = { notice: OpenNotice; reason?: string };
 
 export function matchNotice(notice: OpenNotice, conditions: Conditions): MatchedNotice | null {
-  const { region, district, stage, age, field, types } = conditions;
+  const { region, district, stage, age, fields, types } = conditions;
   const years = yearsOf(stage);
   const allowed = stage === "pre" ? notice.pre : notice.biz;
   const checks: string[] = [];
@@ -43,13 +46,13 @@ export function matchNotice(notice: OpenNotice, conditions: Conditions): Matched
   if (region && notice.regions.length > 0 && !notice.regions.includes(region)) return null;
   if (region && notice.excludeRegions?.includes(region)) return null;
   if (stage && allowed === false) return null;
-  if (field && notice.fields && !notice.fields.includes(field)) return null;
+  if (fields.length > 0 && notice.fields && !fields.some((field) => notice.fields?.includes(field))) return null;
   if (years !== null && notice.minYears && years < notice.minYears) return null;
   if (years !== null && notice.maxYears && years >= notice.maxYears) return null;
   if (age !== null && notice.ageMin && age < notice.ageMin) return null;
   if (age !== null && notice.ageMax && age > notice.ageMax) return null;
 
-  if (region && notice.districts && !notice.districts.includes(district)) {
+  if (region && notice.districts && !notice.districts.some((name) => isSameDistrict(region, name, district))) {
     // 입주 공고의 시·군·구는 신청할 회사가 아니라 들어갈 곳의 위치다.
     const isSpace = notice.type === "공간·입주";
     if (!isSpace && district) return null;
@@ -76,40 +79,7 @@ export function matchNotices(notices: readonly OpenNotice[], conditions: Conditi
     );
 }
 
-export type NoticeGroup = { key: string; title: string; subtitle?: string; isToday: boolean; items: MatchedNotice[] };
-
-const DAY_MS = 86_400_000;
-const kstDay = (time: number) => Math.floor((time + 9 * 3_600_000) / DAY_MS);
-
-export function groupByClosing(matches: readonly MatchedNotice[], now: Date): NoticeGroup[] {
-  const groups = new Map<string, NoticeGroup>();
-  for (const match of matches) {
-    const { closing, closesAt } = match.notice;
-    const group = groups.get(closing);
-    if (group) {
-      group.items.push(match);
-      continue;
-    }
-    const days = closesAt ? kstDay(closesAt) - kstDay(now.getTime()) : null;
-    const [title, subtitle] =
-      days === null
-        ? [closing]
-        : days === 0
-          ? ["오늘 마감", closing]
-          : days === 1
-            ? ["내일 마감", closing]
-            : [`${closing} 마감`, `${days}일 남음`];
-    groups.set(closing, { key: closing, title: title ?? closing, ...(subtitle && { subtitle }), isToday: days === 0, items: [match] });
-  }
-  return [...groups.values()];
-}
-
-/** 시·군·구 목록에 모집 중인 공고의 지역도 넣는다. */
-export function noticeDistricts(notices: readonly OpenNotice[], region: string) {
-  return notices.flatMap(({ regions, districts }) => (regions.length === 1 && regions[0] === region ? (districts ?? []) : []));
-}
-
-const nameKey = (name: string) => name.toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)|20\d\d년도?|[^0-9a-z가-힣]/g, "");
+export const nameKey = (name: string) => name.toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)|20\d\d년도?|[^0-9a-z가-힣]/g, "");
 
 /** 통합공고 사업이 벌써 모집을 시작했으면 모집 중에만 남긴다. 이름이 흔한 사업이 많아 지역까지 같아야 같은 사업으로 본다. */
 export function withoutOpened(programs: readonly StartupProgram[], opened: readonly MatchedNotice[]) {
@@ -119,19 +89,18 @@ export function withoutOpened(programs: readonly StartupProgram[], opened: reado
   return programs.filter(({ name, region }) => !titles.some((title) => title.region === region && title.key.includes(nameKey(name))));
 }
 
-/** "18시까지" → "18시 마감". 날짜와 떨어져 있어도 마감 시각으로 읽히게 한다. */
-export function closingTimeLabel({ closingTime }: OpenNotice) {
-  return closingTime?.replace(/까지$/, " 마감");
-}
-
 /** 이보다 큰 지원금(만원)은 여러 기관이 함께 맡는 국가 과제다. 한 건이 합계의 대부분이 되어 세지 않는다. */
 const MAX_GRANT = 200_000;
 
 /** 기업 한 곳이 받을 수 있는 최대 금액(만원). 갚아야 하는 돈과 사업 전체 예산("총")은 세지 않는다. */
-function grantOf({ amount, type }: OpenNotice) {
+export function topAmountOf({ amount, type }: OpenNotice) {
   const [, value, unit] = /최대 ([\d,.]+)(억|만)원/.exec(amount ?? "") ?? [];
   if (!value || type === "융자·보증") return 0;
-  const grant = Number(value.replaceAll(",", "")) * (unit === "억" ? 10_000 : 1);
+  return Number(value.replaceAll(",", "")) * (unit === "억" ? 10_000 : 1);
+}
+
+export function grantOf(notice: OpenNotice) {
+  const grant = topAmountOf(notice);
   return grant > MAX_GRANT ? 0 : grant;
 }
 

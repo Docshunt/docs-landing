@@ -1,5 +1,4 @@
 import details from "@/data/startup-programs-2027/details.json";
-import { districtsOf } from "@/data/startup-programs-2027/match";
 import { STARTUP_PROGRAMS } from "@/data/startup-programs-2027/programs";
 import { parseReportQuery } from "@/data/startup-programs-2027/report";
 import { renderNoticeReport } from "@/server/notice-report-pdf";
@@ -13,7 +12,7 @@ const NO_INDEX = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noinde
 
 /** 카카오톡 같은 앱 안의 브라우저에서도 받아지도록 화면 인쇄 대신 파일로 내려 준다. */
 export async function GET(request: Request) {
-  const conditions = parseReportQuery(new URL(request.url).searchParams, (region) => districtsOf(STARTUP_PROGRAMS, region));
+  const conditions = parseReportQuery(new URL(request.url).searchParams);
   if (!conditions) return Response.json({ error: "Invalid conditions" }, { status: 400, headers: NO_INDEX });
   try {
     const notices = await getOpenNotices().catch(() => null);

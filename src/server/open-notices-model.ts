@@ -1,7 +1,8 @@
 import { REGIONS, type FieldId } from "../data/startup-programs-2027/match.ts";
 import type { OpenNotice } from "../data/startup-programs-2027/open-notices.ts";
 import { formatSupportProgramDeadline, supportProgramId, supportProgramSourceLabel, type SupportProgram } from "./support-programs.ts";
-import { normalizeSupportTypes, parseDeadlineKst } from "./weekly-support-programs-model.ts";
+import { isJointResearch, supportTypeOf } from "./support-type.ts";
+import { parseDeadlineKst } from "./weekly-support-programs-model.ts";
 
 const FIELD_MAP: Record<string, readonly FieldId[]> = {
   "IT · 소프트웨어": ["it"],
@@ -154,15 +155,18 @@ export function toOpenNotice(program: SupportProgram, detail: Pick<SupportProgra
   const target = condition("지원 대상") ?? "";
   // 지원 대상이 비어 있으면 컨소시엄이나 신청 자격 조건에 누가 신청하는지 적혀 있다. 예비창업자·기업 여부에만 쓰고 분야·지역·기관 판단에는 쓰지 않는다.
   const applicant = target || (detail?.conditions?.find(({ label }) => /컨소시엄|자격/.test(label))?.value ?? "");
-  if (isForInstitution(title, target)) return undefined;
+  const type = supportTypeOf(program);
+  const isJoint = isJointResearch(type, target);
+  if (!isJoint && isForInstitution(title, target)) return undefined;
   // 공고 없이 신청서 양식만 올려 둔 항목
   if (detail && program.source === "manual_template" && !program.deadline && (!applicant || /서식|양식/.test(target))) return undefined;
 
-  const { check: yearsCheck, ...eligibility } = parseYears(condition("업력"), applicant);
+  const { check: yearsCheck, ...years } = parseYears(condition("업력"), applicant);
+  // 연구개발기관은 이미 세워진 기관이나 기업이다.
+  const eligibility = isJoint ? { ...years, pre: false, biz: true } : years;
   const { check: ageCheck, ...age } = parseAge(condition("창업자 연령"));
   const regionText = condition("지역");
   const { known, ...region } = parseRegion(program.region, [regionText ?? "", title, target]);
-  const { supportTypeLabel: type } = normalizeSupportTypes(program.supportTypes, program.supportType);
   // 지역 값이 비어 문구에서 시·도만 찾았다면, 긴 문구에는 다른 조건이 더 있을 수 있다.
   const isUnlisted = !program.region || program.region.trim() === "-";
   const isAnywhere = region.regions.length === 0;
@@ -185,6 +189,7 @@ export function toOpenNotice(program: SupportProgram, detail: Pick<SupportProgra
     ...(agency && { agency }),
     ...(source && { source }),
     ...(type && { type }),
+    ...(isJoint && { isJointResearch: true }),
     ...(amount && amount !== "-" && { amount }),
     ...(applicant && { target: applicant }),
     ...(deadline && { closesAt: deadline.epochMs }),

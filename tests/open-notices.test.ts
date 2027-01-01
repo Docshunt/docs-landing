@@ -6,14 +6,13 @@ import {
   matchNotice,
   matchNotices,
   grantTotalLabel,
-  groupByClosing,
   withoutOpened,
   type OpenNotice,
 } from "../src/data/startup-programs-2027/open-notices.ts";
 import { parseAge, parseRegion, parseYears, sameNoticeKey, toOpenNotice } from "../src/server/open-notices-model.ts";
 import type { SupportProgram } from "../src/server/support-programs.ts";
 
-const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false, types: [] };
+const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, fields: ["it"], restart: false, types: [] };
 const notice: OpenNotice = { id: "a", title: "공고", closing: "1월 10일(일)", regions: [], pre: true, biz: true };
 const status = (patch: Partial<OpenNotice>, conditions: Partial<Conditions> = {}) => {
   const match = matchNotice({ ...notice, ...patch }, { ...base, ...conditions });
@@ -146,6 +145,14 @@ test("운영할 기관을 뽑는 공고는 뺀다", () => {
   assert.ok(withConditions({ "지원 대상": "중소기업 또는 연구기관" }));
 });
 
+test("대학·연구소도 신청하는 연구과제는 빼지 않고 따로 표시한다", () => {
+  const research = { title: "2027년 신규과제 공고", supportTypes: ["R&D"], supportContent: ["연구개발비 지원"] };
+  const joint = withConditions({ "지원 대상": "혁신법에 따른 연구개발기관(대학, 연구소, 기업)" }, research);
+  assert.equal(joint?.isJointResearch, true);
+  const company = withConditions({ "지원 대상": "중소기업과 연구기관" }, research);
+  assert.ok(company && !company.isJointResearch);
+});
+
 test("자격을 아직 못 읽은 공고에는 확인 문구를 붙이지 않는다", () => {
   const pending = toOpenNotice(program, undefined);
   assert.ok(pending);
@@ -161,6 +168,7 @@ test("지역·시기·나이·분야가 다르면 빼고, 시·군·구를 모�
   assert.equal(status({ maxYears: 7 }, { stage: "5" }), "fit");
   assert.equal(status({ ageMax: 39 }, { age: 40 }), "none");
   assert.equal(status({ fields: ["bio"] }), "none");
+  assert.equal(status({ fields: ["bio"] }, { fields: ["it", "bio"] }), "fit");
   assert.equal(status({ regions: ["서울"], districts: ["서초구"] }), "check");
   assert.equal(status({ regions: ["서울"], districts: ["서초구"] }, { district: "서초구" }), "fit");
   assert.equal(status({ regions: ["서울"], districts: ["서초구"] }, { district: "종로구" }), "none");
@@ -184,7 +192,7 @@ test("지원금 합계는 기업당 최대 금액만 더하고 대출·보증, �
   assert.equal(grantTotalLabel(unknown, "2"), "5억원");
 });
 
-test("마감이 지난 공고는 빼고 마감일로 묶는다", () => {
+test("마감이 지난 공고는 빼고 마감이 빠른 순서로 둔다", () => {
   const now = new Date("2026-12-28T10:00:00+09:00");
   const at = (closing: string, date?: string): OpenNotice => ({
     ...notice,
@@ -203,12 +211,8 @@ test("마감이 지난 공고는 빼고 마감일로 묶는다", () => {
     now,
   );
   assert.deepEqual(
-    groupByClosing(matches, now).map(({ title, subtitle }) => [title, subtitle]),
-    [
-      ["오늘 마감", "12월 28일(월)"],
-      ["1월 20일(수) 마감", "23일 남음"],
-      ["예산 소진 시까지", undefined],
-    ],
+    matches.map(({ notice: { closing } }) => closing),
+    ["12월 28일(월)", "1월 20일(수)", "예산 소진 시까지"],
   );
 });
 

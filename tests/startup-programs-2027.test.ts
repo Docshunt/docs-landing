@@ -18,7 +18,7 @@ import {
 const programs = JSON.parse(
   readFileSync(new URL("../src/data/startup-programs-2027/programs.json", import.meta.url), "utf8"),
 ) as StartupProgram[];
-const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false, types: [] };
+const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, fields: ["it"], restart: false, types: [] };
 const now = new Date("2026-12-28T10:00:00+09:00");
 
 function status(name: string, patch: Partial<Conditions> = {}) {
@@ -67,7 +67,7 @@ test("재창업과 분야 조건이 다르면 보이지 않는다", () => {
   assert.equal(status("재도전성공패키지"), "none");
   assert.equal(status("재도전성공패키지", { restart: true }), "fit");
   assert.equal(status("농식품 벤처육성지원"), "none");
-  assert.equal(status("농식품 벤처육성지원", { field: "food" }), "fit");
+  assert.equal(status("농식품 벤처육성지원", { fields: ["food"] }), "fit");
 });
 
 test("시·군·구를 고르지 않으면 확인 필요, 다른 곳이면 제외한다", () => {
@@ -79,7 +79,7 @@ test("시·군·구를 고르지 않으면 확인 필요, 다른 곳이면 제�
 });
 
 test("아무 조건도 고르지 않으면 모두 보인다", () => {
-  const none: Conditions = { region: "", district: "", stage: "", age: null, field: "", restart: false, types: [] };
+  const none: Conditions = { region: "", district: "", stage: "", age: null, fields: [], restart: false, types: [] };
   assert.equal(matchPrograms(programs, none).length, programs.length);
   assert.ok(matchPrograms(programs, { ...none, types: ["R&D"] }).every(({ program }) => program.type === "R&D"));
 });
@@ -88,7 +88,7 @@ test("달 순서로 묶고 이미 나왔을 것과 미정은 뒤에 둔다", () 
   assert.equal(upcomingMonth(new Date("2027-01-15T10:00:00+09:00")), "2027-01");
   assert.equal(upcomingMonth(new Date("2027-01-31T10:00:00+09:00")), "2027-02");
   const matches = matchPrograms(programs, base);
-  const groups = groupByMonth(matches, "", now);
+  const groups = groupByMonth(matches, [], now);
   assert.equal(groups[0]?.title, "1월 공고 예정");
   assert.deepEqual(
     groups
@@ -112,7 +112,7 @@ test("지원 종류는 모두 고를 수 있는 값이다", () => {
 test("공고 원문에 맞춘 8개 사업의 업력 조건", () => {
   const cases: Array<[number, string, Partial<Conditions>]> = [
     [21, "????????", {}],
-    [27, "oooo??xx", { field: "cult" }],
+    [27, "oooo??xx", { fields: ["cult"] }],
     [47, "x???????", {}],
     [57, "x??????x", {}],
     [67, "x???????", {}],
