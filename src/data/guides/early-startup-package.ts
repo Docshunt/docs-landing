@@ -29,7 +29,7 @@ export const earlyStartupPackageGuide: GuidePage = {
     "초기창업패키지 자부담",
   ],
   datePublished: "2026.12.14",
-  dateModified: "2026.12.29",
+  dateModified: "2026.12.31",
   status: {
     title: "2027 초기창업패키지는 1월 공고 예정입니다",
     text: "창업기업 모집공고는 아직 나오지 않았습니다.",
@@ -229,7 +229,7 @@ export const earlyStartupPackageGuide: GuidePage = {
         },
         {
           type: "paragraph",
-          text: "평가 단계마다 60점 미만이면 선정 규모와 관계없이 제외됩니다. 서류평가를 통과하면 창업기업확인서 같은 업력 증빙을 내야 하는데, 공고문은 발급에 약 3주가 걸린다고 안내했습니다. [창업기업확인서 발급 순서](/blog_detail/startup-company-confirmation-certificate)를 미리 봐 두세요.",
+          text: "서류평가와 발표평가는 각각 60점 미만이면 선정 규모와 관계없이 제외됐습니다. 서류평가를 통과하면 창업기업확인서 같은 업력 증빙을 내야 하는데, 공고문은 발급에 약 3주가 걸린다고 안내했습니다. [창업기업확인서 발급 순서](/blog_detail/startup-company-confirmation-certificate)를 미리 봐 두세요.",
         },
       ],
     },
