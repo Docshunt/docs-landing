@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-import { BlogHeader, DocshuntFooter } from "@/components/docshunt-blog-shell";
+import { SiteHeader } from "@/components/site/organisms/site-header/site-header";
+import { SiteFooter } from "@/components/site/organisms/site-footer/site-footer";
 import { StartupProgramsStrip } from "@/components/site/molecules/startup-programs-strip/startup-programs-strip";
 
 type BlogPageShellProps = Readonly<{
@@ -17,9 +18,9 @@ export function BlogPageShell({ children, mainClassName, pageClassName, showTopS
   return (
     <div className={pageClasses}>
       {showTopStrip && <StartupProgramsStrip />}
-      <BlogHeader />
+      <SiteHeader />
       <main className={mainClassName}>{children}</main>
-      <DocshuntFooter />
+      <SiteFooter />
     </div>
   );
 }

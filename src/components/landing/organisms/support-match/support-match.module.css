@@ -586,26 +586,54 @@ select.control {
 .meta img {
   display: inline-block;
   width: auto;
-  height: 20px;
+  height: calc(20px * var(--logo-scale, 1));
   margin: -3px 8px 0 0;
   vertical-align: middle;
 }
 
 .meta .logo_kstartup {
-  height: 14px;
+  height: calc(14px * var(--logo-scale, 1));
 }
 
 .meta .logo_jeonnam {
-  height: 12px;
+  height: calc(12px * var(--logo-scale, 1));
 }
 
 .meta .logo_keiti,
 .meta .logo_jeju {
-  height: 17px;
+  height: calc(17px * var(--logo-scale, 1));
 }
 
 .meta .logo_geri {
-  height: 18px;
+  height: calc(18px * var(--logo-scale, 1));
+}
+
+/* 공고 상세의 제목 위 */
+.publisher {
+  --logo-scale: 1.3;
+
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.publisher img {
+  margin: 0;
+}
+
+.publisher p {
+  margin: 0;
+  color: #4e5968;
+  font-size: 15px;
+  line-height: 22px;
+  word-break: keep-all;
+}
+
+@media (max-width: 760px) {
+  .publisher {
+    --logo-scale: 1.2;
+  }
 }
 
 .page .reason {

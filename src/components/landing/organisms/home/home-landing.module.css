@@ -2,10 +2,6 @@
   display: contents;
 }
 
-.home :global(.site-header:not(.scrolled)) {
-  background: rgb(0 0 0 / 72%);
-}
-
 :global(.landing-page.draft-landing-page) .main > .start:global(.hero) {
   box-sizing: border-box;
   min-height: 760px;
@@ -230,25 +226,9 @@
 }
 
 @media (max-width: 767.98px) {
-  .home :global(.site-header .logo) {
-    width: 112px;
-    height: 17.5px;
-  }
-
-  .home :global(.logo-link) {
-    min-height: 44px;
-  }
-
-  .home :global(.menu-button) {
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-    margin-right: -10px;
-  }
-
   :global(.landing-page.draft-landing-page) .main > .start:global(.hero) {
     min-height: 0;
-    padding: 112px 0 56px;
+    padding: 132px 0 56px;
   }
 
   :global(.landing-page.draft-landing-page) .main > .start:global(.hero):last-child {
@@ -312,12 +292,6 @@
   .home :global(.reviewed-faq details p) {
     font-size: 15px;
     line-height: 1.7;
-  }
-
-  .home :global(.legal-links a) {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
   }
 }
 

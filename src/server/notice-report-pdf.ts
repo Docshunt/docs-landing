@@ -557,7 +557,7 @@ export async function renderNoticeReport(
   const rest = report.rest.flatMap(({ items }) => items);
   if (rest.length > 0) {
     panel(doc, "공고가 나오기 전에 사업계획서 초안부터 만들어 두세요", "독스헌트가 질문 몇 개로 사업계획서 초안을 써 드려요.", {
-      label: "초안 만들기",
+      label: "사업계획서 만들기",
       link: links.draft,
       width: 100,
     });

@@ -1,18 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { StartupProgramsStrip } from "@/components/site/molecules/startup-programs-strip/startup-programs-strip";
 import type { WeeklyNoticesData } from "@/server/weekly-support-programs-model";
+import { SiteFooter } from "@/components/site/organisms/site-footer/site-footer";
+import { SiteHeader } from "@/components/site/organisms/site-header/site-header";
 import { buildAppUrl } from "../../data";
 import { trackLanding } from "../../data/analytics";
 import { LandingBreak, LandingText } from "../../design-system/atoms";
 import { LandingCopy, LandingMain, LandingSection } from "../../design-system/molecules";
 import updateStyles from "../../templates/draft-landing-updates.module.css";
 import { InterviewMarquee } from "../interview-marquee";
-import { LandingFooter } from "../landing-footer";
-import { LandingHeader } from "../landing-header";
 import { LandingPromotionBanner } from "../landing-promotion-banner";
 import { LandingShell } from "../landing-shell";
 import { ReviewedFaqSection } from "../reviewed-landing-content";
@@ -25,9 +25,6 @@ import { HomeResultSection } from "./home-result";
 import { LandingComposer } from "./landing-composer";
 
 export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
-  const main = useRef<HTMLDivElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [onLight, setOnLight] = useState(true);
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
@@ -37,11 +34,6 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
   useEffect(() => {
     const onScroll = () => {
       setPastHero(window.scrollY > 360);
-      const under = [...(main.current?.querySelectorAll("main > section") ?? [])].find((section) => {
-        const { top, bottom } = section.getBoundingClientRect();
-        return top <= 32 && bottom > 32;
-      });
-      setOnLight(!under || !under.matches(".hero, .draft-dark-workflow"));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -52,31 +44,18 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const close = (event: PointerEvent) => {
-      if (!(event.target instanceof Element && event.target.closest(".mobile-menu, .menu-button"))) setMenuOpen(false);
-    };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, [menuOpen]);
-
   return (
     <LandingShell draftLanding className={homeStyles.home}>
-      <LandingHeader
-        mobileMenuOpen={menuOpen}
-        onLogoClick={() => undefined}
+      <SiteHeader
         onStart={(event) => {
           event.preventDefault();
           window.location.assign(buildAppUrl());
         }}
-        onToggleMenu={() => setMenuOpen((open) => !open)}
-        scrolled={onLight}
       />
       <StartupProgramsStrip />
       <LandingPromotionBanner hidden={!pastHero} />
 
-      <div ref={main} className={homeStyles.content}>
+      <div className={homeStyles.content}>
         <LandingMain
           className={`draft-landing-main ${updateStyles.main} ${homeStyles.main}`}
           aria-label="독스헌트 기존 창업자용 사업계획서 AI"
@@ -147,7 +126,7 @@ export function CompanyLanding({ data }: { data: WeeklyNoticesData }) {
           </LandingSection>
         </LandingMain>
       </div>
-      <LandingFooter />
+      <SiteFooter />
     </LandingShell>
   );
 }

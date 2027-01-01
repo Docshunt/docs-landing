@@ -533,7 +533,7 @@ export function SupportMatch({ agencyCount, initialConditions, notices, now: now
           <aside className={styles.draft}>
             <p>공고가 나오기 전에 사업계획서 초안부터 만들어 두세요</p>
             <a href={landingStartUrl(APP_URL, "")} onClick={() => trackSupportMatch("prepare_click")}>
-              초안 만들기
+              사업계획서 만들기
             </a>
           </aside>
           <p className={styles.note}>

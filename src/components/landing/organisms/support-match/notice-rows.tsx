@@ -61,7 +61,7 @@ function NoticeRow({ match: { notice, reason }, now, showReason, sort }: NoticeR
       <div className={styles.text}>
         <NoticeTitle notice={notice} />
         {target && <p className={styles.target}>{target}</p>}
-        <NoticeMeta agency={agency} source={source} items={[regionLabel(regions), type]}>
+        <NoticeMeta agency={agency} source={source} title={notice.title} items={[regionLabel(regions), type]}>
           {due && (days !== null && days < 4 ? <b>{due}</b> : due)}
         </NoticeMeta>
         {showReason && reason && <p className={styles.reason}>세부조건: {reason}</p>}
@@ -246,7 +246,7 @@ export function ClosingRow({ match: { notice }, now }: { match: MatchedNotice; n
     <li>
       <div className={styles.text}>
         <NoticeTitle notice={notice} />
-        <NoticeMeta agency={notice.agency} source={notice.source} items={[regionLabel(notice.regions), notice.type]} />
+        <NoticeMeta agency={notice.agency} source={notice.source} title={notice.title} items={[regionLabel(notice.regions), notice.type]} />
       </div>
       <span className={`${styles.end} ${styles.endHot}`}>
         <b>{["오늘", "내일"][days] ?? `D-${days}`}</b>
@@ -283,7 +283,7 @@ export function MajorRow({ item, now, ...controls }: ProgramControls & { item: M
       <li>
         <div className={styles.text}>
           <NoticeTitle notice={notice}>{name}</NoticeTitle>
-          <NoticeMeta agency={notice.agency} source={notice.source} items={[]} showAgency={false}>
+          <NoticeMeta agency={notice.agency} source={notice.source} title={notice.title} items={[]} showAgency={false}>
             <em>{notice.amount}</em>
           </NoticeMeta>
         </div>

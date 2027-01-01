@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-import { LandingFooter, LandingHeader, LandingShell } from "../organisms";
+import { SiteFooter } from "@/components/site/organisms/site-footer/site-footer";
+import { SiteHeader } from "@/components/site/organisms/site-header/site-header";
+
+import { LandingShell } from "../organisms";
 import { buildAppUrl, type LandingPageClientProps } from "../data";
 import { DraftLandingTemplate, LegacyLandingTemplate } from "../templates";
 import { ReviewedLandingTemplate } from "../templates/reviewed-landing";
@@ -16,21 +19,9 @@ export function LandingPageClient({
 }: LandingPageClientProps & { reviewed?: boolean; selectedUpdates?: boolean; showNavigation?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [draftLanding, setDraftLanding] = useState(initialDraft);
   const logoTapCountRef = useRef(0);
   const logoTapTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const threshold = window.matchMedia("(max-width: 767px)").matches ? 780 : 1080;
-      setScrolled(window.scrollY > threshold);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -69,7 +60,6 @@ export function LandingPageClient({
       const nextDraftLanding = !draftLanding;
       const nextPath = nextDraftLanding ? "/new-landing" : "/";
       setDraftLanding(nextDraftLanding);
-      setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
       router.push(nextPath);
       return;
@@ -82,15 +72,7 @@ export function LandingPageClient({
 
   return (
     <LandingShell draftLanding={draftLanding}>
-      {showNavigation && (
-        <LandingHeader
-          mobileMenuOpen={mobileMenuOpen}
-          onLogoClick={handleLogoClick}
-          onStart={(event) => handleStart(event)}
-          onToggleMenu={() => setMobileMenuOpen((value) => !value)}
-          scrolled={scrolled}
-        />
-      )}
+      {showNavigation && <SiteHeader onLogoClick={handleLogoClick} onStart={handleStart} />}
 
       {reviewed ? (
         <ReviewedLandingTemplate onStart={handleStart} />
@@ -100,7 +82,7 @@ export function LandingPageClient({
         <LegacyLandingTemplate onStart={handleStart} />
       )}
 
-      <LandingFooter />
+      <SiteFooter />
     </LandingShell>
   );
 }

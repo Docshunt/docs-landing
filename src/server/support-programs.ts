@@ -206,19 +206,45 @@ export function supportProgramSourceLabel(source: SupportProgram["source"]) {
   return SOURCE_LABELS.get(source) ?? source;
 }
 
+const DAY_MS = 86_400_000;
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
-/** "2026-12-03T18:00" → "2026년 12월 3일(목) 18:00". 읽을 수 없으면 원래 값을 돌려준다. */
-export function formatSupportProgramDeadline(program: Pick<SupportProgram, "deadline" | "deadlineDateOnly">) {
-  const value = program.deadline?.trim();
-  if (!value) return undefined;
-  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
-  if (!match) return value;
+type Deadline = Pick<SupportProgram, "deadline" | "deadlineDateOnly">;
+
+function parseDeadline({ deadline, deadlineDateOnly }: Deadline) {
+  const match = deadline?.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  if (!match) return undefined;
   const [, year, month, day, hour, minute] = match;
-  const weekday = WEEKDAYS[new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).getUTCDay()];
-  const date = `${Number(year)}년 ${Number(month)}월 ${Number(day)}일(${weekday})`;
-  const dateOnly = program.deadlineDateOnly !== false || !hour;
-  return dateOnly || (hour === "23" && minute === "59") ? date : `${date} ${hour}:${minute}`;
+  const midnight = Date.UTC(Number(year), Number(month) - 1, Number(day));
+  const hasTime = deadlineDateOnly === false && hour && !(hour === "23" && minute === "59");
+  return {
+    year: Number(year),
+    date: `${Number(month)}월 ${Number(day)}일(${WEEKDAYS[new Date(midnight).getUTCDay()]})`,
+    time: hasTime ? `${hour}:${minute}` : undefined,
+    day: midnight / DAY_MS,
+  };
+}
+
+/** "2026-12-03T18:00" → "2026년 12월 3일(목) 18:00". 읽을 수 없으면 원래 값을 돌려준다. */
+export function formatSupportProgramDeadline(program: Deadline) {
+  const parsed = parseDeadline(program);
+  if (!parsed) return program.deadline?.trim() || undefined;
+  return [`${parsed.year}년 ${parsed.date}`, parsed.time].filter(Boolean).join(" ");
+}
+
+/** 공고 상세에서 마감일을 나눠 보일 값. 올해가 아니면 날짜에 연도를 붙이고, 남은 날은 한국 날짜로 센다. */
+export function supportProgramDeadline(program: Deadline, now: Date) {
+  const parsed = parseDeadline(program);
+  if (!parsed) return undefined;
+  const today = new Date(now.getTime() + 9 * 3_600_000);
+  const daysLeft = parsed.day - Math.floor(today.getTime() / DAY_MS);
+  return {
+    date: parsed.year === today.getUTCFullYear() ? parsed.date : `${parsed.year}년 ${parsed.date}`,
+    time: parsed.time,
+    dday: daysLeft > 0 ? `D-${daysLeft}` : "오늘 마감",
+    isToday: daysLeft === 0,
+    isSoon: daysLeft <= 7,
+  };
 }
 
 export function safePostingUrl(value: string | null | undefined) {

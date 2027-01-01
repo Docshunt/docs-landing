@@ -1,0 +1,146 @@
+.header {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  right: 0;
+  left: 0;
+  border-bottom: 1px solid #e5e8eb;
+  background: #fff;
+  letter-spacing: -0.02em;
+}
+
+.inner {
+  display: flex;
+  box-sizing: border-box;
+  max-width: 1248px;
+  height: 64px;
+  align-items: center;
+  gap: 32px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header a {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header :focus-visible {
+  outline: 2px solid #1b6ce0;
+  outline-offset: 2px;
+}
+
+.logo {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.logo img {
+  display: block;
+  width: 136px;
+  height: auto;
+  filter: brightness(0);
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.header nav a {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  border-radius: 10px;
+  padding: 0 14px;
+  color: #4e5968;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.header nav a:hover {
+  background: #f2f4f6;
+}
+
+.header nav a[aria-current] {
+  color: #191f28;
+}
+
+.start {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  border-radius: 10px;
+  padding: 0 18px;
+  background: #f2f4f6;
+  color: #333d4b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.start:hover {
+  background: #e5e8eb;
+}
+
+.menu {
+  position: relative;
+  display: none;
+}
+
+.menu button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  place-items: center;
+}
+
+.menu svg {
+  fill: none;
+  stroke: #191f28;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.menu nav:not([hidden]) {
+  position: absolute;
+  top: 52px;
+  right: -4px;
+  display: flex;
+  width: 220px;
+  flex-direction: column;
+  border-radius: 14px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(0 23 51 / 18%);
+}
+
+@media (max-width: 860px) {
+  .inner {
+    height: 56px;
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .logo img {
+    width: 112px;
+  }
+
+  .menu {
+    display: block;
+  }
+}

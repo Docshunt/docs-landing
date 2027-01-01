@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { StartupProgramsStrip } from "@/components/site/molecules/startup-programs-strip/startup-programs-strip";
+import { SiteFooter } from "@/components/site/organisms/site-footer/site-footer";
+import { SiteHeader } from "@/components/site/organisms/site-header/site-header";
 import { buildAppUrl } from "../../data";
 import { trackLanding } from "../../data/analytics";
 import { LandingBreak, LandingText } from "../../design-system/atoms";
 import { LandingCopy, LandingMain, LandingSection } from "../../design-system/molecules";
 import updateStyles from "../../templates/draft-landing-updates.module.css";
 import { InterviewMarquee } from "../interview-marquee";
-import { LandingFooter } from "../landing-footer";
-import { LandingHeader } from "../landing-header";
 import { LandingPromotionBanner } from "../landing-promotion-banner";
 import { LandingShell } from "../landing-shell";
 import { ReviewedFaqSection } from "../reviewed-landing-content";
@@ -48,9 +48,6 @@ function StartSection({ placement }: { placement: "hero" | "final" }) {
 }
 
 export function HomeLanding() {
-  const main = useRef<HTMLDivElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [onLight, setOnLight] = useState(false);
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
@@ -60,12 +57,6 @@ export function HomeLanding() {
   useEffect(() => {
     const onScroll = () => {
       setPastHero(window.scrollY > 560);
-      // The header turns dark-on-light while a light section is under it.
-      const under = [...(main.current?.querySelectorAll("main > section") ?? [])].find((section) => {
-        const { top, bottom } = section.getBoundingClientRect();
-        return top <= 32 && bottom > 32;
-      });
-      setOnLight(Boolean(under && !under.matches(".hero, .draft-dark-workflow")));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -76,32 +67,18 @@ export function HomeLanding() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    // iPhones do not send a click for taps on plain content, so listen to the pointer.
-    const close = (event: PointerEvent) => {
-      if (!(event.target instanceof Element && event.target.closest(".mobile-menu, .menu-button"))) setMenuOpen(false);
-    };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, [menuOpen]);
-
   return (
     <LandingShell draftLanding className={styles.home}>
-      <LandingHeader
-        mobileMenuOpen={menuOpen}
-        onLogoClick={() => undefined}
+      <SiteHeader
         onStart={(event) => {
           event.preventDefault();
           window.location.assign(buildAppUrl());
         }}
-        onToggleMenu={() => setMenuOpen((open) => !open)}
-        scrolled={onLight}
       />
       <StartupProgramsStrip />
       <LandingPromotionBanner hidden={!pastHero} />
 
-      <div ref={main} className={styles.content}>
+      <div className={styles.content}>
         <LandingMain className={`draft-landing-main ${updateStyles.main} ${styles.main}`} aria-label="독스헌트 사업계획서 AI">
           <StartSection placement="hero" />
           <HomeDemoSection />
@@ -139,7 +116,7 @@ export function HomeLanding() {
           <StartSection placement="final" />
         </LandingMain>
       </div>
-      <LandingFooter />
+      <SiteFooter />
     </LandingShell>
   );
 }

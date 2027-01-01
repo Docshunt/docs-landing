@@ -1,0 +1,174 @@
+.footer {
+  box-sizing: border-box;
+  width: 100%;
+  border-top: 1px solid #e5e8eb;
+  background: #ffffff;
+  font-family: var(--font-docshunt);
+  letter-spacing: -0.02em;
+  text-align: left;
+  word-break: keep-all;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 48px;
+}
+
+.guides {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+}
+
+.footer h2 {
+  margin: 0 0 8px;
+  color: #333d4b;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: inherit;
+}
+
+.footer h2 button {
+  display: none;
+}
+
+.footer ul {
+  display: grid;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer section:first-child ul {
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 48px;
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: #191f28;
+}
+
+.footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  color: #6b7684;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.company {
+  margin-top: 28px;
+  border-top: 1px solid #e5e8eb;
+  padding-top: 20px;
+  color: #6b7684;
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.company nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-bottom: 6px;
+}
+
+.company nav a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: #4e5968;
+  font-size: 14px;
+}
+
+.company p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .inner {
+    padding: 8px 20px 40px;
+  }
+
+  .guides {
+    display: block;
+  }
+
+  .footer section {
+    border-bottom: 1px solid #f2f4f6;
+  }
+
+  .footer h2 {
+    margin: 0;
+  }
+
+  .wideTitle {
+    display: none;
+  }
+
+  .footer h2 button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .footer h2 svg {
+    fill: none;
+    stroke: #8b95a1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .footer h2 button[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .footer ul,
+  .footer section:first-child ul {
+    display: none;
+    padding: 0 0 12px;
+  }
+
+  .footer section ul.open {
+    display: block;
+  }
+
+  .footer li a {
+    display: flex;
+    min-height: 44px;
+  }
+
+  .company {
+    margin-top: 12px;
+    border: 0;
+    padding-top: 0;
+  }
+
+  .company nav {
+    gap: 0 12px;
+    letter-spacing: -0.04em;
+  }
+
+  .company nav a {
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
