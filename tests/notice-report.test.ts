@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { districtsOf, matchPrograms, type Conditions, type StartupProgram } from "../src/data/startup-programs-2027/match.ts";
+import { matchPrograms, type Conditions, type StartupProgram } from "../src/data/startup-programs-2027/match.ts";
 import {
   buildReport,
   canReport,
@@ -19,9 +19,8 @@ const read = (name: string) =>
 const programs = read("programs") as StartupProgram[];
 const details = read("details") as ProgramDetails;
 const now = new Date("2026-12-28T10:00:00+09:00");
-const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, field: "it", restart: false, types: [] };
+const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, fields: ["it"], restart: false, types: [] };
 const notice: OpenNotice = { id: "n1", title: "서울 창업기업 모집", closing: "1월 10일(일)", regions: ["서울"], pre: false, biz: true };
-const districts = (region: string) => districtsOf(programs, region);
 
 test("추린 문서에는 맞는 사업이 빠지거나 겹치지 않는다", () => {
   const report = buildReport(programs, base, now);
@@ -38,9 +37,9 @@ test("추린 문서에는 맞는 사업이 빠지거나 겹치지 않는다", ()
 });
 
 test("분야를 고르지 않으면 특정 분야만 받는 사업을 앞세우지 않는다", () => {
-  const names = (field: Conditions["field"]) =>
-    buildReport(programs, { ...base, stage: "pre", age: null, field }, now).picks.map(({ program }) => program.name);
-  assert.ok(names("").includes("모두의 창업"));
+  const names = (...fields: Conditions["fields"]) =>
+    buildReport(programs, { ...base, stage: "pre", age: null, fields }, now).picks.map(({ program }) => program.name);
+  assert.ok(names().includes("모두의 창업"));
   assert.ok(names("food").includes("농식품 벤처육성지원"));
 });
 
@@ -54,15 +53,23 @@ test("지역과 업력을 고르기 전에는 추천하지 않고 목록에는 �
 test("지역과 업력을 골라야 문서를 만든다", () => {
   assert.equal(canReport({ ...base, region: "" }), false);
   assert.equal(canReport({ ...base, stage: "" }), false);
-  assert.equal(canReport({ ...base, age: null, field: "" }), true);
+  assert.equal(canReport({ ...base, age: null, fields: [] }), true);
 });
 
 test("PDF 주소에 실은 조건이 그대로 돌아오고 모르는 값은 받지 않는다", () => {
-  const conditions: Conditions = { ...base, district: "서초구", restart: true, types: ["사업화 자금", "R&D"] };
-  assert.deepEqual(parseReportQuery(new URLSearchParams(reportQuery(conditions)), districts), conditions);
-  assert.equal(parseReportQuery(new URLSearchParams("region=없음&stage=2"), districts), undefined);
-  assert.equal(parseReportQuery(new URLSearchParams("region=서울&stage=2&age=abc"), districts), undefined);
-  assert.equal(parseReportQuery(new URLSearchParams("region=서울&stage=2&district=<b>"), districts)?.district, "");
+  const conditions: Conditions = {
+    ...base,
+    district: "서초구",
+    fields: ["it", "food"],
+    restart: true,
+    types: ["사업화 자금", "시험·장비"],
+  };
+  assert.deepEqual(parseReportQuery(new URLSearchParams(reportQuery(conditions))), conditions);
+  assert.equal(parseReportQuery(new URLSearchParams("region=없음&stage=2")), undefined);
+  assert.equal(parseReportQuery(new URLSearchParams("region=서울&stage=2&age=abc")), undefined);
+  assert.equal(parseReportQuery(new URLSearchParams("region=서울&stage=2&district=<b>"))?.district, "");
+  const old = parseReportQuery(new URLSearchParams("region=서울&stage=2&field=it"));
+  assert.deepEqual(old?.fields, ["it"], "분야를 하나만 담은 예전 주소");
 });
 
 test("모든 사업에 상세 내용이 있고 공고 시기를 읽을 수 있다", () => {
@@ -105,7 +112,7 @@ test("모집 중인 공고를 못 불러와도 PDF가 만들어진다", async ()
 });
 
 test("조건이 맞는 사업이 없거나 많아도 PDF가 만들어진다", async () => {
-  for (const conditions of [base, { ...base, region: "경기", age: null, field: "" as const }, { ...base, age: 99, types: ["인력"] }]) {
+  for (const conditions of [base, { ...base, region: "경기", age: null, fields: [] }, { ...base, age: 99, types: ["인력"] }]) {
     const pdf = await renderNoticeReport([notice], programs, details, conditions, now);
     assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
   }

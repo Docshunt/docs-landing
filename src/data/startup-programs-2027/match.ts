@@ -1,3 +1,5 @@
+import { isSameDistrict } from "./listing/districts.ts";
+
 export const REGIONS = [
   "서울",
   "경기",
@@ -45,6 +47,7 @@ export const STAGES = [
 export const SUPPORT_TYPES = [
   "사업화 자금",
   "R&D",
+  "시험·장비",
   "융자·보증",
   "투자·IR",
   "판로·마케팅",
@@ -102,7 +105,8 @@ export type Conditions = {
   district: string;
   stage: StageId | "";
   age: number | null;
-  field: FieldId | "";
+  /** 여러 개면 하나라도 맞는 공고를 보인다. */
+  fields: readonly FieldId[];
   restart: boolean;
   types: readonly string[];
 };
@@ -116,7 +120,7 @@ export function yearsOf(stage: Conditions["stage"]) {
 
 /** 조건에 맞지 않으면 null */
 export function matchProgram(program: StartupProgram, conditions: Conditions): MatchedProgram | null {
-  const { region, district, stage, age, field, restart, types } = conditions;
+  const { region, district, stage, age, fields, restart, types } = conditions;
   const years = yearsOf(stage);
   const checks: string[] = [];
   let outsideCheck = "";
@@ -124,7 +128,7 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
   if (types.length > 0 && !types.includes(program.type)) return null;
   if (region && program.region !== "전국" && program.region !== region) return null;
   if (region && program.excludeRegions?.includes(region)) return null;
-  if (field && program.fields?.length && !program.fields.includes(field)) return null;
+  if (fields.length > 0 && program.fields?.length && !fields.some((field) => program.fields?.includes(field))) return null;
 
   if (stage) {
     if (stage === "pre" ? !program.pre : !program.biz) return null;
@@ -156,7 +160,7 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
     }
   }
 
-  if (region && program.district && program.district !== district) {
+  if (region && program.district && !isSameDistrict(region, program.district, district)) {
     if (district && program.districtOnly) return null;
     checks.push(program.districtOnly ? `${program.district} 소재` : `${program.district} 외 지역 가능 여부`);
   }
@@ -169,11 +173,6 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
 
 export function matchPrograms(programs: readonly StartupProgram[], conditions: Conditions) {
   return programs.flatMap((program) => matchProgram(program, conditions) ?? []);
-}
-
-export function districtsOf(programs: readonly StartupProgram[], region: string) {
-  const names = programs.flatMap((program) => (program.region === region && program.district ? [program.district] : []));
-  return [...new Set(names)].sort((a, b) => a.localeCompare(b, "ko"));
 }
 
 const TYPE_WEIGHT: Record<string, number> = {
@@ -191,11 +190,11 @@ export function upcomingMonth(now: Date) {
 }
 
 /** 사업화 자금, 고른 분야만 받는 사업, 예산이 큰 사업을 앞에 둔다. 분야를 고르지 않았으면 분야로 앞세우지 않는다. */
-export function programScore({ type, region, fields, budget }: StartupProgram, field: Conditions["field"]) {
+export function programScore({ type, region, fields, budget }: StartupProgram, chosen: Conditions["fields"]) {
   return (
     (TYPE_WEIGHT[type] ?? 0) +
     (region === "전국" ? 20 : 10) +
-    (field && fields?.length ? 15 : 0) +
+    (chosen.length > 0 && fields?.length ? 15 : 0) +
     Math.min(30, Math.log10(1 + budget) * 10)
   );
 }
@@ -207,10 +206,10 @@ export function monthLabel(month: string) {
 }
 
 /** 공고가 나올 달 순서로 묶고, 이미 나왔을 것과 시기를 모르는 것은 뒤에 둔다. */
-export function groupByMonth(matches: readonly MatchedProgram[], field: Conditions["field"], now: Date): ProgramGroup[] {
+export function groupByMonth(matches: readonly MatchedProgram[], fields: Conditions["fields"], now: Date): ProgramGroup[] {
   const byScore = (a: MatchedProgram, b: MatchedProgram) =>
     Number(Boolean(a.reason)) - Number(Boolean(b.reason)) ||
-    programScore(b.program, field) - programScore(a.program, field) ||
+    programScore(b.program, fields) - programScore(a.program, fields) ||
     a.program.id - b.program.id;
   const from = upcomingMonth(now);
   const groups = new Map<string, MatchedProgram[]>();

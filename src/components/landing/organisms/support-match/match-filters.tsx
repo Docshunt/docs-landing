@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { FIELDS, REGIONS, STAGES, SUPPORT_TYPES, type Conditions } from "@/data/startup-programs-2027/match";
+import { districtsIn } from "@/data/startup-programs-2027/listing/districts";
+import { FIELDS, REGIONS, STAGES, SUPPORT_TYPES, type Conditions, type FieldId } from "@/data/startup-programs-2027/match";
 
 import { FilterPop, isOutsideFilters } from "../weekly-notices/filter-pop";
 import weekly from "../weekly-notices/weekly-notices-section.module.css";
 import styles from "./support-match.module.css";
 
-export type FilterKey = "region" | "stage" | "age" | "field" | "types";
+export type FilterKey = "region" | "stage" | "age" | "fields" | "types";
+
+const severalLabel = (labels: readonly string[]) => (labels.length > 1 ? `${labels[0]} 외 ${labels.length - 1}개` : (labels[0] ?? ""));
 
 type OptionProps = { children: ReactNode; pressed: boolean; onClick: () => void };
 
@@ -19,11 +22,12 @@ function Option({ children, pressed, onClick }: OptionProps) {
 }
 
 type MatchFiltersProps = {
-  /** 넓은 화면에서 조건 줄 오른쪽 끝에 두는 버튼 */
-  action: ReactNode;
+  /** 고른 목록과 기관처럼 조건 단추 뒤에 붙는 것 */
+  chips: ReactNode;
   conditions: Conditions;
-  districts: readonly string[];
-  hasConditions: boolean;
+  canReset: boolean;
+  /** 초기화 옆의 PDF 단추 */
+  action: ReactNode;
   open: FilterKey | null;
   resultLabel: string;
   onChange: (patch: Partial<Conditions>) => void;
@@ -31,20 +35,11 @@ type MatchFiltersProps = {
   setOpen: (key: FilterKey | null) => void;
 };
 
-export function MatchFilters({
-  action,
-  conditions,
-  districts,
-  hasConditions,
-  open,
-  resultLabel,
-  onChange,
-  onReset,
-  setOpen,
-}: MatchFiltersProps) {
+export function MatchFilters({ action, canReset, chips, conditions, open, resultLabel, onChange, onReset, setOpen }: MatchFiltersProps) {
   const bar = useRef<HTMLDivElement>(null);
   const [ageText, setAgeText] = useState(conditions.age === null ? "" : String(conditions.age));
-  const { region, district, stage, age, field, restart, types } = conditions;
+  const { region, district, stage, age, fields, restart, types } = conditions;
+  const districts = districtsIn(region);
 
   useEffect(() => {
     if (!open) return;
@@ -69,10 +64,11 @@ export function MatchFilters({
     setAgeText(text);
     onChange({ age: text.length === 2 ? Number(text) : null });
   };
+  const toggleField = (id: FieldId) => onChange({ fields: fields.includes(id) ? fields.filter((item) => item !== id) : [...fields, id] });
   const toggleType = (type: string) => onChange({ types: types.includes(type) ? types.filter((item) => item !== type) : [...types, type] });
 
   const stageLabel = [STAGES.find(({ id }) => id === stage)?.label, restart && "재창업"].filter(Boolean).join(" · ");
-  const filters: ReadonlyArray<{ key: FilterKey; name: string; value: string; content: ReactNode }> = [
+  const filters: ReadonlyArray<{ key: FilterKey; name: string; title?: string; value: string; content: ReactNode }> = [
     {
       key: "region",
       name: "지역",
@@ -89,7 +85,7 @@ export function MatchFilters({
               </Option>
             ))}
           </div>
-          {region && districts.length > 0 && (
+          {districts.length > 0 && (
             <select
               className={styles.control}
               aria-label="시·군·구"
@@ -132,7 +128,8 @@ export function MatchFilters({
     },
     {
       key: "age",
-      name: "대표자 나이",
+      name: "나이",
+      title: "대표자 나이",
       value: age === null ? "" : `만 ${age}세`,
       content: (
         <input
@@ -155,16 +152,16 @@ export function MatchFilters({
       ),
     },
     {
-      key: "field",
+      key: "fields",
       name: "사업분야",
-      value: FIELDS.find(({ id }) => id === field)?.label ?? "",
+      value: severalLabel(FIELDS.filter(({ id }) => fields.includes(id)).map(({ label }) => label)),
       content: (
         <div className={weekly.opts}>
-          <Option pressed={!field} onClick={() => onChange({ field: "" })}>
+          <Option pressed={fields.length === 0} onClick={() => onChange({ fields: [] })}>
             전체
           </Option>
           {FIELDS.map(({ id, label }) => (
-            <Option key={id} pressed={field === id} onClick={() => onChange({ field: id })}>
+            <Option key={id} pressed={fields.includes(id)} onClick={() => toggleField(id)}>
               {label}
             </Option>
           ))}
@@ -174,7 +171,7 @@ export function MatchFilters({
     {
       key: "types",
       name: "지원 종류",
-      value: types.length > 1 ? `${types[0]} 외 ${types.length - 1}` : (types[0] ?? ""),
+      value: severalLabel(SUPPORT_TYPES.filter((type) => types.includes(type))),
       content: (
         <div className={weekly.opts}>
           <Option pressed={types.length === 0} onClick={() => onChange({ types: [] })}>
@@ -192,7 +189,7 @@ export function MatchFilters({
 
   return (
     <div ref={bar} className={`${weekly.bar} ${styles.filters}`} role="group" aria-label="조건">
-      {filters.map(({ key, name, value, content }) => (
+      {filters.map(({ key, name, title = name, value, content }) => (
         <div key={key} className={`${weekly.filterGroup} ${value ? weekly.filterOn : ""}`}>
           <button
             type="button"
@@ -204,13 +201,14 @@ export function MatchFilters({
             <span>{value || name}</span>
           </button>
           {open === key && (
-            <FilterPop label={name} title={name} okLabel={resultLabel} onClose={() => setOpen(null)}>
+            <FilterPop label={title} title={title} okLabel={resultLabel} onClose={() => setOpen(null)}>
               {content}
             </FilterPop>
           )}
         </div>
       ))}
-      {hasConditions && (
+      {chips}
+      {canReset && (
         <button
           type="button"
           className={weekly.resetBtn}
@@ -223,7 +221,7 @@ export function MatchFilters({
           초기화
         </button>
       )}
-      <div className={styles.inBar}>{action}</div>
+      {action}
     </div>
   );
 }

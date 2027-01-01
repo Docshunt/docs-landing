@@ -2,8 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import PDFDocument from "pdfkit";
 
-import { matchPrograms, type Conditions, type StartupProgram } from "../data/startup-programs-2027/match.ts";
-import { matchNotices, withoutOpened, type MatchedNotice, type OpenNotice } from "../data/startup-programs-2027/open-notices.ts";
+import { buildListing } from "../data/startup-programs-2027/listing/listing.ts";
+import type { Conditions, StartupProgram } from "../data/startup-programs-2027/match.ts";
+import type { MatchedNotice, OpenNotice } from "../data/startup-programs-2027/open-notices.ts";
 import {
   budgetLabel,
   buildReport,
@@ -427,10 +428,14 @@ export async function renderNoticeReport(
   conditions: Conditions,
   now: Date,
 ): Promise<Buffer> {
-  const opened = matchNotices(notices ?? [], conditions, now);
-  const upcoming = withoutOpened(programs, opened);
-  const upcomingCount = matchPrograms(upcoming, conditions).length;
-  const report = buildReport(upcoming, conditions, now);
+  const { open: opened, joint, soon } = buildListing({ notices: notices ?? [], programs, conditions, now });
+  const upcomingCount = soon.length;
+  const openCount = opened.length + joint.length;
+  const report = buildReport(
+    soon.map(({ program }) => program),
+    conditions,
+    now,
+  );
   const today = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric" }).format(now);
   const doc = new PDFDocument({
     size: "A4",
@@ -456,7 +461,7 @@ export async function renderNoticeReport(
   doc.link(MARGIN, 22, 112, 28, links.home);
   button(doc, "독스헌트에서 보기", links.report, pageWidth - MARGIN - 118, 21, 118, { fill: "#ffffff", text: COLOR.accent });
   doc.y = 68;
-  write(doc, `내게 맞는 지원사업 ${opened.length + upcomingCount}개`, 22, { bold: true, color: "#ffffff" });
+  write(doc, `내게 맞는 지원사업 ${openCount + upcomingCount}개`, 22, { bold: true, color: "#ffffff" });
   doc.y += 1;
   write(doc, `${conditionLabel(conditions)}   |   ${today} 기준`, 10, {
     color: "#dbe8ff",
@@ -465,10 +470,10 @@ export async function renderNoticeReport(
 
   heading1(
     doc,
-    `지금 신청할 수 있는 사업${notices ? ` ${opened.length}개` : ""}`,
+    `지금 신청할 수 있는 사업${notices ? ` ${openCount}개` : ""}`,
     !notices
       ? "모집 중인 공고를 불러오지 못했어요. 독스헌트에서 확인해 주세요."
-      : opened.length > 0
+      : openCount > 0
         ? "마감이 빠른 순서예요. 사업 이름을 누르면 공고가 열려요."
         : "지금은 조건에 맞는 공고가 없어요.",
   );
@@ -480,9 +485,17 @@ export async function renderNoticeReport(
     );
   }
 
+  if (joint.length > 0) {
+    heading(doc, `대학·연구소도 신청하는 연구과제 ${joint.length}개`);
+    entries(
+      doc,
+      joint.map((match) => noticeEntry(match, links.notice(match.notice))),
+    );
+  }
+
   heading1(
     doc,
-    `곧 나올 사업 ${upcomingCount}개`,
+    `오픈 예정 공고 ${upcomingCount}개`,
     upcomingCount > 0 ? "2027년 창업지원사업 통합공고에서 골랐어요." : "2027년 창업지원사업 통합공고에는 조건에 맞는 사업이 없어요.",
   );
 

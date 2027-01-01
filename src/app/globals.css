@@ -389,6 +389,23 @@ a {
   text-overflow: ellipsis;
 }
 
+.support-program-floating-link {
+  position: relative;
+  align-self: flex-start;
+  color: #4e5968;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 글자는 작게 두고 누르는 자리만 넓힌다. */
+.support-program-floating-link::after {
+  position: absolute;
+  content: "";
+  inset: -10px -8px;
+}
+
 .support-program-floating-btn {
   display: inline-flex;
   align-items: center;

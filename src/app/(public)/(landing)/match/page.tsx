@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
 import { SupportMatch } from "@/components/landing/organisms/support-match/support-match";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
-import { districtsOf } from "@/data/startup-programs-2027/match";
+import { countAgencies } from "@/data/startup-programs-2027/listing/agencies";
 import { parseReportQuery } from "@/data/startup-programs-2027/report";
 import { STARTUP_PROGRAMS } from "@/data/startup-programs-2027/programs";
 import { breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from "@/seo/metadata";
@@ -38,7 +38,7 @@ type MatchPageProps = { searchParams: Promise<Record<string, string | string[] |
 /** PDF의 링크를 누르면 같은 조건의 문서가 열린다. */
 function conditionsOf(query: Awaited<MatchPageProps["searchParams"]>) {
   const params = new URLSearchParams(Object.entries(query).flatMap(([key, value]) => [value ?? []].flat().map((item) => [key, item])));
-  return parseReportQuery(params, (region) => districtsOf(STARTUP_PROGRAMS, region));
+  return parseReportQuery(params);
 }
 
 export default async function MatchPage({ searchParams }: MatchPageProps) {
@@ -53,7 +53,12 @@ export default async function MatchPage({ searchParams }: MatchPageProps) {
           { name: "내게 맞는 지원사업", path: PATH },
         ])}
       />
-      <SupportMatch initialConditions={initialConditions} notices={notices} now={currentTime()} />
+      <SupportMatch
+        agencyCount={countAgencies(notices ?? [])}
+        initialConditions={initialConditions}
+        notices={notices}
+        now={currentTime()}
+      />
     </BlogPageShell>
   );
 }

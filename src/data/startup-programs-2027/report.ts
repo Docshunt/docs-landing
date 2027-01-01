@@ -2,6 +2,7 @@ import {
   FIELDS,
   groupByMonth,
   matchPrograms,
+  monthLabel,
   programScore,
   REGIONS,
   STAGES,
@@ -12,6 +13,7 @@ import {
   type ProgramGroup,
   type StartupProgram,
 } from "./match.ts";
+import { districtsIn } from "./listing/districts.ts";
 
 /** 통합공고 표에서 옮긴 내용. 없는 칸은 뺀다. */
 export type ProgramDetail = { overview?: string; support?: string; office?: string; host?: string };
@@ -41,8 +43,8 @@ export function canReport({ region, stage }: Conditions) {
 export function buildReport(programs: readonly StartupProgram[], conditions: Conditions, now: Date): ProgramReport {
   const matches = matchPrograms(programs, conditions);
   const from = upcomingMonth(now);
-  const { field } = conditions;
-  const pickScore = (program: StartupProgram) => programScore(program, field);
+  const { fields } = conditions;
+  const pickScore = (program: StartupProgram) => programScore(program, fields);
   const picks = matches
     .filter(({ program, reason }) => !reason && (program.month ?? "") >= from && program.type !== "행사·네트워킹")
     .sort((a, b) => pickScore(b.program) - pickScore(a.program) || a.program.id - b.program.id)
@@ -50,11 +52,11 @@ export function buildReport(programs: readonly StartupProgram[], conditions: Con
     .sort((a, b) => (a.program.month ?? "").localeCompare(b.program.month ?? "") || pickScore(b.program) - pickScore(a.program));
   const picked = new Set(picks.map(({ program }) => program.id));
   return {
-    calendar: groupByMonth(matches, field, now),
+    calendar: groupByMonth(matches, fields, now),
     picks,
     rest: groupByMonth(
       matches.filter(({ program }) => !picked.has(program.id)),
-      field,
+      fields,
       now,
     ),
   };
@@ -72,6 +74,19 @@ export function whenLabel({ when }: StartupProgram) {
   return label || "미정";
 }
 
+/** 목록에 쓰는 짧은 시기: "1월 예정", "2~3월 예정", "수시", "미정" */
+export function shortWhenLabel({ when, month }: StartupProgram) {
+  const text = when
+    .replace(/[’‘']\s*27\.\s*|\((예정|미정)\)/g, "")
+    .replace(/\s*~\s*/g, "~")
+    .trim();
+  if (/^\d+(~\d+)?월((, ?| 또는 )\d+월)*$/.test(text)) {
+    return `${text.replace(/, ?/g, "·").replace(/^(\d+)월 또는 (\d+월)$/, "$1~$2")} 예정`;
+  }
+  if (month) return `${month.startsWith("2026") ? "2026년 " : ""}${monthLabel(month)} 예정`;
+  return /상시|수시|연중/.test(text) ? "수시" : "미정";
+}
+
 export function budgetLabel({ budget }: StartupProgram) {
   return budget > 0 ? `${budget.toLocaleString("ko-KR")}억 원` : "";
 }
@@ -81,31 +96,31 @@ export function officeLabel({ agency }: StartupProgram, detail: ProgramDetail | 
   return detail?.host && !office.startsWith(detail.host) ? `${office} · ${detail.host}` : office;
 }
 
-export function conditionLabel({ region, district, stage, age, field, restart, types }: Conditions) {
+export function conditionLabel({ region, district, stage, age, fields, restart, types }: Conditions) {
   return [
     district ? `${region} ${district}` : region,
     STAGES.find(({ id }) => id === stage)?.label,
     restart && "재창업",
     age !== null && `만 ${age}세`,
-    FIELDS.find(({ id }) => id === field)?.label,
+    ...FIELDS.filter(({ id }) => fields.includes(id)).map(({ label }) => label),
     ...types,
   ]
     .filter(Boolean)
     .join(" · ");
 }
 
-export function reportQuery({ region, district, stage, age, field, restart, types }: Conditions) {
+export function reportQuery({ region, district, stage, age, fields, restart, types }: Conditions) {
   const params = new URLSearchParams({ region, stage });
   if (district) params.set("district", district);
   if (age !== null) params.set("age", String(age));
-  if (field) params.set("field", field);
+  for (const field of fields) params.append("field", field);
   if (restart) params.set("restart", "1");
   for (const type of types) params.append("type", type);
   return params.toString();
 }
 
 /** 고를 수 있는 값이 아니면 undefined */
-export function parseReportQuery(params: URLSearchParams, districts: (region: string) => readonly string[]): Conditions | undefined {
+export function parseReportQuery(params: URLSearchParams): Conditions | undefined {
   const region = REGIONS.find((name) => name === params.get("region"));
   const stage = STAGES.find(({ id }) => id === params.get("stage"))?.id;
   if (!region || !stage) return undefined;
@@ -115,9 +130,9 @@ export function parseReportQuery(params: URLSearchParams, districts: (region: st
   return {
     region,
     stage,
-    district: districts(region).includes(district) ? district : "",
+    district: districtsIn(region).includes(district) ? district : "",
     age: ageText ? Number(ageText) : null,
-    field: FIELDS.find(({ id }) => id === params.get("field"))?.id ?? "",
+    fields: FIELDS.filter(({ id }) => params.getAll("field").includes(id)).map(({ id }) => id),
     restart: params.get("restart") === "1",
     types: SUPPORT_TYPES.filter((type) => params.getAll("type").includes(type)),
   };
