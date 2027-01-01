@@ -19,18 +19,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/reset_pw", destination: `${appOrigin}/reset_pw`, permanent: true },
-      { source: "/blog_editor_admin_", destination: `${appOrigin}/blog_editor_admin_`, permanent: true },
-      {
-        source: "/_deprecated_privacy_policy_en_",
-        destination: `${appOrigin}/_deprecated_privacy_policy_en_`,
-        permanent: true,
-      },
-      {
-        source: "/_deprecated_terms_en_",
-        destination: `${appOrigin}/_deprecated_terms_en_`,
-        permanent: true,
-      },
+      { source: "/reset_pw", destination: `${appOrigin}/password-reset`, permanent: true },
+      { source: "/_deprecated_privacy_policy_en_", destination: "/privacy_policy", permanent: true },
+      { source: "/_deprecated_terms_en_", destination: "/terms", permanent: true },
       { source: "/index_seo", destination: "/", permanent: true },
       { source: "/________", destination: "/refund-event", permanent: true },
       { source: "/2026_master_plan", destination: "/refund-event", permanent: true },

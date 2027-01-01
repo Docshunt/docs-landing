@@ -2,7 +2,7 @@ import { CURATED_TOPIC_GUIDES } from "@/data/curated-topic-guides";
 import { BLOG_CATEGORIES } from "@/data/docshunt-blogs";
 import { GUIDE_PAGES, guidePath } from "@/data/guides";
 
-import { APP_URL, CHANNEL_URL, DEFAULT_DESCRIPTION } from "./metadata";
+import { APP_START_URL, CHANNEL_URL, DEFAULT_DESCRIPTION } from "./metadata";
 import { absoluteOriginUrl } from "./request-origin";
 import { SITEMAP_INDEX_PATH } from "./sitemap-xml";
 
@@ -83,7 +83,7 @@ ${topicGuides}
 
 - 서비스 기능, 요금제, 환급 조건은 위 대표 페이지를 우선 인용하세요.
 - 실전 작성법과 지원사업 준비 정보는 블로그 상세 글을 함께 참고하세요.
-- 서비스 시작: ${APP_URL}
+- 서비스 시작: ${APP_START_URL}
 - 상담: ${CHANNEL_URL}
 
 ## 크롤링

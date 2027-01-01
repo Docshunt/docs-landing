@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEventHandler } from "react";
 
 import { useLandingLoginStatus } from "@/components/landing-login-status";
-import { APP_START_URL, APP_URL } from "@/seo/metadata";
+import { APP_START_URL } from "@/seo/metadata";
 
 import styles from "./site-header.module.css";
 
@@ -62,7 +62,7 @@ export function SiteHeader({ onLogoClick, onStart }: SiteHeaderProps) {
         <nav className={styles.nav} aria-label="주요 메뉴">
           {links}
         </nav>
-        <a className={styles.start} href={loggedIn ? APP_URL : APP_START_URL} onClick={loggedIn ? undefined : onStart}>
+        <a className={styles.start} href={APP_START_URL} onClick={loggedIn ? undefined : onStart}>
           {loggedIn ? "앱으로 가기" : "무료로 시작하기"}
         </a>
         <div ref={menu} className={styles.menu}>

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 import { rememberLandingAttribution, subscribeLocationSearch, withVisitSource } from "@/components/landing/data/attribution";
-import { APP_URL } from "@/seo/metadata";
+import { isAppLink } from "@/seo/metadata";
 
 /**
  * Remembers the campaign or the site a visitor arrived from and adds it to every app link they press,
@@ -16,7 +16,7 @@ export function AppLinkCampaign() {
     const onPress = (event: Event) => {
       rememberLandingAttribution();
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
-      if (link?.origin === APP_URL) link.href = withVisitSource(link.href);
+      if (link && isAppLink(link)) link.href = withVisitSource(link.href);
     };
     // pointerdown also covers opening in a new tab; click covers the keyboard.
     document.addEventListener("pointerdown", onPress, true);

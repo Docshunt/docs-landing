@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { AccessibleMobileMenu } from "@/components/accessible-mobile-menu";
 import { JsonLd } from "@/components/json-ld";
-import { APP_START_URL, APP_URL, REFUND_EVENT_DESCRIPTION, REFUND_EVENT_TITLE, buildPageMetadata, webPageJsonLd } from "@/seo/metadata";
+import { APP_START_URL, REFUND_EVENT_DESCRIPTION, REFUND_EVENT_TITLE, buildPageMetadata, webPageJsonLd } from "@/seo/metadata";
 
 const assets = "/docshunt-assets";
 const refundApplicationUrl = "https://tally.so/r/XxkVYj";
@@ -196,7 +196,7 @@ export function RefundEventPageTemplate() {
             <strong>제세공과금 22% 공제 후</strong>
           </div>
         </div>
-        <a className="refund-button refund-button-outline-light" href={APP_URL}>
+        <a className="refund-button refund-button-outline-light" href={APP_START_URL}>
           요금제 시작하기 <Chevron />
         </a>
         <ul className="refund-benefit-notes">
@@ -321,7 +321,7 @@ export function RefundEventPageTemplate() {
       </footer>
 
       <aside className="refund-bottom-bar" aria-label="합격 시 환급 고정 안내">
-        <a href={APP_URL}>요금제 시작하기</a>
+        <a href={APP_START_URL}>요금제 시작하기</a>
         <a href="#refund-eligibility">환급 조건 보기</a>
       </aside>
     </main>
