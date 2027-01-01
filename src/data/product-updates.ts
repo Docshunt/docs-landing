@@ -194,18 +194,6 @@ export const PRODUCT_UPDATES: readonly ProductUpdate[] = [
     ],
   },
   {
-    slug: "invite-event-2026",
-    publishedAt: "2026.03.03",
-    chips: ["이벤트", "친구 초대"],
-    title: "친구 초대하면 함께 혜택받는 2026 초대 이벤트",
-    summary: "주변 대표님이나 팀원에게 독스헌트를 추천하면 초대한 분과 초대받은 분 모두 할인과 무료 이용 기간 혜택을 받을 수 있습니다.",
-    changes: [
-      "내 계정의 플랜 메뉴에서 나만의 초대 링크를 복사해 바로 공유할 수 있습니다.",
-      "초대 링크로 결제한 친구에게 바로 할인 혜택이 적용됩니다.",
-      "초대에 성공한 인원에 따라 무료 이용 기간이 자동으로 추가됩니다.",
-    ],
-  },
-  {
     slug: "ai-reviewer-for-drafts",
     publishedAt: "2026.02.24",
     chips: ["AI 심사역", "초안 작성"],
