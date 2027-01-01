@@ -54,7 +54,7 @@ export const post06 = {
   contentHtml: `<div class="dh-seo-post">
   <p><strong>K-Startup 사업공고</strong> 위쪽 요약 칸만 보고 신청 여부를 정하면 낭패를 볼 수 있습니다.</p>
   <p>지원분야·지역·창업업력 칸은 운영기관이 정해진 보기에서 고른 태그일 뿐, 실제 자격은 본문의 <strong>신청대상과 제외대상</strong>, 그리고 첨부 공고문이 정합니다.</p>
-  <p>2026년 11월 23일 K-Startup에 올라온 <a href="${SVC_SEOUL_URL}" target="_blank" rel="noopener noreferrer">2026 SVC Seoul 멤버십(확장형) 공고</a>는 창업업력에 '예비창업자'가 적혀 있었지만, 본문에서는 <strong>2026년 예비창업패키지나 재도전성공패키지 협약자만</strong> 신청할 수 있다고 제한했습니다.</p>
+  <p>2026년 11월 23일 K-Startup에 올라온 <a href="${SVC_SEOUL_URL}" target="_blank" rel="noopener noreferrer">2026 SVC Seoul 멤버십(확장형) 공고</a>는 창업업력에 '예비창업자'가 적혀 있었지만, 본문에서는 예비창업자 중에서도 <strong>2026년 예비창업패키지나 재도전성공패키지 협약자만</strong> 신청할 수 있다고 제한했습니다.</p>
   <p>어느 사이트에서 공고를 찾는지는 <a href="${PORTALS_POST}">정부지원사업 공고 찾는 곳 글</a>을 참고하시고, 공고 상세 페이지를 위에서 아래로 읽는 순서부터 짚어 보겠습니다.</p>
 
   <h2>상세 페이지 6단 구성</h2>

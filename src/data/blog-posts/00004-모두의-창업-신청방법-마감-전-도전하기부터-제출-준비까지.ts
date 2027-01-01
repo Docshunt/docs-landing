@@ -113,7 +113,7 @@ export const post04 = {
       </tr>
       <tr>
         <td>이종창업 기창업자</td>
-        <td>업력 3년 이내</td>
+        <td>업력 3년 이내(일반·기술 트랙 한정, 로컬은 예비창업자만)</td>
         <td>업력 7년 이내, 단 전체 선발의 80% 내외는 예비창업자(<a href="${ROUND2_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2차 모집공고</a>)</td>
       </tr>
       <tr>
