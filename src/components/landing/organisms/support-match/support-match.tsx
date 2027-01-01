@@ -22,7 +22,7 @@ import {
   type SortId,
 } from "@/data/startup-programs-2027/listing/listing";
 import { findAgencies } from "@/data/startup-programs-2027/listing/search";
-import type { Conditions } from "@/data/startup-programs-2027/match";
+import { stageOf, type Conditions } from "@/data/startup-programs-2027/match";
 import { grantTotalLabel, type MatchedNotice, type OpenNotice } from "@/data/startup-programs-2027/open-notices";
 import { STARTUP_PROGRAMS } from "@/data/startup-programs-2027/programs";
 import { canReport, NOTICE_URL, reportQuery, shortWhenLabel, type ProgramDetails } from "@/data/startup-programs-2027/report";
@@ -32,6 +32,7 @@ import { AgencyStrip } from "./agency-logo";
 import { MatchFilters, type FilterKey } from "./match-filters";
 import { AlwaysRow, ClosingRow, ddayLabel, MajorRow, NoticeList, ProgramList } from "./notice-rows";
 import { NoticeSearch, type Suggestions } from "./notice-search";
+import { keepForReturn, takeMatchReturn, type Saved } from "./match-return";
 import styles from "./support-match.module.css";
 
 const EMPTY: Conditions = { region: "", district: "", stage: "", age: null, fields: [], restart: false, types: [] };
@@ -52,9 +53,7 @@ const VIEWS = {
 } as const;
 type View = keyof typeof VIEWS | "";
 
-/** 공고를 보고 뒤로 왔을 때 되살릴 것. 브라우저 방문 기록에 담아 둔다. */
-type Saved = { agency: string; conditions: Conditions; size: number; sort: SortId | null; word: string; y: number };
-
+/** 브라우저의 뒤로 가기로 왔을 때 되살릴 것은 방문 기록에 담아 둔다. */
 function savedState() {
   return (window.history.state as { supportMatch?: Saved } | null)?.supportMatch;
 }
@@ -144,10 +143,11 @@ export function SupportMatch({ agencyCount, initialConditions, notices, now: now
     );
   }, []);
 
-  /** 보던 목록과 조건을 방문 기록에 남긴다. */
-  const remember = () => {
+  /** 보던 목록과 조건을 방문 기록에 남긴다. `to`는 보러 가는 공고의 주소다. */
+  const remember = (to?: string) => {
     const supportMatch: Saved = { agency, conditions, size, sort: chosenSort, word, y: window.scrollY };
     window.history.replaceState({ ...window.history.state, supportMatch }, "");
+    if (to) keepForReturn(to, view, supportMatch);
   };
 
   /** 조건을 바꾼 뒤 새로고침했을 때 예전 조건이 되살아나지 않게 한다. */
@@ -158,7 +158,8 @@ export function SupportMatch({ agencyCount, initialConditions, notices, now: now
   const restore = useCallback((saved: Saved) => {
     setOpened(null);
     setAgency(saved.agency);
-    setConditions(saved.conditions);
+    // 업력이 8단계이던 때 남긴 기록도 읽는다.
+    setConditions({ ...saved.conditions, stage: stageOf(saved.conditions.stage) ?? "" });
     setChosenSort(saved.sort);
     setSize(saved.size);
     setWord(saved.word);
@@ -167,6 +168,14 @@ export function SupportMatch({ agencyCount, initialConditions, notices, now: now
 
   useEffect(() => {
     const start = () => {
+      const returned = takeMatchReturn();
+      if (returned) {
+        const url = new URL(window.location.href);
+        if (returned.list) url.searchParams.set("list", returned.list);
+        // 기존 state를 넘기면 Next가 주소가 바뀐 것을 모른다.
+        window.history.replaceState(null, "", url);
+        window.history.replaceState({ ...window.history.state, supportMatch: returned.saved }, "");
+      }
       const saved = savedState();
       const id = /^#program-(\d+)$/.exec(window.location.hash)?.[1];
       if (saved) {
@@ -251,8 +260,9 @@ export function SupportMatch({ agencyCount, initialConditions, notices, now: now
             note: days === null ? "상시" : ddayLabel(days),
             isHot: days !== null && days < 4,
             open: () => {
-              remember();
-              router.push(`/support-programs/${encodeURIComponent(notice.id)}`);
+              const path = `/support-programs/${encodeURIComponent(notice.id)}`;
+              remember(path);
+              router.push(path);
             },
           };
         }),
@@ -296,7 +306,7 @@ export function SupportMatch({ agencyCount, initialConditions, notices, now: now
     }[view]
   ) : grant ? (
     <>
-      지원금을 모두 더하면 <em>최대 {grant}</em>
+      지원금 합계 <em>최대 {grant}</em>
     </>
   ) : null;
   const controls = { details, opened, onToggle: toggle };
@@ -339,7 +349,8 @@ export function SupportMatch({ agencyCount, initialConditions, notices, now: now
     <div
       className={styles.page}
       onClickCapture={(event) => {
-        if (event.target instanceof Element && event.target.closest('a[href^="/support-programs/"]')) remember();
+        const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="/support-programs/"]');
+        if (link) remember(link.pathname);
       }}
     >
       <div className={styles.top}>

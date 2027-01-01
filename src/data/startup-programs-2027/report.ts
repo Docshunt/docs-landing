@@ -7,6 +7,7 @@ import {
   REGIONS,
   STAGES,
   SUPPORT_TYPES,
+  stageOf,
   upcomingMonth,
   type Conditions,
   type MatchedProgram,
@@ -122,7 +123,7 @@ export function reportQuery({ region, district, stage, age, fields, restart, typ
 /** 고를 수 있는 값이 아니면 undefined */
 export function parseReportQuery(params: URLSearchParams): Conditions | undefined {
   const region = REGIONS.find((name) => name === params.get("region"));
-  const stage = STAGES.find(({ id }) => id === params.get("stage"))?.id;
+  const stage = stageOf(params.get("stage"));
   if (!region || !stage) return undefined;
   const ageText = params.get("age") ?? "";
   const district = params.get("district") ?? "";

@@ -1,5 +1,5 @@
 import { isSameDistrict } from "./listing/districts.ts";
-import { yearsOf, type Conditions, type FieldId, type StartupProgram } from "./match.ts";
+import { reasonOf, YEARS_CHECK, yearsFit, yearsOf, type Conditions, type FieldId, type StartupProgram } from "./match.ts";
 
 /** 지금 모집 중인 공고 하나. 서버가 공고 문구를 읽어 비교할 수 있는 값으로 바꿔 보낸다. */
 export type OpenNotice = {
@@ -47,8 +47,8 @@ export function matchNotice(notice: OpenNotice, conditions: Conditions): Matched
   if (region && notice.excludeRegions?.includes(region)) return null;
   if (stage && allowed === false) return null;
   if (fields.length > 0 && notice.fields && !fields.some((field) => notice.fields?.includes(field))) return null;
-  if (years !== null && notice.minYears && years < notice.minYears) return null;
-  if (years !== null && notice.maxYears && years >= notice.maxYears) return null;
+  const fit = years ? yearsFit(years, notice) : "all";
+  if (fit === "none") return null;
   if (age !== null && notice.ageMin && age < notice.ageMin) return null;
   if (age !== null && notice.ageMax && age > notice.ageMax) return null;
 
@@ -62,7 +62,7 @@ export function matchNotice(notice: OpenNotice, conditions: Conditions): Matched
   if (notice.check) checks.push(notice.check);
   if (stage === "pre" && allowed === null && notice.target) checks.push("예비창업자 가능 여부");
 
-  const [reason] = checks;
+  const reason = reasonOf(checks, fit === "some" ? YEARS_CHECK : "");
   return { notice, ...(reason && { reason }) };
 }
 

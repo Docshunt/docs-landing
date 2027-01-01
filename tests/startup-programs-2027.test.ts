@@ -18,7 +18,7 @@ import {
 const programs = JSON.parse(
   readFileSync(new URL("../src/data/startup-programs-2027/programs.json", import.meta.url), "utf8"),
 ) as StartupProgram[];
-const base: Conditions = { region: "서울", district: "", stage: "2", age: 35, fields: ["it"], restart: false, types: [] };
+const base: Conditions = { region: "서울", district: "", stage: "0", age: 35, fields: ["it"], restart: false, types: [] };
 const now = new Date("2026-12-28T10:00:00+09:00");
 
 function status(name: string, patch: Partial<Conditions> = {}) {
@@ -28,18 +28,14 @@ function status(name: string, patch: Partial<Conditions> = {}) {
   return !match ? "none" : match.reason ? "check" : "fit";
 }
 
-test("모든 사업의 지역·분야·업력 기준이 화면에서 고를 수 있는 값이다", () => {
+test("모든 사업의 지역·분야가 화면에서 고를 수 있는 값이다", () => {
   const regions = new Set<string>(["전국", ...REGIONS]);
   const fields = new Set<string>(FIELDS.map(({ id }) => id));
-  const boundaries = new Set<number>(STAGES.flatMap(({ years }) => years ?? []));
   assert.equal(new Set(programs.map(({ id }) => id)).size, programs.length);
   for (const program of programs) {
     assert.ok(regions.has(program.region), program.name);
     assert.ok(program.pre || program.biz, program.name);
     assert.ok(program.fields?.every((field) => fields.has(field)) ?? true, program.name);
-    for (const years of [program.minYears, program.maxYears, program.newIndustryYears]) {
-      assert.ok(!years || boundaries.has(years) || program.check, `${program.name} ${years}`);
-    }
   }
 });
 
@@ -56,6 +52,38 @@ test("신산업만 더 길게 받는 사업은 확인이 필요하다고 알린�
   assert.equal(status("청년창업사관학교", { stage: "3" }), "check");
   assert.equal(status("청년창업사관학교", { stage: "7" }), "none");
   assert.equal(status("청년창업사관학교", { age: 40 }), "none");
+});
+
+test("고른 업력에 일부만 걸치는 사업은 보이고 업력을 확인하게 한다", () => {
+  const program = { ...programs[0]!, id: 9999, pre: false, biz: true, region: "전국", type: "R&D" } as StartupProgram;
+  for (const key of [
+    "minYears",
+    "maxYears",
+    "newIndustryYears",
+    "outsideYears",
+    "early",
+    "check",
+    "checkBusiness",
+    "restart",
+    "fields",
+    "ageMin",
+    "ageMax",
+    "youth",
+    "district",
+  ] as const)
+    delete program[key];
+  const reason = (stage: Conditions["stage"], patch: Partial<StartupProgram>) => {
+    const match = matchProgram({ ...program, ...patch }, { ...base, stage });
+    return match ? (match.reason ?? "") : null;
+  };
+  assert.equal(reason("0", { maxYears: 1 }), "업력 확인 필요");
+  assert.equal(reason("0", { maxYears: 1, check: "투자 유치 기업" }), "투자 유치 기업 · 업력 확인 필요");
+  assert.equal(reason("7", { maxYears: 8, check: "영월군은 창업 8년까지" }), "영월군은 창업 8년까지");
+  assert.equal(reason("0", { minYears: 3 }), null);
+  assert.equal(reason("3", { maxYears: 3 }), null);
+  assert.equal(reason("5", { maxYears: 7 }), "");
+  assert.equal(reason("7", { maxYears: 10 }), "업력 확인 필요");
+  assert.equal(reason("7", { maxYears: 7, newIndustryYears: 10 }), "신산업 분야만 10년까지");
 });
 
 test("모두의 창업은 예비창업자에게만 바로 맞는 사업이다", () => {
@@ -108,17 +136,17 @@ test("지원 종류는 모두 고를 수 있는 값이다", () => {
   assert.ok(programs.every(({ type }) => types.has(type)));
 });
 
-/** 업력마다 기대하는 결과: o 바로 맞음, ? 세부조건 있음, x 안 보임 (예비·0·1·2·3·5·7·10년) */
+/** 업력마다 기대하는 결과: o 바로 맞음, ? 세부조건 있음, x 안 보임 (예비·3년 미만·3~5년·5~7년·7년 이상) */
 test("공고 원문에 맞춘 8개 사업의 업력 조건", () => {
   const cases: Array<[number, string, Partial<Conditions>]> = [
-    [21, "????????", {}],
-    [27, "oooo??xx", { fields: ["cult"] }],
-    [47, "x???????", {}],
-    [57, "x??????x", {}],
-    [67, "x???????", {}],
-    [101, "oooooo?x", { restart: true }],
-    [137, "??????xx", { region: "경북", district: "울진군" }],
-    [364, "o?ooooxx", { region: "강원" }],
+    [21, "?????", {}],
+    [27, "oo??x", { fields: ["cult"] }],
+    [47, "x????", {}],
+    [57, "x????", {}],
+    [67, "x????", {}],
+    [101, "oooo?", { restart: true }],
+    [137, "????x", { region: "경북", district: "울진군" }],
+    [364, "o?oox", { region: "강원" }],
   ];
   for (const [id, expected, patch] of cases) {
     const program = programs.find((item) => item.id === id);

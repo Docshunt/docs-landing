@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { landingStartUrl } from "@/components/landing/data/start-url";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { GuideAppLink } from "@/components/site/molecules/guide/guide-app-link";
+import { SupportProgramBackLink } from "@/components/site/organisms/support-programs/support-program-back-link";
 import { SupportProgramGuideLink } from "@/components/site/organisms/support-programs/support-program-guide-link";
 import { smartFactoryLinks } from "@/data/guides/notice-programs";
 import { APP_URL, breadcrumbJsonLd, webPageJsonLd } from "@/seo/metadata";
@@ -39,18 +40,18 @@ function summaryBlocks(markdown: string | null | undefined): SummaryBlock[] {
 
 /** 공고를 이미 읽고 누르므로 앱의 공고 상세를 거치지 않고 바로 그 공고의 작성 화면을 연다. */
 function draftCta({ hasApplicationForm }: SupportProgram, id: string, deadline: string | undefined) {
-  const until = deadline ? `${deadline} 마감 · ` : "";
+  const until = deadline ? `${deadline} 마감` : "";
   if (hasApplicationForm === false) {
     return {
       appUrl: landingStartUrl(APP_URL, ""),
       title: "기본 사업계획서 초안 만들기",
-      note: `${until}이 공고에는 사업계획서 양식이 없어요`,
+      note: [until, "이 공고에는 사업계획서 양식이 없어요"].filter(Boolean).join(" · "),
     };
   }
   return {
     appUrl: `${APP_URL}/start?notice=${encodeURIComponent(id)}`,
-    title: "이 공고로 사업계획서 초안 만들기",
-    note: `${until}공고 양식 그대로 채워 드려요`,
+    title: "이 공고에 맞는 사업계획서 만들기",
+    note: until,
   };
 }
 
@@ -81,9 +82,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
         ])}
       />
       <article className="support-program-detail">
-        <Link className="support-program-back" href="/support-programs">
-          ← 지원사업 공고 목록
-        </Link>
+        <SupportProgramBackLink />
         {sourceLabel ? <p className="support-programs-eyebrow">{sourceLabel}</p> : null}
         <h1>{program.title}</h1>
         <p className="support-program-summary">{description}</p>
@@ -212,7 +211,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
           <>
             <div className="support-program-floating-copy">
               <strong>{cta.title}</strong>
-              <span>{cta.note}</span>
+              {cta.note && <span>{cta.note}</span>}
             </div>
             <GuideAppLink className="support-program-floating-btn" appUrl={cta.appUrl} source="support_program" campaign={id}>
               초안 만들기

@@ -32,17 +32,23 @@ export const FIELDS = [
   { id: "etc", label: "그 외" },
 ] as const;
 
-/** `years`는 창업한 뒤 꽉 채운 햇수의 시작값이다. 공고의 업력 기준(1·2·3·5·7·10년)이 모두 이 경계에 놓인다. */
+/** `years`는 창업한 뒤 꽉 채운 햇수로 [이상, 미만)이다. */
 export const STAGES = [
   { id: "pre", label: "예비창업자", years: null },
-  { id: "0", label: "1년 미만", years: 0 },
-  { id: "1", label: "1~2년", years: 1 },
-  { id: "2", label: "2~3년", years: 2 },
-  { id: "3", label: "3~5년", years: 3 },
-  { id: "5", label: "5~7년", years: 5 },
-  { id: "7", label: "7~10년", years: 7 },
-  { id: "10", label: "10년 이상", years: 10 },
+  { id: "0", label: "3년 미만", years: [0, 3] },
+  { id: "3", label: "3~5년", years: [3, 5] },
+  { id: "5", label: "5~7년", years: [5, 7] },
+  { id: "7", label: "7년 이상", years: [7, Infinity] },
 ] as const;
+
+/** 8단계이던 때 나간 PDF와 공유 주소의 값 */
+const OLD_STAGES: Readonly<Record<string, string>> = { "1": "0", "2": "0", "10": "7" };
+
+/** 주소에 적힌 업력. 고를 수 있는 값이 아니면 undefined */
+export function stageOf(written: string | null): StageId | undefined {
+  const stage = written && Object.hasOwn(OLD_STAGES, written) ? OLD_STAGES[written] : written;
+  return STAGES.find(({ id }) => id === stage)?.id;
+}
 
 export const SUPPORT_TYPES = [
   "사업화 자금",
@@ -118,12 +124,30 @@ export function yearsOf(stage: Conditions["stage"]) {
   return STAGES.find(({ id }) => id === stage)?.years ?? null;
 }
 
+/** 고른 업력이 기준에 모두 들어가면 "all", 일부만 들어가면 "some", 전혀 아니면 "none" */
+export function yearsFit(
+  [from, to]: readonly [number, number],
+  { minYears = 0, maxYears = Infinity }: { minYears?: number; maxYears?: number },
+) {
+  if (to <= minYears || from >= maxYears) return "none";
+  return from >= minYears && to <= maxYears ? "all" : "some";
+}
+
+/** 가장 중요한 확인할 조건 하나와 업력 확인. 그 조건에 햇수가 이미 적혀 있으면 '업력 확인 필요'는 뺀다. */
+export function reasonOf([first]: readonly string[], yearsCheck: string) {
+  if (yearsCheck === YEARS_CHECK && /업력|(?<!\d)\d{1,2}년/.test(first ?? "")) return first;
+  return [first, yearsCheck].filter(Boolean).join(" · ");
+}
+
+export const YEARS_CHECK = "업력 확인 필요";
+
 /** 조건에 맞지 않으면 null */
 export function matchProgram(program: StartupProgram, conditions: Conditions): MatchedProgram | null {
   const { region, district, stage, age, fields, restart, types } = conditions;
   const years = yearsOf(stage);
   const checks: string[] = [];
   let outsideCheck = "";
+  let yearsCheck = "";
 
   if (types.length > 0 && !types.includes(program.type)) return null;
   if (region && program.region !== "전국" && program.region !== region) return null;
@@ -135,20 +159,20 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
     if (program.restart && !restart) return null;
   }
   if (years !== null) {
-    const { outsideYears } = program;
-    const tooEarly = years < (program.minYears ?? 0);
-    const tooLate = years >= (program.maxYears ?? Infinity);
-    if ((tooEarly || tooLate) && outsideYears) {
-      if (years >= (outsideYears.until ?? Infinity)) return null;
+    const [from, to] = years;
+    const { maxYears = Infinity, newIndustryYears = 0, outsideYears } = program;
+    const fit = yearsFit(years, program);
+    if (fit !== "all" && outsideYears && from < (outsideYears.until ?? Infinity)) {
       outsideCheck = outsideYears.check;
-    } else if (tooEarly) {
+    } else if (to > maxYears && from < newIndustryYears) {
+      yearsCheck = `신산업 분야만 ${newIndustryYears}년까지`;
+    } else if (fit === "none") {
       return null;
-    } else if (tooLate) {
-      if (!program.newIndustryYears || years >= program.newIndustryYears) return null;
-      checks.push(`신산업 분야만 ${program.newIndustryYears}년까지`);
+    } else if (fit === "some") {
+      yearsCheck = YEARS_CHECK;
     }
-    if (program.early && years >= 3) checks.push("초기 창업 기준");
-    else if (!program.maxYears && !program.minYears && years >= 7) checks.push("업력 제한");
+    if (program.early && from >= 3) checks.push("초기 창업 기준");
+    else if (!program.maxYears && !program.minYears && from >= 7) checks.push("업력 제한");
   }
 
   if (age !== null) {
@@ -167,7 +191,7 @@ export function matchProgram(program: StartupProgram, conditions: Conditions): M
 
   const known = outsideCheck || (years !== null && program.checkBusiness) || program.check;
   if (known) checks.unshift(known);
-  const [reason] = checks;
+  const reason = reasonOf(checks, yearsCheck);
   return { program, ...(reason && { reason }) };
 }
 
