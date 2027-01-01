@@ -456,9 +456,7 @@ a {
   color: #6b7684;
   font-size: 13px;
   line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: keep-all;
 }
 
 .support-program-floating-copy .support-program-due {
@@ -591,6 +589,12 @@ a {
   .support-program-floating-btn {
     height: 40px;
     padding: 0 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .support-program-floating-copy .support-program-due {
     font-size: 13px;
   }
 }

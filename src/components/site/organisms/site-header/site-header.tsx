@@ -35,7 +35,9 @@ export function SiteHeader({ onLogoClick, onStart }: SiteHeaderProps) {
       if (!(event.target instanceof Node && menu.current?.contains(event.target))) setMenuOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menu.current?.querySelector("button")?.focus();
     };
     document.addEventListener("pointerdown", closeOutside);
     document.addEventListener("keydown", closeOnEscape);

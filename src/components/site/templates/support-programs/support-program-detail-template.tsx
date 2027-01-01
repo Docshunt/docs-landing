@@ -46,13 +46,12 @@ type Fact = { name: string; value: string; note?: ReactNode };
 const LONG_FACT = 22;
 
 /** 공고를 이미 읽고 누르므로 앱의 공고 상세를 거치지 않고 바로 그 공고의 작성 화면을 연다. */
-function draftCta({ hasApplicationForm }: SupportProgram, id: string, deadline: string | undefined) {
-  const until = deadline ? `${deadline} 마감` : "";
+function draftCta({ hasApplicationForm }: SupportProgram, id: string) {
   if (hasApplicationForm === false) {
     return {
       appUrl: landingStartUrl(APP_URL, ""),
       title: "기본 사업계획서 초안 만들기",
-      note: [until, "이 공고에는 사업계획서 양식이 없어요"].filter(Boolean).join(" · "),
+      note: "이 공고에는 사업계획서 양식이 없어요",
     };
   }
   return {
@@ -76,7 +75,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
   const conditions = program.conditions ?? [];
   const attachmentNames = program.attachmentNames ?? [];
   const summary = summaryBlocks(program.announcementSummary?.markdown);
-  const cta = draftCta(program, id, deadline);
+  const cta = draftCta(program, id);
   const dday = due && <em className="support-program-dday">{due.dday}</em>;
   const publisher = {
     agency: program.organizingAgency ?? undefined,
@@ -226,15 +225,12 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
           <>
             <div className={`support-program-floating-copy${due?.isSoon ? " is-soon" : ""}`}>
               <strong>{cta.title}</strong>
-              {cta.note ? (
-                <span>{cta.note}</span>
-              ) : (
-                due && (
-                  <span className="support-program-due">
-                    {dday} · {[due.date, due.time, !due.isToday && "마감"].filter(Boolean).join(" ")}
-                  </span>
-                )
+              {due && (
+                <span className="support-program-due">
+                  {dday} · {[due.date, due.time, !due.isToday && "마감"].filter(Boolean).join(" ")}
+                </span>
               )}
+              {cta.note && <span>{cta.note}</span>}
             </div>
             <GuideAppLink className="support-program-floating-btn" appUrl={cta.appUrl} source="support_program" campaign={id}>
               사업계획서 만들기
