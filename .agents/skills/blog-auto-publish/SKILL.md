@@ -150,8 +150,9 @@ Put the chosen keyword's volume in the PR notes too.
 Follow `.agents/skills/docshunt-blog-editor/SKILL.md` in full, then `.agents/skills/blog-writing/SKILL.md` for the data file. In particular:
 
 - **Rework, never copy.** Use facts, not sentences. Do not paraphrase a news article or creator post line by line. Build the article around the reader's task, for example who can apply, what to prepare, which sentence in the plan to fix, and by when.
-- **Add value.** Include at least one thing the sources lack: a checklist from the notice attachment, a comparison with last year's notice, a worked example of a plan sentence (marked as an example), or a deadline table.
-- **Cite sources.** Link the official notice next to each date, amount, or eligibility claim. You may cite news only as "보도에 따르면" and also link it. Keep `verification.sources` equal to the visible sources.
+- **Keep it light and human (August tone).** Aim for **2,000–2,800 characters** with short paragraphs (50–80 chars on average) and **0–1 table max**. Do not pad the post with closed past-notice tables, raw guideline-definition tables, or multi-paragraph exception dumps. Put the main answer promised by the title in the very first section. Never use `첫째/둘째/셋째`, AI self-narration (`결론부터 말씀드리면`, `이 글은 ~ 정리했습니다`, `아래 표는`), or robotic `가상 예시: ~를 가정했습니다` disclaimers in body copy.
+- **Add value.** Include at least one thing the sources lack: a practical checklist from the notice attachment, a clear comparison with last year's notice, or a concrete worked example phrased naturally in prose (document assumptions in `verification.note`). Add a table only when a side-by-side comparison genuinely saves reading time, and never exceed one table.
+- **Cite sources cleanly.** Collect official notice links in the bottom `참고자료` section aligned with `verification.sources` rather than scattering distracting inline links through every paragraph; keep an inline link only when the reader immediately needs to click that tool or portal. You may cite news only as "보도에 따르면" and also list it in `참고자료`.
 - **Freshness.**
   - Set `date`, `modifiedDate`, and `verification.date` to today.
   - When a notice closes within 7 days, put the deadline in the first paragraph.
@@ -186,7 +187,7 @@ Run every command from the repository root. All must pass.
    - Fetch `/sitemap-blog_detail.xml`; the new URL must appear in it.
    - Stop the server.
 6. Visual check of the detail page at 390×844 and 1440×1000 with an available browser tool. Check that the title does not overflow, that the cover is not cut off, and that tables fit. If no browser tool is available, record the visual check as unverified in the PR.
-7. Open every source link once more and confirm it supports the sentence beside it.
+7. Open every source link once more and confirm it supports the cited claim.
 
 ## 4. Publish
 
