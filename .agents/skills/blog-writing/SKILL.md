@@ -135,7 +135,7 @@ npm run blog:check-copy
 node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 ```
 
-`blog:check-copy` fails strict posts (dated on or after its effective date) on emoji, banned AI phrases, unsupported performance numbers, out-of-range title/description length, and duplicate descriptions. Legacy posts are reported with `--backlog` and do not block unrelated work. In every post, legacy included, it fails `[app-link]` when a link goes to `${APP_URL}/f`; use `${APP_URL}/f/template`, which opens the notice list without a login wall. `--backlog` also lists time-sensitive posts verified over 180 days ago or titled as still open.
+`blog:check-copy` fails strict posts (dated on or after `2026.11.20`) on emoji, banned AI phrases, unsupported performance numbers, out-of-range title/description length, and duplicate descriptions. For posts dated on or after `2027.01.01`, it also enforces readability and anti-AI structure rules: max 1 `<table>` (`too-many-tables`), no `첫째/둘째/셋째` (`ai-ordinal-list`), no AI meta/disclaimer copy (`ai-meta-copy`), plus warnings on wall-of-text paragraphs (`wall-of-text`), posts over 3,500 chars (`overlong-post`), and repetitive `<strong>...</strong>:` lists (`bold-colon-spam`). Legacy posts are reported with `--backlog` and do not block unrelated work. In every post, legacy included, it fails `[app-link]` when a link goes to `${APP_URL}/f`; use `${APP_URL}/f/template`, which opens the notice list without a login wall. `--backlog` also lists time-sensitive posts verified over 180 days ago or titled as still open.
 
 ## Writing Guidelines
 
@@ -145,7 +145,7 @@ node .agents/skills/seo-geo-guard/scripts/check-seo-geo.mjs
 - The first paragraph should state the problem clearly.
 - Use headings that match actual search intent.
 - Put a direct answer in the first two or three sentences.
-- For practical guides, include the intended reader, a checklist or table, an example, and frequently asked questions when they help the reader.
+- For practical guides, lead with the core answer promised by the title, keep paragraphs short (50–80 chars on average, 2,000–2,800 chars total), and use at most **one** table only when side-by-side comparison genuinely helps.
 - For source-led posts, build a complete argument rather than a short source summary: show the source case's sequence and limitation, connect it to Korean evidence, include one worked example, and state when the advice does not apply. One overseas anchor plus one or two supporting sources is enough.
 - Include a practical next step or Docshunt CTA when appropriate.
 - Do not invent policy dates, program names, funding amounts, or eligibility rules. Verify current facts before writing time-sensitive public guidance.

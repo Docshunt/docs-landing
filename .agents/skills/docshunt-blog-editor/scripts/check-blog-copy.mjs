@@ -3,15 +3,23 @@
 // Editorial copy guard for docs-landing blog posts.
 //
 // Posts whose modifiedDate (or date) is on or after COPY_RULES_EFFECTIVE_DATE are "strict":
-// banned phrases, emoji, and out-of-range metadata fail the check. Older posts are reported
-// as a backlog so legacy content does not block unrelated work. Rewriting a legacy post and
-// bumping its modifiedDate makes it strict.
+// banned phrases, emoji, and out-of-range metadata fail the check. Posts on or after
+// READABILITY_RULES_EFFECTIVE_DATE also enforce readability and anti-AI structure rules
+// (table cap, no 첫째/둘째 enumerations, no AI meta/disclaimer copy, paragraph/length warnings).
+// Older posts are reported as a backlog so legacy content does not block unrelated work.
+// Rewriting a legacy post and bumping its modifiedDate opts it into the strict checks.
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const COPY_RULES_EFFECTIVE_DATE = "2026.11.20";
+const READABILITY_RULES_EFFECTIVE_DATE = "2027.01.01";
+const MAX_TABLES_PER_POST = 1;
+const MAX_AVG_PARAGRAPH_CHARS = 95;
+const MAX_SINGLE_PARAGRAPH_CHARS = 220;
+const MAX_BODY_CHARS_WARN = 3500;
+const MAX_BOLD_COLON_LIST_ITEMS = 5;
 const STALE_AFTER_DAYS = 180;
 const TIME_SENSITIVE_CATEGORIES = new Set(["support-programs", "startup-programs"]);
 const TIME_SENSITIVE_TITLE = /공고|모집|마감|접수|신청/;
@@ -73,6 +81,23 @@ const BANNED_PATTERNS = [
 // Repetition of these in the body usually signals filler.
 const WATCH_PHRASES = ["여러분", "중요합니다", "필수입니다"];
 
+// AI meta-commentary, robotic hypothetical disclaimers, and report-style ordinals.
+// Enforced on posts dated on or after READABILITY_RULES_EFFECTIVE_DATE.
+const AI_META_PHRASES = [
+  "결론부터 말씀드리면",
+  "결론부터 말하면",
+  "이 페이지는",
+  "아래 표는",
+  "그 길부터 보겠습니다",
+  "가상 예시:",
+  "가상의 숫자",
+  "가상의 금액",
+  "계산 방식을 보여주기 위한",
+  "추린 것입니다",
+];
+const AI_META_PATTERNS = [{ label: "AI self-narration", pattern: /이\s*글은[^.\n]{0,40}정리했습니다/ }];
+const AI_ORDINAL_PATTERN = /(?:^|[\s(>])(?:첫째|둘째|셋째|넷째)(?:[,.:]|\s+(?!(?:날|주|달|해|아이|자녀|아들|딸|가라면)))/;
+
 // Flags are pairs of Regional Indicator symbols, which Extended_Pictographic does not cover.
 const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u;
 // A number checked against a cited source can be kept by wrapping it in an element with
@@ -90,22 +115,63 @@ function parseDate(value) {
   return match ? new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))) : undefined;
 }
 
+function extractContentHtml(source) {
+  return source.match(/contentHtml:\s*`([\s\S]*?)`,\s*\n/)?.[1] ?? "";
+}
+
+function stripNonBodySections(html) {
+  return html
+    .replace(/<section[^>]*class="[^"]*\bdh-sources\b[^"]*"[^>]*>[\s\S]*?<\/section>/gi, "")
+    .replace(/<div[^>]*class="[^"]*\bdh-cta\b[^"]*"[^>]*>[\s\S]*?<\/div>/gi, "");
+}
+
+function htmlMetrics(source) {
+  const html = extractContentHtml(source);
+  const bodyHtml = stripNonBodySections(html);
+  const tableCount = (bodyHtml.match(/<table\b/gi) ?? []).length;
+
+  const normalizeHtmlText = (fragment) =>
+    fragment
+      .replace(/\$\{[^}]*\}/g, " ")
+      .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&(?:#\d+|#x[\da-f]+|[a-z]+);/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const paragraphLengths = [...bodyHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((match) => [...normalizeHtmlText(match[1])].length)
+    .filter((len) => len > 0);
+
+  const avgParagraphChars = paragraphLengths.length
+    ? Math.round(paragraphLengths.reduce((sum, len) => sum + len, 0) / paragraphLengths.length)
+    : 0;
+  const maxParagraphChars = paragraphLengths.length ? Math.max(...paragraphLengths) : 0;
+
+  const bodyCharCount = [...normalizeHtmlText(bodyHtml)].length;
+
+  const boldColonListItems = (bodyHtml.match(/<li\b[^>]*>\s*<strong\b[^>]*>[^<]{1,40}(?::<\/strong>|<\/strong>\s*:)/gi) ?? []).length;
+
+  return { tableCount, avgParagraphChars, maxParagraphChars, bodyCharCount, boldColonListItems };
+}
+
 function visibleText(source, { skipVerifiedClaims = false } = {}) {
-  const html = source.match(/contentHtml:\s*`([\s\S]*?)`,\s*\n/)?.[1] ?? "";
+  const html = extractContentHtml(source);
   // A claim verified in contentHtml is also exempt where the same words repeat in the paragraphs fallback.
   const verifiedClaims = skipVerifiedClaims
     ? [...html.matchAll(VERIFIED_CLAIM)].map((match) => match[0].replace(/<[^>]+>/g, "").trim()).filter(Boolean)
     : [];
-  const paragraphs = [...source.matchAll(/^\s*(["'`])((?:(?!\1)[^\\]|\\.)*)\1,?\s*$/gm)].map((match) =>
+  const paragraphsBlock = source.match(/paragraphs:\s*\[([\s\S]*?)\],/)?.[1] ?? "";
+  const paragraphs = [...paragraphsBlock.matchAll(/^\s*(["'`])((?:(?!\1)[^\\]|\\.)*)\1,?\s*$/gm)].map((match) =>
     verifiedClaims.reduce((text, claim) => text.split(claim).join(" "), match[2]),
   );
   const htmlText = (skipVerifiedClaims ? html.replace(VERIFIED_CLAIM, " ") : html)
     .replace(/\$\{[^}]*\}/g, " ")
     // Decorative component icons (e.g. dh-callout-icon) are hidden from readers and are not copy.
     .replace(/<span[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g, " ")
-    .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&[a-z]+;/g, " ");
+    .replace(/&(?:#\d+|#x[\da-f]+|[a-z]+);/gi, " ");
   return `${paragraphs.join("\n")}\n${htmlText}`;
 }
 
@@ -118,6 +184,7 @@ function categoriesBySlug() {
 
 const today = new Date();
 const effective = parseDate(COPY_RULES_EFFECTIVE_DATE);
+const readabilityEffective = parseDate(READABILITY_RULES_EFFECTIVE_DATE);
 const categories = categoriesBySlug();
 const posts = fs
   .readdirSync(postsDir)
@@ -127,6 +194,7 @@ const posts = fs
     const source = fs.readFileSync(path.join(postsDir, file), "utf8");
     const slug = readString(source, "slug") ?? "";
     const modified = readString(source, "modifiedDate") ?? readString(source, "date");
+    const modifiedDate = parseDate(modified) ?? new Date(0);
     const verificationDate = source.match(/verification:\s*\{\s*date:\s*"([^"]+)"/)?.[1];
     return {
       file,
@@ -139,13 +207,24 @@ const posts = fs
       loginWallLink: LOGIN_WALL_APP_LINK.test(source),
       text: visibleText(source),
       claimText: visibleText(source, { skipVerifiedClaims: true }),
-      strict: allStrict || (parseDate(modified) ?? new Date(0)) >= effective,
+      metrics: htmlMetrics(source),
+      strict: allStrict || modifiedDate >= effective,
+      strictReadability: allStrict || modifiedDate >= readabilityEffective,
     };
   });
 
 const findings = [];
 function report(post, level, rule, detail) {
   findings.push({ file: post.file, slug: post.slug, level: post.strict ? level : "backlog", rule, detail });
+}
+function reportReadability(post, level, rule, detail) {
+  findings.push({
+    file: post.file,
+    slug: post.slug,
+    level: post.strictReadability ? level : "backlog",
+    rule,
+    detail,
+  });
 }
 
 // Duplicate descriptions block only when a strict post is in the group; legacy-only duplicates are backlog.
@@ -188,6 +267,39 @@ for (const post of posts) {
       const match = claimSurfaces[surface].match(pattern);
       if (match) report(post, "error", "unsupported-claim", `${surface}: "${match[0]}" (${label})`);
     }
+    const ordinalMatch = text.match(AI_ORDINAL_PATTERN);
+    if (ordinalMatch) {
+      reportReadability(post, "error", "ai-ordinal-list", `${surface}: "${ordinalMatch[0].trim()}"`);
+    }
+    for (const phrase of AI_META_PHRASES) {
+      if (text.includes(phrase)) reportReadability(post, "error", "ai-meta-copy", `${surface}: "${phrase}"`);
+    }
+    for (const { label, pattern } of AI_META_PATTERNS) {
+      const match = text.match(pattern);
+      if (match) reportReadability(post, "error", "ai-meta-copy", `${surface}: "${match[0]}" (${label})`);
+    }
+  }
+  if (post.metrics.tableCount > MAX_TABLES_PER_POST) {
+    reportReadability(post, "error", "too-many-tables", `${post.metrics.tableCount} tables (max ${MAX_TABLES_PER_POST})`);
+  }
+  if (post.metrics.avgParagraphChars > MAX_AVG_PARAGRAPH_CHARS || post.metrics.maxParagraphChars > MAX_SINGLE_PARAGRAPH_CHARS) {
+    reportReadability(
+      post,
+      "warn",
+      "wall-of-text",
+      `avg ${post.metrics.avgParagraphChars} chars/p (max ${MAX_AVG_PARAGRAPH_CHARS}), longest ${post.metrics.maxParagraphChars} chars (max ${MAX_SINGLE_PARAGRAPH_CHARS})`,
+    );
+  }
+  if (post.metrics.bodyCharCount > MAX_BODY_CHARS_WARN) {
+    reportReadability(post, "warn", "overlong-post", `body ${post.metrics.bodyCharCount} chars (target <= ${MAX_BODY_CHARS_WARN})`);
+  }
+  if (post.metrics.boldColonListItems > MAX_BOLD_COLON_LIST_ITEMS) {
+    reportReadability(
+      post,
+      "warn",
+      "bold-colon-spam",
+      `${post.metrics.boldColonListItems} bold-colon list items (max ${MAX_BOLD_COLON_LIST_ITEMS})`,
+    );
   }
   for (const phrase of WATCH_PHRASES) {
     const count = post.text.split(phrase).length - 1;
@@ -255,6 +367,7 @@ const warnings = findings.filter((finding) => finding.level === "warn");
 const backlog = findings.filter((finding) => finding.level === "backlog");
 const stale = findings.filter((finding) => finding.level === "stale");
 const strictCount = posts.filter((post) => post.strict).length;
+const readabilityStrictCount = posts.filter((post) => post.strictReadability).length;
 
 if (asJson) {
   for (const finding of findings) console.log(JSON.stringify(finding));
@@ -269,17 +382,17 @@ if (asJson) {
     print(warnings);
   }
   if (showBacklog && backlog.length) {
-    console.log("BACKLOG (legacy posts, not blocking)");
+    console.log("BACKLOG (pre-cutoff posts, not blocking)");
     print(backlog);
   }
   if (showBacklog && stale.length) {
     console.log("STALE (re-verify time-sensitive facts)");
     print(stale);
   }
-  const legacyPosts = new Set(backlog.map((finding) => finding.file)).size;
+  const backlogPosts = new Set(backlog.map((finding) => finding.file)).size;
   console.log(
-    `Blog copy: ${strictCount} strict posts, ${errors.length} errors, ${warnings.length} warnings; ` +
-      `${legacyPosts} legacy posts with ${backlog.length} findings; ${stale.length} time-sensitive posts to re-verify` +
+    `Blog copy: ${strictCount} copy-strict / ${readabilityStrictCount} readability-strict posts, ${errors.length} errors, ${warnings.length} warnings; ` +
+      `${backlogPosts} pre-cutoff posts with ${backlog.length} findings; ${stale.length} time-sensitive posts to re-verify` +
       (showBacklog ? "" : " (run with --backlog for details)"),
   );
 }

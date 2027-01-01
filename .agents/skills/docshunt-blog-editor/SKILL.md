@@ -76,20 +76,22 @@ Only when the brief asks for an overseas insight or card-news source, follow `re
 ## Evidence per section
 
 - Make every section answer a different question. Cut a section that has no source, concrete scene, example, document, number, or next decision.
-- Before handoff, open every linked URL and confirm that its title and domain match the cited source and that it supports the sentence beside it. If a Korean date, amount, eligibility rule, or program fact cannot be verified from a Korean official or first-party URL, remove the precise claim or label it as unverified.
+- Before handoff, open every linked URL and confirm that its title and domain match the cited source and that it supports the cited claim. If a Korean date, amount, eligibility rule, or program fact cannot be verified from a Korean official or first-party URL, remove the precise claim or label it as unverified.
 
 ## Human-Language Pass
 
-Read every sentence as a reader encountering the topic for the first time.
+Read every sentence as a reader encountering the topic for the first time, targeting the light, founder-friendly pacing of the August 2026 posts (`00086`, `00077`, `00099`, `00103`).
 
 - Replace abstract advice with who did what, when, and with what evidence.
 - Use polite Korean without sounding like a report, advertisement, or lecture.
-- Keep paragraphs readable, but vary their length according to importance.
+- Keep paragraphs short and scannable (1–3 sentences, 50–80 chars on average) and aim for 2,000–2,800 chars total instead of dumping every exception from the notice.
+- Put the core answer promised by the title in the first section; do not bury it behind background context or past notices.
+- Keep tables to **0–1 max** per post and avoid stiff `첫째/둘째/셋째` lists or long chains of `<strong>항목:</strong> 설명` bullets.
+- Remove AI meta-narration (`결론부터 말씀드리면`, `이 글은 ~ 정리했습니다`, `아래 표는`, `가상 예시: ~를 가정했습니다`) and any sentence that merely repeats the previous conclusion.
 - Make subjects, pronouns, causes, and contrasts explicit when the context is not obvious.
-- Remove any sentence that merely repeats the previous conclusion.
 - Never invent first-person experience, customer interviews, numbers, selection results, or evaluator behavior.
 - Do not claim a phrase causes rejection without an authoritative rule or documented case.
-- Do not turn overseas advice into a Korean generalization. Distinguish the source's observation, a Korean fact, DocsHunt's interpretation, and a hypothetical teaching example.
+- Do not turn overseas advice into a Korean generalization. Distinguish the source's observation, a Korean fact, DocsHunt's interpretation, and an illustrative example naturally in prose (and record example scope in `verification.note`).
 - Replace translated slogans and imported jargon with the Korean reader's actual document, workflow, customer, or constraint.
 - Prefer a concrete repair over telling the reader only to check, consider, or improve something.
 - Read questionable wording aloud. Rewrite anything that needs a second explanation.
@@ -108,7 +110,7 @@ Keep title rules minimal so headlines sound like a real founder speaking, not an
 - Write for the searcher's question, not a target keyword count.
 - Keep the description within 70–160 Korean characters and state the problem, intended reader, and practical outcome concisely.
 - Keep body paragraphs clean and readable: collect official source links in the bottom `참고자료` section and keep `verification.sources` aligned with them, rather than scattering distracting inline links through every paragraph.
-- Mark fabricated teaching examples as hypothetical and never mix them with product claims.
+- Introduce illustrative examples naturally in prose (`예를 들어 ~라고 해 보겠습니다`) without repeating robotic `가상 예시:` or `가상의 금액이며 시세가 아닙니다` disclaimers; document example assumptions in `verification.note` and never mix them with product claims.
 - Mention DocsHunt only after the useful part, with exactly one primary CTA (apart from the top-button exception in `.agents/skills/blog-writing/SKILL.md`). A Free account can draft one notice form and read its opening; full view, AI editing, and HWPX need Pro.
 
 ## Independent Review
@@ -144,8 +146,8 @@ Do not call a draft publish-ready until all are true:
 - The opening gives the reader a concrete reason to continue.
 - The article solves one problem without repeating itself.
 - At least one concrete example or verified source supports the advice.
-- Every factual source link has been opened and supports the exact nearby claim; unverified Korean dates, amounts, eligibility rules, and program facts are omitted or clearly labeled.
-- The prose does not rely on generic AI phrases, and `npm run blog:check-copy` reports no error and no unread warning for the post.
+- Every factual source link has been opened and supports the cited claim; unverified Korean dates, amounts, eligibility rules, and program facts are omitted or clearly labeled.
+- The prose does not rely on generic AI phrases, meta-commentary, `첫째/둘째` enumerations, or excessive tables (max 1 table), and `npm run blog:check-copy` reports no error and no unread warning for the post.
 - A closed notice is marked as `[지난 공고]` in the description and in the opening note box.
 - The CTA follows naturally and appears once, apart from the top-button exception in `.agents/skills/blog-writing/SKILL.md`.
 - Hero pixels, visible title, metadata, and article intent agree.
