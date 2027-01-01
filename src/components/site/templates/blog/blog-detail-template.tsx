@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/json-ld";
 import { topicGuidesFor } from "@/data/curated-topic-guides";
 import { BLOG_CONTENT_HTML } from "@/data/docshunt-blog-content";
 import { BLOG_POSTS, decodeBlogSlug, findBlogPost, getRecommendedPosts } from "@/data/docshunt-blogs";
-import { APP_URL, articleJsonLd, BLOG_AUTHOR_NAME, breadcrumbJsonLd, buildPageMetadata, videoWatchPath } from "@/seo/metadata";
+import { APP_START_URL, articleJsonLd, BLOG_AUTHOR_NAME, breadcrumbJsonLd, buildPageMetadata, videoWatchPath } from "@/seo/metadata";
 
 type BlogDetailParams = {
   params: Promise<{
@@ -140,7 +140,7 @@ export async function BlogDetailPageTemplate({ params }: BlogDetailParams) {
         {!hasContentCta ? (
           <section className="blog-detail-cta" aria-label="독스헌트 시작하기">
             <p>단 몇 분만에, 전문가가 쓴 듯한 사업계획서를 만들어보세요.</p>
-            <a href={APP_URL}>무료 생성하기</a>
+            <a href={APP_START_URL}>무료 생성하기</a>
           </section>
         ) : null}
         <section className="blog-recommended" aria-labelledby="recommended-title">

@@ -46,7 +46,7 @@
     "test:landing": "node --test tests/landing-attribution.test.ts tests/landing-start.test.ts tests/landing-analytics.test.ts tests/weekly-support-programs.test.ts tests/startup-programs-2027.test.ts tests/open-notices.test.ts tests/support-listing.test.ts tests/notice-report.test.ts",
     "test:build": "node --test scripts/tests/built-app-links.test.mjs",
     "test:pricing": "node --test scripts/tests/master-plan-schedule.test.mjs",
-    "test:seo": "node --test scripts/tests/support-program-sitemap.test.mjs scripts/tests/blog-feed.test.mjs scripts/tests/guide-app-url.test.mjs scripts/tests/modoo-blog-links.test.mjs scripts/tests/indexnow-changed-posts.test.mjs"
+    "test:seo": "node --test scripts/tests/support-program-sitemap.test.mjs scripts/tests/blog-feed.test.mjs scripts/tests/guide-app-url.test.mjs scripts/tests/app-link.test.mjs scripts/tests/modoo-blog-links.test.mjs scripts/tests/indexnow-changed-posts.test.mjs"
   },
   "dependencies": {
     "next": "16.2.10",

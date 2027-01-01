@@ -10,8 +10,20 @@ export const SITE_URL = new URL(
     (process.env.NEXT_PUBLIC_VERCEL_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}` : DEFAULT_SITE_ORIGIN),
 ).origin;
 export const APP_URL = new URL(process.env.NEXT_PUBLIC_APP_ORIGIN ?? "https://app.docshunt.ai").origin;
-/** Start buttons for guests: the app opens its login window right away. */
+/**
+ * The app's front door: guests get the login window, members go to their home.
+ * Never link to APP_URL itself: once the app shares this address, "/" is the landing.
+ */
 export const APP_START_URL = `${APP_URL}/?login=1`;
+// Same list as the app's nginx/landing.prod.conf (docs-front).
+const APP_PATH =
+  /^\/(?:additional-documents|billing|business-items|business-plan|c|company|credit-plan|credit-policy|d|f|history|login|password-reset|payment|referral-event|select-onboarding|sign-up|start|unsubscribe)(?:\/|$)/;
+
+/** True for links that open the app, also when the app and the landing share one address. */
+export function isAppLink(link: Pick<URL, "origin" | "pathname" | "search">, appUrl = APP_URL, siteUrl = SITE_URL): boolean {
+  if (link.origin !== appUrl) return false;
+  return appUrl !== siteUrl || APP_PATH.test(link.pathname) || (link.pathname === "/" && /[?&]login=1(?:&|$)/.test(link.search));
+}
 export const CHANNEL_URL = new URL(process.env.NEXT_PUBLIC_CHANNEL_ORIGIN ?? "https://docshunt.channel.io").origin;
 
 export const SITE_NAME = "독스헌트 | 지원사업 사업계획서 작성 AI";
@@ -206,7 +218,7 @@ export function softwareApplicationJsonLd() {
       "@type": "Offer",
       price: "0",
       priceCurrency: "KRW",
-      url: APP_URL,
+      url: APP_START_URL,
     },
   };
 }
