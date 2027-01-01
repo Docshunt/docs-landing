@@ -29,7 +29,7 @@ const LOGOS: ReadonlyArray<{ key: string; name: string; also?: RegExp }> = [
   {
     key: "mss",
     name: "중소벤처기업부",
-    also: /중소벤처기업|중소기업기술정보진흥원|산업단지공단|테크노파크|상생 컨소시엄|업종기관/,
+    also: /중소벤처기업|중소기업기술정보진흥원/,
   },
   { key: "seoul", name: "서울특별시", also: /^서울/ },
   { key: "gg", name: "경기도", also: /^경기/ },
@@ -49,25 +49,33 @@ const LOGOS: ReadonlyArray<{ key: string; name: string; also?: RegExp }> = [
   { key: "jeju", name: "제주특별자치도", also: /^제주/ },
 ];
 
+/** 스마트공장은 중소벤처기업부 사업이지만 공고에는 접수를 맡은 곳만 적혀 있다. */
+const FACTORY_AGENCY = /산업단지공단|테크노파크|상생 컨소시엄|업종기관/;
+
 /** 공고를 낸 기관 로고가 먼저, 없으면 출처 로고. 출처가 있으면 기관 이름이 정확히 맞을 때만 기관 로고를 쓴다. */
-function logoOf(agency = "", source?: string) {
+function logoOf(agency = "", source?: string, title = "") {
+  const isFactory = !source && title.includes("스마트공장") && FACTORY_AGENCY.test(agency);
   return (
     LOGOS.find(({ name }) => agency === name || agency.startsWith(`${name} `)) ??
-    LOGOS.find(({ name, also }) => (also ? also.test(source ?? agency) : (source ?? agency).includes(name)))
+    LOGOS.find(
+      ({ key, name, also }) => (key === "mss" && isFactory) || (also ? also.test(source ?? agency) : (source ?? agency).includes(name)),
+    )
   );
 }
 
 type NoticeMetaProps = {
   agency?: string | undefined;
   source?: string | undefined;
+  /** 기관 이름만으로 어느 사업인지 모를 때 본다. */
+  title?: string | undefined;
   children?: ReactNode;
   items: ReadonlyArray<string | undefined>;
   showAgency?: boolean;
 };
 
 /** 로고 · 마감 · 지역 · 종류 · 기관. 로고로 알 수 있는 기관 이름은 다시 적지 않는다. */
-export function NoticeMeta({ agency, source, children, items, showAgency = true }: NoticeMetaProps) {
-  const logo = logoOf(agency, source);
+export function NoticeMeta({ agency, source, title, children, items, showAgency = true }: NoticeMetaProps) {
+  const logo = logoOf(agency, source, title);
   const texts = [...items, showAgency && logo?.name !== agency ? agency : undefined].filter(Boolean).join(" · ");
   return (
     <p className={styles.meta}>
@@ -76,6 +84,25 @@ export function NoticeMeta({ agency, source, children, items, showAgency = true 
       {children && texts && " · "}
       {texts}
     </p>
+  );
+}
+
+/** 그림에 이름이 들어 있지 않은 로고 */
+const NAMELESS = /^(chungnam|daejeon|gyeongnam|ulsan)$/;
+
+type NoticePublisherProps = { agency?: string | undefined; source?: string | undefined; title: string };
+
+/** 공고 상세의 제목 위. 목록과 같은 로고를 쓰고, 로고로 알 수 없는 기관 이름은 그 아래에 적는다. */
+export function NoticePublisher({ agency, source, title }: NoticePublisherProps) {
+  const logo = logoOf(agency, source, title);
+  const name = logo?.name === agency && !NAMELESS.test(logo?.key ?? "") ? undefined : agency;
+  return (
+    (logo || name) && (
+      <div className={`${styles.meta} ${styles.publisher}`}>
+        {logo && <img className={styles[`logo_${logo.key}`]} src={`${LOGO_PATH}/row-${logo.key}.png`} alt={logo.name} />}
+        {name && <p>{name}</p>}
+      </div>
+    )
   );
 }
 

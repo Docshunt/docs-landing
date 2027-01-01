@@ -1,7 +1,5 @@
 export { DraftFlowDemo, DraftMemoryDemo, DraftProofCarousel, DraftWorkflowPreview } from "./landing-demos";
 export { DraftProgramAnnouncementOverlay, HeroWorkflowCarousel } from "./landing-hero";
-export { LandingFooter } from "./landing-footer";
-export { LandingHeader } from "./landing-header";
 export { LandingShell } from "./landing-shell";
 export {
   DraftFinalCtaSection,

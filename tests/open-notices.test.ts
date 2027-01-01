@@ -10,7 +10,7 @@ import {
   type OpenNotice,
 } from "../src/data/startup-programs-2027/open-notices.ts";
 import { parseAge, parseRegion, parseYears, sameNoticeKey, toOpenNotice } from "../src/server/open-notices-model.ts";
-import type { SupportProgram } from "../src/server/support-programs.ts";
+import { supportProgramDeadline, type SupportProgram } from "../src/server/support-programs.ts";
 
 const base: Conditions = { region: "서울", district: "", stage: "0", age: 35, fields: ["it"], restart: false, types: [] };
 const notice: OpenNotice = { id: "a", title: "공고", closing: "1월 10일(일)", regions: [], pre: true, biz: true };
@@ -230,4 +230,16 @@ test("벌써 모집을 시작한 통합공고 사업은 이름과 지역이 같�
   assert.equal(left("2027년 청년창업지원센터 입주기업 모집", ["서울"]), 0);
   assert.equal(left("2027년 청년창업지원센터 입주기업 모집", ["경기"]), 1);
   assert.equal(left("2026년 청년창업지원센터 입주기업 모집", ["서울"]), 1);
+});
+
+test("남은 날은 한국 날짜로 세고, 올해가 아니면 연도를 붙인다", () => {
+  const due = (deadline: string, now: string, deadlineDateOnly = false) =>
+    supportProgramDeadline({ deadline, deadlineDateOnly }, new Date(now));
+  const far = due("2027-02-01T18:00", "2027-01-01T00:30:00+09:00");
+  assert.deepEqual(far, { date: "2월 1일(월)", time: "18:00", dday: "D-31", isToday: false, isSoon: false });
+  assert.equal(due("2027-01-08T23:59:59", "2027-01-01T23:30:00+09:00")?.isSoon, true);
+  assert.equal(due("2027-01-08T23:59:59", "2027-01-01T23:30:00+09:00")?.time, undefined);
+  assert.equal(due("2027-01-02", "2027-01-02T00:10:00+09:00", true)?.dday, "오늘 마감");
+  assert.equal(due("2028-01-03", "2027-12-31T10:00:00+09:00", true)?.date, "2028년 1월 3일(월)");
+  assert.equal(due("상시", "2027-01-01T00:00:00+09:00"), undefined);
 });

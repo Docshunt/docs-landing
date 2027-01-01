@@ -6,7 +6,8 @@ import { MasterPlanPreview } from "@/components/site/templates/marketing/master-
 import previewStyles from "./pricing-preview-page.module.css";
 import { PricingPreviewSchedule, PricingPreviewFinalCta } from "./pricing-preview-sections";
 import { APP_URL } from "@/seo/metadata";
-import { BlogHeader, DocshuntFooter } from "@/components/docshunt-blog-shell";
+import { SiteHeader } from "@/components/site/organisms/site-header/site-header";
+import { SiteFooter } from "@/components/site/organisms/site-footer/site-footer";
 import { getMasterPlanPhase, monthlyPlanPrices } from "./master-plan-schedule";
 
 type BillingCycle = "monthly" | "six-month";
@@ -203,7 +204,7 @@ export function PricingPreviewClient({ initialNow }: { initialNow: number }) {
 
   return (
     <div className={`pricing-page pricing2026-page ${previewStyles.page} ${masterPlan ? "is-master-plan" : "is-monthly"}`}>
-      <BlogHeader />
+      <SiteHeader />
       <main className="pricing2026-main">
         <h1 className={previewStyles.pageTitle}>독스헌트 요금제</h1>
         {phase.end && <DiscountBanner discount={maxDiscount} end={phase.end} stage={phase.name} />}
@@ -241,7 +242,7 @@ export function PricingPreviewClient({ initialNow }: { initialNow: number }) {
         </MasterPlanPreview>
         <PricingPreviewFinalCta />
       </main>
-      <DocshuntFooter />
+      <SiteFooter />
     </div>
   );
 }

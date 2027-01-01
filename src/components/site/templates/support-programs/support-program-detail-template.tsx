@@ -1,7 +1,9 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { JsonLd } from "@/components/json-ld";
 import { landingStartUrl } from "@/components/landing/data/start-url";
+import { NoticePublisher } from "@/components/landing/organisms/support-match/agency-logo";
 import { BlogPageShell } from "@/components/site/layout/blog-page-shell";
 import { GuideAppLink } from "@/components/site/molecules/guide/guide-app-link";
 import { SupportProgramBackLink } from "@/components/site/organisms/support-programs/support-program-back-link";
@@ -13,6 +15,7 @@ import {
   type SupportProgram,
   formatSupportProgramDeadline,
   safePostingUrl,
+  supportProgramDeadline,
   supportProgramDescription,
   supportProgramId,
   supportProgramPath,
@@ -38,6 +41,10 @@ function summaryBlocks(markdown: string | null | undefined): SummaryBlock[] {
   return blocks;
 }
 
+type Fact = { name: string; value: string; note?: ReactNode };
+/** 이보다 긴 값("강원 춘천시, 강원 원주시 …")은 작은 글씨로 적는다. */
+const LONG_FACT = 22;
+
 /** 공고를 이미 읽고 누르므로 앱의 공고 상세를 거치지 않고 바로 그 공고의 작성 화면을 연다. */
 function draftCta({ hasApplicationForm }: SupportProgram, id: string, deadline: string | undefined) {
   const until = deadline ? `${deadline} 마감` : "";
@@ -50,8 +57,8 @@ function draftCta({ hasApplicationForm }: SupportProgram, id: string, deadline: 
   }
   return {
     appUrl: `${APP_URL}/start?notice=${encodeURIComponent(id)}`,
-    title: "이 공고에 맞는 사업계획서 만들기",
-    note: until,
+    title: "이 공고, 지금 준비해 보세요",
+    note: undefined,
   };
 }
 
@@ -62,13 +69,43 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
   const factory = smartFactoryLinks(id, program.postingUrl);
   const postingUrl = safePostingUrl(factory?.notice ?? program.postingUrl);
   const supportContent = program.supportContent;
-  const sourceLabel = supportProgramSourceLabel(program.source);
   const deadline = formatSupportProgramDeadline(program);
-  const closed = isSupportProgramClosed(program, new Date());
+  const now = new Date();
+  const closed = isSupportProgramClosed(program, now);
+  const due = supportProgramDeadline(program, now);
   const conditions = program.conditions ?? [];
   const attachmentNames = program.attachmentNames ?? [];
   const summary = summaryBlocks(program.announcementSummary?.markdown);
   const cta = draftCta(program, id, deadline);
+  const dday = due && <em className="support-program-dday">{due.dday}</em>;
+  const publisher = {
+    agency: program.organizingAgency ?? undefined,
+    source: supportProgramSourceLabel(program.source),
+    title: program.title,
+  };
+  const facts: Fact[] = [
+    {
+      name: "마감일",
+      value: due?.date ?? deadline,
+      note: closed ? (
+        <span className="support-program-closed">접수 마감</span>
+      ) : (
+        due && (
+          <>
+            {dday}
+            {due.time && ` · ${due.time}까지`}
+          </>
+        )
+      ),
+    },
+    {
+      name: "접수 조건",
+      value: closed ? undefined : program.applicationPeriodLabel,
+      note: "현재 접수 여부는 수행기관에 확인하세요.",
+    },
+    { name: "지원금", value: program.supportAmount },
+    { name: "지역", value: program.region },
+  ].flatMap(({ value, ...fact }) => (value && value !== "-" ? [{ ...fact, value }] : []));
   const hasForm = program.hasApplicationForm !== false;
 
   return (
@@ -83,45 +120,23 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
       />
       <article className="support-program-detail">
         <SupportProgramBackLink />
-        {sourceLabel ? <p className="support-programs-eyebrow">{sourceLabel}</p> : null}
+        <NoticePublisher {...publisher} />
         <h1>{program.title}</h1>
         <p className="support-program-summary">{description}</p>
         <SupportProgramGuideLink id={id} title={program.title} agency={program.organizingAgency} closed={closed} />
-        <dl className="support-program-facts">
-          {program.organizingAgency ? (
-            <div>
-              <dt>주관기관</dt>
-              <dd>{program.organizingAgency}</dd>
-            </div>
-          ) : null}
-          {deadline ? (
-            <div>
-              <dt>마감일</dt>
-              <dd>
-                {deadline}
-                {closed ? <span className="support-program-closed">접수 마감</span> : null}
-              </dd>
-            </div>
-          ) : null}
-          {!closed && program.applicationPeriodLabel ? (
-            <div>
-              <dt>접수 조건</dt>
-              <dd>{program.applicationPeriodLabel} · 현재 접수 여부는 수행기관에 확인하세요.</dd>
-            </div>
-          ) : null}
-          {program.supportAmount ? (
-            <div>
-              <dt>지원금</dt>
-              <dd>{program.supportAmount}</dd>
-            </div>
-          ) : null}
-          {program.region ? (
-            <div>
-              <dt>지역</dt>
-              <dd>{program.region}</dd>
-            </div>
-          ) : null}
-        </dl>
+        {facts.length > 0 && (
+          <dl className={`support-program-stats${!closed && due?.isSoon ? " is-soon" : ""}`}>
+            {facts.map(({ name, value, note }) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>
+                  <b className={value.length > LONG_FACT ? "is-long" : undefined}>{value}</b>
+                  {note && <span>{note}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {supportContent.length ? (
           <section className="support-program-content">
             <h2>지원 내용</h2>
@@ -188,7 +203,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
           </div>
         ) : null}
       </article>
-      <aside className="support-program-floating-cta" aria-label={closed ? "모집 중인 공고 바로가기" : "초안 만들기 바로가기"}>
+      <aside className="support-program-floating-cta" aria-label={closed ? "모집 중인 공고 바로가기" : "사업계획서 만들기 바로가기"}>
         {closed ? (
           <>
             <div className="support-program-floating-copy">
@@ -200,7 +215,7 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
                 campaign={id}
                 content="closed"
               >
-                {hasForm ? "이 양식으로 초안 만들기" : "기본 사업계획서 초안 만들기"}
+                {hasForm ? "이 양식으로 사업계획서 만들기" : "기본 사업계획서 만들기"}
               </GuideAppLink>
             </div>
             <Link className="support-program-floating-btn" href="/match">
@@ -209,12 +224,20 @@ export function SupportProgramDetailTemplate({ program }: { program: SupportProg
           </>
         ) : (
           <>
-            <div className="support-program-floating-copy">
+            <div className={`support-program-floating-copy${due?.isSoon ? " is-soon" : ""}`}>
               <strong>{cta.title}</strong>
-              {cta.note && <span>{cta.note}</span>}
+              {cta.note ? (
+                <span>{cta.note}</span>
+              ) : (
+                due && (
+                  <span className="support-program-due">
+                    {dday} · {[due.date, due.time, !due.isToday && "마감"].filter(Boolean).join(" ")}
+                  </span>
+                )
+              )}
             </div>
             <GuideAppLink className="support-program-floating-btn" appUrl={cta.appUrl} source="support_program" campaign={id}>
-              초안 만들기
+              사업계획서 만들기
             </GuideAppLink>
           </>
         )}
