@@ -98,8 +98,8 @@ export const post118 = {
       </tr>
       <tr>
         <td>일반과세자</td>
-        <td>매출 100만 − 매입 300만 = <strong>200만 원 환급</strong></td>
-        <td>매출 800만 − 매입 500만 = <strong>300만 원 납부</strong></td>
+        <td>매출세액 100만 − 매입세액 300만 = <strong>200만 원 환급</strong></td>
+        <td>매출세액 800만 − 매입세액 500만 = <strong>300만 원 납부</strong></td>
       </tr>
       <tr>
         <td>간이과세자</td>

@@ -125,12 +125,55 @@ function stripNonBodySections(html) {
     .replace(/<div[^>]*class="[^"]*\bdh-cta\b[^"]*"[^>]*>[\s\S]*?<\/div>/gi, "");
 }
 
+function extractParagraphs(source) {
+  const startMatch = source.match(/\bparagraphs:\s*\[/);
+  if (!startMatch || startMatch.index === undefined) return [];
+  let i = startMatch.index + startMatch[0].length;
+  let depth = 1;
+  const items = [];
+  while (i < source.length && depth > 0) {
+    const ch = source[i];
+    if (ch === "/" && source[i + 1] === "/") {
+      const nl = source.indexOf("\n", i);
+      i = nl === -1 ? source.length : nl + 1;
+      continue;
+    }
+    if (ch === "/" && source[i + 1] === "*") {
+      const end = source.indexOf("*/", i + 2);
+      i = end === -1 ? source.length : end + 2;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") {
+      const quote = ch;
+      let buf = "";
+      i += 1;
+      while (i < source.length) {
+        const c = source[i];
+        if (c === "\\" && i + 1 < source.length) {
+          buf += source[i + 1];
+          i += 2;
+          continue;
+        }
+        if (c === quote) {
+          i += 1;
+          break;
+        }
+        buf += c;
+        i += 1;
+      }
+      if (depth === 1) items.push(buf);
+      continue;
+    }
+    if (ch === "[") depth += 1;
+    else if (ch === "]") depth -= 1;
+    i += 1;
+  }
+  return items;
+}
+
 function htmlMetrics(source) {
   const html = extractContentHtml(source);
-  const bodyHtml = stripNonBodySections(html);
-  const tableCount = (bodyHtml.match(/<table\b/gi) ?? []).length;
-
-  const normalizeHtmlText = (fragment) =>
+  const normalizeText = (fragment) =>
     fragment
       .replace(/\$\{[^}]*\}/g, " ")
       .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
@@ -139,8 +182,24 @@ function htmlMetrics(source) {
       .replace(/\s+/g, " ")
       .trim();
 
+  if (!html.trim()) {
+    const plainParagraphs = extractParagraphs(source)
+      .map((p) => normalizeText(p))
+      .filter(Boolean);
+    const paragraphLengths = plainParagraphs.map((p) => [...p].length);
+    const avgParagraphChars = paragraphLengths.length
+      ? Math.round(paragraphLengths.reduce((sum, len) => sum + len, 0) / paragraphLengths.length)
+      : 0;
+    const maxParagraphChars = paragraphLengths.length ? Math.max(...paragraphLengths) : 0;
+    const bodyCharCount = [...plainParagraphs.join(" ")].length;
+    return { tableCount: 0, avgParagraphChars, maxParagraphChars, bodyCharCount, boldColonListItems: 0 };
+  }
+
+  const bodyHtml = stripNonBodySections(html);
+  const tableCount = (bodyHtml.match(/<table\b/gi) ?? []).length;
+
   const paragraphLengths = [...bodyHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
-    .map((match) => [...normalizeHtmlText(match[1])].length)
+    .map((match) => [...normalizeText(match[1])].length)
     .filter((len) => len > 0);
 
   const avgParagraphChars = paragraphLengths.length
@@ -148,7 +207,7 @@ function htmlMetrics(source) {
     : 0;
   const maxParagraphChars = paragraphLengths.length ? Math.max(...paragraphLengths) : 0;
 
-  const bodyCharCount = [...normalizeHtmlText(bodyHtml)].length;
+  const bodyCharCount = [...normalizeText(bodyHtml)].length;
 
   const boldColonListItems = (bodyHtml.match(/<li\b[^>]*>\s*<strong\b[^>]*>[^<]{1,40}(?::<\/strong>|<\/strong>\s*:)/gi) ?? []).length;
 
@@ -161,9 +220,8 @@ function visibleText(source, { skipVerifiedClaims = false } = {}) {
   const verifiedClaims = skipVerifiedClaims
     ? [...html.matchAll(VERIFIED_CLAIM)].map((match) => match[0].replace(/<[^>]+>/g, "").trim()).filter(Boolean)
     : [];
-  const paragraphsBlock = source.match(/paragraphs:\s*\[([\s\S]*?)\],/)?.[1] ?? "";
-  const paragraphs = [...paragraphsBlock.matchAll(/^\s*(["'`])((?:(?!\1)[^\\]|\\.)*)\1,?\s*$/gm)].map((match) =>
-    verifiedClaims.reduce((text, claim) => text.split(claim).join(" "), match[2]),
+  const paragraphs = extractParagraphs(source).map((paragraph) =>
+    verifiedClaims.reduce((text, claim) => text.split(claim).join(" "), paragraph),
   );
   const htmlText = (skipVerifiedClaims ? html.replace(VERIFIED_CLAIM, " ") : html)
     .replace(/\$\{[^}]*\}/g, " ")

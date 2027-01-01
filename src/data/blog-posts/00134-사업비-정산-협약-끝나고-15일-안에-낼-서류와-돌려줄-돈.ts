@@ -125,7 +125,7 @@ export const post134 = {
 
   <h2>남은 돈과 이자는 어디로 가나</h2>
   <p>정산잔액은 <strong>미집행 잔액, 계좌 이자, 불인정 금액</strong>의 합입니다(제61조 제1항). 정부지원 몫을 반납하되 반납 비용보다 적으면 면제됩니다(제2·3항).</p>
-  <p>고지일부터 30일 이상 기한을 넘기면 지연이자가 붙습니다(제66조). <a href="${PRE_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2026년 예창패 Q&amp;A</a>도 잔여 사업비 전액 국고 반납(1·2단계 각 4개월 집행)을 안내했습니다.</p>
+  <p>반납 기한은 고지일부터 30일 이상으로 정하며, 납부기한의 다음 날부터 지연이자를 부과할 수 있습니다(제66조 제1·4항). <a href="${PRE_NOTICE_URL}" target="_blank" rel="noopener noreferrer">2026년 예창패 Q&amp;A</a>도 잔여 사업비 전액 국고 반납(1·2단계 각 4개월 집행)을 안내했습니다.</p>
   <p>자부담 사업은 정부지원금과 자부담 비율대로 집행해야 합니다(제49조 제7항, 제58조 제2항, <a href="/blog_detail/government-grant-self-funding">자부담 글</a> 참고).</p>
 
   <h2>협약이 1월 31일에 끝난다면</h2>
